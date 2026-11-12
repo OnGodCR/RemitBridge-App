@@ -6,6 +6,19 @@ tick items here (`- [x]`) as they land. A `(due YYYY-MM-DD)` after a title puts 
 pane's Due group, and Claude's own dated items go into Claude's instructions every session.
 Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
+## Security audit, 2026-11-11 (D197)
+
+- [ ] **Run the limits migration** (Angad): `20261111000000_write_ceilings.sql`, by `supabase db push` or the SQL editor.
+- [ ] **Deploy `remmy` and `scan-receipt`** (Angad): the address-based limits. Commands in HANDOFF.md.
+- [ ] **Smoke test after both** (Claude): 83 checks; the two new ones pass once the migration is in.
+- [ ] **Public or private repo** (Angad decides): GitHub shows it public; D21 made it private.
+- [ ] **Which receipts count in the observatory** (Angad decides, Claude builds): the values come from the caller.
+- [ ] **Remove the Expo Go `exp://` addresses** from Supabase's redirect list (Angad, dashboard: Authentication, URL Configuration). Store builds don't use them.
+- [ ] **Turn on Dependabot alerts** (Angad, GitHub: Settings, Advanced Security).
+- [ ] **Supabase's security advisor** (Angad, dashboard: Advisors, Security): not run in the audit, Claude's connector is on another account.
+- [ ] **Remove the unused WhatsApp alert endpoint** (Claude): alerts are push-only since D148.
+- [x] **Workflows, site headers, `outputs/` ignored, certifi** (2026-11-11, eda1343).
+
 ## Before submitting: found in the 2026-10-17 review (Angad decides, Claude builds)
 
 - [x] **Old hand prices as RemitBridge choice**: kept as is (D181, Angad 2026-10-17); hand prices compete until 7 days old, then leave Compare. The view already does this.

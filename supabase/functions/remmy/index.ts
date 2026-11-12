@@ -18,6 +18,11 @@
 // 200 per address, and the shared daily share of Cloudflare's free allowance. Past a limit,
 // or when no model answers, the reply is marked `limited` with its reason and, if the message
 // was a plain price question ("500 to India") or a screen, it still offers that.
+//
+// An install ID is whatever the request says it is, so a limit keyed by it alone stops a
+// stuck button, not someone sending a new ID each time. Everything that writes a row is
+// therefore also bounded by the caller's network address, checked first (D197): 1,000
+// requests a day of any kind, and 20 reports. Those two refuse when they can't be checked.
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { DEFAULT_ANSWER_MODEL, parse, rankFor, runAgent, type ToolSpec } from '../../../packages/bot/src/index.ts';
 import { REMMY_MODES, REMMY_MODULES, REMMY_SCREENS, matchIntent, validAction, type RemmyAction, type RemmyReply } from '../../../mobile/src/lib/remmy-actions.ts';
@@ -30,6 +35,10 @@ import { clientIp } from '../_shared/client-ip.ts';
 const PER_MINUTE = 8;
 const PER_INSTALL = 40;
 const PER_ADDRESS = 200;
+/** Requests of any kind from one address a day, model or not: each can write a metrics row. */
+const REQUESTS_PER_ADDRESS = 1000;
+const REPORTS_PER_INSTALL = 5;
+const REPORTS_PER_ADDRESS = 20;
 const DAY = 86_400;
 const MAX_AMOUNT = 10_000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -68,18 +77,34 @@ Deno.serve(async (req) => {
     await db.from('events').insert({ install_id: install, name, props, platform });
   };
 
+  // The one key the caller doesn't choose. A request with no address at all shares one bucket.
+  const ip = clientIp(req) ?? 'unknown';
+  /** One hit in a bucket; false when over the limit or when the limiter can't be reached. */
+  const within = async (bucket: string, key: string, max: number, seconds: number) => {
+    const { data, error } = await db.rpc('take_hit_for_ip', { p_bucket: bucket, p_ip: key, p_max: max, p_window_seconds: seconds });
+    return !error && data === true;
+  };
+
   // Explicitly submitted reports, never prompts/history, enter the existing moderation inbox.
-  // Fail closed if the limiter cannot be checked, and do not call a model on this path.
+  // Fail closed if a limiter cannot be checked, and do not call a model on this path. The
+  // address comes first: the install's limit alone let a new ID each time fill the inbox.
   if (report) {
-    const { data: allowed, error: limitError } = await db.rpc('take_hit_for_ip', { p_bucket: 'remmy_report', p_ip: install, p_max: 5, p_window_seconds: DAY });
-    if (limitError || allowed !== true) return json({ error: 'report limit reached' }, 429);
+    if (!(await within('remmy_report_ip', ip, REPORTS_PER_ADDRESS, DAY)) || !(await within('remmy_report', install, REPORTS_PER_INSTALL, DAY))) {
+      return json({ error: 'report limit reached' }, 429);
+    }
     const language = ['en', 'hi', 'es', 'tl', 'vi'].includes(body.language) ? body.language : 'en';
     const { error } = await db.from('suggestions').insert({ text: `[Remmy report] ${report}`.slice(0, 1000), language, source: 'app' });
     if (error) return json({ error: 'report unavailable' }, 503);
     return json({ reported: true }, 200);
   }
 
-  // A burst first: a script or a stuck button can't run through the day's budget in seconds.
+  // Every message, before anything is written: the burst limit, the screen shortcut and the
+  // "limited" metric below all write a row, and all are keyed by the install alone.
+  if (!(await within('remmy_all', ip, REQUESTS_PER_ADDRESS, DAY))) {
+    return json({ reply: '', actions: [], steps: [], limited: true, reason: 'day' } satisfies RemmyReply, 200);
+  }
+
+  // A burst next: a script or a stuck button can't run through the day's budget in seconds.
   const { data: steady } = await db.rpc('take_hit_for_ip', { p_bucket: 'remmy_minute', p_ip: install, p_max: PER_MINUTE, p_window_seconds: 60 });
   if (steady === false) {
     await track('remmy_limited', { reason: 'slow' });
@@ -96,7 +121,6 @@ Deno.serve(async (req) => {
     return json({ reply: '', actions: [intentAction], steps: ['open_screen'] } satisfies RemmyReply, 200);
   }
 
-  const ip = clientIp(req) ?? 'unknown';
   const { data: allowed } = await db.rpc('take_hit_for_ip', { p_bucket: 'remmy', p_ip: ip, p_max: PER_ADDRESS, p_window_seconds: DAY });
 
   // Figures the number check refused, and why turns or providers failed: kept in the failure

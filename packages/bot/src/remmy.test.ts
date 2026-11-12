@@ -4,7 +4,7 @@
  * scripted through fetch. Left out of tsc like webhook.test.ts, which can't see Deno.
  */
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest'
-import { reset, rpcs, tables } from './test/fake-supabase.ts'
+import { reset, rpcCalls, rpcs, tables } from './test/fake-supabase.ts'
 
 const env: Record<string, string | undefined> = {
   SUPABASE_URL: 'https://example.supabase.co',
@@ -258,6 +258,30 @@ it('fails closed when the report limit is reached or unavailable', async () => {
   expect((await ask({ report: 'A reply' })).status).toBe(429)
   expect(tables.suggestions ?? []).toHaveLength(0)
   expect(prompts).toHaveLength(0)
+})
+
+// An install ID is whatever the caller sends, so a new one each time used to step around
+// every limit that wrote a row (security audit, 2026-11-11, D197).
+it('limits reports by address, whatever install ID is sent', async () => {
+  rpcs.take_hit_for_ip = (args: { p_bucket: string }) => args.p_bucket !== 'remmy_report_ip'
+  const res = await ask({ report: 'Filling the inbox', install_id: '11111111-1111-4111-8111-111111111111' })
+  expect(res.status).toBe(429)
+  expect(tables.suggestions ?? []).toHaveLength(0)
+  expect(rpcCalls.find((c) => c.args.p_bucket === 'remmy_report_ip')?.args).toMatchObject({ p_ip: 'unknown', p_max: 20 })
+})
+
+it('stops an address past its day of requests before anything is written, shortcuts included', async () => {
+  rpcs.take_hit_for_ip = (args: { p_bucket: string }) => args.p_bucket !== 'remmy_all'
+  for (const message of ['open settings', 'hello', '500 to India']) {
+    const r = await (await ask({ message, install_id: crypto.randomUUID() })).json()
+    expect(r).toEqual({ reply: '', actions: [], steps: [], limited: true, reason: 'day' })
+  }
+  expect(tables.events ?? []).toHaveLength(0)
+  expect(prompts).toHaveLength(0)
+  // Unreachable counts as reached.
+  rpcs.take_hit_for_ip = () => null
+  expect((await (await ask({ message: 'open settings' })).json()).limited).toBe(true)
+  expect(tables.events ?? []).toHaveLength(0)
 })
 
 it('uses bank-funded eligible manual prices, keeps their original times and ignores card funding', async () => {

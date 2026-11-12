@@ -53,6 +53,14 @@ model has a daily cap (200) and a monthly one (2,000), which fail closed. The Wh
 function is checked by Meta's signature and rate-limited per number; its worker and it
 prove themselves with `RECEIPT_INTAKE_SECRET`.
 
+An install ID is whatever a request says it is, so no limit rests on it alone (D197). Remmy
+checks the caller's address first: 1,000 requests a day of any kind, 20 reports, 200 model
+conversations. Research images: 10 a day from one address, 50 from everyone, none over about
+1.5 MB. Events written with the public key: props under 1 KB, 3,000 a day from one address,
+20,000 from everyone. These bound what a flood can add to the free database (500 MB) and
+storage (1 GB). The limits count IPv4 addresses one by one; Supabase's API has no IPv6 address
+today, and if it gains one, IPv6 callers should be counted by their /64.
+
 **Promised deletions not happening.** pg_cron deletes expired receipts hourly, WhatsApp
 numbers waiting for a reply every 10 minutes (and after an hour regardless), and rate-limit
 counters daily; the functions also clean up on each call.
@@ -68,8 +76,12 @@ Expo updates them. Workflows have read-only permissions and no untrusted input i
 
 ## Still to do (people, not code)
 
-- Rotate the legacy JWT secret (it was printed into a Claude session on 2026-10-01).
-- Turn on SSL enforcement for direct database connections.
-- Two-factor authentication on every account that can reach data: Supabase, GitHub, Expo,
-  Google (the RemitBridge Gmail and Cloud), Apple, Vercel, GoDaddy, Resend, Groq, Meta.
+Done since the first audit: the legacy JWT secret is revoked (D137), SSL enforcement is on,
+and Angad confirmed two-factor on the accounts (2026-10-14). From the 2026-11-11 audit:
+
+- Decide whether the GitHub repo is public. It is today, and its workflow logs with it.
+- Remove the Expo Go `exp://` addresses from Supabase's redirect list.
+- Turn on Dependabot alerts.
+- Decide which receipts count toward the observatory's public totals: a receipt's values
+  come from the caller.
 - Keep the database password long and random (it can't be checked from here).

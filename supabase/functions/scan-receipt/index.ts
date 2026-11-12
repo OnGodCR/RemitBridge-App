@@ -87,6 +87,17 @@ const KEEP_DAYS = 30;
 /** Research receipts and their redacted images (D81, D141). */
 const RESEARCH_MONTHS = 24;
 const BUCKET = 'receipt-images';
+/**
+ * Redacted images kept for research (D197). The consent flag and the image both come from
+ * the caller, and an image can't be checked here, so what one address and one day can put
+ * in the bucket is bounded: free storage is 1 GB and each image stays 24 months. The app
+ * sends photos at 1600 px, a few hundred KB. Past a limit the receipt is read and kept as
+ * usual; only the image isn't stored.
+ */
+const IMAGES_PER_DAY_PER_ADDRESS = 10;
+const IMAGES_PER_DAY = 50;
+/** About 1.5 MB of JPEG. */
+const STORED_IMAGE_BASE64 = 2_000_000;
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -136,14 +147,14 @@ Deno.serve(async (req) => {
     }
     // A WhatsApp scan comes only from the worker, which holds RECEIPT_INTAKE_SECRET (D94).
     if (parsed.request.channel === 'whatsapp' && !fromWorker(req)) return json({ error: 'forbidden' }, 403);
-    return json(await scan(db, parsed.request));
+    return json(await scan(db, parsed.request, clientIp(req)));
   } catch (e) {
     console.error('scan-receipt: failed', e instanceof Error ? e.name : 'unknown');
     return json({ error: 'failed' }, 500);
   }
 });
 
-async function scan(db: SupabaseClient, request: ScanRequest): Promise<ScanResponse> {
+async function scan(db: SupabaseClient, request: ScanRequest, ip: string | null): Promise<ScanResponse> {
   await forgetExpired(db);
 
   // The second line of defense (D74): anything the phone let through is hidden here, and
@@ -171,7 +182,7 @@ async function scan(db: SupabaseClient, request: ScanRequest): Promise<ScanRespo
 
   // The redacted image is stored only with research consent (D81).
   let imagePath: string | null = null;
-  if (request.research_consent && image) {
+  if (request.research_consent && image && (await roomForImage(db, ip, image.base64.length))) {
     const path = `${id}.${image.mediaType === 'image/png' ? 'png' : 'jpg'}`;
     const bytes = Uint8Array.from(atob(image.base64), (c) => c.charCodeAt(0));
     const { error } = await db.storage.from(BUCKET).upload(path, bytes, { contentType: image.mediaType });
@@ -470,6 +481,25 @@ async function underDailyLimits(db: SupabaseClient, req: Request, installId: str
   ];
   for (const [bucket, key, max] of checks) {
     if (!key) continue;
+    const { data, error } = await db.rpc('count_hit', { p_bucket: bucket, p_key: key, p_window_seconds: DAY_SECONDS });
+    if (error || typeof data !== 'number' || data > max) return false;
+  }
+  return true;
+}
+
+/**
+ * Whether one more research image may be stored today (D197): small enough, and within the
+ * day's count for this address and for everyone. The address is counted first, so a caller
+ * past their own limit doesn't use up the shared one. A counter that can't be reached means
+ * no: the image is the one thing a refusal costs.
+ */
+async function roomForImage(db: SupabaseClient, ip: string | null, base64Length: number): Promise<boolean> {
+  if (base64Length > STORED_IMAGE_BASE64) return false;
+  const checks: [string, string, number][] = [
+    ['scan_image_address', ip ?? 'unknown', IMAGES_PER_DAY_PER_ADDRESS],
+    ['scan_image_all', 'all', IMAGES_PER_DAY],
+  ];
+  for (const [bucket, key, max] of checks) {
     const { data, error } = await db.rpc('count_hit', { p_bucket: bucket, p_key: key, p_window_seconds: DAY_SECONDS });
     if (error || typeof data !== 'number' || data > max) return false;
   }

@@ -2516,3 +2516,35 @@ to go. The section is gone until those pages have content, the same rule as D190
 post that linked to /papers now shows those words as plain text (`HELD_BACK` in
 `mobile/src/data/blog.ts`), and a test keeps every link in a post inside the app. Ships with the
 next store builds; there is no over-the-air update.
+
+**D197. Limits by network address on everything a caller can write, and a ceiling on events**
+(Angad, 2026-11-11, after the security audit he asked for: "Yes, fix them"; the numbers are
+Claude's defaults, picked on his behalf). The audit found no leaked key and no way for a
+stranger to read anyone's data. What it found were ways to fill things up, because some limits
+were keyed only by the install ID, which is whatever the request says it is:
+- **Remmy** (`supabase/functions/remmy`): the caller's address is now checked first, before
+  anything is written: 1,000 requests a day of any kind, and 20 reports a day (on top of 5
+  per install). Both refuse when the limiter can't be reached. Before, a new install ID each
+  time got past the report limit, the per-minute limit and the screen shortcut, and each of
+  those writes a row.
+- **Research images** (`supabase/functions/scan-receipt`): at most 10 stored a day from one
+  address and 50 from everyone, and none over about 1.5 MB. The image and the consent flag
+  both come from the caller and the server can't check a picture, so the bucket (1 GB free,
+  images kept 24 months) needed a bound. Past it the receipt is read and kept as usual;
+  only the image isn't stored.
+- **Events** (`20261111000000_write_ceilings.sql`): props under 1 KB (was 4 KB),
+  `app_version` at most 32 characters (it had no limit), and for rows written with the public
+  key 3,000 a day from one address and 20,000 from everyone. The free database is 500 MB and
+  a full one turns read-only. The app's metrics are fire-and-forget, so a refused event never
+  shows to a person; a short day of metrics is the cheaper failure. Raise the two numbers on
+  the trigger when real use nears them.
+- **Other text a signed-in person fills** gets a length: a saved comparison's method, a saved
+  transfer's currencies and rate source, the learned terms.
+- **Workflows**: `setup-uv` pinned to a commit, form inputs passed as environment values.
+  **Site**: no framing. **Repo**: `outputs/` ignored. **Engine**: certifi updated.
+Left for Angad to decide: whether the GitHub repo stays public (D21 made it private; it is
+public today and no decision records the change), and which receipts count toward the public
+observatory totals, since a receipt's values come from the caller. Rejected: one limit for the
+whole day with no per-address part (one caller could then end everyone's metrics for the day),
+and deleting old events (that changes what the metrics screen can show, so it is his call).
+

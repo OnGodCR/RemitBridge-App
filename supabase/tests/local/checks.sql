@@ -640,4 +640,48 @@ reset role;
 delete from auth.users where id = '00000000-0000-4000-8000-0000000000c3';
 select pg_temp.ok((select count(*) = 0 from public.newsletter_subscribers), 'deleting the account deletes the opt-in');
 
+-- Ceilings on what the public key can write (D197).
+set role anon;
+select pg_temp.expect($$insert into public.events (install_id, name, props)
+  values ('30000000-0000-4000-8000-000000000003', 'app_opened', jsonb_build_object('x', repeat('a', 1100)))$$,
+  '23514', 'ceilings: an event''s props stay under 1 KB');
+select pg_temp.expect($$insert into public.events (install_id, name, app_version)
+  values ('30000000-0000-4000-8000-000000000003', 'app_opened', repeat('1', 40))$$,
+  '23514', 'ceilings: an event''s app_version stays short');
+select pg_temp.expect($$select private.events_room('198.51.100.20', 1, 1)$$, '42501', 'ceilings: anon can''t call the counter itself');
+reset role;
+-- The day's limits, made tiny for the test.
+select pg_temp.ok((select private.events_room('198.51.100.20', 2, 1000000)
+                     and private.events_room('198.51.100.20', 2, 1000000)
+                     and not private.events_room('198.51.100.20', 2, 1000000)
+                     and private.events_room('198.51.100.21', 2, 1000000)),
+  'ceilings: the third event of the day from one address is refused, another address is not');
+select pg_temp.ok((select not private.events_room('198.51.100.22', 1000000, 1)),
+  'ceilings: past the day''s total, every address is refused');
+select pg_temp.ok((select count(*) = 1 from private.rate_limit_hits where bucket = 'events_day_all'),
+  'ceilings: one counter for the day as a whole');
+-- An insert past the ceiling is refused with the rate-limit code, and only for the public key.
+drop trigger events_daily_ceiling on public.events;
+create trigger events_daily_ceiling before insert on public.events
+  for each row execute function private.events_daily_ceiling('1000000', '1');
+set role anon;
+select set_config('request.headers', '{"x-real-ip": "192.0.2.77"}', false);
+select pg_temp.expect($$insert into public.events (install_id, name) values ('30000000-0000-4000-8000-000000000003', 'app_opened')$$,
+  '54000', 'ceilings: an event past the day''s total is refused');
+reset role;
+set role service_role;
+insert into public.events (install_id, name) values ('30000000-0000-4000-8000-000000000003', 'app_opened');
+select set_config('request.headers', '', false);
+reset role;
+select pg_temp.ok(true, 'ceilings: the service role isn''t counted');
+set role authenticated;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000b2');
+select pg_temp.expect($$insert into public.saved_comparisons (user_id, route_id, send_amount, delivery_method)
+  values ('00000000-0000-4000-8000-0000000000b2', 'us-in', 500, repeat('x', 41))$$,
+  '23514', 'ceilings: a saved comparison''s method has a length');
+select pg_temp.expect($$insert into public.learn_progress (user_id, learned)
+  values ('00000000-0000-4000-8000-0000000000b2', array[repeat('a', 40001)])$$,
+  '23514', 'ceilings: learned terms have a total length');
+reset role;
+
 \echo 'all local checks passed'

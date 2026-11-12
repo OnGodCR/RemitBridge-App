@@ -346,6 +346,28 @@ describe('research consent', () => {
     expect(tables.receipts.map((r) => r.id)).not.toContain(body.id)
   })
 
+  // The image and the consent flag both come from the caller, so what one address can put in
+  // the bucket in a day is bounded (D197). The receipt itself is read and kept either way.
+  it('stores at most ten research images a day from one address', async () => {
+    for (let i = 0; i < 11; i++) {
+      replies.push(goodAnswer())
+      const { status } = await scan({ image: IMAGE, research_consent: true })
+      expect(status).toBe(200)
+    }
+    expect(storage).toHaveLength(10)
+    expect(tables.receipts).toHaveLength(11)
+    expect(tables.receipts[10]).toMatchObject({ research_consent: true, image_retained: false, image_path: null })
+  })
+
+  it('doesn’t store an image larger than a phone’s redacted photo', async () => {
+    replies.push(goodAnswer())
+    const large = { mediaType: 'image/jpeg', base64: IMAGE.base64.slice(0, 4) + 'A'.repeat(2_000_000) }
+    const { status } = await scan({ image: large, research_consent: true })
+    expect(status).toBe(200)
+    expect(storage).toEqual([])
+    expect(tables.receipts[0]).toMatchObject({ research_consent: true, image_retained: false })
+  })
+
   it('without it, the image is used for the model and never stored', async () => {
     replies.push(goodAnswer())
     await scan({ image: IMAGE })

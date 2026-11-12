@@ -124,6 +124,9 @@ check "can't spend model calls" "42501" "$(pg "${H[@]}" -X POST "$REST/rpc/take_
 check "can't delete receipts" "42501" "$(pg "${H[@]}" -X POST "$REST/rpc/forget_expired_receipts" -d '{}')"
 check "metrics refuse anyone but admins" "42501" "$(pg "${H[@]}" -X POST "$REST/rpc/admin_metrics" -d '{"p_days":30}')"
 check "event names are validated (23514)" "23514" "$(post events "$(printf '{"install_id":"%s","name":"DROP TABLE"}' "$TEST_INSTALL")")"
+# D197: an event is small, so a flood of them can't fill the database.
+check "an event's props stay under 1 KB (23514)" "23514" "$(post events "$(printf '{"install_id":"%s","name":"rls_test","props":{"x":"%s"}}' "$TEST_INSTALL" "$(printf 'a%.0s' {1..1100})")")"
+check "an event's app_version stays short (23514)" "23514" "$(post events "$(printf '{"install_id":"%s","name":"rls_test","app_version":"%s"}' "$TEST_INSTALL" "$(printf '1%.0s' {1..40})")")"
 curl -s -m 20 -o /dev/null "${H[@]}" -X PATCH "$REST/routes?id=eq.us-in" -d '{"status":"not_feasible"}'
 check "can't change a route (still 'live', D158)" "live" "$(curl -s -m 20 "${H[@]}" "$REST/routes?id=eq.us-in&select=status" | python3 -c 'import sys,json; print(json.load(sys.stdin)[0]["status"])')"
 curl -s -m 20 -o /dev/null "${H[@]}" -X DELETE "$REST/providers?id=eq.wise"

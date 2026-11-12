@@ -3,7 +3,38 @@
 This file shows where the project stands right now. Read it first when you
 resume. Update it at the end of every working session.
 
-**Last updated:** 2026-11-09 (see the sections just below; the older status after them is kept for history)
+**Last updated:** 2026-11-11 (see the sections just below; the older status after them is kept for history)
+
+## 2026-11-11: security audit and fixes (D197)
+
+A full audit at Angad's request: database policies, every Edge Function, the app, the engine,
+the workflows, the site, dependencies, and the live project with the public key (smoke test
+81/81; all 15 server-only database functions refuse the public key; both storage buckets
+closed). No leaked key, no way to read someone else's data. The fixes are about floods:
+address-based limits in `remmy` and `scan-receipt`, and a migration that keeps events small
+and gives them a daily ceiling. Tests: bot 206, receipt 296, engine 114, typecheck, and every
+migration plus `local/checks.sql` on a local Postgres.
+
+**Not live yet. Angad runs these, in this order:**
+
+1. The migration. `supabase db push --project-ref gmzljjdnwndvqciqicbx`, or paste
+   `supabase/migrations/20261111000000_write_ceilings.sql` into the SQL editor and then record
+   it with `supabase migration repair --status applied 20261111000000`.
+2. `supabase functions deploy remmy --project-ref gmzljjdnwndvqciqicbx`
+3. `supabase functions deploy scan-receipt --project-ref gmzljjdnwndvqciqicbx`
+4. Tell Claude, who runs `supabase/tests/rls_smoke.sh` (83 checks now; the two new ones fail
+   until step 1 is done).
+
+Pushed already (eda1343): the workflow, site header, `.gitignore` and certifi changes, which
+need no deploy. The site redeploys by itself with the no-framing headers.
+
+Open, for Angad: the GitHub repo is public (D21 says private, and nothing records the change);
+which receipts count toward the observatory's public totals; the Expo Go `exp://` sign-in
+addresses still in Supabase's redirect list; Dependabot alerts are off. For Claude, later: the
+unused WhatsApp alert endpoint (alerts went push-only in D148), and a Content-Security-Policy
+for the site's scripts. The Supabase connector in Claude's app is signed in to a different
+account, so Supabase's own security advisor wasn't run; Angad can open it in the dashboard
+(Advisors, Security).
 
 ## 2026-11-09: Dead ends in Learn (D196)
 
