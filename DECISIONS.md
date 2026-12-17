@@ -2559,3 +2559,11 @@ still archived with each price, so the number traces back to where and when it w
 is lost is a picture of the page. Rejected: a fee-and-screenshot round first (Angad: "no need
 to do allat"). The other checks (route, payout currency, methods, seven-day rate window, a fee
 from the last 31 days, Angad's yes for moves over 2%) are unchanged.
+
+**D199. October's fees count for December's rates** (Angad, 2026-12-16: "use those"). No fee
+pass ran in November and the December collection checked rates only, so every fee on file
+(Oct 13–31) was past the 31-day window of D193. `MANUAL_FEE_MAX_AGE_S` is now 90 days. A rate
+still takes the newest fee for the same provider, route, amount, methods and basis, and the
+fee's own date stays in the evidence. The cost: a fee that changed since October shows the old
+amount until the next fee pass. Rejected: a fee pass before publishing (Angad: "no need to do
+allat").

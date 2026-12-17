@@ -82,7 +82,7 @@ def test_weekly_rate_takes_the_monthly_fee_and_keeps_both_dates(tmp_path):
 def test_weekly_rate_is_held_without_a_fresh_matching_fee(tmp_path):
     from remitbridge_engine.collection import combine_weekly_rates
     samples = [
-        (weekly(tmp_path), [fee_quote(days_old=40)]),                       # fee past the month
+        (weekly(tmp_path), [fee_quote(days_old=95)]),                       # fee past the fee window
         (weekly(tmp_path, payment_method=''), [fee_quote()]),               # funding not shown: no guess
         (weekly(tmp_path, price_basis='first_transfer'), [fee_quote()]),    # promo rate, regular fee
         (weekly(tmp_path, review_status='held_change_confirmation'), [fee_quote()]),

@@ -53,11 +53,14 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 - [x] **34 rates moved over 2% (2026-10-24)**: Angad said publish everything (2026-10-25). 248 paired; dry run 202 published, 10 quarantined (Ethiopia range; Ria Mexico and Xe Philippines by the anomaly check), 36 held on DOP/NGN sources.
 - [x] **Third round loaded (2026-10-31, partial)**: `outputs/2026-10-30-full-refresh/fresh-observations-reviewed.csv` (the source of `remitbridge-updated-prices-2026-10-31.xlsx`), 170 rows; 102 paired (Xe 46, MoneyGram 31, Ria 10, WorldRemit 8, Western Union 7) in `engine/manual/quotes/2026-10-31-weekly-rates.json`. Dry run: 92 published, 6 quarantined (MoneyGram Nigeria and Ethiopia, Xe Ethiopia beat mid-market), 4 held on GHS source disagreement. Held before the gate: 32 no matching fee, 23 missing a method, 6 change holds, 5 incomplete or skipped, 2 payout-currency mismatches. 478 checks went unfinished (browser recovery failed).
 - [x] **6 Mexico rates held for confirmation (2026-10-31)**: Angad confirmed all six. Western Union's two now publish (104 paired, dry run 94 published). Ria's and Xoom's four still have no fee on file for the same amount, methods and promo-or-regular basis, so they wait for a fee check.
+- [x] **December round loaded (2026-12-16, partial)**: `remitbridge-exchange-rates-2026-12-16-partial.xlsx` (409 rows, Dec 14–15), no screenshots (D198) and October's fees (D199). 159 paired in `engine/manual/quotes/2026-12-16-weekly-rates.json`. Dry run: 132 published, 6 quarantined (Ethiopia: WorldRemit, MoneyGram and Xe beat mid-market by 7.5–11%), 21 held on COP, GHS, KRW and NGN source disagreement. Held before the gate: 113 change holds, 75 no matching fee, 48 missing a method, 12 payout-currency mismatches, 4 no conversion.
+- [ ] **113 December moves over 2%** wait for Angad's yes (the Confirm change rows in the Dec 16 workbook); rerun `combine_weekly_rates.py` with `--confirmed provider/route`.
+- [ ] **Tonight's recovery rows** (`remitbridge-recovery-2026-12-16.xlsx`, 46 verified) aren't in the Dec 16 workbook yet; load them once that round is reviewed.
 - [ ] **Remitly has no fees on file**: its 52 rates wait for the November fee pass (or a fee check now).
 - [ ] **Western Union**: 38 bank targets unchecked (Colombia, Nigeria, Kenya, Pakistan, Bangladesh first).
 - [ ] **Ria Uganda +2.45%**: confirmed by Angad 2026-10-18 ("ria is fine") and paired, but the 2026-10-19 publish run held every Uganda quote: its rate sources disagree by 0.59% (D166). Rerun the Manual prices workflow with "reviewed collection" ticked once they agree; the rates stay usable until 2026-10-25.
 - [ ] **Show the fee's date in Compare**: needs an app update (next build).
-- [ ] **November fee pass**: every fee from Oct 12–14 stops counting on Nov 12–14.
+- [ ] **A fee pass**: none ran in November; October's fees now count for 90 days (D199), so the Oct 13–14 fees stop counting on Jan 11–12.
 
 ## Only what has data, and Learn on the account (D190, D191, 2026-10-18)
 

@@ -3,7 +3,19 @@
 This file shows where the project stands right now. Read it first when you
 resume. Update it at the end of every working session.
 
-**Last updated:** 2026-11-11 (see the sections just below; the older status after them is kept for history)
+**Last updated:** 2026-12-16 (see the sections just below; the older status after them is kept for history)
+
+## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)
+
+Source: `~/Downloads/remitbridge-exchange-rates-2026-12-16-partial.xlsx`, Current rates (409
+rows, observed Dec 14–15), turned into `outputs/2026-12-16-weekly-rate/fresh-observations-reviewed.csv`
+(Source cell links as source URLs). No row has a screenshot; Angad waived them (D198). No fee
+pass ran in November, so the fee window is 90 days (D199) and the Oct 13–31 fees pair. 159
+paired into `engine/manual/quotes/2026-12-16-weekly-rates.json` and pushed, which runs the
+Scrape workflow's manual publish. Local dry run: 132 published, 6 quarantined (Ethiopia beats
+mid-market), 21 held on COP/GHS/KRW/NGN rate-source disagreement. Not loaded: the 113 Confirm
+change rows (need Angad's yes) and tonight's `remitbridge-recovery-2026-12-16.xlsx`, which was
+still being collected in `/private/tmp/remitbridge-dec13`.
 
 ## 2026-11-11: security audit and fixes (D197)
 
