@@ -108,3 +108,16 @@ def test_a_confirmed_change_is_used_and_an_unconfirmed_one_held(tmp_path):
     assert combine_weekly_rates([rate], [fee_quote()])[0] == []
     [obs], held = combine_weekly_rates([rate], [fee_quote()], confirmed={('moneygram', 'us-in')})
     assert not held and obs['collection_evidence']['change_confirmed_by'] == 'Angad'
+
+
+def test_a_watched_rate_counts_without_a_screenshot_but_a_bare_row_does_not(tmp_path):
+    from remitbridge_engine.collection import combine_weekly_rates
+    waived = weekly(tmp_path, evidence_file='',
+                    evidence_basis='visible_browser_observation_screenshot_waived_by_user')
+    [obs], held = combine_weekly_rates([waived], [fee_quote()])
+    assert not held and obs['offered_rate'] == 96
+    bare = weekly(tmp_path, evidence_file='')
+    assert combine_weekly_rates([bare], [fee_quote()])[0] == []
+    missing = weekly(tmp_path, evidence_file=str(tmp_path / 'gone.png'),
+                     evidence_basis='visible_browser_observation_screenshot_waived_by_user')
+    assert combine_weekly_rates([missing], [fee_quote()])[0] == []  # a named file must exist

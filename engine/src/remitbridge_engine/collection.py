@@ -14,6 +14,19 @@ from . import config as C
 from .models import DeliveryMethod, PaymentMethod
 
 
+# Angad, 2026-12-16 (D198): a rate he watched on the provider's own page counts without a
+# screenshot. The collection marks those rows "screenshot_waived_by_user"; the source URL, the
+# time and the reviewed row stay in the archived evidence. Anything else still needs a file.
+SCREENSHOT_WAIVED = "screenshot_waived_by_user"
+
+
+def has_evidence(row: dict) -> bool:
+    files = [Path(p.strip()) for p in (row.get("evidence_file") or "").split(";") if p.strip()]
+    if files:
+        return all(p.is_file() for p in files)
+    return SCREENSHOT_WAIVED in (row.get("evidence_basis") or "")
+
+
 def prepare_collection(rows: list[dict], now: datetime | None = None) -> tuple[list, list]:
     now = now or datetime.now(UTC)
     observations, held = [], []
@@ -48,8 +61,7 @@ def prepare_collection(rows: list[dict], now: datetime | None = None) -> tuple[l
                 numbers[key] = value
             except (KeyError, ValueError, TypeError):
                 reasons.append(f"missing or invalid {key}")
-        evidence = [Path(p.strip()) for p in (row.get("evidence_file") or "").split(";") if p.strip()]
-        if not evidence or not all(p.is_file() for p in evidence):
+        if not has_evidence(row):
             reasons.append("screenshot evidence is missing")
         if not (row.get("source_url") or "").startswith("https://"):
             reasons.append("missing public source URL")
@@ -101,7 +113,7 @@ def combine_weekly_rates(rate_rows: list[dict], fee_quotes: list[dict],
 
     Rates are checked weekly and fees monthly (Angad, 2026-10-18). A rate row is used only
     when it was verified without a hold, names its route, payout currency, receiving and
-    payment methods, has screenshot evidence, is under seven days old, and a fee quote for
+    payment methods, has screenshot evidence (or Angad's waiver, D198), is under seven days old, and a fee quote for
     the same provider, route, typed amount, methods and promotional-or-regular basis was
     checked within MANUAL_FEE_MAX_AGE_S. Nothing is guessed: a blank payment method stays
     held. The amount received is (send amount minus fee) times the new rate, the same
@@ -154,8 +166,7 @@ def combine_weekly_rates(rate_rows: list[dict], fee_quotes: list[dict],
                 raise ValueError
         except (KeyError, ValueError, TypeError):
             reasons.append("missing or invalid offered_rate")
-        evidence = [Path(p.strip()) for p in (row.get("evidence_file") or "").split(";") if p.strip()]
-        if not evidence or not all(p.is_file() for p in evidence):
+        if not has_evidence(row):
             reasons.append("screenshot evidence is missing")
         if not (row.get("source_url") or "").startswith("https://"):
             reasons.append("missing public source URL")

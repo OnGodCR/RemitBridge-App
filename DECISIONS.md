@@ -2548,3 +2548,14 @@ observatory totals, since a receipt's values come from the caller. Rejected: one
 whole day with no per-address part (one caller could then end everyone's metrics for the day),
 and deleting old events (that changes what the metrics screen can show, so it is his call).
 
+
+**D198. A rate Angad watched counts without a screenshot** (Angad, 2026-12-16: "just allow the
+rates without screenshots"). The December collection marks every row
+`screenshot_waived_by_user`: Angad read the rate on the provider's own public page and no
+screenshot was kept. The engine (`collection.has_evidence`) now accepts that mark in place of a
+file, for both the weekly rates and full reviewed quotes. A row that names a file still needs
+the file, and a row with neither stays held. The source URL, the time and the reviewed row are
+still archived with each price, so the number traces back to where and when it was read; what
+is lost is a picture of the page. Rejected: a fee-and-screenshot round first (Angad: "no need
+to do allat"). The other checks (route, payout currency, methods, seven-day rate window, a fee
+from the last 31 days, Angad's yes for moves over 2%) are unchanged.
