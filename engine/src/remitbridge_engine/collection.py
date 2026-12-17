@@ -13,7 +13,6 @@ from pathlib import Path
 from . import config as C
 from .models import DeliveryMethod, PaymentMethod
 
-
 # Angad, 2026-12-16 (D198): a rate he watched on the provider's own page counts without a
 # screenshot. The collection marks those rows "screenshot_waived_by_user"; the source URL, the
 # time and the reviewed row stay in the archived evidence. Anything else still needs a file.
