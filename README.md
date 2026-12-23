@@ -51,6 +51,7 @@ supabase/            Migrations, row-level security, Edge Functions (delete-acco
                      notify-route-launch, whatsapp, scan-receipt, send-newsletter,
                      newsletter-unsubscribe)
 .github/workflows/   CI, scheduled scrapes, manual price checks, health checks, the WhatsApp photo worker
+marketing/           the intro video, drawn in code (marketing/intro-video)
 site/                app.remitbridgelabs.org: privacy policy, terms, contact and support, partner links,
                      the newsletter's unsubscribe page
                      (Vercel, root "site"; build.mjs fills in site.config.json, the operator's details)
@@ -106,6 +107,15 @@ clipboard.
 
 ```sh
 GQ_KEY="$(pbpaste | tr -d '[:space:]')"; code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GQ_KEY" https://api.groq.com/openai/v1/models); echo "Groq says: $code (key starts ${GQ_KEY:0:4}, ${#GQ_KEY} characters)"; if [ "$code" = 200 ]; then supabase secrets set GROQ_API_KEY="$GQ_KEY" && printf %s "$GQ_KEY" | gh secret set GROQ_API_KEY; fi; unset GQ_KEY; pbcopy </dev/null
+```
+
+### The intro video
+
+Needs Google Chrome, ffmpeg and uv.
+
+```bash
+uv run --no-project --with numpy python marketing/intro-video/soundtrack.py marketing/intro-video/soundtrack.wav
+node marketing/intro-video/render.mjs video marketing/intro-video/RemitBridge-intro.mp4 marketing/intro-video/soundtrack.wav
 ```
 
 ### The operator's details and the site

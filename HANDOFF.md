@@ -3,7 +3,16 @@
 This file shows where the project stands right now. Read it first when you
 resume. Update it at the end of every working session.
 
-**Last updated:** 2026-12-16 (see the sections just below; the older status after them is kept for history)
+**Last updated:** 2026-12-22 (see the sections just below; the older status after them is kept for history)
+
+## 2026-12-22: the intro video
+
+`marketing/intro-video/` makes a 50-second, 1080p60 intro with sound: $200 crossing a bridge and
+losing $12.72 (the World Bank's 6.36% average, Q3 2025, from `figures.ts`), $152.64 over a year,
+then Remmy, three app screens and the store badges. `index.html` draws it from one clock,
+`soundtrack.py` synthesizes the audio (no licensed music), `render.mjs` writes the MP4. The MP4
+and WAV are gitignored; README has the commands. The app screens are the October store
+screenshots. Not posted anywhere yet.
 
 ## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)
 
