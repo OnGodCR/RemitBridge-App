@@ -47,9 +47,13 @@ a lighter copy, with its still `trailer-poster.jpg`).
 email), TikTok @remitbridgelabs (name and bio) and Instagram @remitbridgelabs (logo, bio, and the
 trailer as a reel) are set up. Angad's rule: nothing with his face on Instagram for now. Left: the
 two YouTube videos, whose files he has to add himself (too large for Claude's upload tool), and
-his approval of the animated opening and the caption over the video, tested on clip 6 of the six
-vertical clips cut from the CAC video. Then clip 6 goes on TikTok and YouTube Shorts, and clips 1 to 5
-get the opening (`marketing/cac-clips` makes them all). Titles, descriptions and captions are in
+the six vertical clips from the CAC video. Angad approved clip 6 for TikTok and YouTube (there after
+the trailer and the CAC video), but **it is not posted: TikTok's top bar covers the caption** (about
+y 120 to 245 of 1920). Fix for all six: in `marketing/cac-clips`, start the caption at y 260 or lower
+(`top:124px` in `intro.mjs`), move the headings, graphics and map hole down to match (`scenes.js`,
+`comp.py`), render again with the opening, and check it in TikTok's preview. An unposted draft with
+the old video is open in TikTok Studio; use its Replace button. Clips 1 to 5 are not yet approved
+for posting; clip 1's caption must stay serious (it is a sad one). Titles, descriptions and captions are in
 `marketing/social-posts.md`.
 
 ## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)
