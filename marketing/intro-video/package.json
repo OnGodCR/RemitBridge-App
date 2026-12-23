@@ -1,0 +1,6 @@
+{
+  "name": "remitbridge-intro-video",
+  "private": true,
+  "type": "module",
+  "dependencies": { "three": "0.188.0" }
+}

@@ -104,7 +104,8 @@ for b in range(5):
 for at, m in [(1, 76), (1.5, 72), (2.5, 69), (3.25, 71), (4, 72), (4.5, 76), (5.5, 74), (6.5, 72), (7.5, 69), (8.5, 72), (9.5, 71), (10.5, 67), (11.5, 69), (12.5, 64)]:
     add(wet, piano(m), at, 0.42, 0.25 * np.sin(at))
     add(dry, piano(m), at, 0.16)
-add(dry, pop(620), 4.4, 0.4)
+add(dry, pop(620), 4.6, 0.4)
+add(dry, whoosh(1.2), 12.8, 0.45)  # through the window
 
 
 def cross(t):  # the coin's position on the bridge, as in index.html
@@ -122,14 +123,21 @@ for i, u in enumerate((0.24, 0.36, 0.48, 0.6, 0.72, 0.84)):
     t = tt(0.5)
     add(wet, fade(lowpass(rng.normal(size=len(t)), 2400) * np.exp(-t * 9), 0.02), at + 0.62, 0.16, -0.5 + u)
 
-# --- 14 to 20: twelve ticks, each lower, then the light goes out.
+# --- 14.5 to 20: twelve ticks with a page tearing off, each lower, then the lamp clicks out.
 for i in range(12):
     t = tt(0.2)
     f = 1300 * 0.945**i
-    add(dry, fade(np.sin(2 * np.pi * f * t) * np.exp(-t * 34) + 0.5 * lowpass(rng.normal(size=len(t)), 3000) * np.exp(-t * 90), 0.001), 14 + i * 0.25, 0.32, 0.3 * (-1) ** i)
-    add(dry, fade(np.sin(2 * np.pi * 62 * t) * np.exp(-t * 14), 0.002), 14 + i * 0.25, 0.3 + 0.03 * i)
+    add(dry, fade(np.sin(2 * np.pi * f * t) * np.exp(-t * 34) + 0.5 * lowpass(rng.normal(size=len(t)), 3000) * np.exp(-t * 90), 0.001), 14.5 + i * 0.25, 0.32, 0.3 * (-1) ** i)
+    add(dry, fade(np.sin(2 * np.pi * 62 * t) * np.exp(-t * 14), 0.002), 14.5 + i * 0.25, 0.3 + 0.03 * i)
+    t = tt(0.22)
+    add(wet, fade(highpass(rng.normal(size=len(t)), 1800) * np.sin(np.pi * t / 0.22) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 34 * t)), 0.01), 14.5 + i * 0.25, 0.09, 0.4)
 add(wet, pad((33, 45, 57, 60, 64), 6, 600), 14, 0.42)
-add(wet, boom(), 17, 0.3)
+add(wet, boom(), 17.4, 0.3)
+for k, m in enumerate((100, 96, 93, 88, 84, 81)):  # the medicine burning away
+    add(wet, piano(m, 1.2), 18.35 + k * 0.1, 0.14)
+for at, k in ((18.9, 0.12), (19.55, 0.3), (19.62, 0.22), (19.7, 0.5)):
+    t = tt(0.05)
+    add(dry, fade(highpass(rng.normal(size=len(t)), 1500) * np.exp(-t * 160), 0.0005), at, k)
 for at, m in [(17.3, 64), (18.1, 60), (19, 57)]:
     add(wet, piano(m, 3), at, 0.55)
 
@@ -141,10 +149,22 @@ for at in (20.1, 21, 22, 22.75, 23.25):
 add(wet, pop(900), 22.6, 0.4)
 add(wet, pop(1200), 23.1, 0.3)
 add(dry, whoosh(1.3), 22.65, 0.5)
+for i in range(16):  # the dark cracking, faster and faster
+    t = tt(0.07)
+    add(dry, fade(highpass(rng.normal(size=len(t)), 2200) * np.exp(-t * 95), 0.0005), 23.35 + 0.62 * (i / 16) ** 0.7, 0.14 + 0.02 * i, 1.6 * rng.random() - 0.8)
 
 # --- 24 to 45: the beat.
 KICKS = []
-add(dry, boom(), 24.2, 0.85)
+add(dry, boom(), 24.0, 0.85)
+t = tt(0.9)
+add(dry, fade(highpass(rng.normal(size=len(t)), 2600) * np.exp(-t * 9), 0.0005), 24.0, 0.42)
+for i in range(46):  # glass falling
+    t = tt(0.35)
+    f = 2200 + 5200 * rng.random()
+    add(wet if i % 2 else dry, fade((np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 2.71 * t)) * np.exp(-t * (14 + 20 * rng.random())), 0.0005), 24.0 + 1.1 * rng.random() ** 1.6, 0.075, 1.8 * rng.random() - 0.9)
+for i in range(5):  # R E M M Y
+    t = tt(0.22)
+    add(dry, fade(np.tanh(2 * np.sin(2 * np.pi * (70 + 6 * i) * t)) * np.exp(-t * 20), 0.001), 26.5 + i * 0.125, 0.38)
 for bar in range(10):  # two seconds a bar, 24 to 44
     a = 24 + bar * 2
     ch = CHORDS[bar % 4]
@@ -176,33 +196,44 @@ for at in KICKS:
     add(dry, kick(), at, 0.8)
 
 # The shades: whistle down, slam, glint.
-t = tt(0.5)
-add(dry, fade(np.sin(2 * np.pi * (1500 * t - 1100 * t * t)) * 0.5, 0.02), 25.5, 0.18)
+t = tt(0.55)
+add(dry, fade(np.sin(2 * np.pi * (1500 * t - 1100 * t * t)) * 0.5, 0.02), 25.45, 0.18)
 add(dry, boom(1.2), 26, 0.5)
 for k, m in enumerate((93, 97, 100, 105)):
     add(wet, piano(m, 1.4), 26.3 + k * 0.045, 0.32)
 # Cuts, scans and pops.
-for at in (30, 34, 38, 42):
-    add(dry, whoosh(0.5), at - 0.5, 0.32)
-    add(dry, whoosh(0.7, up=False), at, 0.22)
-for at in (30, 34, 38):
-    add(dry, pop(480), at + 0.6, 0.45, 0.2)
-for at in (34.9, 38.9):
+add(dry, whoosh(1.05), 28.95, 0.42)  # into the lens
+add(dry, whoosh(0.7, up=False), 30, 0.22)
+add(dry, whoosh(0.45), 33.3, 0.36)  # the scan line sweeps the frame
+add(dry, whoosh(0.5, up=False), 33.7, 0.24)
+for i, m in enumerate((69, 72, 74, 76, 79, 81, 84, 86, 88)):  # the bars race up
+    add(dry, pop(hz(m)), 37.36 + i * 0.065, 0.2, i / 4.5 - 1)
+for i, m in enumerate((72, 79, 84)):
+    add(dry, pop(hz(m)), 38.45 + i * 0.22, 0.35)
+add(dry, whoosh(0.5), 41.45, 0.45)  # the whip pan
+add(dry, whoosh(0.45, up=False), 41.93, 0.36)
+add(dry, boom(0.7), 42.05, 0.4)
+for at in (30.95, 34.55, 39.15):
+    add(dry, pop(480), at, 0.45, 0.2)
+for at in (34.8, 38.85):
     add(dry, pop(700), at, 0.4)
-t = tt(1.4)
-add(wet, fade(np.sin(2 * np.pi * (700 + 260 * np.sin(2 * np.pi * t / 1.4)) * t) * 0.12, 0.1, 0.2), 30.8, 0.5)
+t = tt(1.6)
+add(wet, fade(np.sin(2 * np.pi * (900 * t - 170 * t * t)) * (0.6 + 0.4 * np.sin(2 * np.pi * 28 * t)) * 0.12, 0.08, 0.2), 30.75, 0.5)
+for k in range(3):  # each personal detail blacked out
+    t = tt(0.06)
+    add(dry, fade(lowpass(rng.normal(size=len(t)), 2500) * np.exp(-t * 60), 0.001), 31.2 + k * 0.05, 0.4)
 
 # --- 44.4 to 50: home. Lights on, then a C major landing.
 for k, m in enumerate((72, 76, 79, 84, 88)):
     add(wet, piano(m, 3), 44.4 + k * 0.06, 0.4, 0.15 * k - 0.3)
-add(dry, whoosh(0.9), 44.8, 0.3)
-add(dry, boom(), 45.7, 0.6)
+add(dry, whoosh(1.15), 44.9, 0.42)
+add(dry, boom(), 46.0, 0.6)
 final = pad((36, 48, 60, 64, 67, 72, 76), 4.3, 2600)
 add(wet, final, 45.7, 0.5)
 add(dry, final, 45.7, 0.3)
-for at, m in [(45.75, 84), (46.25, 88), (46.75, 91), (47.25, 96)]:
+for at, m in [(46.0, 84), (46.25, 88), (46.75, 91), (47.25, 96)]:
     add(wet, piano(m, 2.5), at, 0.35)
-for at, f in ((47.3, 600), (47.6, 760), (48.8, 1100)):
+for at, f in ((47.25, 600), (47.37, 700), (47.6, 480), (48.8, 1100)):
     add(dry, pop(f), at, 0.4)
 
 # --- Mix: duck the music under the kick, add a hall, soft-clip, normalize.
