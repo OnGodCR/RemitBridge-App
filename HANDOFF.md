@@ -43,6 +43,13 @@ is a labeled sample. Angad picked
 version 2 (2026-12-23). It is the trailer on app.remitbridgelabs.org (`site/video/trailer.mp4`,
 a lighter copy, with its still `trailer-poster.jpg`).
 
+**Social channels (2026-12-23):** YouTube @RemitBridgeLabs (banner, description, links and contact
+email), TikTok @remitbridgelabs (name and bio) and Instagram @remitbridgelabs (logo, bio, and the
+trailer as a reel) are set up. Angad's rule: nothing with his face on Instagram for now. Left: the
+two YouTube videos, whose files he has to add himself (too large for Claude's upload tool), and
+his review of six vertical clips cut from the CAC video. Titles, descriptions and captions are in
+`marketing/social-posts.md`.
+
 ## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)
 
 Source: `~/Downloads/remitbridge-exchange-rates-2026-12-16-partial.xlsx`, Current rates (409

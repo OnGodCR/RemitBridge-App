@@ -6,6 +6,13 @@ tick items here (`- [x]`) as they land. A `(due YYYY-MM-DD)` after a title puts 
 pane's Due group, and Claude's own dated items go into Claude's instructions every session.
 Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
+## Social channels (D202, 2026-12-23)
+
+- [x] **YouTube, TikTok and Instagram profiles** set up, and the trailer posted on Instagram.
+- [ ] **YouTube videos** (Angad adds the two files, Claude fills in the rest): the trailer and the CAC video.
+- [ ] **Six vertical clips** (Angad reviews, then Claude posts to TikTok and Shorts).
+- [ ] **Instagram website link** (Angad, in the phone app: Edit profile, Links).
+
 ## Security audit, 2026-11-11 (D197)
 
 - [x] **Limits migration**: `20261111000000_write_ceilings.sql` live 2026-12-23, smoke test 83/83 (D197).

@@ -27,7 +27,7 @@ function letter(ch, size, color, v, clean) {
 const laid = (g, k = 1) => { g.shadowColor = 'rgba(0,12,9,.42)'; g.shadowBlur = 9 * k; g.shadowOffsetX = 3 * k; g.shadowOffsetY = 7 * k; };
 const FPS = 12, held = (t) => Math.floor(t * FPS);
 // Sets a line down letter by letter and lifts it off again. `when(i)` gives each letter its time.
-function cut(g, s, x, y, size, color, t, t0, t1 = 99, { align = 'left', step = 0.03, when, was, clean = false, drift = 1 } = {}) {
+export function cut(g, s, x, y, size, color, t, t0, t1 = 99, { align = 'left', step = 0.03, when, was, clean = false, drift = 1 } = {}) {
   if (t < t0 - 0.05 || t > t1 + 0.6) return; g.save(); font(g, size); g.textAlign = 'left'; const gap = size * 0.03, ws = [...s].map((ch, i) => g.measureText(ch).width + gap - (s[i + 1] === '.' ? size * 0.025 : 0)), total = ws.reduce((a, b) => a + b, 0) - gap; let cx = align === 'center' ? x - total / 2 : x; laid(g, size / 120);
   [...s].forEach((ch, i) => { const w = ws[i], a = when ? when(i) : t0 + i * step; let n = held(t) - held(a); if (was && n < 0) { ch = was[i]; n = 9; } const e = held(t) - held(t1 + i * step * 0.4); if (ch !== ' ' && n >= 0 && e < 2) {
     const q = letter(ch, size, color, i % 3, clean), r = rnd(i * 3 + s.length), r2 = rnd(i * 7 + 2), rest = clean ? 0 : (r - 0.5) * 0.075, boil = clean ? 0 : (rnd(i + Math.floor(t * 4) * 17) - 0.5) * 0.012 * drift;

@@ -2612,3 +2612,12 @@ newest reading of each price and never rewrites one already published. Unchanged
 gate, a fee being needed at all, and Angad's yes for moves over 2%. The known cost: an old price
 can be "RemitBridge choice" (D179), and the list doesn't show its date (D182); in the first
 simulation October prices topped 7 of 80 lists. Angad has been told.
+
+**D202. Social channels** (Angad, 2026-12-23). YouTube, TikTok and Instagram are set up as
+RemitBridge Labs, all pointing to app.remitbridgelabs.org and hello@remitbridgelabs.org. Nothing
+that shows Angad's face goes on Instagram for now ("quite yet"), which rules out the CAC video and
+its clips there. The YouTube banner leads with the site's address and the store badges, at his
+request, over the bridge from the film (`marketing/intro-video/banner.mjs`). The CAC video is cut
+into six captioned vertical clips; he reviews them before any are posted. The clips leave out the
+video's lines about languages and provider counts, because the app still marks Spanish, Tagalog and
+Vietnamese as drafts and Compare has prices on 25 routes.
