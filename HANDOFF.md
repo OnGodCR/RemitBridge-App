@@ -47,8 +47,9 @@ a lighter copy, with its still `trailer-poster.jpg`).
 email), TikTok @remitbridgelabs (name and bio) and Instagram @remitbridgelabs (logo, bio, and the
 trailer as a reel) are set up. Angad's rule: nothing with his face on Instagram for now. Left: the
 two YouTube videos, whose files he has to add himself (too large for Claude's upload tool), and
-his review of six vertical clips cut from the CAC video (second version, slower and re-edited at his
-request; `marketing/cac-clips` makes them). Titles, descriptions and captions are in
+his approval of the animated opening and the caption over the video, tested on clip 6 of the six
+vertical clips cut from the CAC video. Then clip 6 goes on TikTok and YouTube Shorts, and clips 1 to 5
+get the opening (`marketing/cac-clips` makes them all). Titles, descriptions and captions are in
 `marketing/social-posts.md`.
 
 ## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)

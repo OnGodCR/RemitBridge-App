@@ -54,11 +54,61 @@ Contact: hello@remitbridgelabs.org
 
 ## Vertical clips from the CAC video (Angad approves before posting)
 
-In `Downloads/RemitBridge/CAC clips`, 1080x1920 with captions, slowed down and laid out for a tall screen (made by `marketing/cac-clips`). For TikTok and YouTube Shorts; not Instagram for now.
+1080x1920 with captions, made by `marketing/cac-clips`. For TikTok and YouTube Shorts. Not for Instagram: no clips with Angad's face there until he says so. Not made for kids.
 
-1. **One paycheck, three households** (35 s): One income, three households, three countries. This is why every dollar of a transfer matters. #remittance #immigrantfamilies
-2. **Zero fees still cost you** (26 s): "Zero fees" can still cost you. Check the exchange rate. #sendingmoney #remittance
-3. **Scan an old receipt** (24 s): Scan an old transfer receipt and see what it really cost. #remittance #moneytips
-4. **Meet Remmy** (20 s): Meet Remmy, the assistant inside RemitBridge. #appdeveloper #remittance
-5. **The WhatsApp bot** (18 s): Don't want another app? Ask on WhatsApp, in English or Hindi. #whatsapp #remittance
-6. **How I built it** (49 s): How I built RemitBridge: React Native, Supabase, Python and a lot of checking. #coding #studentdeveloper
+Each clip gets an animated opening, which adds about 2.3 s, and one line of text over the whole video. The lengths below leave the opening out. Clip 6 is the test. Clips 1 to 5 get the opening after Angad approves it there.
+
+Every YouTube Shorts description ends with these lines:
+
+```
+The app: https://app.remitbridgelabs.org
+iPhone: https://apps.apple.com/us/app/remitbridge/id6828251107
+Android: https://play.google.com/store/apps/details?id=org.remitbridgelabs.app
+Contact: hello@remitbridgelabs.org
+```
+
+### First: clip 6 (waiting for Angad's approval)
+
+**6. How I built it** (49 s)
+
+- Text over the video: how angad built remitbridge 👀
+- TikTok caption: How I built RemitBridge: React Native, Supabase, Python and a lot of checking. #coding #studentdeveloper
+- YouTube Shorts title: How I built RemitBridge, a free money transfer comparison app #Shorts
+- YouTube Shorts description: How I built RemitBridge: React Native, Supabase, Python and a lot of checking. Then the lines above.
+
+### Clips 1 to 5: NOT approved for posting yet
+
+**1. One paycheck, three households** (32 s)
+
+- Text over the video: Remittances: one paycheck, three households
+- TikTok caption: One income, three households, three countries. This is why every dollar of a transfer matters. #remittance #immigrantfamilies
+- YouTube Shorts title: One paycheck, three households #Shorts
+- YouTube Shorts description: One income, three households, three countries. This is why every dollar of a transfer matters. Then the lines above.
+
+**2. Zero fees still cost you** (24 s)
+
+- Text over the video: “zero fees” still cost you 😭
+- TikTok caption: "Zero fees" can still cost you. Check the exchange rate. #sendingmoney #remittance
+- YouTube Shorts title: "Zero fees" can still cost you #Shorts
+- YouTube Shorts description: "Zero fees" can still cost you. Check the exchange rate. Then the lines above.
+
+**3. Scan an old receipt** (22 s)
+
+- Text over the video: what your old transfer really cost 👀
+- TikTok caption: Scan an old transfer receipt and see what it really cost. #remittance #moneytips
+- YouTube Shorts title: Scan an old transfer receipt, see what it really cost #Shorts
+- YouTube Shorts description: Scan an old transfer receipt and see what it really cost. Then the lines above.
+
+**4. Meet Remmy** (18 s)
+
+- Text over the video: meet remmy 😎
+- TikTok caption: Meet Remmy, the assistant inside RemitBridge. #appdeveloper #remittance
+- YouTube Shorts title: Meet Remmy, the assistant inside RemitBridge #Shorts
+- YouTube Shorts description: Meet Remmy, the assistant inside RemitBridge. Then the lines above.
+
+**5. The WhatsApp bot** (17 s)
+
+- Text over the video: sending money home? text this bot first 📲
+- TikTok caption: Don't want another app? Ask on WhatsApp, in English or Hindi. #whatsapp #remittance
+- YouTube Shorts title: Compare the cost of sending money, on WhatsApp #Shorts
+- YouTube Shorts description: Don't want another app? Ask on WhatsApp, in English or Hindi. Then the lines above.

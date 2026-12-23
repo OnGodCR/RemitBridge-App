@@ -10,7 +10,8 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
 - [x] **YouTube, TikTok and Instagram profiles** set up, and the trailer posted on Instagram.
 - [ ] **YouTube videos** (Angad adds the two files, Claude fills in the rest): the trailer and the CAC video.
-- [ ] **Six vertical clips** (Angad reviews, then Claude posts to TikTok and Shorts).
+- [ ] **Clip 6, "How I built it"** (Angad approves the opening and the caption, then Claude posts it to TikTok and YouTube Shorts).
+- [ ] **Clips 1 to 5** (after clip 6 is approved, Claude adds the opening and caption, then Angad reviews them).
 - [ ] **Instagram website link** (Angad, in the phone app: Edit profile, Links).
 
 ## Security audit, 2026-11-11 (D197)

@@ -1,11 +1,11 @@
-# timing: speech at 25/30 or 24/30 of the original, plus a breath after each sentence
+# timing: speech at 26/30 or 27/30 of the original, plus a breath after each sentence
 import json, os, re, subprocess, sys, wave
 import numpy as np
 from PIL import ImageFont
 D=os.path.dirname(os.path.abspath(__file__)); H=os.path.expanduser('~'); V=H+'/Downloads/RemitBridge/RemitBridge CAC v11 1440p (upload this).mp4'
 F=ImageFont.truetype(D+'/../../site/fonts/PlusJakartaSans_800ExtraBold.ttf',58)
 # speech recognition's mistakes, by the word's start time (None joins it to the word before)
-FIX={78.10:None,77.96:'TrueCost',86.86:'TrueCost',87.40:None,82.74:'redaction',83.66:'sensitive',93.90:'Remmy,',103.06:'gamified',103.20:None,103.30:None,106.12:'scam',115.82:'quotes,',120.04:'RemitBridge’s',120.32:None,124.32:'Supabase',124.74:'PostgreSQL',125.18:None,130.16:'Actions',130.78:'quotes',132.56:'scraping.',144.12:'Frankfurter',144.40:None,144.72:None,149.48:'Supabase',149.82:'webhooks,',150.98:None,153.60:'Groq',155.64:'RemitBridge',155.68:'spans',173.54:'.org/app.',174.04:None,174.30:None,63.02:'50'}
+FIX={78.10:None,77.96:'TrueCost',87.29:'TrueCost',87.40:None,82.74:'redaction',83.66:'sensitive',93.90:'Remmy,',103.06:'gamified',103.20:None,103.30:None,106.12:'scam',115.82:'quotes,',120.04:'RemitBridge’s',120.32:None,124.32:'Supabase',124.74:'PostgreSQL',125.18:None,130.16:'Actions',130.78:'quotes',132.56:'scraping.',144.12:'Frankfurter',144.40:None,144.72:None,149.48:'Supabase',149.82:'webhooks,',150.98:None,153.60:'Groq',155.64:'RemitBridge',155.68:'spans',173.54:'.org/app.',174.04:None,174.30:None,63.02:'50'}
 W=[(w[0],w[1],w[2].strip()) for s in json.load(open(D+'/words.json')) for w in s['w']]
 words=[]
 for a,b,t in W:
@@ -17,12 +17,12 @@ for a,b,t in W:
             continue
     if words and (t[0] in '-,.') and a-words[-1][1]<.3: words[-1][2]+=t; words[-1][1]=b
     else: words.append([a,b,t])
-CL=[('1 One paycheck, three households',25,[(0,17.42),(160.15,169.72)]),('2 Zero fees still cost you',25,[(40.10,53.40),(68.50,75.66)]),('3 Scan an old receipt',24,[(75.68,93.50)]),
-('4 Meet Remmy',24,[(93.56,108.24)]),('5 The WhatsApp bot',25,[(110.40,119.42),(169.76,174.98)]),('6 How I built it',26,[(119.56,159.87)])]
+CL=[('1 One paycheck, three households',27,[(0,17.42),(160.15,169.72)]),('2 Zero fees still cost you',27,[(40.10,53.40),(68.50,75.66)]),('3 Scan an old receipt',26,[(75.68,93.50)]),
+('4 Meet Remmy',26,[(93.56,108.24)]),('5 The WhatsApp bot',27,[(110.40,119.42),(169.76,174.98)]),('6 How I built it',26,[(119.56,159.87)])]
 FULLT=[(160.1,169.74),(46.96,53.45)]
 w=wave.open(D+'/work/cac16.wav'); s=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768; en=np.convolve(s**2,np.ones(800)/800,'same')
 def plan(n):
-    name,fps,segs=CL[n]; k=30/fps; BR=.32; END=.55; out=[]; off=0; caps=[]
+    name,fps,segs=CL[n]; k=30/fps; BR=.32 if n==5 else .24; END=.55; out=[]; off=0; caps=[]
     for si,(a,b) in enumerate(segs):
         ws=[x for x in words if a-.06<=x[0]<b-.05]; qs=[]
         for i in range(len(ws)-1):

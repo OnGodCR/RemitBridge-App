@@ -2623,4 +2623,8 @@ video's lines about languages and provider counts, because the app still marks S
 Vietnamese as drafts and Compare has prices on 25 routes. The first cut
 was "way too fast" (Angad, same day) and squeezed the wide graphics into a tall frame, so the
 clips now run at 80 to 87% speed with a breath after each sentence, and the graphics are redrawn
-for the tall screen (`marketing/cac-clips/`).
+for the tall screen (`marketing/cac-clips/`). Later the same day he asked for clips 1 to 5 to be a
+little faster (now 87 to 90%), and for two additions to every clip: an animated RemitBridge opening
+that leads into it, and a TikTok-style caption over the whole video, such as "how angad built
+remitbridge". He approves both on clip 6 before the other clips get them. The trailer and the full
+CAC video go on YouTube first.

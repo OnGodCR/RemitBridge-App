@@ -32,7 +32,7 @@ class R:
 out=f'{D}/work/out{n}.mp4'
 enc=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r',str(fps),'-i','-','-i',au,'-c:v','libx264','-preset','medium','-crf','19','-maxrate','6M','-bufsize','12M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:a','aac','-b:a','160k','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
 cur=-1; pid=-1; hold=None; first=None
-CLEAN={'code':(119.6,121.8),'git':(128.5,130.38)}
+CLEAN={'code':(119.95,121.8),'git':(128.5,130.38)}
 def still(t):
     d=subprocess.run(['ffmpeg','-loglevel','error','-ss',str(t),'-i',V,'-frames:v','1','-f','rawvideo','-pix_fmt','bgr24','-'],capture_output=True).stdout; return np.frombuffer(d,np.uint8).reshape(1440,2560,3)
 for i,(o,kind,v,mp,wide) in enumerate(rows):
@@ -43,7 +43,7 @@ for i,(o,kind,v,mp,wide) in enumerate(rows):
     if kind=='full': x=955 if g['a']<60 else 1078; c=crop(f,x,0,810,1440,1080,1920)
     elif kind=='face':
         c[1000:1760,60:1020]=crop(f,1030,290,1130,894,960,760) if wide and ni<5105 else crop(f,1621,372,836,662,960,760)
-        if mp and st>=4.8: c[275:833,690:1020]=crop(f,850,370,550,930,330,558)
+        if mp and st>=4.8: c[354:845,672:962]=crop(f,850,370,550,930,290,491)
     elif kind=='phone':
         c[322:1432,56:586]=crop(f,833,73,618,1294,530,1110); c[322:758,628:1024]=crop(f,1623,206,834,918,396,436)
     else:
