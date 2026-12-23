@@ -13,7 +13,8 @@ The seven-day rule is gone from the engine, the app's offline copy and the site'
 `supabase db push` would also run five files the live history doesn't list). Compare now has 305
 hand prices on 25 routes. `20261111000000_write_ceilings.sql`
 (D197) went live the same way that day; smoke test 83/83. The function half of
-D197 went live the same day: `remmy` v15 and `scan-receipt` v32, checked with live requests. Compare, Remmy and WhatsApp all read the view, so no deploy or app
+D197 went live the same day: `remmy` v15 and `scan-receipt` v32, checked with live requests. `whatsapp`
+v45 followed: its help text now says the app is on both stores (no message was sent to test it). Compare, Remmy and WhatsApp all read the view, so no deploy or app
 update is needed; the app's offline copy follows with its next build.
 `engine/manual/quotes/2026-12-23-weekly-rates.json` has 114 rates: 85 of the 113 moves Angad
 confirmed, 21 recovery rows, and 8 from the Nov 5 round where nothing newer exists. Dry run: 131
@@ -28,8 +29,8 @@ losing $12.72 (the World Bank's 6.36% average, Q3 2025, from `figures.ts`), $152
 then Remmy, three app screens and the official store badges. It is a 3D film (three.js in
 headless Chrome). `kit.js` has the materials (including the paint) and helpers, `props.js` Remmy,
 the coin and the phones, `shadows.js` the people, `world.js` the city, bridge and home, `sets.js` the kitchen,
-Remmy's entrance and the app stages, `type.js` everything cut from paper or written by hand (it
-uses two of the Mac's own fonts, Bradley Hand and Noteworthy), `film.js` the cameras, transitions and
+Remmy's entrance and the app stages, `type.js` the cut-paper lettering,
+`film.js` the cameras, transitions and
 renderer. `soundtrack.py` synthesizes the audio (no licensed music) and `render.mjs` writes the
 MP4 (about 11 minutes on Angad's Mac). README has the commands. MP4s, WAVs and `node_modules`
 are gitignored, so the videos are only on Angad's Mac.
@@ -38,7 +39,7 @@ Two finished videos: `RemitBridge-intro-v1.mp4` (source at commit `7776687`) and
 `RemitBridge-intro-v2-impeccable.mp4` (the current source, with `soundtrack-2.wav`), reworked with
 the Impeccable design skill into a hand-painted miniature set with paper lettering (D200). Each has a `-small.mp4`
 copy under 30 MB for sending. The app screens are the October store screenshots, and the receipt
-is a labeled sample. Angad hasn't picked which one to post. Not posted anywhere yet.
+is a labeled sample. Angad probably prefers version 2 (2026-12-22) and hasn't given a final pick. Not posted anywhere yet.
 
 ## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)
 
