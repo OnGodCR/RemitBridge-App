@@ -2620,4 +2620,7 @@ its clips there. The YouTube banner leads with the site's address and the store 
 request, over the bridge from the film (`marketing/intro-video/banner.mjs`). The CAC video is cut
 into six captioned vertical clips; he reviews them before any are posted. The clips leave out the
 video's lines about languages and provider counts, because the app still marks Spanish, Tagalog and
-Vietnamese as drafts and Compare has prices on 25 routes.
+Vietnamese as drafts and Compare has prices on 25 routes. The first cut
+was "way too fast" (Angad, same day) and squeezed the wide graphics into a tall frame, so the
+clips now run at 80 to 87% speed with a breath after each sentence, and the graphics are redrawn
+for the tall screen (`marketing/cac-clips/`).

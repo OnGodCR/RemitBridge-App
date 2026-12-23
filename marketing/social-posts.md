@@ -54,11 +54,11 @@ Contact: hello@remitbridgelabs.org
 
 ## Vertical clips from the CAC video (Angad approves before posting)
 
-In `Downloads/RemitBridge/CAC clips`, 1080x1920 with captions. For TikTok and YouTube Shorts; not Instagram for now.
+In `Downloads/RemitBridge/CAC clips`, 1080x1920 with captions, slowed down and laid out for a tall screen (made by `marketing/cac-clips`). For TikTok and YouTube Shorts; not Instagram for now.
 
-1. **One paycheck, three households** (27 s): One income, three households, three countries. This is why every dollar of a transfer matters. #remittance #immigrantfamilies
-2. **Zero fees still cost you** (20 s): "Zero fees" can still cost you. Check the exchange rate. #sendingmoney #remittance
-3. **Scan an old receipt** (18 s): Scan an old transfer receipt and see what it really cost. #remittance #moneytips
-4. **Meet Remmy** (15 s): Meet Remmy, the assistant inside RemitBridge. #appdeveloper #remittance
-5. **The WhatsApp bot** (14 s): Don't want another app? Ask on WhatsApp, in English or Hindi. #whatsapp #remittance
-6. **How I built it** (40 s): How I built RemitBridge: React Native, Supabase, Python and a lot of checking. #coding #studentdeveloper
+1. **One paycheck, three households** (35 s): One income, three households, three countries. This is why every dollar of a transfer matters. #remittance #immigrantfamilies
+2. **Zero fees still cost you** (26 s): "Zero fees" can still cost you. Check the exchange rate. #sendingmoney #remittance
+3. **Scan an old receipt** (24 s): Scan an old transfer receipt and see what it really cost. #remittance #moneytips
+4. **Meet Remmy** (20 s): Meet Remmy, the assistant inside RemitBridge. #appdeveloper #remittance
+5. **The WhatsApp bot** (18 s): Don't want another app? Ask on WhatsApp, in English or Hindi. #whatsapp #remittance
+6. **How I built it** (49 s): How I built RemitBridge: React Native, Supabase, Python and a lot of checking. #coding #studentdeveloper
