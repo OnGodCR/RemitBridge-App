@@ -330,7 +330,8 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       data (smoke test 81/81). Fixed in code: address-based limits in `remmy` and
       `scan-receipt`, a migration that keeps events small with a daily ceiling, pinned
       `setup-uv`, no framing of the site, `outputs/` ignored. The migration is
-      live, smoke test 83/83 (2026-12-23). Left: deploy `remmy` and `scan-receipt` (HANDOFF.md). For Angad to decide: the GitHub repo is public (D21 says
+      live, smoke test 83/83 (2026-12-23). `remmy` and
+      `scan-receipt` deployed and checked live the same day. For Angad to decide: the GitHub repo is public (D21 says
       private), and which receipts count in the observatory. Also his: remove the `exp://`
       redirect addresses, turn on Dependabot alerts, open Supabase's security advisor.
 - [ ] **Security review (Angad):** read `docs/security-review.md`, every change from the

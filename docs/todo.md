@@ -9,8 +9,8 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 ## Security audit, 2026-11-11 (D197)
 
 - [x] **Limits migration**: `20261111000000_write_ceilings.sql` live 2026-12-23, smoke test 83/83 (D197).
-- [ ] **Deploy `remmy` and `scan-receipt`** (Angad): the address-based limits. Commands in HANDOFF.md.
-- [ ] **Smoke test after both** (Claude): 83 checks; the two new ones pass once the migration is in.
+- [x] **`remmy` and `scan-receipt` deployed** 2026-12-23, with the address-based limits; both checked live.
+- [x] **Smoke test after the migration**: 83/83, 2026-12-23.
 - [ ] **Public or private repo** (Angad decides): GitHub shows it public; D21 made it private.
 - [ ] **Which receipts count in the observatory** (Angad decides, Claude builds): the values come from the caller.
 - [ ] **Remove the Expo Go `exp://` addresses** from Supabase's redirect list (Angad, dashboard: Authentication, URL Configuration). Store builds don't use them.

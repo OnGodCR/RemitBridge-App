@@ -12,8 +12,8 @@ The seven-day rule is gone from the engine, the app's offline copy and the site'
 **live 2026-12-23**, run by Claude at Angad's word through the Supabase CLI, on its own (a plain
 `supabase db push` would also run five files the live history doesn't list). Compare now has 305
 hand prices on 25 routes. `20261111000000_write_ceilings.sql`
-(D197) went live the same way that day; smoke test 83/83. Still to deploy from D197: the
-`remmy` and `scan-receipt` functions, live versions from 2026-10-18. Compare, Remmy and WhatsApp all read the view, so no deploy or app
+(D197) went live the same way that day; smoke test 83/83. The function half of
+D197 went live the same day: `remmy` v15 and `scan-receipt` v32, checked with live requests. Compare, Remmy and WhatsApp all read the view, so no deploy or app
 update is needed; the app's offline copy follows with its next build.
 `engine/manual/quotes/2026-12-23-weekly-rates.json` has 114 rates: 85 of the 113 moves Angad
 confirmed, 21 recovery rows, and 8 from the Nov 5 round where nothing newer exists. Dry run: 131
@@ -62,7 +62,7 @@ address-based limits in `remmy` and `scan-receipt`, and a migration that keeps e
 and gives them a daily ceiling. Tests: bot 206, receipt 296, engine 114, typecheck, and every
 migration plus `local/checks.sql` on a local Postgres.
 
-**Not live yet. Angad runs these, in this order:**
+**All live 2026-12-23** (run by Claude at Angad's word):
 
 1. **Done 2026-12-23.** The migration. `supabase db push --project-ref gmzljjdnwndvqciqicbx`, or paste
    `supabase/migrations/20261111000000_write_ceilings.sql` into the SQL editor and then record
