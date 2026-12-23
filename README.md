@@ -51,7 +51,7 @@ supabase/            Migrations, row-level security, Edge Functions (delete-acco
                      notify-route-launch, whatsapp, scan-receipt, send-newsletter,
                      newsletter-unsubscribe)
 .github/workflows/   CI, scheduled scrapes, manual price checks, health checks, the WhatsApp photo worker
-marketing/           the intro video, drawn in code (marketing/intro-video)
+marketing/           the intro video, a 3D film made in code (marketing/intro-video)
 site/                app.remitbridgelabs.org: privacy policy, terms, contact and support, partner links,
                      the newsletter's unsubscribe page
                      (Vercel, root "site"; build.mjs fills in site.config.json, the operator's details)
@@ -111,11 +111,14 @@ GQ_KEY="$(pbpaste | tr -d '[:space:]')"; code=$(curl -s -o /dev/null -w '%{http_
 
 ### The intro video
 
-Needs Google Chrome, ffmpeg and uv.
+Needs Google Chrome, ffmpeg and uv. Run these from `marketing/intro-video`:
 
 ```bash
-uv run --no-project --with numpy python marketing/intro-video/soundtrack.py marketing/intro-video/soundtrack.wav
-node marketing/intro-video/render.mjs video marketing/intro-video/RemitBridge-intro.mp4 marketing/intro-video/soundtrack.wav
+npm install                      # three.js
+uv run --no-project --with numpy python soundtrack.py soundtrack.wav
+node render.mjs serve            # a live preview at http://localhost:4178/marketing/intro-video/
+node render.mjs stills <folder> 0.6 12.5 28 40   # single frames: quality, then times in seconds
+node render.mjs video RemitBridge-intro.mp4 soundtrack.wav   # about 11 minutes
 ```
 
 ### The operator's details and the site

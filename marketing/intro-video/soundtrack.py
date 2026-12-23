@@ -162,7 +162,7 @@ for i in range(46):  # glass falling
     t = tt(0.35)
     f = 2200 + 5200 * rng.random()
     add(wet if i % 2 else dry, fade((np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 2.71 * t)) * np.exp(-t * (14 + 20 * rng.random())), 0.0005), 24.0 + 1.1 * rng.random() ** 1.6, 0.075, 1.8 * rng.random() - 0.9)
-for i in range(5):  # R E M M Y
+for i in range(5):  # R E M M Y, each lifting Remmy a little higher
     t = tt(0.22)
     add(dry, fade(np.tanh(2 * np.sin(2 * np.pi * (70 + 6 * i) * t)) * np.exp(-t * 20), 0.001), 26.5 + i * 0.125, 0.38)
 for bar in range(10):  # two seconds a bar, 24 to 44
@@ -210,6 +210,10 @@ for i, m in enumerate((69, 72, 74, 76, 79, 81, 84, 86, 88)):  # the bars race up
     add(dry, pop(hz(m)), 37.36 + i * 0.065, 0.2, i / 4.5 - 1)
 for i, m in enumerate((72, 79, 84)):
     add(dry, pop(hz(m)), 38.45 + i * 0.22, 0.35)
+add(dry, boom(0.6), 27.05, 0.34)  # Remmy lands on the name
+add(dry, whoosh(0.4), 30.15, 0.16)  # the line that writes the first headline
+add(dry, whoosh(0.35), 35.0, 0.26)  # the flap over the markup lifts
+add(dry, pop(720), 35.5, 0.34, 0.3)
 add(dry, whoosh(0.5), 41.45, 0.45)  # the whip pan
 add(dry, whoosh(0.45, up=False), 41.93, 0.36)
 add(dry, boom(0.7), 42.05, 0.4)

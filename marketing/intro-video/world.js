@@ -153,7 +153,7 @@ export function makeWorld(font, env) {
   const rings = Array.from({ length: 12 }, () => { const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.035, 8, 64), new THREE.MeshBasicMaterial({ color: '#9fd9c7', transparent: true })); r.rotation.x = Math.PI / 2; S.add(r); return r; });
   const confetti = many(new THREE.BoxGeometry(0.16, 0.02, 0.26), mat('#ffffff', { roughness: 0.4, side: THREE.DoubleSide, unique: 1 }), 220, () => null); S.add(confetti);
   const remmy = makeRemmy(), endRemmy = makeRemmy({ fog: false }); S.add(remmy, endRemmy); endRemmy.visible = false;
-  const halo = shaderPlane(260, 260, {}, 'void main(){ float r=length(vUv-.5)*2.; gl_FragColor=vec4(vec3(.32,.8,.62)*.55*pow(max(0.,1.-r),1.7),1.); }', { blending: THREE.AdditiveBlending }); halo.visible = false; S.add(halo);
+  const halo = shaderPlane(260, 260, {}, 'void main(){ float r=length(vUv-.5)*2.; gl_FragColor=vec4(vec3(.32,.8,.62)*.3*pow(max(0.,1.-r),1.7),1.); }', { blending: THREE.AdditiveBlending }); halo.visible = false; S.add(halo);
   const key = new THREE.DirectionalLight('#ffffff', 0); key.position.set(-120, 160, 300); S.add(key);
 
   function update(t) {

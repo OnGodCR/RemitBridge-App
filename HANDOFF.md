@@ -9,10 +9,18 @@ resume. Update it at the end of every working session.
 
 `marketing/intro-video/` makes a 50-second, 1080p60 intro with sound: $200 crossing a bridge and
 losing $12.72 (the World Bank's 6.36% average, Q3 2025, from `figures.ts`), $152.64 over a year,
-then Remmy, three app screens and the store badges. `index.html` draws it from one clock,
-`soundtrack.py` synthesizes the audio (no licensed music), `render.mjs` writes the MP4. The MP4
-and WAV are gitignored; README has the commands. The app screens are the October store
-screenshots. Not posted anywhere yet.
+then Remmy, three app screens and the official store badges. It is a 3D film (three.js in
+headless Chrome). `kit.js` has the materials and helpers, `props.js` Remmy, the coin, the phones
+and the people, `world.js` the city, bridge and home, `sets.js` the kitchen, Remmy's entrance
+and the app stages, `type.js` all the lettering, `film.js` the cameras, transitions and
+renderer. `soundtrack.py` synthesizes the audio (no licensed music) and `render.mjs` writes the
+MP4 (about 11 minutes on Angad's Mac). README has the commands. MP4s, WAVs and `node_modules`
+are gitignored, so the videos are only on Angad's Mac.
+
+Two versions, at Angad's request: `RemitBridge-intro-v1.mp4` (source at commit `7776687`) and
+`RemitBridge-intro-v2-impeccable.mp4` (the current source), reworked with the Impeccable design
+skill (D200). The app screens are the October store screenshots, and the receipt is a labeled
+sample. Not posted anywhere yet; Angad picks a version.
 
 ## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)
 
