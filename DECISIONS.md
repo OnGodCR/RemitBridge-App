@@ -2568,7 +2568,7 @@ fee's own date stays in the evidence. The cost: a fee that changed since October
 amount until the next fee pass. Rejected: a fee pass before publishing (Angad: "no need to do
 allat").
 
-**D200. The intro video is a 3D film, in two versions** (Angad, 2026-12-22). The first cut was
+**D200. The intro video is a 3D film; version 1 is the one** (Angad, 2026-12-22). The first cut was
 flat drawing on a canvas; Angad found its transitions basic and its look "ai generated", and
 asked for the official Google Play badge. It was rebuilt with modeled sets, and each transition
 comes from something in the scene. Angad then asked for the Impeccable design skill
@@ -2578,4 +2578,5 @@ rays from a center read as the Rising Sun flag, which is hurtful in several coun
 send money to; Remmy lands on the name instead of covering it; the "Every month" label became
 twelve named months; the "rate" headline lifts to show the markup under it; loose coins and
 glows with no meaning are gone; small print is larger. The skill is installed for this project
-only, on Angad's Mac, with its edit hooks and usage sharing off, and is not committed.
+only, on Angad's Mac, with its edit hooks and usage sharing off, and is not committed. Angad
+then said version 2 isn't needed, so its render was stopped; its source stays in the repo.

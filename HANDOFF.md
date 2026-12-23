@@ -17,10 +17,10 @@ renderer. `soundtrack.py` synthesizes the audio (no licensed music) and `render.
 MP4 (about 11 minutes on Angad's Mac). README has the commands. MP4s, WAVs and `node_modules`
 are gitignored, so the videos are only on Angad's Mac.
 
-Two versions, at Angad's request: `RemitBridge-intro-v1.mp4` (source at commit `7776687`) and
-`RemitBridge-intro-v2-impeccable.mp4` (the current source), reworked with the Impeccable design
-skill (D200). The app screens are the October store screenshots, and the receipt is a labeled
-sample. Not posted anywhere yet; Angad picks a version.
+The finished video is `RemitBridge-intro-v1.mp4` (source at commit `7776687`). The current source
+is a later rework with the Impeccable design skill (D200); Angad called it off before it was
+rendered, so no video of it exists. The app screens are the October store screenshots, and the receipt is a labeled
+sample. Not posted anywhere yet.
 
 ## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)
 
