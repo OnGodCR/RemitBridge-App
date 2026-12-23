@@ -9,9 +9,10 @@ resume. Update it at the end of every working session.
 
 The seven-day rule is gone from the engine, the app's offline copy and the site's wording.
 `supabase/migrations/20261223000000_no_price_age_limit.sql` changes the `compare_quotes` view;
-**Angad runs it** (SQL editor), and until then Compare still drops prices at seven days. It was
-tested on a local Postgres with a copy of the public prices: about 300 hand prices on 25 routes,
-and none beside a newer one. Compare, Remmy and WhatsApp all read the view, so no deploy or app
+**live 2026-12-23**, run by Claude at Angad's word through the Supabase CLI, on its own (a plain
+`supabase db push` would also run five files the live history doesn't list). Compare now has 305
+hand prices on 25 routes. Smoke test 81 of 83: the two failures are the event limits in
+`20261111000000_write_ceilings.sql`, which still hasn't been run. Compare, Remmy and WhatsApp all read the view, so no deploy or app
 update is needed; the app's offline copy follows with its next build.
 `engine/manual/quotes/2026-12-23-weekly-rates.json` has 114 rates: 85 of the 113 moves Angad
 confirmed, 21 recovery rows, and 8 from the Nov 5 round where nothing newer exists. Dry run: 131
