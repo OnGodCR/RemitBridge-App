@@ -39,7 +39,9 @@ Two finished videos: `RemitBridge-intro-v1.mp4` (source at commit `7776687`) and
 `RemitBridge-intro-v2-impeccable.mp4` (the current source, with `soundtrack-2.wav`), reworked with
 the Impeccable design skill into a hand-painted miniature set with paper lettering (D200). Each has a `-small.mp4`
 copy under 30 MB for sending. The app screens are the October store screenshots, and the receipt
-is a labeled sample. Angad probably prefers version 2 (2026-12-22) and hasn't given a final pick. Not posted anywhere yet.
+is a labeled sample. Angad picked
+version 2 (2026-12-23). It is the trailer on app.remitbridgelabs.org (`site/video/trailer.mp4`,
+a lighter copy, with its still `trailer-poster.jpg`).
 
 ## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)
 

@@ -2592,8 +2592,11 @@ version 2 was better, except for two things: the notebook page, because that kin
 a common sign of AI-made work, and the paper tags. So the yearly total is now solid painted
 figures standing on the kitchen table, set down again each month as the food disappears, and the
 fee names use the same large cut letters as the line after them. Letters hanging from the bridge
-on ropes were tried for the fee names and dropped: the camera passes too fast to read them. Which
-version gets posted is Angad's call; version 2 is the likely one.
+on ropes were tried for the fee names and dropped: the camera passes too fast to read them. Angad
+picked version 2 ("Perfect this looks good", 2026-12-23) and asked for it on the website as a
+trailer. It sits under the top of app.remitbridgelabs.org, as a lighter 17 MB copy in
+`site/video/` that only downloads when someone presses play, with a text version beside it
+because the film has no speech.
 
 **D201. No age limit on hand-checked prices** (Angad, 2026-12-23: "we are getting rid of the 1
 week rule from now on all rates will be published even if they arent fully updated"). Replaces
