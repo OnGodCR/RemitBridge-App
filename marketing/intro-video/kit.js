@@ -20,12 +20,30 @@ export const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 export const mixV = (a, b, k) => a.map((q, i) => mix(q, b[i], k));
 
 // ---- materials ----
+// Paint: long soft strokes in the color, fine bristle ridges in the surface. The ridges fade out
+// before they get smaller than a pixel, so nothing shimmers.
+export function painted(s) {
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPaint;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPaint = position;');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vPaint;
+float ph(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.x+p.y)*p.z); }
+float pn(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(ph(i),ph(i+vec3(1,0,0)),f.x),mix(ph(i+vec3(0,1,0)),ph(i+vec3(1,1,0)),f.x),f.y),mix(mix(ph(i+vec3(0,0,1)),ph(i+vec3(1,0,1)),f.x),mix(ph(i+vec3(0,1,1)),ph(i+vec3(1,1,1)),f.x),f.y),f.z); }`)
+    .replace('#include <color_fragment>', `#include <color_fragment>
+{ vec3 w=vPaint+.12*vec3(pn(vPaint*3.),pn(vPaint*3.+9.),0.); float broad=pn(w*vec3(1.6,4.5,1.6)+3.), mid=pn(w*vec3(4.,15.,4.)); diffuseColor.rgb*=1.+.2*(broad-.5)+.13*(mid-.5); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.05,1.,.93),pn(vPaint*2.2+20.)*.6); }`)
+    .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{ vec3 b=vPaint*vec3(9.,24.,9.); float px=max(length(dFdx(b)),length(dFdy(b))), hh=(pn(b)+.5*pn(vPaint*vec3(7.,16.,7.)+5.))*.0042*(1.-smoothstep(.3,.9,px));
+vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1); vec3 g=sign(dt)*(dFdx(hh)*r1+dFdy(hh)*r2); normal=normalize(abs(dt)*normal-g); }`);
+}
 const cache = new Map();
 export function mat(color, o = {}) {
   const key = o.map || o.bumpMap || o.emissiveMap || o.unique ? null : color + JSON.stringify(o);
   if (key && cache.has(key)) return cache.get(key);
-  const { unique, ...rest } = o;
-  const m = new THREE.MeshPhysicalMaterial({ color, roughness: 0.7, metalness: 0, ...rest });
+  // Everything is painted by hand unless it says `raw`: matte, a little uneven, with brush marks
+  // you can see up close. The phone and the sunglasses are the only real gloss in the film.
+  const { unique, raw, ...rest } = o, q = { roughness: 0.7, metalness: 0, ...rest };
+  if (!raw) { q.roughness = Math.max(0.62, q.roughness); q.metalness = Math.min(0.12, q.metalness); q.clearcoat = 0; }
+  const m = new THREE.MeshPhysicalMaterial({ color, ...q });
+  if (!raw) m.onBeforeCompile = painted;
   if (key) cache.set(key, m);
   return m;
 }
@@ -80,7 +98,7 @@ export function facade(cols, rows, seed, wall, litShare = 0.35) {
       const q = g.createLinearGradient(x, y, x, y + hh);
       if (on) { const warm = ['#ffcf9a', '#ffdcb5', '#f7b77c', '#cfe9df'][id % 4]; q.addColorStop(0, warm); q.addColorStop(1, lit ? '#8a5a33' : '#c98d59'); } else { q.addColorStop(0, lit ? '#000' : '#1c3b36'); q.addColorStop(1, lit ? '#000' : '#0a1a17'); }
       g.fillStyle = q; g.fillRect(x, y, ww, hh);
-      if (on) { g.fillStyle = 'rgba(40,18,8,0.55)'; const k = id % 5; if (k === 0) { g.fillRect(x, y, 13, hh); g.fillRect(x + ww - 13, y, 13, hh); } if (k === 1) g.fillRect(x, y, ww, hh * 0.35); if (k === 2) { g.beginPath(); g.arc(x + 28, y + 48, 8, 0, 7); g.fill(); g.fillRect(x + 17, y + 56, 22, 20); } if (k === 3) { g.fillRect(x + 8, y + 54, 12, 22); g.beginPath(); g.arc(x + 14, y + 48, 11, 0, 7); g.fill(); } if (k === 4) for (let j = 0; j < hh; j += 6) g.fillRect(x, y + j, ww, 2); }
+      if (on) { g.fillStyle = 'rgba(40,18,8,0.55)'; const k = id % 5; if (k === 0) { g.fillRect(x, y, 13, hh); g.fillRect(x + ww - 13, y, 13, hh); } if (k === 1) g.fillRect(x, y, ww, hh * 0.35); if (k === 2) { g.fillRect(x, y, 11, hh); g.beginPath(); g.moveTo(x + 26, y + 44); g.lineTo(x + 38, y + 44); g.lineTo(x + 42, y + 56); g.lineTo(x + 22, y + 56); g.fill(); g.fillRect(x + 31, y + 56, 2, 14); g.fillRect(x + 20, y + 70, 28, 6); } if (k === 3) { g.fillRect(x + 9, y + 65, 12, 11); g.lineWidth = 2.4; g.strokeStyle = 'rgba(40,18,8,0.55)'; for (let j = -3; j <= 3; j++) { g.beginPath(); g.moveTo(x + 15, y + 66); g.quadraticCurveTo(x + 15 + j * 2, y + 50, x + 15 + j * 4.4, y + 46 + Math.abs(j) * 3); g.stroke(); } } if (k === 4) for (let j = 0; j < hh; j += 6) g.fillRect(x, y + j, ww, 2); }
       g.fillStyle = lit ? '#000' : '#b9c8c1'; g.fillRect(x + ww / 2 - 2, y, 4, hh); g.fillRect(x, y + hh * 0.45, ww, 4);
     }
   });
@@ -104,12 +122,12 @@ export function portalMat(k = { value: 0 }, tint = '#000000', o = {}) {
   m.userData.k = k; return m;
 }
 
-// Makes a material burn away as u.value goes 0 to 1, with a glowing edge.
+// Makes a material burn away as u.value goes 0 to 1, with a pale torn edge.
 export function dissolvable(root) {
   const u = { value: 0 }, seen = new Map();
-  root.traverse((q) => { if (!q.isMesh) return; if (!seen.has(q.material)) { const m = q.material.clone(); m.onBeforeCompile = (s) => { s.uniforms.uD = u;
+  root.traverse((q) => { if (!q.isMesh) return; if (!seen.has(q.material)) { const m = q.material.clone(); m.onBeforeCompile = (s) => { painted(s); s.uniforms.uD = u;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>', '#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vWP; uniform float uD; ${NOISE} float dn;`).replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\ndn=.55*fbm(vWP.xy*3.+vWP.z*2.)+.45*(1.-clamp(vWP.y/2.6,0.,1.)); if(uD>0. && dn<uD*1.15) discard;').replace('#include <opaque_fragment>', '#include <opaque_fragment>\nif(uD>0.) gl_FragColor.rgb+=vec3(.55,1.6,1.2)*2.2*smoothstep(.07,0.,dn-uD*1.15);'); };
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vWP; uniform float uD; ${NOISE} float dn;`).replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\ndn=.55*fbm(vWP.xy*3.+vWP.z*2.)+.45*(1.-clamp(vWP.y/2.6,0.,1.)); if(uD>0. && dn<uD*1.15) discard;').replace('#include <opaque_fragment>', '#include <opaque_fragment>\nif(uD>0.) gl_FragColor.rgb+=vec3(.5,.46,.38)*.55*smoothstep(.035,0.,dn-uD*1.15);'); };
     m.customProgramCacheKey = () => 'dissolve'; seen.set(q.material, m); } q.material = seen.get(q.material); });
   root.userData.dissolve = (k) => { u.value = k; root.visible = k < 0.999; root.traverse((q) => { if (q.isMesh) q.castShadow = k < 0.45; }); };
   return root;

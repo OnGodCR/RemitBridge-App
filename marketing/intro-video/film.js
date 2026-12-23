@@ -23,7 +23,7 @@ export async function makeFilm(canvas) {
   const night = softboxes(R, '#0a2a24', [[0, 30, -10, 40, 20, '#9fe0cf', 1.6], [-30, 10, 10, 14, 24, '#ffb678', 2.2], [30, 8, 14, 14, 18, '#bff5e2', 2]]);
   const stage = softboxes(R, '#2a3f38', [[0, 14, 4, 16, 9, '#ffffff', 7], [-15, 4, 6, 6, 14, '#eafff7', 6], [15, 5, 3, 5, 13, '#d5fff0', 5], [0, -12, 0, 26, 26, '#1b7a62', 0.8], [0, 5, 16, 5, 3, '#ffffff', 5]]);
   shine.env = stage;
-  const sets = { world: makeWorld(font, night), kitchen: makeKitchen(night), drop: makeDrop(font, stage), scan: makeScan(stage, scan), markup: makeMarkup(font, stage, quote), compare: makeCompare(stage, compare) };
+  const sets = { world: makeWorld(font, night), kitchen: makeKitchen(night), drop: makeDrop(font, stage), scan: makeScan(stage, scan), markup: makeMarkup(font, stage, quote), compare: makeCompare(font, stage, compare) };
 
   // ---- cameras: [position, target, field of view, focus distance or null for the target, aperture] ----
   const lerpCam = (a, b, k) => [mixV(a[0], b[0], k), mixV(a[1], b[1], k), mix(a[2], b[2], k), mix(a[3], b[3], k), mix(a[4], b[4], k)];
@@ -50,7 +50,7 @@ export async function makeFilm(canvas) {
     if (t < 20) return { a: 'kitchen' };
     if (t < 30) { sets.drop.remmy.userData.portalK.value = smooth(p(t, 29.3, 29.75)); return { a: 'drop', b: t > 29.25 ? 'scan' : null }; }
     if (t < 33.95) return { a: 'scan', b: t > 33.3 ? 'markup' : null, wipe: 1, k: p(t, 33.35, 33.95) };
-    if (t < 38.05) return { a: 'markup', b: t > 37.3 ? 'compare' : null, wipe: 2, k: p(t, 37.35, 38.05) };
+    if (t < 38.05) return { a: 'markup', b: t > 37.38 ? 'compare' : null, wipe: 2, k: p(t, 37.4, 38.05) };
     if (t < 41.93) return { a: 'compare' };
     return { a: 'world' };
   }
@@ -62,16 +62,18 @@ export async function makeFilm(canvas) {
   const add = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: addU, vertexShader: vs, depthTest: false, depthWrite: false, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, fragmentShader: `varying vec2 u; uniform sampler2D a,b; uniform float w,k,t; uniform int wipe;
     float eo(float x){ x=clamp(x,0.,1.); return x<.5?4.*x*x*x:1.-pow(-2.*x+2.,3.)/2.; }
     void main(){ vec3 c=min(texture2D(a,u).rgb,vec3(14.));
-      if(wipe==1){ float l=mix(1.35,-.4,eo(k))+(u.x-.5)*.16; float d=u.y-l; vec3 n=min(texture2D(b,u+vec2(0.,.02*exp(-abs(d)*30.))).rgb,vec3(14.)); c=mix(c,n,smoothstep(-.001,.001,d)); c+=vec3(.45,1.7,1.25)*(3.*smoothstep(.0045,0.,abs(d))+.55*exp(-abs(d)*26.)+.28*exp(-max(d,0.)*7.)*step(0.,d)); }
-      if(wipe==2){ float N=9.,i=floor(u.x*N),f=fract(u.x*N); float o=abs(i-5.)*.055+.035*sin(i*4.7); float h=eo((k-o*.9)/(1.-.33))*1.12; vec2 q=vec2((f-.5)*1920./N,(u.y-h)*1080.); float r=26.; vec2 e=vec2(abs(q.x)-(960./N-2.-r),q.y+r); float sd=length(max(e,0.))+min(max(e.x,e.y),0.)-r; float full=smoothstep(.93,1.,k); float m=max(smoothstep(1.2,-1.2,sd),full); vec3 n=min(texture2D(b,vec2(u.x,clamp(u.y+(1.12-h)*.12*(1.-full),0.,1.))).rgb,vec3(14.)); float ed=(smoothstep(5.,0.,abs(sd+3.))*.9+.35*exp(-abs(u.y-h)*22.)*step(sd,0.))*(1.-full); float sh=.55*exp(-max(sd,0.)/26.)*(1.-full); c=mix(c*(1.-sh),n+vec3(.5,1.25,1.)*ed,m); }
+      // The next set slides down over the old one like a sheet with a torn edge.
+      if(wipe==1){ float x=u.x*1920., l=mix(1.35,-.4,eo(k))+(u.x-.5)*.16+(6.*sin(x*.021)+3.*sin(x*.063+2.)+2.*sin(x*.17))/1080.; float d=(u.y-l)*1080.; vec3 n=min(texture2D(b,u).rgb,vec3(14.)); float fib=7.+4.*sin(x*.041)+2.*sin(x*.23); c*=1.-.45*exp(-max(-d,0.)/20.); c=d>fib?n:d>0.?vec3(.86,.83,.74):c; }
+      // The old picture is torn down the middle and the halves pull apart. type.js has the same edge.
+      if(wipe==2){ vec2 P=(u-.5)*vec2(1920.,1080.); vec3 n=min(texture2D(b,u).rgb,vec3(14.)); float sh=1.; vec3 r=n; bool hit=false; for(int j=0;j<2;j++){ float s=j==0?-1.:1., th=s*.16*k*k, cs=cos(th), sn=sin(th); vec2 v=P-vec2(s*1260.*k*k,0.), q=vec2(cs*v.x-sn*v.y,sn*v.x+cs*v.y); float e=s*(q.x-(40.+60.*sin(q.y*.006+1.)+22.*sin(q.y*.021)+9.*sin(q.y*.063+2.)+4.*sin(q.y*.17))); vec2 w=q/vec2(1920.,1080.)+.5; bool in_=abs(w.x-.5)<.5&&abs(w.y-.5)<.5; if(k<=0.||(e>0.&&in_)){ hit=true; vec3 o=min(texture2D(a,k<=0.?u:w).rgb,vec3(14.)); float fib=(s<0.?13.:7.)+4.*sin(q.y*.047)+3.*sin(q.y*.19+1.); r=(e<fib&&k>0.)?vec3(.86,.83,.74)*(.92+.08*sin(q.y*.9+q.x)):o; } else if(e<=0.) sh*=1.-.5*exp(e/34.); } c=hit?r:n*sh; }
       gl_FragColor=vec4(c*w,1.); }` }));
   const copy = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { a: { value: acc.texture } }, vertexShader: vs, fragmentShader: 'varying vec2 u; uniform sampler2D a; void main(){ gl_FragColor=vec4(texture2D(a,u).rgb,1.); }', depthTest: false, depthWrite: false }));
   const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.42, 0.62, 1.0); bloom.setSize(W, H);
-  const fU = { a: { value: post.texture }, t: { value: 0 }, vig: { value: 0.5 }, ab: { value: 0 }, fl: { value: 0 }, ex: { value: 1 } };
-  const fin = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: fU, vertexShader: vs, depthTest: false, depthWrite: false, fragmentShader: `varying vec2 u; uniform sampler2D a; uniform float t,vig,ab,fl,ex;
+  const fU = { a: { value: post.texture }, t: { value: 0 }, vig: { value: 0.5 }, fl: { value: 0 }, ex: { value: 1 } };
+  const fin = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: fU, vertexShader: vs, depthTest: false, depthWrite: false, fragmentShader: `varying vec2 u; uniform sampler2D a; uniform float t,vig,fl,ex;
     vec3 neutral(vec3 c){ float s=.8-.04,d=.15,x=min(c.r,min(c.g,c.b)),o=x<.08?x-6.25*x*x:.04; c-=o; float pk=max(c.r,max(c.g,c.b)); if(pk<s) return c; float e=1.-s,np=1.-e*e/(pk+e-s); c*=np/pk; float g=1.-1./(d*(pk-np)+1.); return mix(c,vec3(np),g); }
     float h(vec2 q){ return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453); }
-    void main(){ vec2 q=u-.5; float r=dot(q,q); vec2 o=q*r*(.004+ab*.05); vec3 c=vec3(texture2D(a,u-o).r,texture2D(a,u).g,texture2D(a,u+o).b)*ex; c*=1.-vig*smoothstep(.12,.62,r*1.35); c+=fl*vec3(.85,1.,.93); c=neutral(c); c=mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c)); float l=dot(c,vec3(.3,.6,.1)); c+=(h(u*vec2(1920.,1080.)+fract(t*7.13)*91.)-.5)*.034*(.35+l*(1.-l)*2.6); gl_FragColor=vec4(c,1.); }` }));
+    void main(){ vec2 q=u-.5; float r=dot(q,q); vec3 c=texture2D(a,u).rgb*ex; c*=1.-vig*smoothstep(.12,.62,r*1.35); c+=fl*vec3(.85,1.,.93); c=neutral(c); c=mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c)); float l=dot(c,vec3(.3,.6,.1)); c+=(h(u*vec2(1920.,1080.)+fract(t*7.13)*91.)-.5)*.034*(.35+l*(1.-l)*2.6); gl_FragColor=vec4(c,1.); }` }));
 
   const K = new THREE.PerspectiveCamera(30, W / H, 0.05, 1600), Rg = v3(), Up = v3();
   function aim(name, t, i, n, jx, jy) { const [pos, tar, fov, foc, ap] = cam[name](t); K.fov = fov; K.near = name === 'drop' ? 0.02 : name === 'world' ? 0.4 : 0.1; K.position.set(...pos); K.up.set(0, 1, 0);
@@ -81,15 +83,15 @@ export async function makeFilm(canvas) {
   }
   const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
   // More sub-frames where the camera is moving fastest.
-  const fast = (t) => (t > 41.45 && t < 42.35) || (t > 24 && t < 24.5) || (t > 45 && t < 45.9) ? 32 : (t > 29.3 && t < 30) || (t > 20 && t < 22.6) ? 12 : (t > 12.9 && t < 14) || (t > 33.3 && t < 33.95) || (t > 37.3 && t < 38.05) ? 16 : t > 46.6 ? 12 : t < 12.9 ? 22 : 18;
+  const fast = (t) => (t > 41.45 && t < 42.35) || (t > 24 && t < 24.5) || (t > 45 && t < 45.9) ? 32 : (t > 29.3 && t < 30) || (t > 20 && t < 22.6) ? 12 : (t > 33.3 && t < 33.95) ? 30 : (t > 12.9 && t < 14) || (t > 37.3 && t < 38.05) ? 16 : t > 46.6 ? 12 : t < 12.9 ? 22 : 18;
   const g = canvas.getContext('2d'); R.autoClear = true;
   function render(t, quality = 1) { t = clamp(t, 0, DURATION - 0.001); const n = Math.max(1, Math.round(fast(t) * quality)); R.setRenderTarget(acc); R.setClearColor(0, 0); R.clear();
     if (!(t >= 20 && t < 22.55)) for (let i = 0; i < n; i++) { const ts = Math.min(DURATION - 0.001, t + (quality > 0.2 ? (i + 0.5) / n * 0.55 / 60 : 0)); const s = shot(t), jx = halton(i + 1, 2) - 0.5, jy = halton(i + 1, 3) - 0.5; if (s.wipe) s.k = shot(ts).a === s.a ? shot(ts).k : 1; 
       if (s.b) { sets[s.b].update(ts); aim(s.b, ts, i, n, jx, jy); R.setRenderTarget(rB); R.clear(); R.render(sets[s.b].scene, K); }
       sets[s.a].update(ts); if (s.a === 'drop' && s.b) shot(ts); aim(s.a, ts, i, n, jx, jy); R.setRenderTarget(rA); R.clear(); R.render(sets[s.a].scene, K);
       addU.w.value = 1 / n; addU.wipe.value = s.wipe && s.b ? s.wipe : 0; addU.k.value = s.k || 0; R.setRenderTarget(acc); R.autoClear = false; add.render(R); R.autoClear = true; }
-    R.setRenderTarget(post); copy.render(R); bloom.strength = t > 24 && t < 30 ? 0.17 : t >= 23 && t < 24 ? 0.4 : t < 23 ? 0.2 : t > 46 ? 0.03 : t > 42 ? 0.12 : 0.06; bloom.threshold = 1; R.autoClear = false; bloom.render(R, null, post, 0, false); R.autoClear = true;
-    fU.t.value = t; fU.vig.value = t < 24 ? 0.62 : t > 46 ? 0.35 : 0.42; fU.ab.value = [24, 26].reduce((a, c) => a + (t >= c ? Math.pow(1 - p(t, c, c + 0.45), 2) : 0), 0); fU.fl.value = t >= 24 ? 0.7 * Math.pow(1 - p(t, 24, 24.22), 2) : 0; fU.ex.value = t < 24 ? p(t, 0, 1.1) * 1.12 : 1.05; R.setRenderTarget(null); fin.render(R);
+    R.setRenderTarget(post); copy.render(R); bloom.strength = t < 14 ? 0.08 : t < 24 ? 0.05 : t > 42 && t < 46 ? 0.04 : 0; bloom.threshold = 1; R.autoClear = false; bloom.render(R, null, post, 0, false); R.autoClear = true;
+    fU.t.value = t; fU.vig.value = t < 24 ? 0.34 : t > 46 ? 0.12 : 0.2; fU.fl.value = t >= 24 ? 0.3 * Math.pow(1 - p(t, 24, 24.22), 2) : 0; fU.ex.value = t < 24 ? p(t, 0, 1.1) * 1.12 : 1.05; R.setRenderTarget(null); fin.render(R);
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(gl, 0, 0);
     // Screen positions for the call-outs that follow the bridge.
     let anchors = null; if (t > 6.5 && t < 12.6) { aim('world', t, 0, 1, 0, 0); anchors = [0, 2].map((j) => { const q = deck(BITES[j]).project(K); return [(q.x + 1) * W / 2, (1 - q.y) * H / 2]; }); }

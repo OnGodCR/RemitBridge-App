@@ -24,17 +24,19 @@ published (21 of them last week's holds, now measured against their own day), 14
 `marketing/intro-video/` makes a 50-second, 1080p60 intro with sound: $200 crossing a bridge and
 losing $12.72 (the World Bank's 6.36% average, Q3 2025, from `figures.ts`), $152.64 over a year,
 then Remmy, three app screens and the official store badges. It is a 3D film (three.js in
-headless Chrome). `kit.js` has the materials and helpers, `props.js` Remmy, the coin, the phones
-and the people, `world.js` the city, bridge and home, `sets.js` the kitchen, Remmy's entrance
-and the app stages, `type.js` all the lettering, `film.js` the cameras, transitions and
+headless Chrome). `kit.js` has the materials (including the paint) and helpers, `props.js` Remmy,
+the coin and the phones, `shadows.js` the people, `world.js` the city, bridge and home, `sets.js` the kitchen,
+Remmy's entrance and the app stages, `type.js` everything cut from paper or written by hand (it
+uses two of the Mac's own fonts, Bradley Hand and Noteworthy), `film.js` the cameras, transitions and
 renderer. `soundtrack.py` synthesizes the audio (no licensed music) and `render.mjs` writes the
 MP4 (about 11 minutes on Angad's Mac). README has the commands. MP4s, WAVs and `node_modules`
 are gitignored, so the videos are only on Angad's Mac.
 
-The finished video is `RemitBridge-intro-v1.mp4` (source at commit `7776687`). The current source
-is a later rework with the Impeccable design skill (D200); Angad called it off before it was
-rendered, so no video of it exists. The app screens are the October store screenshots, and the receipt is a labeled
-sample. Not posted anywhere yet.
+Two finished videos: `RemitBridge-intro-v1.mp4` (source at commit `7776687`) and
+`RemitBridge-intro-v2-impeccable.mp4` (the current source, with `soundtrack-2.wav`), reworked with
+the Impeccable design skill into a hand-painted miniature set with paper lettering (D200). Each has a `-small.mp4`
+copy under 30 MB for sending. The app screens are the October store screenshots, and the receipt
+is a labeled sample. Angad hasn't picked which one to post. Not posted anywhere yet.
 
 ## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)
 

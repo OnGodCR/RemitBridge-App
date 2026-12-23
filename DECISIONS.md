@@ -2568,18 +2568,26 @@ fee's own date stays in the evidence. The cost: a fee that changed since October
 amount until the next fee pass. Rejected: a fee pass before publishing (Angad: "no need to do
 allat").
 
-**D200. The intro video is a 3D film; version 1 is the one** (Angad, 2026-12-22). The first cut was
+**D200. The intro video is a 3D film, kept in two versions** (Angad, 2026-12-22). The first cut was
 flat drawing on a canvas; Angad found its transitions basic and its look "ai generated", and
 asked for the official Google Play badge. It was rebuilt with modeled sets, and each transition
 comes from something in the scene. Angad then asked for the Impeccable design skill
 (impeccable.style, Apache-2.0) and for a version from before it and one made with it. What the
-skill's rules changed in version 2: the light rays behind Remmy became bridge arches, because
-rays from a center read as the Rising Sun flag, which is hurtful in several countries people
-send money to; Remmy lands on the name instead of covering it; the "Every month" label became
-twelve named months; the "rate" headline lifts to show the markup under it; loose coins and
-glows with no meaning are gone; small print is larger. The skill is installed for this project
+skill's rules changed first in version 2: the light rays behind Remmy went, because rays from a
+center read as the Rising Sun flag, which is hurtful in several countries people send money to;
+Remmy lands on the name instead of covering it; loose coins and glows with no meaning are gone;
+small print is larger. The skill is installed for this project
 only, on Angad's Mac, with its edit hooks and usage sharing off, and is not committed. Angad
-then said version 2 isn't needed, so its render was stopped; its source stays in the repo.
+first said version 2 wasn't needed, then asked for it after all, and said its one goal is to
+"not look ai", starting with the people. So version 2 is a hand-painted miniature set: the
+people are shadows on lit window blinds, with no faces to get wrong; every surface is matte with
+brush marks, except the phone and the sunglasses; Remmy appears in a small theater of plywood
+arches under one spotlight. Angad then pointed at the progress bars under the yearly total as
+"just one example", so everything laid over the picture became paper and ink: cut-out letters
+set down like stop motion, a handwritten notebook page that adds up the year, paper tags on
+string, stacks of coins instead of chart blocks, and a picture that tears in half. Gone are the
+neon tubes, glowing smoke, sparkles, floating dust, color fringes, progress bars, pointer lines
+and two-color headlines. Which version gets posted is Angad's call.
 
 **D201. No age limit on hand-checked prices** (Angad, 2026-12-23: "we are getting rid of the 1
 week rule from now on all rates will be published even if they arent fully updated"). Replaces

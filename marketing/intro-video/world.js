@@ -4,7 +4,8 @@
 import * as THREE from 'three';
 import { Water } from 'three/addons/objects/Water.js';
 import { C, TAU, clamp, p, mix, out, io, inn, smooth, back, rnd, mat, glowMat, mesh, box, cyl, ball, limb, tube, group, put, many, refresh, card, grain, wood, facade, shaderPlane, canvasTex, portalMat, NOISE, v3 } from './kit.js';
-import { makeCoin, makePerson, makeRemmy } from './props.js';
+import { makeCoin, makeRemmy } from './props.js';
+import { senderShadow, familyShadows } from './shadows.js';
 
 export const deck = (u) => v3(-21 + 42 * u, 32 * u * (1 - u), 0);
 export const BITES = [0.24, 0.36, 0.48, 0.6, 0.72, 0.84];
@@ -24,9 +25,9 @@ export function makeWorld(font, env) {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(600, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: skyU, vertexShader: 'varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: `varying vec3 d; uniform float dawn,flat_,time; uniform vec3 green; ${NOISE}
     void main(){ vec3 n=normalize(d); float h=max(n.y,0.); vec3 night=mix(vec3(.022,.092,.092),vec3(.002,.009,.014),pow(h,.38)); vec3 day=mix(vec3(1.05,.6,.34),mix(vec3(.42,.72,.6),vec3(.07,.32,.3),smoothstep(.12,.6,h)),smoothstep(-.02,.2,h)); vec3 c=mix(night,day,dawn);
       vec2 q=n.xz/(n.y+.18); float cl=smoothstep(.42,.85,fbm(q*1.1+time*.012))*smoothstep(.0,.16,n.y); c=mix(c,mix(vec3(.05,.15,.13),vec3(.95,.62,.42),dawn),cl*mix(.42,.5,dawn));
-      vec2 sp=vec2(atan(n.x,-n.z),n.y)*95.; float s=hash(floor(sp)); float st=step(.972,s)*smoothstep(.42,.0,length(fract(sp)-.5))*(.5+.5*sin(time*3.+s*400.)); c+=vec3(.75,.95,.88)*st*smoothstep(.05,.3,n.y)*(1.-dawn)*(1.-cl);
+      vec2 sp=vec2(atan(n.x,-n.z),n.y)*95.; float s=hash(floor(sp)); float st=step(.972,s)*smoothstep(.42,.0,length(fract(sp)-.5))*(.5+.5*sin(time*3.+s*400.)); c+=vec3(.75,.95,.88)*st*smoothstep(.05,.3,n.y)*(1.-dawn)*(1.-cl)*(1.-.92*smoothstep(5.9,7.,time)*(1.-smoothstep(12.6,13.4,time)));
       vec3 md=normalize(vec3(.115,.105,-1.)); float a=length(n-md); float disc=smoothstep(.034,.0325,a); float cr=.72+.35*fbm((n.xy-md.xy)*70.); c+=(vec3(.95,1.,.94)*1.5*cr*disc+vec3(.3,.6,.5)*.3*exp(-a*8.))*(1.-dawn)*(1.-cl*.6);
-      gl_FragColor=vec4(mix(c,green*(.72+.5*exp(-length(n.xy-vec2(0.,.05))*5.)),flat_),1.); }` }));
+      gl_FragColor=vec4(mix(c,green*(.76+.12*fbm(n.xy*vec2(9.,40.))+.1*fbm(n.xy*5.+3.)),flat_),1.); }` }));
   sky.material.uniforms.flat_ = skyU.flat; sky.renderOrder = -10; S.add(sky);
 
   // ---- sea ----
@@ -78,9 +79,8 @@ export function makeWorld(font, env) {
   bay.add(box(1, 1.25, 0.06, wd1, 1.25, 0.85, -1.3), mesh(new THREE.PlaneGeometry(0.84, 1.09), mat('#ffffff', { roughness: 0.6, map: canvasTex(256, 330, (g) => { const q = g.createLinearGradient(0, 0, 0, 330); q.addColorStop(0, '#f3c9a0'); q.addColorStop(1, '#6fae9b'); g.fillStyle = q; g.fillRect(0, 0, 256, 330); [[80, 150, 30, '#7a4a33', '#e8f2ee'], [165, 140, 32, '#8d5a3b', '#14705a'], [125, 215, 22, '#8d5a3b', '#b5654a']].forEach(([x, y, r, s, c]) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y + r * 2.6, r * 1.4, r * 1.9, 0, 0, 7); g.fill(); g.fillStyle = '#1b1210'; g.beginPath(); g.arc(x, y - 5, r * 1.1, 0, 7); g.fill(); g.fillStyle = s; g.beginPath(); g.arc(x, y + 3, r * 0.9, 0, 7); g.fill(); }); }) }), 1.25, 0.85, -1.265));
   const potted = (s = 1) => { const g = group(cyl(0.24, 0.17, 0.36, mat('#b5654a', { roughness: 0.8 }), 0, 0.18, 0), cyl(0.26, 0.26, 0.07, mat('#b5654a', { roughness: 0.8 }), 0, 0.36, 0)); for (let i = 0; i < 14; i++) { const a = i * 2.4, l = 0.35 + 0.3 * rnd(i); const f = mesh(new THREE.SphereGeometry(1, 16, 10), mat('#2f8f6e', { roughness: 0.6 }), Math.cos(a) * l * 0.5, 0.5 + l * 0.75, Math.sin(a) * l * 0.5); f.scale.set(0.07, l * 0.55, 0.02); f.rotation.set(Math.sin(a) * 0.8, a, -Math.cos(a) * 0.8); g.add(f); } g.scale.setScalar(s); return g; };
   bay.add(box(4.7, 0.95, 0.14, trim, 0, -1.8, 1.38, 0.04), box(4.2, 0.6, 0.06, mat('#5f7a70', { roughness: 0.8 }), 0, -1.8, 1.46, 0.02), box(5, 0.12, 0.6, trim, 0, -1.3, 1.3, 0.04), put(potted(0.95), -1.3, -1.24, 1.3), put(group(cyl(0.2, 0.24, 0.06, iron, 0, 0.03, 0), limb([0, 0, 0], [0, 0.8, 0], 0.025, iron), cyl(0.17, 0.36, 0.42, glowMat('#ffd2a0', 1.6), 0, 0.95, 0)), 1.4, -0.75, -0.7), box(1.3, 0.1, 0.9, wd1, 1.35, -0.8, -0.7), limb([1.35, -2.2, -0.7], [1.35, -0.8, -0.7], 0.08, iron));
-  const sender = makePerson({ skin: '#8a563a', top: '#1f6a57', trim: '#cde5dc', style: 'short', arms: [[0.92, -1.45, 0.45], [0.26, -0.75, 0.92]], smile: 0.6 }); put(sender, 0, -0.35, -0.25, -0.38, 0.98); sender.userData.head.rotation.x = 0.36; bay.add(sender);
-  const ph = group(box(0.36, 0.7, 0.05, mat('#0b1512', { roughness: 0.2 }), 0, 0, 0, 0.04), mesh(new THREE.PlaneGeometry(0.31, 0.64), glowMat(C.mint, 1.7), 0, 0, 0.028)); ph.position.set(0, -0.52, 0.98); ph.rotation.set(-0.55, Math.PI, 0); sender.add(ph);
-  const l1 = new THREE.PointLight('#ffb878', 13, 14, 2); l1.position.set(1.2, 1.4, 0.6); const l2 = new THREE.PointLight('#c9fff0', 1.5, 4, 2); l2.position.set(0.3, -0.35, 1.1); bay.add(l1, l2);
+  const sender = senderShadow(); sender.group.position.set(0, 0.75, 0.72); bay.add(sender.group);
+  const l1 = new THREE.PointLight('#ffb878', 13, 14, 2); l1.position.set(0.9, 0.9, 2.1); const l2 = new THREE.PointLight('#c9fff0', 1.5, 4, 2); l2.position.set(0.3, -0.35, 1.1); bay.add(l1, l2);
 
   // ---- home ----
   const home = new THREE.Group(); S.add(home);
@@ -111,12 +111,11 @@ export function makeWorld(font, env) {
     H.add(box(1.7, 3.3, 0.2, mat('#5a3a28', { map: null, roughness: 0.6 }), 3.75, 1.75, z), box(2, 0.2, 0.3, fr, 3.75, 3.5, z), ...[-1, 1].map((s) => box(0.2, 3.5, 0.3, fr, 3.75 + s * 0.98, 1.75, z)), ...[0.9, 2.45].flatMap((y) => [-0.38, 0.38].map((x) => box(0.55, 1.15, 0.08, mat('#6d4830', { roughness: 0.6 }), 3.75 + x, y + 0.1, z + 0.1))), ball(0.08, mat('#c4ddd3', { metalness: 1, roughness: 0.2 }), 4.35, 1.7, z + 0.2, 16), box(2.4, 0.22, 1.2, stone, 3.75, 0.25, z + 0.7)); }
   const lant = group(box(0.3, 0.42, 0.3, glowMat('#ffbf80', 4), 0, 0, 0), box(0.42, 0.08, 0.42, iron, 0, 0.26, 0), box(0.38, 0.06, 0.38, iron, 0, -0.24, 0), limb([0, 0.3, 0], [0, 0.55, -0.1], 0.03, iron)); H.add(put(lant, 2.35, 3.6, 4.1));
   const room = new THREE.Group(); room.position.set(-1.3, 3.35, 0); H.add(room); room.add(mesh(new THREE.PlaneGeometry(9, 5), mat('#b08a66', { roughness: 1, unique: 1 }), 0, 0, 0.4), box(1.5, 1.05, 0.08, wd1, -1.25, 0.65, 0.5), box(1.3, 0.85, 0.1, mat('#7fb8a4'), -1.25, 0.65, 0.5));
-  const fam = [makePerson({ skin: '#7d4d34', hair: '#b8b4ac', top: '#7a5a8a', style: 'bun', smile: 0.8 }), makePerson({ skin: '#8d5a3b', hair: '#1b1210', top: '#b5654a', style: 'long', smile: 0.8 }), makePerson({ skin: '#96613f', hair: '#1b1210', top: '#3fae8e', style: 'tails', smile: 1 })];
-  [[-1.25, -0.42, 1.75, 0.3, 0.92], [1.2, -0.3, 1.7, -0.3, 0.98], [0.02, -0.95, 2.45, 0, 0.74]].forEach((a, i) => room.add(put(fam[i], ...a)));
+  const fam = familyShadows(); fam.group.position.set(0, 0, 3.42); room.add(fam.group);
   const l3 = new THREE.PointLight('#ffbf8a', 20, 20, 2); l3.position.set(0, 1.2, 3); room.add(l3); const l4 = new THREE.PointLight('#ffb070', 7, 13, 2); l4.position.set(2.35, 3.6, 5); H.add(l4);
   const paneK = { value: 0 }, pane = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 3), portalMat(paneK)); pane.position.set(-1.3, 3.35, 3.72); H.add(pane);
   const pg = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 3), mat('#bfe6d8', { transparent: true, opacity: 0.08, roughness: 0.02, envMapIntensity: 2, unique: 1 })); pg.position.copy(pane.position).z -= 0.02; H.add(pg);
-  const mull = group(box(0.13, 3, 0.16, mat('#f1ead9'), 0, 0, 0), box(4.6, 0.1, 0.16, mat('#f1ead9'), 0, 0.55, 0)); mull.position.copy(pane.position); mull.position.z -= 0.12; H.add(mull);
+  const mull = group(...[-0.77, 0.77].map((x) => box(0.1, 0.42, 0.16, mat('#f1ead9'), x, 1.29, 0)), box(4.6, 0.1, 0.16, mat('#f1ead9'), 0, 1.09, 0)); mull.position.copy(pane.position); mull.position.z -= 0.12; H.add(mull);
   // Garden: trees, palms, fence, a string of lights.
   [[24.5, -8, 1.5], [39.5, -9, 1.7], [47, 1.5, 1.1], [60, 0, 1.4], [27, -13, 1.8], [50, -12, 1.4], [64, -17, 1.6], [33, -13, 1.6], [73, -5, 1.6], [44, -26, 1.8], [61, -22, 1.7]].forEach(([x, z, s], i) => home.add(tree(x, hgt(x, z) - 0.1, z, s, ['#1f6b52', '#2a7a58', '#1a5a48'][i % 3])));
   const palm = (x, z, h, lean) => { const g = new THREE.Group(), tk = tube([[0, 0, 0], [lean * 0.25, h * 0.4, 0], [lean * 0.6, h * 0.75, 0], [lean, h, 0]], 0.2, mat('#5c4534', { roughness: 1, bumpMap: grain([1, 8]), bumpScale: 8 }), 24); g.add(tk); const fg = new THREE.PlaneGeometry(0.9, 3.6, 8, 22), a = fg.attributes.position; for (let i = 0; i < a.count; i++) { const k = a.getY(i) / 3.6 + 0.5, s = Math.sign(a.getX(i)); const wdt = Math.sin(Math.PI * Math.min(1, k * 0.95 + 0.05)) * (0.7 + 0.3 * Math.abs(Math.sin(k * 40))); a.setXYZ(i, a.getX(i) * wdt, 0.9 * Math.sin(k * 2.2) - 1.9 * k * k - Math.abs(a.getX(i)) * 0.35 * wdt, k * 3.4); } fg.computeVertexNormals(); g.add(put(many(fg, mat('#2c8261', { side: THREE.DoubleSide, roughness: 0.75 }), 13, (i) => [0, 0, 0, 0, i / 13 * TAU + rnd(i) * 0.3, 0, 0.85 + 0.3 * rnd(i + 5)]), lean, h, 0)); return put(g, x, hgt(x, z), z); };
@@ -160,7 +159,8 @@ export function makeWorld(font, env) {
     const act2 = t > 30; skyU.time.value = t; water.material.uniforms.time.value = t * 0.55;
     boats.forEach((b, i) => { b.position.y = -2.95 + 0.1 * Math.sin(t * 1.3 + i * 2); b.rotation.z = 0.04 * Math.sin(t * 1.1 + i); b.position.x += 0; });
     old.visible = !act2; neu.visible = act2; coins.forEach((c) => { c.visible = false; }); remmy.visible = false; rings.forEach((r) => { r.visible = false; }); bits.visible = drops.visible = !act2; confetti.visible = act2;
-    sender.userData.head.rotation.set(0.36 - 0.22 * io(p(t, 3, 4)), 0.1 * Math.sin(t * 0.8), 0); sender.position.y = -0.35 + 0.015 * Math.sin(t * 2);
+    // The phone lights up with the pay; the head bends to it, then lifts to look out over the water.
+    const buzz = p(t, 0.55, 0.8), ping = buzz * Math.pow(1 - p(t, 0.6, 1.5), 2); sender.head.rotation.z = mix(-0.1, -0.27, io(p(t, 0.5, 1.3))) + 0.2 * io(p(t, 3, 4.1)) + 0.012 * Math.sin(t * 1.7); sender.body.position.y = 0.01 * Math.sin(t * 1.9); sender.head.position.y = sender.head.userData.y ??= sender.head.position.y; sender.glow.material.color.setScalar(0.16 + 0.5 * buzz + 1.2 * ping); sender.back.material.color.setScalar(1.15 + 0.03 * Math.sin(t * 2.3));
     if (!act2) { // the $200 trip
       const u = cross(t), d = deck(u), bn = BITE_T.filter((b) => t > b).length, s = back(p(t, 4.6, 5.2)), r = 1.4;
       refresh(planks, (i) => { const q = (i + 0.5) / N, a = deck(q); let y = 0, rz = 0, rx = 0; const press = Math.exp(-Math.pow((q - u) * 24, 2)) * (t > 6.4 ? 0.13 : 0); BITES.forEach((b, j) => { if (Math.abs(b - q) < 0.021) { const dt = t - BITE_T[j] - Math.abs(b - q) * 4; if (dt > 0) { y = -7 * dt * dt - 0.6 * dt; rz = dt * (2 + rnd(i) * 3); rx = dt * (rnd(i + 5) - 0.5) * 5; } } }); if (a.y + y < -4.5) return null; return [a.x, a.y + y - press, 0.05 * (rnd(i) - 0.5), rx + 0.04 * (rnd(i + 3) - 0.5), 0.06 * (rnd(i + 8) - 0.5), slope(q) + rz, 1, 1, 0.95 + 0.1 * rnd(i + 2), ['#ffffff', '#d8c8b8', '#b9a694'][i % 3]]; });
@@ -172,7 +172,7 @@ export function makeWorld(font, env) {
       paneK.value = 0; pane.visible = false; mull.visible = pg.visible = true;
       const k = smooth(p(t, 13.0, 13.75)); if (k > 0) { pane.visible = true; paneK.value = k; mull.visible = pg.visible = k < 0.5; room.visible = k < 0.99; } else room.visible = true;
       l3.intensity = 20; l1.intensity = 13; hemi.intensity = 0.42; hemi.color.set('#5a94a0'); skyU.dawn.value = 0; skyU.flat.value = 0; S.fog.density = 0.0068; S.fog.color.set('#0a2524'); moon.color.set('#b9d9ea'); moon.intensity = 2.3; key.intensity = 0; endRemmy.visible = halo.visible = false; S.environmentIntensity = 0.3; city.visible = home.visible = true; ridges.forEach((q) => { q.visible = true; });
-      fam.forEach((f, i) => { f.rotation.z = 0.02 * Math.sin(t * 1.6 + i); });
+      fam.people.forEach((f, i) => { f.position.y = -0.55 + 0.012 * Math.sin(t * 1.6 + i * 2); }); fam.wave.visible = false; fam.back.material.color.setScalar(1.05);
     } else { // the ride home, then the bridge becomes the logo
       const u = io(p(t, 41.75, 44.3)), d = deck(u), morph = io(p(t, 45.05, 46.1)), r = 1.35, land = 44.4, on = p(t, land, land + 0.25);
       const c = coins[0], rad = mix(0.72, 2.5, io(p(t, 45.1, 46.2))); arch.userData.radius(rad); c.visible = remmy.visible = morph < 0.6; const hopT = t - 44.3;
@@ -180,11 +180,11 @@ export function makeWorld(font, env) {
       const drop = inn(1 - p(t, 41.6, 42.05)) * 14, bounce = Math.abs(Math.sin(u * 22)) * 0.16 * (1 - on); let ry = 0, y = top + r + 0.95 + drop + bounce, x = d.x, rz = -0.16 * Math.sin(u * Math.PI); if (hopT > 0) { const h = clamp(hopT / 0.6); x = d.x + 1.6 * h; y = mix(top + r + 0.95, 1.2, h) + 5 * h * (1 - h); ry = h * TAU; }
       remmy.position.set(x, y, 0.1); remmy.scale.setScalar(1.05); remmy.rotation.set(0, 0.3 + ry, rz); remmy.userData.pose({ shades: 1, sx: 1 + 0.12 * (drop > 0 ? 0 : (1 - p(t, 42.05, 42.3))), sy: 1 - 0.14 * (drop > 0 ? 0 : (1 - p(t, 42.05, 42.3))) });
       l3.intensity = mix(2, 34, on); paneK.value = 0; pane.visible = false; room.visible = mull.visible = pg.visible = true; skyU.dawn.value = 1; hemi.color.set('#bfe6da'); hemi.intensity = mix(2.1, 0.7, morph); moon.color.set('#ffcfa6'); moon.intensity = mix(3.6, 0, p(morph, 0.3, 0.9)); S.environmentIntensity = mix(0.6, 0.5, morph); bulbM.color.set('#ffc890').multiplyScalar(mix(0.2, 5, on));
-      fam.forEach((f, i) => { f.position.y = [-0.42, -0.3, -0.95][i] + (on ? Math.abs(Math.sin((t - land) * 8 + i)) * 0.24 : 0); });
+      fam.people.forEach((f, i) => { f.position.y = -0.55 + (on ? Math.abs(Math.sin((t - land) * 8 + i)) * [0.05, 0.08, 0.26][i] : 0); }); fam.wave.visible = on > 0; fam.wave.position.y = fam.people[2].position.y; fam.back.material.color.setScalar(mix(0.75, 1.5, on));
       refresh(confetti, (i) => { const dt = t - land; if (dt < 0 || morph > 0.5) return null; const a = rnd(i) * TAU, v = 2 + 6 * rnd(i + 5); return [29.7 + Math.cos(a) * v * out(clamp(dt / 1.6)) * 1.2, 4 + (3 + 5 * rnd(i + 7)) * out(clamp(dt / 1.2)) - 1.6 * dt * dt, 2.5 + Math.abs(Math.sin(a)) * v * 0.6 * out(clamp(dt)), dt * 7 * rnd(i), dt * 5, i, 1, 1, 1, [C.mint, C.mid, '#ffc9a0', C.pale][i % 4]]; });
       // The world dissolves into brand green; only the arch is left.
       S.fog.density = mix(0.0048, 0.2, inn(morph)); S.fog.color.set('#c4b19a').lerp(new THREE.Color(C.green).multiplyScalar(0.72), p(morph, 0, 0.3)); skyU.flat.value = p(morph, 0, 0.3); rails.visible = morph < 0.35; span.visible = morph > 0.2; const rise = back(p(t, 45.75, 46.35), 1.2); span.userData.radius(2.5); span.position.y = -34 * (1 - rise); span.visible = rise > 0.01;
-      city.visible = home.visible = water.visible = morph < 0.86; ridges.forEach((q) => { q.visible = morph < 0.5; }); boats.forEach((b) => { b.visible = morph < 0.7; }); key.intensity = 2.5 * p(morph, 0.6, 1); bm.emissiveIntensity = mix(0.05, 0.5, morph); halo.visible = morph > 0.9;
+      city.visible = home.visible = water.visible = morph < 0.86; ridges.forEach((q) => { q.visible = morph < 0.5; }); boats.forEach((b) => { b.visible = morph < 0.7; }); key.intensity = 2.5 * p(morph, 0.6, 1); bm.emissiveIntensity = mix(0.02, 0.18, morph); halo.visible = false;
       const e = back(p(t, 47.5, 48.05), 1.5); endRemmy.visible = e > 0; endRemmy.scale.setScalar(33); endRemmy.position.set(112, mix(-230, -110, e) - 2 * Math.abs(Math.sin(t * Math.PI)), 0); halo.position.set(112, endRemmy.position.y, -40); endRemmy.rotation.set(0.04, -0.34 + 0.05 * Math.sin(t * 2), -0.06); endRemmy.userData.pose({ lx: -0.5, wink: t > 48.8 && t < 49.35 ? 1 : 0, blink: t > 48.3 && t < 48.4 ? 1 : 0 });
     }
     boats.forEach((b) => { if (!act2) b.visible = true; }); if (!act2) water.visible = true;

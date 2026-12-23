@@ -204,15 +204,18 @@ for k, m in enumerate((93, 97, 100, 105)):
 # Cuts, scans and pops.
 add(dry, whoosh(1.05), 28.95, 0.42)  # into the lens
 add(dry, whoosh(0.7, up=False), 30, 0.22)
-add(dry, whoosh(0.45), 33.3, 0.36)  # the scan line sweeps the frame
+add(dry, whoosh(0.45), 33.3, 0.36)  # the next sheet slides down
 add(dry, whoosh(0.5, up=False), 33.7, 0.24)
-for i, m in enumerate((69, 72, 74, 76, 79, 81, 84, 86, 88)):  # the bars race up
-    add(dry, pop(hz(m)), 37.36 + i * 0.065, 0.2, i / 4.5 - 1)
-for i, m in enumerate((72, 79, 84)):
-    add(dry, pop(hz(m)), 38.45 + i * 0.22, 0.35)
+t = tt(0.62)  # the picture tears in half: a run of little rips over a rising hiss
+rip = highpass(np.random.default_rng(7).standard_normal(len(t)), 1400)
+rip *= (0.35 + 0.65 * (np.random.default_rng(8).random(len(t) // 260 + 1).repeat(260)[: len(t)] > 0.45)) * (0.3 + t)
+add(dry, fade(rip / np.abs(rip).max(), 0.02, 0.12), 37.38, 0.34)
+for i in range(3):  # coins landing on three stacks
+    for j in range((6, 10, 15)[i]):
+        add(dry, pop(1500 + 70 * j), 38.32 + i * 0.12 + j * 0.052, 0.1, i * 0.4 - 0.4)
 add(dry, boom(0.6), 27.05, 0.34)  # Remmy lands on the name
-add(dry, whoosh(0.4), 30.15, 0.16)  # the line that writes the first headline
-add(dry, whoosh(0.35), 35.0, 0.26)  # the flap over the markup lifts
+add(dry, whoosh(0.4), 30.15, 0.16)  # the first headline goes down
+add(dry, whoosh(0.35), 35.0, 0.26)  # "rate" comes off, "markup" goes on
 add(dry, pop(720), 35.5, 0.34, 0.3)
 add(dry, whoosh(0.5), 41.45, 0.45)  # the whip pan
 add(dry, whoosh(0.45, up=False), 41.93, 0.36)
