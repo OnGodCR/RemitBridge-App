@@ -42,10 +42,10 @@ for i,(o,kind,v,mp,wide) in enumerate(rows):
     c=np.full((1920,1080,3),(47,53,9),np.uint8)
     if kind=='full': x=955 if g['a']<60 else 1078; c=crop(f,x,0,810,1440,1080,1920)
     elif kind=='face':
-        c[1000:1760,60:1020]=crop(f,1030,290,1130,894,960,760) if wide and ni<5105 else crop(f,1621,372,836,662,960,760)
-        if mp and st>=4.8: c[354:845,672:962]=crop(f,850,370,550,930,290,491)
+        c[1090:1760,60:1020]=crop(f,1030,330,1130,789,960,670) if wide and ni<5105 else crop(f,1621,395,836,583,960,670)
+        if mp and st>=4.8: c[473:942,666:943]=crop(f,850,370,550,930,277,469)
     elif kind=='phone':
-        c[322:1432,56:586]=crop(f,833,73,618,1294,530,1110); c[322:758,628:1024]=crop(f,1623,206,834,918,396,436)
+        c[440:1487,60:560]=crop(f,833,73,618,1294,500,1047); c[440:876,628:1024]=crop(f,1623,206,834,918,396,436)
     else:
         A,B=CLEAN[v]
         if st<A:
@@ -53,7 +53,7 @@ for i,(o,kind,v,mp,wide) in enumerate(rows):
             f=lead
         elif st<=B: hold=f
         else: f=hold
-        c[360:1260,40:1040]=crop(f,572,98,1250,1125,1000,900) if v=='code' else crop(f,572,330,980,882,1000,900)
+        c[450:1350,40:1040]=crop(f,572,98,1250,1125,1000,900) if v=='code' else crop(f,572,330,980,882,1000,900)
     if o!=pid:
         q=cv2.imread(f'{D}/work/o{n}/{o}.png',cv2.IMREAD_UNCHANGED); al=cv2.merge([q[:,:,3]]*3).astype(np.float32)/255; pre=q[:,:,:3].astype(np.float32)*al; inv=1-al; pid=o
     enc.stdin.write(cv2.convertScaleAbs(cv2.add(cv2.multiply(c.astype(np.float32),inv),pre)).tobytes())

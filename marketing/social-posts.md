@@ -2,15 +2,22 @@
 
 | Channel | Address | State (2026-12-23) |
 |---|---|---|
-| YouTube | youtube.com/@RemitBridgeLabs | Banner, description, four links and contact email live. No videos yet |
-| TikTok | tiktok.com/@remitbridgelabs | Name and bio live. No videos yet |
+| YouTube | youtube.com/@RemitBridgeLabs | Banner, description, four links and contact email live. Trailer: https://youtu.be/mrIK1KUyOSg. Clip 6 as a Short: https://youtube.com/shorts/1hRSGXAz234 |
+| TikTok | tiktok.com/@remitbridgelabs | Name and bio live. Trailer: https://www.tiktok.com/@remitbridgelabs/video/7722611756144659726. Clip 6: https://www.tiktok.com/@remitbridgelabs/video/7722612180989775117 |
 | Instagram | instagram.com/remitbridgelabs | Logo, bio and the trailer reel live. Nothing with Angad's face, until he says so |
 
 Instagram's clickable website link can only be set in the phone app.
 
-## YouTube: the trailer
+Angad's pace (2026-12-23): two videos each on TikTok and YouTube to start, the trailer and clip 6. The
+CAC video and clips 1 to 5 go up gradually, each when he says so.
 
-File: `RemitBridge trailer (upload this).mp4` (Downloads/RemitBridge). Set as the channel trailer. Not made for kids.
+TikTok posts are marked "Your brand", because they promote our own app; TikTok shows "Promotional
+content" under them. YouTube makes links in descriptions clickable, and takes custom thumbnails, only
+after Angad does its one-time verification, so both thumbnails are frames YouTube offered.
+
+## YouTube: the trailer (posted 2026-12-23)
+
+The posted file is a 9.4 MB copy (1080p, 60 fps) of `RemitBridge trailer (upload this).mp4` (Downloads/RemitBridge), because Claude's upload tool stops at 10 MB. Set as the channel trailer. Not made for kids.
 
 **Title:** See what really arrives | RemitBridge trailer
 
@@ -26,7 +33,11 @@ Contact: hello@remitbridgelabs.org
 
 World average cost of sending $200: 6.36%. Source: World Bank, Remittance Prices Worldwide, Q3 2025. App screens are from 2026, and prices change.
 
-## YouTube: the Congressional App Challenge video
+## TikTok: the trailer (posted 2026-12-23)
+
+Sending $200 home costs $12.72 on average, and part of that can hide in the exchange rate. RemitBridge shows you both. Free on iPhone and Android: app.remitbridgelabs.org. Source: World Bank, Q3 2025. #remittances #sendmoneyhome
+
+## YouTube: the Congressional App Challenge video (on hold)
 
 File: `RemitBridge CAC v11 1440p (upload this).mp4`. Thumbnail: `RemitBridge CAC thumbnail.png`. Not made for kids.
 
@@ -56,7 +67,7 @@ Contact: hello@remitbridgelabs.org
 
 1080x1920 with captions, made by `marketing/cac-clips`. For TikTok and YouTube Shorts. Not for Instagram: no clips with Angad's face there until he says so. Not made for kids.
 
-Each clip gets an animated opening, which adds about 2.3 s, and one line of text over the whole video. The lengths below leave the opening out. Clip 6 is the test. Clips 1 to 5 get the opening after Angad approves it there.
+Each clip gets an animated opening, which adds about 2.3 s, and one line of text over the whole video. The lengths below leave the opening out. Angad approved it on clip 6. Clips 1 to 5 still need it, and a new render on the lower layout.
 
 Every YouTube Shorts description ends with these lines:
 
@@ -67,7 +78,7 @@ Android: https://play.google.com/store/apps/details?id=org.remitbridgelabs.app
 Contact: hello@remitbridgelabs.org
 ```
 
-### First: clip 6 (waiting for Angad's approval)
+### Clip 6 (posted 2026-12-23)
 
 **6. How I built it** (49 s)
 

@@ -43,18 +43,15 @@ is a labeled sample. Angad picked
 version 2 (2026-12-23). It is the trailer on app.remitbridgelabs.org (`site/video/trailer.mp4`,
 a lighter copy, with its still `trailer-poster.jpg`).
 
-**Social channels (2026-12-23):** YouTube @RemitBridgeLabs (banner, description, links and contact
-email), TikTok @remitbridgelabs (name and bio) and Instagram @remitbridgelabs (logo, bio, and the
-trailer as a reel) are set up. Angad's rule: nothing with his face on Instagram for now. Left: the
-two YouTube videos, whose files he has to add himself (too large for Claude's upload tool), and
-the six vertical clips from the CAC video. Angad approved clip 6 for TikTok and YouTube (there after
-the trailer and the CAC video), but **it is not posted: TikTok's top bar covers the caption** (about
-y 120 to 245 of 1920). Fix for all six: in `marketing/cac-clips`, start the caption at y 260 or lower
-(`top:124px` in `intro.mjs`), move the headings, graphics and map hole down to match (`scenes.js`,
-`comp.py`), render again with the opening, and check it in TikTok's preview. An unposted draft with
-the old video is open in TikTok Studio; use its Replace button. Clips 1 to 5 are not yet approved
-for posting; clip 1's caption must stay serious (it is a sad one). Titles, descriptions and captions are in
-`marketing/social-posts.md`.
+**Social channels (2026-12-23):** YouTube @RemitBridgeLabs, TikTok @remitbridgelabs and Instagram
+@remitbridgelabs are set up. The trailer is on all three, and clip 6 ("How I built it") is on TikTok
+and YouTube Shorts. Angad's rules: nothing with his face on Instagram for now, and post slowly, so the
+CAC video and clips 1 to 5 wait until he says so. Links, titles and captions are in
+`marketing/social-posts.md`. All clips now use a lower layout, because TikTok's top bar covered the
+caption (about y 120 to 245 of 1920). Only clip 6 has been rendered on it. Next for clips 1 to 5: render
+them again with the opening (`marketing/cac-clips/README.md`), look closely at the phone and map
+scenes, which nobody has checked on the new layout, and send them to Angad. Clip 1's caption must stay
+serious. Claude's upload tool stops at 10 MB a file, so make a lighter copy first.
 
 ## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)
 

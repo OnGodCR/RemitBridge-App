@@ -2626,5 +2626,7 @@ clips now run at 80 to 87% speed with a breath after each sentence, and the grap
 for the tall screen (`marketing/cac-clips/`). Later the same day he asked for clips 1 to 5 to be a
 little faster (now 87 to 90%), and for two additions to every clip: an animated RemitBridge opening
 that leads into it, and a TikTok-style caption over the whole video, such as "how angad built
-remitbridge". He approves both on clip 6 before the other clips get them. The trailer and the full
-CAC video go on YouTube first.
+remitbridge". He approved both on clip 6. The caption first sat under
+TikTok's top bar, so every clip's layout moved down. Posting starts small (Angad, same day): only the
+trailer and clip 6, on TikTok and on YouTube. The CAC video and clips 1 to 5 follow gradually. TikTok
+posts carry its "Your brand" label, a default picked for him, because they promote our own app.

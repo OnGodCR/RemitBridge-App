@@ -3,7 +3,8 @@
 Six 1080x1920 clips for TikTok and YouTube Shorts, cut from Angad's Congressional App Challenge
 video. Clips 1 to 5 run at 87 to 90% of the original speed, with 0.24 s of silence added after each
 sentence. Clip 6 runs at 87% with 0.32 s. The graphics are redrawn for a tall screen. Each clip opens
-with a short animation that leads into it, and has one line of text over the whole video.
+with a short animation that leads into it, and has one line of text over the whole video. Keep the top
+250 px empty: TikTok's own bar covers about y 120 to 245.
 
 - `plan.py`: which parts each clip uses, the speed, the pauses and the captions (from `words.json`).
 - `scenes.js`, `page.html`: the graphics, with times from the original video.

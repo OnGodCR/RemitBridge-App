@@ -9,9 +9,11 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 ## Social channels (D202, 2026-12-23)
 
 - [x] **YouTube, TikTok and Instagram profiles** set up, and the trailer posted on Instagram.
-- [ ] **YouTube videos** (Angad adds the two files, Claude fills in the rest): the trailer and the CAC video.
-- [ ] **Clip 6, "How I built it"** (Angad approves the opening and the caption, then Claude posts it to TikTok and YouTube Shorts).
-- [ ] **Clips 1 to 5** (after clip 6 is approved, Claude adds the opening and caption, then Angad reviews them).
+- [x] **Trailer** posted on YouTube and TikTok, 2026-12-23.
+- [ ] **CAC video on YouTube** (on hold until Angad says so).
+- [x] **Clip 6, "How I built it"** posted on TikTok and YouTube Shorts, 2026-12-23.
+- [ ] **Clips 1 to 5** (Claude renders them with the opening, Angad reviews them, then they go up one at a time).
+- [ ] **YouTube verification** (Angad, one time): makes the links in descriptions clickable and allows custom thumbnails.
 - [ ] **Instagram website link** (Angad, in the phone app: Edit profile, Links).
 
 ## Security audit, 2026-11-11 (D197)

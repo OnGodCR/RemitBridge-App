@@ -1,6 +1,6 @@
 const E=(t,x,y,w,h,cls,html,st='')=>({t,x,y,w,h,cls,html,st}), H=(t,s,z=76)=>E(t,60,130,960,0,'',`<h1 style="font-size:${z}px">${s}</h1>`), svg=(t,x,y,w,h,b)=>E(t,x,y,w,h,'',`<svg width=${w} height=${h} viewBox="0 0 ${w} ${h}" fill=none stroke=#7fbfae stroke-width=5 stroke-linecap=round stroke-linejoin=round>${b}</svg>`);
 const house=(t,x,y,z,l)=>E(t,x-z/2,y,z,z+60,'',`<svg width=${z} height=${z} viewBox="0 0 100 100"><path d="M8 50 50 12 92 50V92H8Z" fill="#fff" stroke="#fff" stroke-width=6 stroke-linejoin=round /><path d="M40 92V62H60V92Z" fill="#0d614e"/></svg><div class="c" style="font-size:36px;text-align:center;margin:8px -60px 0">${l}</div>`);
-const steps=(l)=>l.map(([t,s],i)=>E(t,628,798+i*122,396,106,'w',s,'padding:0 26px;font-size:35px;line-height:1.15'));
+const steps=(l)=>l.map(([t,s],i)=>E(t,628,916+i*122,396,106,'w',s,'padding:0 26px;font-size:35px;line-height:1.15'));
 const arrow=(t,x,y,h)=>svg(t,x-20,y,40,h,`<path d="M20 3V${h-6}M6 ${h-20} 20 ${h-5} 34 ${h-20}"/>`);
 // kind: face (graphic above, him below), phone, screen (code or GitHub), full (him, full frame). Times are the original film's.
 const SC=[
@@ -25,7 +25,7 @@ const SC=[
 {a:147.1,b:154.7,k:'face',e:[H(147.1,'Inside the WhatsApp bot',68),...[[147.1,'Meta Cloud API'],[149.4,'Supabase webhook'],[151,'Intent classification']].flatMap(([t,s],i)=>[...(i?[arrow(t,540,250+i*140-38,34)]:[]),E(t,180,250+i*140,720,98,'w c',s,'font-size:44px')]),svg(152.4,180,634,720,64,'<path d="M360 0V24M360 24H190V56M176 42 190 57 204 42M360 24H530V56M516 42 530 57 544 42"/>'),E(153.5,180,706,340,98,'d c','<div style="padding-top:20px;font-size:42px">Groq</div>'),E(154,560,706,340,98,'d c','<div style="padding-top:20px;font-size:42px">Cloudflare</div>')]},
 {a:154.7,b:160.05,k:'face',e:[H(154.7,'The codebase'),E(154.7,60,240,960,0,'','<div style="font:800 250px/1.15 J;letter-spacing:-.03em">38,000</div><div class=sub style="font-size:48px">lines of code, roughly</div>'),...[[158.4,'TypeScript',360],[159,'Python',280],[159.4,'SQL',250]].map(([t,s,w],i)=>E(t,[60,440,740][i],650,w,112,'w c',s,'font-size:46px'))]},
 ];
-const HOLE={face:[[60,1000,960,760]],phone:[[56,322,530,1110],[628,322,396,436]],screen:[[40,360,1000,900]]};
+const HOLE={face:[[60,1090,960,670]],phone:[[60,440,500,1047],[628,440,396,436]],screen:[[40,450,1000,900]]};
 let P; window.load=async p=>{P=p;await document.fonts.load('800 40px J');await document.fonts.load('700 40px J');await document.fonts.load('600 40px J')};
 const T=(t,g)=>g.off+(t-g.a)*P.k+P.BR*g.q.filter(q=>q<t).length;
 const r=(x,y,w,h,q)=>`M${x+q} ${y}h${w-2*q}a${q} ${q} 0 0 1 ${q} ${q}v${h-2*q}a${q} ${q} 0 0 1 -${q} ${q}h-${w-2*q}a${q} ${q} 0 0 1 -${q} -${q}v-${h-2*q}a${q} ${q} 0 0 1 ${q} -${q}z`;
@@ -33,10 +33,10 @@ window.at=(o)=>{ // state at output time o; returns a key, draws only when the k
   const g=[...P.segs].reverse().find(s=>o>=s.off-1e-6), src=g.a, L=SC.filter(s=>s.b>g.a&&s.a<g.b).map(s=>({s,o:Math.max(g.off,T(Math.max(s.a,g.a),g))})), cur=[...L].reverse().find(x=>o>=x.o-1e-6), s=cur.s;
   const el=s.e.map(e=>{const t0=e.t<=s.a+.01?-9:T(e.t,g); return Math.max(0,Math.min(1,Math.round((o-t0)/.32*10)/10))}), cap=P.caps.find(c=>o>=c.a-1e-6&&o<c.b-1e-6);
   const key=[SC.indexOf(s),el.join(),cap?cap.a:''].join('|'); return {key,s:SC.indexOf(s),el,cap:cap&&cap.t,k:s.k,v:s.v,map:!!s.map,wide:s.wide,t:s.a,b:s.b}};
-window.draw=st=>{const s=SC[st.s], h=(HOLE[s.k]||[]).slice(), dy={phone:102,screen:110}[s.k]||0; let d='M0 0H1080V1920H0Z';h.forEach(([x,y,w,q],i)=>d+=r(x,y,w,q,s.k==='phone'&&!i?64:30));if(s.map)d+='M672 354h290v491h-290z';
-  // The caption over the whole video sits at the top (intro.mjs), so graphics above him make room for it.
-  document.getElementById('s').style.cssText=s.k==='face'?'transform-origin:540px 0;transform:translateY(112px) scale(.88)':'';
+window.draw=st=>{const s=SC[st.s], h=(HOLE[s.k]||[]).slice(), dy={phone:224,screen:213}[s.k]||0; let d='M0 0H1080V1920H0Z';h.forEach(([x,y,w,q],i)=>d+=r(x,y,w,q,s.k==='phone'&&!i?64:30));if(s.map)d+='M666 473h277v469h-277z';
+  // The caption over the whole video sits at y 260 to 320 (intro.mjs), below TikTok's own bar (y 120 to 245), so everything starts under it.
+  document.getElementById('s').style.cssText=s.k==='face'?'transform-origin:540px 0;transform:translateY(242px) scale(.84)':'';
   bg.innerHTML=s.k==='full'?'':`<svg width=1080 height=1920><path d="${d}" fill="#09352f" fill-rule=evenodd />${h.map(([x,y,w,q],i)=>`<path d="${r(x,y,w,q,s.k==='phone'&&!i?64:30)}" fill=none stroke="#3f7d6f" stroke-width=3 />`).join('')}</svg>`;
   document.getElementById('s').innerHTML=s.e.map((e,i)=>{const p=st.el[i],q=1-(1-p)**3;return p?`<div class="e ${e.cls}" style="left:${e.x}px;top:${e.y+(e.html.startsWith('<h1')?dy:0)}px;width:${e.w}px;${e.h?`height:${e.h}px;`:''}${e.st};opacity:${q};transform:translateY(${(1-q)*26}px)">${e.html}</div>`:''}).join('');
-  c.innerHTML=st.cap?`<div id=cap style="top:${s.k==='face'?912:s.k==='screen'?1380:1512}px">${st.cap}</div>`:''};
+  c.innerHTML=st.cap?`<div id=cap style="top:${s.k==='face'?1010:s.k==='screen'?1450:1565}px">${st.cap}</div>`:''};
 window.fit=()=>{const bad=[];document.querySelectorAll('.e,#cap').forEach(e=>{const R=document.createRange();R.selectNodeContents(e);const b=R.getBoundingClientRect(),o=e.getBoundingClientRect();if(b.left<38||b.right>1042||b.width>o.width+2&&!/svg/i.test(e.innerHTML.slice(0,5))||(e.style.height&&/w|d|g/.test(e.className)&&b.height>o.height+2))bad.push(e.textContent.slice(0,40)+` ${Math.round(b.left)}-${Math.round(b.right)} h${Math.round(b.height)}/${Math.round(o.height)}`)});return bad};

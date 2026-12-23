@@ -40,7 +40,7 @@ export async function makeIntro(canvas, name = 'RemitBridge') {
     const go = t >= HIT, b = t - HIT, crack = p(t, HIT - 0.04, HIT);
     S.environmentIntensity = go ? 0.26 : 0.5; wall.visible = floor.visible = go; key.intensity = go ? 1700 : 1000; key.color.set(go ? '#fff4e4' : '#d9fff0'); hole.value = p(t, DIVE - 0.04, DIVE + 0.16);
     // The coin comes from beside the camera, goes through the glass and off down the arches.
-    const f = p(t, 0, HIT); coin.visible = t < HIT + 0.5; coin.scale.setScalar(1.25); coin.position.set(go ? -1.2 * b : mix(0.12, 0, f), go ? 0.3 + 2.4 * b - 9 * b * b : mix(-0.45, 0.3, f), go ? -26 * b : mix(7, 0.2, f * f * 0.7 + f * 0.3)); coin.rotation.set(0.16 + t * 0.8, -0.42 + (t / HIT) * Math.PI * 2 * 1.07, 0.12 + t * 0.9);
+    const f = p(t, 0, HIT); coin.visible = t < HIT + 0.5; coin.scale.setScalar(1.25); coin.position.set(go ? -1.2 * b : mix(0.12, 0, f), go ? 0.3 + 2.4 * b - 9 * b * b : mix(0.1, 0.3, f), go ? -26 * b : mix(7, 0.2, f * f * 0.7 + f * 0.3)); coin.rotation.set(0.16 + t * 0.8, -0.42 + (t / HIT) * Math.PI * 2 * 1.07, 0.12 + t * 0.9);
     shards.forEach((q, i) => { const [cx, cy] = q.userData.c, r = Math.hypot(cx, cy - 0.3); if (!go) { q.visible = true; q.position.set(cx, cy, -0.3 + 0.1 * crack * rnd(i)); q.rotation.set(0.05 * crack * (rnd(i + 2) - 0.5), 0.05 * crack * (rnd(i + 4) - 0.5), 0); q.scale.setScalar(1 - 0.03 * crack); return; }
       const v = (9 + 12 * rnd(i + 3)) * (1 + 3 / (1 + r)), a = Math.atan2(cy - 0.3 + 0.4 * (rnd(i) - 0.5), cx + 0.4 * (rnd(i + 5) - 0.5)); q.visible = b < 0.9; q.position.set(cx + Math.cos(a) * v * b, cy + Math.sin(a) * v * b - 6 * b * b, -0.3 + (10 + 18 * rnd(i + 7)) * b); q.rotation.set(b * 10 * (rnd(i + 2) - 0.5), b * 10 * (rnd(i + 4) - 0.5), b * 6 * (rnd(i + 6) - 0.5)); q.scale.setScalar(0.96); });
     arches.forEach((q, i) => { const a = HIT + 0.03 + i * 0.06, k = back(p(t, a, a + 0.34), 1.3); q.visible = t > a; q.rotation.x = -1.5 * (1 - k); });
@@ -53,7 +53,7 @@ export async function makeIntro(canvas, name = 'RemitBridge') {
   }
   const K = new THREE.PerspectiveCamera(40, W / H, 0.02, 200), L = v3(), N = v3();
   function aim(t, jx, jy) {
-    let pos = v3(0.5 * Math.sin(t * 1.3), -0.3 + 0.25 * t, mix(13.2, 14.2, out(p(t, HIT, HIT + 0.5))) - 0.5 * p(t, 1, DIVE)), tar = v3(0, 0.05, 0), roll = 0; const k = p(t, DIVE, END - 0.05);
+    let pos = v3(0.5 * Math.sin(t * 1.3), 0.35 + 0.25 * t, mix(13.2, 14.2, out(p(t, HIT, HIT + 0.5))) - 0.5 * p(t, 1, DIVE)), tar = v3(0, 0.7, 0), roll = 0; const k = p(t, DIVE, END - 0.05);
     [[HIT, 0.34], [SLAM, 0.16]].forEach(([c, m]) => { const q = t - c; if (q > 0 && q < 0.4) { const w = m * Math.pow(1 - q / 0.4, 2); tar.x += Math.sin(q * 85) * w; tar.y += Math.cos(q * 71) * w; } });
     if (k > 0) { remmy.updateWorldMatrix(true, true); const l = remmy.userData.lens; l.localToWorld(L.set(0, -0.03, 0.02)); N.set(0, 0, 1).transformDirection(l.matrixWorld); const e = io(p(k, 0, 1)), d = Math.exp(mix(Math.log(pos.distanceTo(L)), Math.log(0.3), smooth(k) * 0.55 + k * 0.45)); const u = pos.clone().sub(L).normalize().lerp(N, smooth(clamp(k * 1.3))).normalize(); pos = L.clone().addScaledVector(u, d); tar.lerp(L, smooth(clamp(k * 2.2))); roll = 0.5 * Math.sin(k * Math.PI) * (1 - 0.3 * e); }
     K.position.copy(pos); K.up.set(Math.sin(roll), Math.cos(roll), 0); K.lookAt(tar); K.setViewOffset(W, H, jx, jy, W, H); K.updateProjectionMatrix(); K.updateMatrixWorld();
