@@ -118,6 +118,12 @@ class MidMarketRate:
     disagreement_pct: float = 0.0
 
 
+def dedupe_key(provider_id: str, route_id: str, send_amount: float, delivery_method: str,
+               payment_method: str, captured_at: datetime) -> str:
+    return "|".join([provider_id, route_id, f"{send_amount:g}", delivery_method, payment_method,
+                     captured_at.isoformat(timespec="minutes")])
+
+
 @dataclass
 class Quote:
     """A normalised quote, with the cost computed by the one formula. One row in `quotes`."""
@@ -152,13 +158,5 @@ class Quote:
     @property
     def dedupe_key(self) -> str:
         """Re-running a job never creates duplicate quotes (PRD 9.5)."""
-        return "|".join(
-            [
-                self.provider_id,
-                self.route_id,
-                f"{self.send_amount:g}",
-                self.delivery_method,
-                self.payment_method,
-                self.captured_at.isoformat(timespec="minutes"),
-            ]
-        )
+        return dedupe_key(self.provider_id, self.route_id, self.send_amount,
+                          self.delivery_method, self.payment_method, self.captured_at)

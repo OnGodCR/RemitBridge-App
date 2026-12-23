@@ -32,6 +32,7 @@ from .models import (
     RawResponse,
     RunStatus,
     ValidationStatus,
+    dedupe_key,
 )
 from .normalize import normalize
 from .store import Store
@@ -48,7 +49,7 @@ class RunReport:
     quarantined: int = 0
     rejected: int = 0
     failed_requests: int = 0
-    skipped: int = 0  # manual observations too old to match a mid-market rate
+    skipped: int = 0  # manual observations published by an earlier run
     error_class: ErrorClass | None = None
     errors: list[str] = field(default_factory=list)
 
@@ -59,7 +60,7 @@ class RunReport:
             f"failed requests {self.failed_requests}"
         )
         if self.skipped:
-            s += f", skipped {self.skipped} (observed too long ago)"
+            s += f", skipped {self.skipped} (already published)"
         if self.error_class:
             s += f" | {self.error_class}: {self.errors[0] if self.errors else ''}"
         return s
@@ -105,7 +106,16 @@ async def run_adapter(
     # --- Mid-market rates for every pair this run needs, fetched now so markup uses a
     # matching timestamp (PRD 9.11).
     if isinstance(adapter, ManualAdapter):
-        work = [(pid, req, obs) for pid, req, obs in adapter.observations()]
+        done = await store.published_manual_keys()
+        work = []
+        for pid, req, obs in adapter.observations():
+            if obs.get("row_id") is None and dedupe_key(
+                pid, req.route_id, req.send_amount, req.delivery_method, req.payment_method,
+                datetime.fromisoformat(obs["observed_at"]),
+            ) in done:
+                report.skipped += 1
+            else:
+                work.append((pid, req, obs))
     else:
         work = [(meta.provider_id, req, None) for req in adapter.requests()]
     pairs = sorted({(req.send_currency, req.receive_currency) for _, req, _ in work})
@@ -127,12 +137,28 @@ async def run_adapter(
         if obs and obs.get("row_id") is not None:
             outcomes.append((int(obs["row_id"]), status, notes))
 
+    past_mids: dict[tuple[str, str, str], MidMarketRate | None] = {}
+
+    async def mid_when_read(req: QuoteRequest, at: datetime) -> MidMarketRate | None:
+        # One lookup per currency and hour: a round reads many prices within minutes.
+        k = (req.send_currency, req.receive_currency, at.isoformat(timespec="hours"))
+        if k not in past_mids:
+            past_mids[k] = await store.mid_market_near(*k[:2], at)
+        return past_mids[k]
+
     drifted: set[int] = set()
     fingerprints = dict(state.get("fingerprints") or {})
     blocked = False
 
     for provider_id, req, obs in work:
         mid = mid_rates.get(req.receive_currency)
+        read_at = datetime.fromisoformat(obs["observed_at"]) if obs else None
+        if read_at and read_at.tzinfo and (now - read_at).total_seconds() > C.MID_NOW_S:
+            # An older reading is measured against the mid-market rate of its own time, or
+            # the days in between would show up as markup it never had (D201).
+            mid = await mid_when_read(req, read_at) or FxUnavailable(
+                f"no cross-checked {req.send_currency}/{req.receive_currency} rate on file "
+                f"near {read_at:%Y-%m-%d}")
         if not isinstance(mid, MidMarketRate):
             report.failed_requests += 1
             report.error_class = report.error_class or ErrorClass.FX_UNAVAILABLE
@@ -155,19 +181,6 @@ async def run_adapter(
             log.debug(traceback.format_exc())
             outcome(obs, ValidationStatus.REJECTED, [f"could not read the entry: {e}"])
             continue
-
-        if isinstance(adapter, ManualAdapter):
-            age = (mid.fetched_at - parsed.captured_at).total_seconds()
-            if age > C.MANUAL_QUOTE_MAX_AGE_S:
-                # Not a failure: an old file in the folder. Skipped, and said so.
-                report.skipped += 1
-                msg = (
-                    f"manual quote {provider_id} {req.route_id} {req.send_amount:g} observed "
-                    f"{age / 3600:.1f}h before the mid-market fetch; re-observe it"
-                )
-                report.errors.append(msg)
-                outcome(obs, "skipped", [msg])
-                continue
 
         q = normalize(parsed, req, mid, provider_id=provider_id, source=adapter.source,
                       raw=raw, run_id=run_id)

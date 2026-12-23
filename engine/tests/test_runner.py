@@ -132,12 +132,47 @@ async def test_manual_quotes_go_through_the_same_gate(tmp_path, no_sleep):
     d.mkdir()
     (d / "2026-09-28.json").write_text(json.dumps([obs, stale, wrong]))
     env = setup(tmp_path, no_sleep)
+    saved_mid(env["store"], now - timedelta(days=2), 95.9)
     report = await run_adapter(ManualAdapter(d), **env)
-    assert report.published == 1 and report.rejected == 1 and report.skipped == 1
-    assert report.failed_requests == 0
+    # Two days old publishes; the eight-day-old one has no mid-market rate from its time, so
+    # it is held by name rather than measured against today's (D201).
+    assert report.published == 1 and report.rejected == 1 and report.failed_requests == 1
+    assert "no cross-checked USD/INR rate on file" in report.errors[0]
     [published] = [q for q in env["store"].data["quotes"].values()
                    if q["validation_status"] == ValidationStatus.PUBLISHED]
     assert published["provider_id"] == "remitly" and published["source"] == "manual"
+
+
+def saved_mid(store, at, rate):
+    store.data["mid_market"].append({
+        "send_currency": "USD", "receive_currency": "INR", "rate": rate, "source": "Frankfurter",
+        "is_reference": True, "rate_date": at.date().isoformat(), "fetched_at": at.isoformat(),
+    })
+
+
+async def test_an_old_price_publishes_against_the_rate_of_its_own_day(tmp_path, no_sleep):
+    read_at = datetime.now(UTC) - timedelta(days=60)
+    def obs(at, rate):
+        return {
+            "provider_id": "remitly", "route_id": "us-in", "send_amount": 500,
+            "delivery_method": "bank_deposit", "fee": 0, "offered_rate": rate,
+            "amount_received": 500 * rate, "observed_at": at.isoformat(), "observed_by": "tests",
+            "source_url": "https://www.remitly.com/us/en/india",
+        }
+    d = tmp_path / "manual"
+    d.mkdir()
+    (d / "a.json").write_text(json.dumps([obs(read_at - timedelta(days=7), 87.0), obs(read_at, 88.0)]))
+    env = setup(tmp_path, no_sleep)
+    saved_mid(env["store"], read_at + timedelta(hours=5), 88.5)
+    saved_mid(env["store"], read_at + timedelta(days=2), 93.0)
+    report = await run_adapter(ManualAdapter(d), **env)
+    assert report.published == 1  # the newest reading only; the week before it is replaced
+    [q] = env["store"].data["quotes"].values()
+    assert q["offered_rate"] == 88.0 and q["mid_market_rate"] == 88.5
+    assert q["captured_at"] == read_at.isoformat()
+
+    again = await run_adapter(ManualAdapter(d), **env)  # published once, never rewritten
+    assert again.published == 0 and again.skipped == 1 and str(again.status) == "success"
 
 
 async def test_prices_entered_in_the_app_get_their_outcome_written_back(tmp_path, no_sleep):
@@ -158,12 +193,14 @@ async def test_prices_entered_in_the_app_get_their_outcome_written_back(tmp_path
     store = env["store"]
     store.data["manual_observations"] = [dict(good), dict(wrong), dict(old)]
 
+    saved_mid(store, now - timedelta(days=8), 95.9)
+
     rows = await store.pending_manual_observations()
     report = await run_adapter(ManualAdapter(None, rows), **env)
 
-    assert report.published == 1 and report.rejected == 1 and report.skipped == 1
+    assert report.published == 2 and report.rejected == 1
     status = {o["row_id"]: o["status"] for o in store.data["manual_observations"]}
-    assert status == {1: "published", 2: "rejected", 3: "skipped"}
+    assert status == {1: "published", 2: "rejected", 3: "published"}  # no age limit (D201)
     [wrong_row] = [o for o in store.data["manual_observations"] if o["row_id"] == 2]
     assert any(n.startswith("math:") for n in wrong_row["result_notes"])
     assert await store.pending_manual_observations() == []

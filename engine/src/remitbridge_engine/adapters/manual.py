@@ -8,10 +8,10 @@ through exactly the same normaliser, publish gate and archive as a scraped quote
 manual number is held to the same standard and traced the same way. It is labelled
 `source: manual` everywhere it appears.
 
-A manual quote must be run within MANUAL_QUOTE_MAX_AGE_S of when it was observed,
-seven days from observation (Angad, 2026-10-14). Its original timestamp is preserved.
-The cost uses the cross-checked reference fetched at processing time; older observations
-remain explicitly dated and Compare keeps its stale and older-price labels.
+A manual quote has no age limit (Angad, 2026-12-23, D201). Its original timestamp is
+preserved, and its cost uses the cross-checked mid-market rate from around that time, not
+today's. In the files, only the newest reading of each price is run, and only until it is
+published once, so a run never rewrites the prices of earlier rounds.
 
 A row from the database carries its `row_id`; the runner writes the gate's outcome
 back to that row so the person who entered it can see what happened.
@@ -39,7 +39,7 @@ File format (a list, one object per observation):
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 from ..config import ROUTES_BY_ID
@@ -59,6 +59,25 @@ REQUIRED = (
     "provider_id", "route_id", "send_amount", "delivery_method", "fee", "offered_rate",
     "amount_received", "observed_at", "observed_by", "source_url",
 )
+
+
+def _newest(items: list[tuple[str, QuoteRequest, dict]]) -> list[tuple[str, QuoteRequest, dict]]:
+    """Drops file observations that a later one replaces. Entries from the app always run:
+    the person who made one is waiting for its outcome."""
+    def key(pid: str, req: QuoteRequest, obs: dict) -> tuple:
+        return (pid, req.route_id, req.send_amount, req.delivery_method, req.payment_method,
+                bool(obs.get("promo_text")))
+
+    def at(obs: dict) -> datetime:
+        t = datetime.fromisoformat(obs["observed_at"])
+        return t if t.tzinfo else t.replace(tzinfo=UTC)  # parse() refuses it by name later
+
+    newest: dict[tuple, datetime] = {}
+    for pid, req, obs in items:
+        k = key(pid, req, obs)
+        newest[k] = max(newest.get(k, at(obs)), at(obs))
+    return [(p, r, o) for p, r, o in items
+            if o.get("row_id") is not None or at(o) == newest[key(p, r, o)]]
 
 
 class ManualAdapter(Adapter):
@@ -106,6 +125,7 @@ class ManualAdapter(Adapter):
                 payment_method=PaymentMethod(obs.get("payment_method") or "bank_account"),
             )
             out.append((obs["provider_id"], req, obs))
+        out = _newest(out)
         self._observations = out
         return out
 

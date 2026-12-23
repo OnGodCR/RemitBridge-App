@@ -6,7 +6,8 @@ import { supabase } from '@/lib/supabase';
 
 /**
  * A row of the `compare_quotes` view (D144): the newest published quote per provider, no
- * older than 48 hours, or 7 days for a hand-checked one (`is_older` past 48 hours). Every cost figure was computed by the engine with the one formula
+ * older than 48 hours, or the newest reading at any age for a hand-checked one (D201;
+ * `is_older` past 48 hours). Every cost figure was computed by the engine with the one formula
  * (packages/formula). The app only recomputes for an amount that wasn't checked, with
  * the same formula (atAmount below), and labels the result as an estimate.
  */
@@ -148,8 +149,8 @@ export function nearest(rows: LatestQuote[], amount: number): LatestQuote[] {
  * The last prices loaded for each route, amount and method, kept on the phone (PRD 14.10:
  * senders are often on older phones and slow connections). When the network fails,
  * Compare shows these, labelled with when they were loaded, instead of nothing. The same
- * rules as the view apply on the way out: nothing older than 48 hours (7 days if checked by
- * hand), and "stale" and "older" are worked out again from the check time, since they were
+ * rules as the view apply on the way out: nothing older than 48 hours (any age if
+ * checked by hand, D201), and "stale" and "older" are worked out again from the check time, since they were
  * computed when they were loaded.
  */
 function remember(key: string, rows: LatestQuote[]) {
@@ -170,7 +171,7 @@ function fromCache(key: string): QuotesResult | null {
     const now = Date.now();
     const age = (q: LatestQuote) => now - new Date(q.captured_at).getTime();
     const fresh = rows
-      .filter((q) => age(q) < (q.source === 'manual' ? 7 * 24 : 48) * HOUR)
+      .filter((q) => q.source === 'manual' || age(q) < 48 * HOUR)
       .map((q) => ({ ...q, is_stale: age(q) > 24 * HOUR, is_older: age(q) > 48 * HOUR }));
     return { kind: 'ok', ...rank(fresh), savedAt: at };
   } catch {

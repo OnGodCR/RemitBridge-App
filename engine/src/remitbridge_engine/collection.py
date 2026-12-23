@@ -47,8 +47,8 @@ def prepare_collection(rows: list[dict], now: datetime | None = None) -> tuple[l
             reasons.append("missing or unsupported delivery/payment method")
         try:
             observed = datetime.fromisoformat(row["observed_at_utc"])
-            if observed.tzinfo is None or not 0 <= (now - observed).total_seconds() <= C.MANUAL_QUOTE_MAX_AGE_S:
-                reasons.append("observation outside seven-day window")
+            if observed.tzinfo is None or observed > now:
+                reasons.append("observation time is in the future or has no timezone")
         except (KeyError, ValueError, TypeError):
             reasons.append("invalid observation timestamp")
         numbers = {}
@@ -112,9 +112,9 @@ def combine_weekly_rates(rate_rows: list[dict], fee_quotes: list[dict],
 
     Rates are checked weekly and fees monthly (Angad, 2026-10-18). A rate row is used only
     when it was verified without a hold, names its route, payout currency, receiving and
-    payment methods, has screenshot evidence (or Angad's waiver, D198), is under seven days old, and a fee quote for
-    the same provider, route, typed amount, methods and promotional-or-regular basis was
-    checked within MANUAL_FEE_MAX_AGE_S. Nothing is guessed: a blank payment method stays
+    payment methods, has screenshot evidence (or Angad's waiver, D198), and a fee quote for
+    the same provider, route, typed amount, methods and promotional-or-regular basis is on
+    file. Neither the rate nor the fee has an age limit (D201). Nothing is guessed: a blank payment method stays
     held. The amount received is (send amount minus fee) times the new rate, the same
     arithmetic every earlier full quote satisfied, and both dates stay in the evidence.
     """
@@ -155,8 +155,8 @@ def combine_weekly_rates(rate_rows: list[dict], fee_quotes: list[dict],
             reasons.append("missing or unsupported delivery/payment method")
         try:
             observed = datetime.fromisoformat(row["observed_at_utc"])
-            if not 0 <= (now - observed).total_seconds() <= C.MANUAL_QUOTE_MAX_AGE_S:
-                reasons.append("rate outside seven-day window")
+            if observed.tzinfo is None or observed > now:
+                reasons.append("observation time is in the future or has no timezone")
         except (KeyError, ValueError, TypeError):
             reasons.append("invalid observation timestamp")
         try:
@@ -175,10 +175,6 @@ def combine_weekly_rates(rate_rows: list[dict], fee_quotes: list[dict],
                                     row["delivery_method"], row["payment_method"], row.get("price_basis")))
             if fee is None:
                 reasons.append("no monthly fee for this provider, route, amount, methods and basis")
-            else:
-                fee_at = datetime.fromisoformat(fee["observed_at"])
-                if not 0 <= (now - fee_at).total_seconds() <= C.MANUAL_FEE_MAX_AGE_S:
-                    reasons.append("fee older than the monthly window")
         if reasons:
             held.append({"provider": row.get("provider_id"), "route": row.get("route_id"),
                          "amount": row.get("typed_amount_usd"), "reason": "; ".join(reasons)})

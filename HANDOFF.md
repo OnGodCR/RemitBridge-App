@@ -5,6 +5,20 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-22 (see the sections just below; the older status after them is kept for history)
 
+## 2026-12-23: no age limit on hand-checked prices (D201)
+
+The seven-day rule is gone from the engine, the app's offline copy and the site's wording.
+`supabase/migrations/20261223000000_no_price_age_limit.sql` changes the `compare_quotes` view;
+**Angad runs it** (SQL editor), and until then Compare still drops prices at seven days. It was
+tested on a local Postgres with a copy of the public prices: about 300 hand prices on 25 routes,
+and none beside a newer one. Compare, Remmy and WhatsApp all read the view, so no deploy or app
+update is needed; the app's offline copy follows with its next build.
+`engine/manual/quotes/2026-12-23-weekly-rates.json` has 114 rates: 85 of the 113 moves Angad
+confirmed, 21 recovery rows, and 8 from the Nov 5 round where nothing newer exists. Dry run: 131
+published (21 of them last week's holds, now measured against their own day), 14 quarantined
+(Ethiopia and Nigeria beat mid-market). Held for Angad: recovery rates for Xoom to Uganda
+(+8.1%, 4 rows) and Xe to Egypt (-3.3%, 1 row).
+
 ## 2026-12-22: the intro video
 
 `marketing/intro-video/` makes a 50-second, 1080p60 intro with sound: $200 crossing a bridge and

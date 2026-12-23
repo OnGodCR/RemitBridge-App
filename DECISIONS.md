@@ -2580,3 +2580,18 @@ twelve named months; the "rate" headline lifts to show the markup under it; loos
 glows with no meaning are gone; small print is larger. The skill is installed for this project
 only, on Angad's Mac, with its edit hooks and usage sharing off, and is not committed. Angad
 then said version 2 isn't needed, so its render was stopped; its source stays in the repo.
+
+**D201. No age limit on hand-checked prices** (Angad, 2026-12-23: "we are getting rid of the 1
+week rule from now on all rates will be published even if they arent fully updated"). Replaces
+the seven days of D144 and D181 and the fee window of D193 and D199. A hand-checked price stays
+in Compare until a newer reading of it replaces it, and a rate pairs with the newest fee on file
+however old. Scraped and API prices still leave at 48 hours, and rate alerts and receipt results
+still use only the last 48 hours. Three things came with it, picked by Claude: (1) an old reading
+is measured against the cross-checked mid-market rate saved nearest its own time (within three
+days), not today's, or the days in between would show as markup it never had; with none on file
+it is held. (2) The view leaves out a price once the same provider has one read more than a day
+later at about the same amount, so October can't show over December. (3) A run handles only the
+newest reading of each price and never rewrites one already published. Unchanged: the publish
+gate, a fee being needed at all, and Angad's yes for moves over 2%. The known cost: an old price
+can be "RemitBridge choice" (D179), and the list doesn't show its date (D182); in the first
+simulation October prices topped 7 of 80 lists. Angad has been told.

@@ -81,13 +81,13 @@ BREAKER_COOLDOWN_S = 6 * 60 * 60  # then one health check per cooldown
 
 # --- Mid-market rates (PRD 9.7 check 3) -----------------------------------------------
 FX_MAX_DISAGREEMENT_PCT = 0.5  # sources further apart than this hold the run
-# Reviewed manual quotes remain eligible for seven days from observation (Angad,
-# 2026-10-14). Keep captured_at unchanged; Compare applies its stale/older labels.
-MANUAL_QUOTE_MAX_AGE_S = 7 * 24 * 60 * 60
-# Fees are checked once a month and rates every week (Angad, 2026-10-18, D193): a fee
-# stays usable with a newer rate for 31 days from when it was checked. Widened to 90 days
-# on 2026-12-16 (Angad, D199: use the fees on file) because no fee pass ran in November.
-MANUAL_FEE_MAX_AGE_S = 90 * 24 * 60 * 60
+# Hand-checked prices have no age limit (Angad, 2026-12-23, D201): the newest reading stays
+# up until a newer one replaces it, and a rate pairs with the newest fee on file however old.
+# What an old reading does need is a mid-market rate from when it was read. Past
+# MID_NOW_S the saved cross-checked rate nearest to the reading is used, from at most
+# MID_WINDOW_S either side.
+MID_NOW_S = 24 * 60 * 60
+MID_WINDOW_S = 3 * 24 * 60 * 60
 
 # --- Publish gate (PRD 9.7) ------------------------------------------------------------
 # 1. Math: amount received vs (S - F) * Q - R. Providers round, so allow the larger of a

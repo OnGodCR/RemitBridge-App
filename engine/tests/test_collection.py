@@ -28,10 +28,10 @@ def test_regular_terms_keep_original_date_and_promotional_evidence(tmp_path):
     assert obs['collection_evidence']['pickup_charge'] == ''
 
 
-def test_missing_methods_currency_mismatch_and_old_quotes_stay_held(tmp_path):
+def test_missing_methods_currency_mismatch_and_future_quotes_stay_held(tmp_path):
     original = row(tmp_path)
     samples = [dict(original, payment_method=''), dict(original, receiving_currency='USD'),
-               dict(original, observed_at_utc=(datetime.now(UTC) - timedelta(days=8)).isoformat()),
+               dict(original, observed_at_utc=(datetime.now(UTC) - timedelta(days=-1)).isoformat()),
                dict(original, outcome='incomplete_quote'), dict(original, offered_rate='nan')]
     observations, held = prepare_collection(samples)
     assert observations == []
@@ -82,12 +82,12 @@ def test_weekly_rate_takes_the_monthly_fee_and_keeps_both_dates(tmp_path):
 def test_weekly_rate_is_held_without_a_fresh_matching_fee(tmp_path):
     from remitbridge_engine.collection import combine_weekly_rates
     samples = [
-        (weekly(tmp_path), [fee_quote(days_old=95)]),                       # fee past the fee window
+        (weekly(tmp_path), []),                                             # no fee on file
         (weekly(tmp_path, payment_method=''), [fee_quote()]),               # funding not shown: no guess
         (weekly(tmp_path, price_basis='first_transfer'), [fee_quote()]),    # promo rate, regular fee
         (weekly(tmp_path, review_status='held_change_confirmation'), [fee_quote()]),
         (weekly(tmp_path, typed_amount_usd='200'), [fee_quote()]),
-        (weekly(tmp_path, observed_at_utc=(datetime.now(UTC) - timedelta(days=8)).isoformat()), [fee_quote()]),
+        (weekly(tmp_path, observed_at_utc=(datetime.now(UTC) - timedelta(days=-1)).isoformat()), [fee_quote()]),  # not read yet
     ]
     for rate, fees in samples:
         observations, held = combine_weekly_rates([rate], fees)
@@ -121,3 +121,10 @@ def test_a_watched_rate_counts_without_a_screenshot_but_a_bare_row_does_not(tmp_
     missing = weekly(tmp_path, evidence_file=str(tmp_path / 'gone.png'),
                      evidence_basis='visible_browser_observation_screenshot_waived_by_user')
     assert combine_weekly_rates([missing], [fee_quote()])[0] == []  # a named file must exist
+
+
+def test_an_old_rate_and_an_old_fee_still_pair(tmp_path):
+    from remitbridge_engine.collection import combine_weekly_rates
+    rate = weekly(tmp_path, observed_at_utc=(datetime.now(UTC) - timedelta(days=30)).isoformat())
+    [obs], held = combine_weekly_rates([rate], [fee_quote(days_old=200)])  # D201
+    assert not held and obs['observed_at'] == rate['observed_at_utc']

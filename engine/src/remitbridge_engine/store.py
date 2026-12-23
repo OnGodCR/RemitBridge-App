@@ -20,6 +20,7 @@ from typing import Any, Protocol
 
 import httpx
 
+from .config import MID_WINDOW_S
 from .keys import key_headers
 from .models import MidMarketRate, Quote, ValidationStatus
 
@@ -55,10 +56,28 @@ class Store(Protocol):
         self, provider_id: str, route_id: str, send_amount: float,
         delivery_method: str, since: datetime,
     ) -> list[float]: ...
+    async def published_manual_keys(self) -> set[str]: ...
+    async def mid_market_near(self, base: str, quote: str, at: datetime) -> MidMarketRate | None: ...
     async def get_adapter_state(self, adapter_id: str) -> dict[str, Any]: ...
     async def set_adapter_state(self, adapter_id: str, **fields: Any) -> None: ...
     async def pending_manual_observations(self) -> list[dict[str, Any]]: ...
     async def record_manual_outcomes(self, outcomes: list[tuple[int, str, list[str]]]) -> None: ...
+
+
+def _nearest_mid(rows: list[dict[str, Any]], at: datetime) -> MidMarketRate | None:
+    """The saved reference rate fetched closest to `at`, if one is within MID_WINDOW_S."""
+    def gap(row: dict[str, Any]) -> float:
+        return abs((datetime.fromisoformat(row["fetched_at"]) - at).total_seconds())
+
+    row = min(rows, key=gap, default=None)
+    if row is None or gap(row) > MID_WINDOW_S:
+        return None
+    return MidMarketRate(
+        send_currency=row["send_currency"], receive_currency=row["receive_currency"],
+        rate=float(row["rate"]), source=row["source"], rate_date=row["rate_date"],
+        fetched_at=datetime.fromisoformat(row["fetched_at"]),
+        checks=((row["source"], float(row["rate"])),), disagreement_pct=0.0,
+    )
 
 
 class LocalStore:
@@ -105,6 +124,14 @@ class LocalStore:
             and q["validation_status"] == ValidationStatus.PUBLISHED
             and datetime.fromisoformat(q["captured_at"]) >= since
         ]
+
+    async def published_manual_keys(self) -> set[str]:
+        return {k for k, q in self.data["quotes"].items()
+                if q["source"] == "manual" and q["validation_status"] == ValidationStatus.PUBLISHED}
+
+    async def mid_market_near(self, base: str, quote: str, at: datetime) -> MidMarketRate | None:
+        return _nearest_mid([m for m in self.data["mid_market"] if m["is_reference"]
+                             and m["send_currency"] == base and m["receive_currency"] == quote], at)
 
     async def get_adapter_state(self, adapter_id: str) -> dict[str, Any]:
         return dict(self.data["adapter_state"].get(adapter_id, {}))
@@ -184,6 +211,37 @@ class SupabaseStore:
         )
         r.raise_for_status()
         return [row["total_cost_pct"] for row in r.json()]
+
+    async def published_manual_keys(self) -> set[str]:
+        keys: set[str] = set()
+        while True:  # PostgREST returns at most 1,000 rows a request
+            r = await self.client.get(
+                f"{self.rest}/quotes",
+                params={"select": "dedupe_key", "source": "eq.manual",
+                        "validation_status": "eq.published", "order": "id",
+                        "limit": 1000, "offset": len(keys)},
+                headers=self.headers,
+            )
+            r.raise_for_status()
+            page = r.json()
+            keys |= {row["dedupe_key"] for row in page}
+            if len(page) < 1000:
+                return keys
+
+    async def mid_market_near(self, base: str, quote: str, at: datetime) -> MidMarketRate | None:
+        rows = []
+        for op, order in (("lte", "desc"), ("gt", "asc")):  # the closest on each side
+            r = await self.client.get(
+                f"{self.rest}/mid_market_rates",
+                params={"select": "*", "send_currency": f"eq.{base}",
+                        "receive_currency": f"eq.{quote}", "is_reference": "is.true",
+                        "fetched_at": f"{op}.{at.isoformat()}",
+                        "order": f"fetched_at.{order}", "limit": 1},
+                headers=self.headers,
+            )
+            r.raise_for_status()
+            rows += r.json()
+        return _nearest_mid(rows, at)
 
     async def get_adapter_state(self, adapter_id: str) -> dict[str, Any]:
         r = await self.client.get(

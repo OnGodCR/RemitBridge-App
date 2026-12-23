@@ -40,7 +40,7 @@ Older checked items are not proof that the latest version passed release testing
 - [ ] Confirm receipt retention/deletion jobs, RLS, abuse limits, alert delivery and
   production function secrets. Use [security-review.md](security-review.md).
 - [ ] Recheck public bank-funded quotes immediately before submission. Manual prices
-  expire seven days after their original observation, not seven days after import.
+  stay until a newer reading replaces them (D201).
   The Oct 14 import published 282 observations; held/incomplete rows must remain excluded.
 
 Deployment commands, run from the repository root by the production operator:

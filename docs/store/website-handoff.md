@@ -16,8 +16,8 @@ Apply these changes in the marketing site's own session before publication:
 - Compare is bank-account funding only. RemitBridge choice is the highest listed standard
   payout for the chosen amount/receiving method. Promotions remain separate. It is not a
   paid endorsement or a personalized recommendation.
-- Collection date/time and source appear when a quote is opened. Hand-checked prices may
-  stay eligible up to seven days; do not market every quote as live or refreshed today.
+- Collection date/time and source appear when a quote is opened. Hand-checked prices
+  stay listed until checked again (D201); do not market every quote as live or refreshed today.
 - Update Learn for lessons and six game modes, optional newsletter and rate alerts.
 - Use current screenshots from the final build, including Remmy and revised Compare.
 - Link to https://app.remitbridgelabs.org/privacy, /terms and /support. Use the same legal

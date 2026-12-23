@@ -1,8 +1,8 @@
 {
-  "version": "terms October 14, 2026; privacy October 18, 2026",
+  "version": "terms December 23, 2026; privacy October 18, 2026",
   "terms": {
     "title": "Terms of use",
-    "updated": "Last updated October 14, 2026",
+    "updated": "Last updated December 23, 2026",
     "blocks": [
       {
         "kind": "paragraph",
@@ -91,7 +91,7 @@
         "kind": "paragraph",
         "spans": [
           {
-            "text": "Tap a price to see its source and original collection time. Hand-checked quotes can remain eligible for up to seven days, while other quotes expire sooner. A collection time is not a promise that a price is still available. Estimates for amounts we did not check are labelled; provider fees, taxes, pickup charges, transfer speed and eligibility can differ. An unknown charge is not a promise of zero cost. Check the provider's final quote before sending."
+            "text": "Tap a price to see its source and original collection time. Hand-checked quotes stay listed until we check them again, which can take weeks, while other quotes expire after 48 hours. A collection time is not a promise that a price is still available. Estimates for amounts we did not check are labelled; provider fees, taxes, pickup charges, transfer speed and eligibility can differ. An unknown charge is not a promise of zero cost. Check the provider's final quote before sending."
           }
         ]
       },
