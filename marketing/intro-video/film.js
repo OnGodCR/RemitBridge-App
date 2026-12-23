@@ -8,8 +8,8 @@ import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { C, W, H, TAU, shine, clamp, p, mix, out, io, inn, smooth, back, rnd, mixV, portalU, softboxes, v3 } from './kit.js';
-import { makeWorld, deck, cross, BITES, BITE_T, SENDER, WINDOW } from './world.js';
-import { makeKitchen, makeDrop, makeScan, makeMarkup, makeCompare, MONTHS, TICK0, TICK } from './sets.js';
+import { makeWorld, deck, cross, BITE_T, SENDER, WINDOW } from './world.js';
+import { makeKitchen, makeDrop, makeScan, makeMarkup, makeCompare } from './sets.js';
 import { overlay } from './type.js';
 
 export const DURATION = 50;
@@ -23,7 +23,7 @@ export async function makeFilm(canvas) {
   const night = softboxes(R, '#0a2a24', [[0, 30, -10, 40, 20, '#9fe0cf', 1.6], [-30, 10, 10, 14, 24, '#ffb678', 2.2], [30, 8, 14, 14, 18, '#bff5e2', 2]]);
   const stage = softboxes(R, '#2a3f38', [[0, 14, 4, 16, 9, '#ffffff', 7], [-15, 4, 6, 6, 14, '#eafff7', 6], [15, 5, 3, 5, 13, '#d5fff0', 5], [0, -12, 0, 26, 26, '#1b7a62', 0.8], [0, 5, 16, 5, 3, '#ffffff', 5]]);
   shine.env = stage;
-  const sets = { world: makeWorld(font, night), kitchen: makeKitchen(night), drop: makeDrop(font, stage), scan: makeScan(stage, scan), markup: makeMarkup(font, stage, quote), compare: makeCompare(font, stage, compare) };
+  const sets = { world: makeWorld(font, night), kitchen: makeKitchen(font, night), drop: makeDrop(font, stage), scan: makeScan(stage, scan), markup: makeMarkup(font, stage, quote), compare: makeCompare(font, stage, compare) };
 
   // ---- cameras: [position, target, field of view, focus distance or null for the target, aperture] ----
   const lerpCam = (a, b, k) => [mixV(a[0], b[0], k), mixV(a[1], b[1], k), mix(a[2], b[2], k), mix(a[3], b[3], k), mix(a[4], b[4], k)];
@@ -36,7 +36,7 @@ export async function makeFilm(canvas) {
         let c = lerpCam(A, B, io(p(t, 2.0, 5.6))); c = lerpCam(c, F, io(p(t, 5.9, 7.7))); c = lerpCam(c, G, io(p(t, 10.9, 12.5))); c = lerpCam(c, I, smooth(p(t, 12.3, 13.45))); return lerpCam(c, J, inn(p(t, 13.0, 14))); }
       const d = deck(io(p(t, 41.75, 44.3))), wh = 1 - out(p(t, 41.9, 42.35));
       const F = [[d.x + 5, d.y + 4.4, 20], [d.x + 1.6, d.y + 3.6 + 24 * wh, 0], 32, 20.5, 0.18], G = [[34, 5.4, 25], [28.6, 5, 0], 32, 24.5, 0.16], L = [[0, -58, 361], [0, -58, 0], 28.35, 361, 0]; let c = lerpCam(F, G, io(p(t, 43.2, 44.5))); const k = io(p(t, 44.95, 46.1)); return lerpCam(c, L, k); },
-    kitchen(t) { const k = out(p(t, 13, 15.4)), e = p(t, 15, 20), near = io(p(t, 18.0, 19.5)); return lerpCam([[mix(0.2, -1.3, k) + 0.3 * e, mix(3.1, 2.3, k), mix(7.4, 11.4, k) - 0.8 * e], [mix(0.2, -1.9, k), mix(1.7, 1.75, k), 0], 34, mix(7.4, 11, k), 0.075], [[0.4, 1.7, 6.4], [-0.35, 1.25, 0.6], 34, 6, 0.06], near); },
+    kitchen(t) { const k = out(p(t, 13, 15.4)), e = p(t, 15, 20), near = io(p(t, 18.0, 19.5)); return lerpCam([[mix(0.2, -2.0, k) + 0.3 * e, mix(3.1, 2.3, k), mix(7.4, 11.4, k) - 0.8 * e], [mix(0.2, -2.7, k), mix(1.7, 1.75, k), 0], 34, mix(7.4, 11, k), 0.075], [[0.4, 1.7, 6.4], [-0.35, 1.25, 0.6], 34, 6, 0.06], near); },
     drop(t) { if (t < 24) return [[0, 0, mix(12.4, 10.8, p(t, 22.6, 24))], [0, 0, 0], 30, 11, 0]; const b = t - 24; const A = [[1.9 * Math.sin(b * 0.55), -0.5 + 0.25 * b, mix(9.6, 11.3, out(p(t, 24, 25)))], [0, 0, 0], 32, mix(8.6, 10.3, out(p(t, 24, 25))), 0.06]; const B = [[0.9, -0.35, 14.2], [0, 0.15, 0], 32, 13, 0.07]; let c = lerpCam(A, B, io(p(t, 26.3, 27.2))); const k = p(t, 28.95, 29.98); if (k > 0) { const l = v3(), n = v3(); sets.drop.lensAt(l, n); const m = (d) => l.clone().addScaledVector(n, d).toArray(); const e = inn(k) * 0.75 + smooth(k) * 0.25; c = lerpCam(c, [m(0.42), l.toArray(), 32, 0.42, 0], Math.min(1, e * 1.0)); const dd = mix(14, 0.42, 1 - Math.pow(1 - e, 1.7)); const q = mixV([0.9, -0.35, 14.2], m(dd), smooth(clamp(k * 1.5))); c = [k > 0.66 ? m(dd) : q, mixV([0, 0.15, 0], l.toArray(), smooth(clamp(k * 1.5))), 32, Math.max(0.42, dd), 0.02 * (1 - k)]; } return c; },
     scan(t) { const q = t - 30; return [[mix(-0.9, 0.2, out(p(q, -0.7, 1.4))) + 0.25 * q, 0.6, mix(10.2, 13.3, out(p(q, -0.6, 0.9))) - 0.12 * q], [0.1, 0.05, 0], 34, 13.0 - 0.12 * q, 0.075]; },
     markup(t) { const q = t - 34; return [[0.9 - 0.42 * q, 0.7, 13.6 - 0.18 * q], [0, 0.45, 0], 34, 12.0 - 0.18 * q, 0.09]; },
@@ -93,8 +93,6 @@ export async function makeFilm(canvas) {
     R.setRenderTarget(post); copy.render(R); bloom.strength = t < 14 ? 0.08 : t < 24 ? 0.05 : t > 42 && t < 46 ? 0.04 : 0; bloom.threshold = 1; R.autoClear = false; bloom.render(R, null, post, 0, false); R.autoClear = true;
     fU.t.value = t; fU.vig.value = t < 24 ? 0.34 : t > 46 ? 0.12 : 0.2; fU.fl.value = t >= 24 ? 0.3 * Math.pow(1 - p(t, 24, 24.22), 2) : 0; fU.ex.value = t < 24 ? p(t, 0, 1.1) * 1.12 : 1.05; R.setRenderTarget(null); fin.render(R);
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(gl, 0, 0);
-    // Screen positions for the call-outs that follow the bridge.
-    let anchors = null; if (t > 6.5 && t < 12.6) { aim('world', t, 0, 1, 0, 0); anchors = [0, 2].map((j) => { const q = deck(BITES[j]).project(K); return [(q.x + 1) * W / 2, (1 - q.y) * H / 2]; }); }
-    overlay(g, t, { img, anchors, BITE_T, MONTHS, TICK0, TICK }); }
+    overlay(g, t, { img, BITE_T }); }
   return { render, info: R.info };
 }

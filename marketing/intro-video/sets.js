@@ -5,13 +5,14 @@ import { makeRemmy, makePhone, makeLift, makeCoin } from './props.js';
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export const TICK0 = 14.5, TICK = 0.25;
+const FS = 1.2; // the height of the figures on the kitchen table
 
 function sun(S, color, k, x, y, z, size) { const l = new THREE.DirectionalLight(color, k); l.position.set(x, y, z); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -0.0005; l.shadow.normalBias = 0.02; const c = l.shadow.camera; c.left = c.bottom = -size; c.right = c.top = size; c.far = 60; S.add(l, l.target); l.userData.home = l.position.clone(); return l; }
 
-export function makeKitchen(env) {
+export function makeKitchen(font, env) {
   const S = new THREE.Scene(); S.background = new THREE.Color('#050d0b'); S.environment = env; S.environmentIntensity = 0.12;
   const wd = wood('#7d6048', [1, 1], 5), top = mat('#ffffff', { map: wd, bumpMap: wd, bumpScale: 1.5, roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.4 }), dw = mat('#ffffff', { map: wood('#5a3a28', [1, 0.5], 2), roughness: 0.6 });
-  const tb = new THREE.Group(); S.add(tb); tb.add(box(8.4, 0.24, 4.4, top, 0, -0.12, 0, 0.07), box(7.6, 0.5, 3.6, dw, 0, -0.5, 0)); [-1, 1].forEach((a) => [-1, 1].forEach((b) => tb.add(limb([a * 3.6, -0.4, b * 1.7], [a * 3.7, -4.4, b * 1.8], 0.2, dw, 0.13))));
+  const tb = new THREE.Group(); S.add(tb); tb.add(box(14, 0.24, 4.4, top, -2.8, -0.12, 0, 0.07), box(13.2, 0.5, 3.6, dw, -2.8, -0.5, 0)); [-9.2, 3.6].forEach((x) => [-1, 1].forEach((b) => tb.add(limb([x, -0.4, b * 1.7], [x, -4.4, b * 1.8], 0.2, dw, 0.13))));
   const chair = (x, z, r) => { const g = group(box(1.8, 0.14, 1.7, dw, 0, -1.7, 0), ...[-1, 1].flatMap((a) => [limb([a * 0.78, 1.0, -0.8], [a * 0.8, -4.4, -0.75], 0.085, dw), limb([a * 0.78, -1.7, 0.72], [a * 0.82, -4.4, 0.8], 0.085, dw)]), ...[0.9, 0.4, -0.1].map((y) => box(1.6, 0.24, 0.09, dw, 0, y, -0.8))); return put(g, x, 0, z, r); }; S.add(chair(-1.9, -2.7, 0.1), chair(2.3, -2.7, -0.12));
   // The wall: plaster over panels, a rail, shelves, a window with the night behind it.
   const wall = mat('#a5aca0', { roughness: 0.95, bumpMap: grain([4, 3]), bumpScale: 1.4 }), pan = mat('#3c6b5c', { roughness: 0.7 });
@@ -37,6 +38,12 @@ export function makeKitchen(env) {
   [[bag, -1.35, -0.55, 0.22, 1], [milk, -0.05, -0.75, -0.25, 1], [eggs, -0.85, 1.05, 0.14, 1], [fruit, 0.55, 0.95, 0, 1], [books, 1.9, -0.35, -0.3, 1], [med, 1.95, 1.0, -0.25, 1.05]].forEach(([o, x, z, r, s]) => { put(o, x, 0, z, r, s); S.add(o); dissolvable(o); });
   const order = [[fruit, 2], [eggs, 4], [milk, 6], [bag, 8], [books, 10], [med, 14.2]];
 
+  // The year's total, in solid painted figures. A new one is set down each time a page tears off.
+  const sums = MONTHS.map((_, i) => ('$' + (12.72 * (i + 1)).toFixed(2)).padStart(7)), fig = Object.fromEntries([...'$.0123456789'].map((c) => [c, text3(font, c, FS, FS * 0.32, mat('#f6efe0'), 0.018).geometry])), figM = mat('#f6efe0', { unique: 1 });
+  const slots = [0, 1, 2, 3, 4, 5, 6].map((i) => { const m = mesh(fig[0], figM); m.position.x = -7.4 + FS * (0.76 * i - (i === 4 ? 0.17 : i === 5 ? 0.36 : i === 6 ? 0.31 : 0)); return m; }), total = group(...slots); total.position.z = 0.7; S.add(total); dissolvable(total);
+  const setDown = (t) => { const n = Math.min(12, Math.floor((t - TICK0) / TICK) + 1); total.visible = n > 0 && t < 18.4; if (!total.visible) return; total.userData.dissolve(p(t, 17.9, 18.35)); const f = Math.floor((t - TICK0 - (n - 1) * TICK) * 12 + 0.001); slots.forEach((m, i) => { const c = sums[n - 1][i], fresh = n === 1 || sums[n - 2][i] !== c, r = rnd(i * 5 + n) - 0.5; m.visible = c !== ' '; if (!m.visible) return; m.geometry = fig[c]; const [y, z] = fresh && f === 0 ? [0.42, 0.16] : fresh && f === 1 ? [0.05, -0.05] : [0, 0]; m.position.y = y; m.rotation.set(0, 0.12 + 0.1 * r, z * (r > 0 ? 1 : -1)); }); };
+  const key = new THREE.SpotLight('#ffe6cc', 215, 20, 0.62, 0.8, 2); key.position.set(-3.2, 5.6, 6); key.target.position.set(-4.9, 0.4, 0.6); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02; S.add(key, key.target);
+
   // One lamp.
   const lampG = new THREE.Group(); lampG.position.set(0.4, 0, 0.1); S.add(lampG); const sh = [[0.2, 0.75], [0.26, 0.6], [0.45, 0.42], [0.95, 0.08], [1, 0]].map((q) => new THREE.Vector2(...q)); const shade = mesh(new THREE.LatheGeometry(new THREE.SplineCurve(sh).getPoints(30), 64), mat(C.green, { side: THREE.DoubleSide, roughness: 0.35, clearcoat: 0.8 }), 0, 4.35, 0); shade.castShadow = false; const bulbM = glowMat('#ffe2c0', 3), bulb = ball(0.24, bulbM, 0, 4.42, 0, 24); bulb.castShadow = false; lampG.add(shade, bulb, limb([0, 5, 0], [0, 12, 0], 0.025, mat('#0b1512')));
   const sp = new THREE.SpotLight('#ffdcb8', 190, 30, 1.05, 0.7, 2); sp.position.set(0, 4.5, 0); sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.bias = -0.0004; sp.shadow.normalBias = 0.02; sp.target.position.set(0, 0, 0); lampG.add(sp, sp.target); const up = new THREE.PointLight('#ffd0a4', 13, 14, 2); up.position.set(0, 2.2, 1.6); lampG.add(up);
@@ -45,7 +52,7 @@ export function makeKitchen(env) {
 
   function update(t) {
     const off = t > 19.55 ? (t < 19.62 ? 0.15 : t < 19.7 ? 0.8 : 0) : t > 18.9 && t < 18.96 ? 0.3 : 1, dim = off * mix(1, 0.62, p(t, TICK0, TICK0 + 3));
-    sp.intensity = 190 * dim; up.intensity = 13 * dim; bulbM.color.set('#ffe2c0').multiplyScalar(3 * dim + 0.02); coneU.k.value = dim; cool.intensity = 0.35 * (t > 19.7 ? 1 - p(t, 19.7, 20) : 1); S.environmentIntensity = 0.12 * (0.2 + 0.8 * off) * (1 - p(t, 19.7, 20)); lampG.rotation.z = 0.012 * Math.sin(t * 1.4);
+    setDown(t); key.intensity = 215 * dim * (1 - p(t, 17.9, 18.5)); sp.intensity = 190 * dim; up.intensity = 13 * dim; bulbM.color.set('#ffe2c0').multiplyScalar(3 * dim + 0.02); coneU.k.value = dim; cool.intensity = 0.35 * (t > 19.7 ? 1 - p(t, 19.7, 20) : 1); S.environmentIntensity = 0.12 * (0.2 + 0.8 * off) * (1 - p(t, 19.7, 20)); lampG.rotation.z = 0.012 * Math.sin(t * 1.4);
     order.forEach(([o, n]) => { const a = TICK0 + (n - 1) * TICK; o.userData.dissolve(o === med ? p(t, 18.3, 19.1) : p(t, a, a + 0.5)); });
     pages.forEach((q, k) => { const a = TICK0 + (k + 1) * TICK, d = t - a, A = q.geometry.attributes.position, F = q.userData.flat; q.visible = k === 11 || d < 1.1; const bend = k < 11 ? clamp(d / 0.16) : 0; for (let i = 0; i < A.count; i++) { const y = -F.getY(i) / 2.05; A.setZ(i, bend * 0.5 * y * y); } A.needsUpdate = true; q.geometry.computeVertexNormals(); if (k < 11 && d > 0) { q.position.set(-0.7 * d + 0.35 * Math.sin(d * 5 + k), 0.97 + 0.8 * d - 5.6 * d * d, q.userData.z0 + 1.7 * d); q.rotation.set(-1.9 * d, 0.5 * Math.sin(d * 4 + k), (k % 2 ? 1 : -1) * d * 1.3); } else { q.position.set(0, 0.97, q.userData.z0); q.rotation.set(0, 0, 0); } });
   }

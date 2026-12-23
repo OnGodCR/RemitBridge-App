@@ -2587,7 +2587,13 @@ arches under one spotlight. Angad then pointed at the progress bars under the ye
 set down like stop motion, a handwritten notebook page that adds up the year, paper tags on
 string, stacks of coins instead of chart blocks, and a picture that tears in half. Gone are the
 neon tubes, glowing smoke, sparkles, floating dust, color fringes, progress bars, pointer lines
-and two-color headlines. Which version gets posted is Angad's call.
+and two-color headlines. Angad then said
+version 2 was better, except for two things: the notebook page, because that kind of paper sum is
+a common sign of AI-made work, and the paper tags. So the yearly total is now solid painted
+figures standing on the kitchen table, set down again each month as the food disappears, and the
+fee names use the same large cut letters as the line after them. Letters hanging from the bridge
+on ropes were tried for the fee names and dropped: the camera passes too fast to read them. Which
+version gets posted is Angad's call; version 2 is the likely one.
 
 **D201. No age limit on hand-checked prices** (Angad, 2026-12-23: "we are getting rid of the 1
 week rule from now on all rates will be published even if they arent fully updated"). Replaces

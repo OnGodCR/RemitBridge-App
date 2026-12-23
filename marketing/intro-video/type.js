@@ -1,9 +1,9 @@
 // Everything lettered. Big words are cut-paper letters set down one at a time, at twelve steps a
-// second like stop motion. Side notes are printed on torn strips, the labels on the bridge are
-// tags on string, and the kitchen's sums are written by hand in a notebook.
+// second like stop motion. Side notes are printed on torn strips. The yearly
+// total isn't lettered here: it is solid figures standing on the kitchen table (sets.js).
 import { C, W, H, clamp, p, mix, io, back, rnd } from './kit.js';
 
-const CREAM = '#fbf6ea', PEN = '#22384f', HAND = '"Bradley Hand", "Noteworthy", cursive';
+const CREAM = '#fbf6ea';
 const font = (g, size, w = 800, track = w === 800 ? -0.03 : -0.005) => { g.font = `${w} ${size}px PJ`; g.letterSpacing = size * track + 'px'; };
 export function text(g, s, x, y, size, color, { w = 800, align = 'left', a = 1 } = {}) { if (a <= 0) return; g.save(); g.globalAlpha *= a; font(g, size, w); g.textAlign = align; g.fillStyle = color; g.fillText(s, x, y); g.restore(); }
 
@@ -42,7 +42,6 @@ function strip(g, s, x, y, size, t, t0, t1 = 99, { bg = CREAM, fg = '#1c2a25', a
   if (!strips.has(key)) { const m = cv(10, 10).getContext('2d'); font(m, size, 600); const w = m.measureText(s).width + size * 1.5, h = size * 1.95, c = cv(w + 30, h + 30), q = c.getContext('2d', { willReadFrequently: true }); q.filter = 'blur(3px)'; q.fillRect(15, 15, w, h); q.filter = 'none'; paper(c, bg, 1.5, s.length); font(q, size, 600); q.fillStyle = fg; q.fillText(s, 15 + size * 0.75, 15 + h * 0.66); strips.set(key, { c, w, h }); }
   const q = strips.get(key), off = n === 0 ? [26, -0.05] : n === 1 ? [-5, 0.012] : e === 1 ? [60, 0.08] : [0, 0]; g.save(); laid(g, 0.7); g.translate((align === 'center' ? x - q.w / 2 : x) + q.w / 2, y - size * 0.35 + off[0]); g.rotate(tilt + off[1]); g.drawImage(q.c, -q.w / 2 - 15, -q.h / 2 - 15); g.restore();
 }
-const hand = (g, s, x, y, size, { color = PEN, align = 'left', k = 1, rot = 0 } = {}) => { if (k <= 0) return; g.save(); g.font = `700 ${size}px ${HAND}`; g.letterSpacing = '0px'; g.textAlign = 'left'; const w = g.measureText(s).width; g.translate(align === 'right' ? x - w : align === 'center' ? x - w / 2 : x, y); g.rotate(rot); if (k < 1) { g.beginPath(); g.rect(-6, -size * 1.2, 6 + (w + 6) * k, size * 1.8); g.clip(); } g.fillStyle = color; g.fillText(s, 0, 0); g.restore(); };
 
 // ---- the edges the transitions in film.js cut along, so the lettering tears with the picture ----
 const eo = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -50,42 +49,20 @@ const ragged = (x) => 6 * Math.sin(x * 0.021) + 3 * Math.sin(x * 0.063 + 2) + 2 
 function underSheet(g, t, draw) { const l = mix(1.35, -0.4, eo(p(t + 0.0046, 33.35, 33.95))); g.save(); g.beginPath(); for (let x = 0; x <= W; x += 12) g.lineTo(x, (1 - l - (x / W - 0.5) * -0.16) * H - 2 * (x / W - 0.5) * 0.16 * H - ragged(x)); g.lineTo(W, H * 3); g.lineTo(0, H * 3); g.closePath(); g.clip(); draw(); g.restore(); }
 function torn(g, t, draw) { const k = p(t + 0.0046, 37.4, 38.05); if (k <= 0) return draw(); [-1, 1].forEach((s) => { g.save(); g.translate(W / 2 + s * 1260 * k * k, H / 2); g.rotate(s * 0.16 * k * k); g.beginPath(); for (let y = -900; y <= 900; y += 8) g.lineTo(tearX(-y), y); g.lineTo(s * 3000, 900); g.lineTo(s * 3000, -900); g.closePath(); g.clip(); g.translate(-W / 2, -H / 2); draw(); g.restore(); }); }
 
-// ---- the notebook ----
-let page = null;
-function notebook(g, t, MONTHS, TICK0, TICK) {
-  const n = held(t) - held(14.1), e = held(t) - held(18.05); if (n < 0 || e > 4) return; const w = 560, h = 800;
-  if (!page) { page = cv(w + 40, h + 40); const q = page.getContext('2d', { willReadFrequently: true }); q.filter = 'blur(2px)'; q.fillRect(20, 20, w, h); q.filter = 'none'; paper(page, '#f1e8d3', 0.8, 5); q.globalCompositeOperation = 'source-atop'; q.strokeStyle = 'rgba(70,120,130,.3)'; q.lineWidth = 2; for (let i = 0; i < 15; i++) { q.beginPath(); q.moveTo(20, 122 + i * 46); q.lineTo(w + 20, 122 + i * 46 + 1); q.stroke(); } q.strokeStyle = 'rgba(181,101,74,.45)'; q.beginPath(); q.moveTo(92, 20); q.lineTo(92, h + 20); q.stroke(); const l = q.createLinearGradient(0, h, w, 0); l.addColorStop(0, 'rgba(12,26,18,.4)'); l.addColorStop(0.7, 'rgba(60,34,8,.06)'); l.addColorStop(1, 'rgba(255,214,150,.12)'); q.fillStyle = l; q.fillRect(0, 0, w + 40, h + 40); q.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 17; i++) { q.beginPath(); q.arc(50 + i * 31.5, 44, 8, 0, 7); q.fill(); } q.globalCompositeOperation = 'source-over'; }
-  const dy = n === 0 ? 90 : n === 1 ? -8 : e > 0 ? [0, 60, 260, 620, 1100][e] : 0; g.save(); g.translate(400, 500 + dy); g.rotate(-0.026 + (n === 0 ? 0.05 : 0) + (e > 0 ? e * 0.035 : 0)); laid(g, 2.4); g.drawImage(page, -w / 2 - 20, -h / 2 - 20); g.shadowColor = 'transparent'; g.translate(-w / 2, -h / 2);
-  for (let i = 0; i < 17; i++) { g.strokeStyle = '#59645f'; g.lineWidth = 4.5; g.beginPath(); g.ellipse(30 + i * 31.5, 10, 7, 19, 0.12, 0.6, 5.6); g.stroke(); }
-  hand(g, 'Cost of sending $200 home', 84, 92, 34);
-  for (let i = 0; i < 12; i++) { const k = p(t, TICK0 + i * TICK, TICK0 + i * TICK + 0.2), y = 141 + i * 46, j = (rnd(i * 5) - 0.5) * 8; hand(g, MONTHS[i], 86 + j, y + (rnd(i) - 0.5) * 4, 36, { k: k * 2, rot: (rnd(i + 4) - 0.5) * 0.02 }); hand(g, '12.72', 502 + j * 0.6, y + (rnd(i + 9) - 0.5) * 4, 36, { k: k * 2 - 1, align: 'right', rot: (rnd(i + 2) - 0.5) * 0.02 }); }
-  const u = p(t, 17.3, 17.45), T = p(t, 17.42, 17.7), o = p(t, 17.72, 18.0); g.strokeStyle = PEN; g.lineCap = 'round'; g.lineWidth = 4; if (u > 0) { g.beginPath(); g.moveTo(330, 660); g.quadraticCurveTo(330 + 95 * u, 655, 330 + 190 * u, 662); g.stroke(); }
-  hand(g, '$152.64', 512, 742, 78, { k: T, align: 'right', rot: -0.015 }); if (o > 0) { g.strokeStyle = '#b5482f'; g.lineWidth = 6; g.beginPath(); for (let i = 0; i <= 60 * o; i++) { const a = -2.4 + i / 60 * 6.75, r = 1 + 0.05 * Math.sin(a * 1.5) + i * 0.0011; g.lineTo(372 + Math.cos(a) * 172 * r, 716 + Math.sin(a) * 56 * r); } g.stroke(); }
-  g.restore();
-}
-// A paper tag on a string, tied where the piece came off.
-let tagPaper = {};
-function tag(g, s, [x, y], d, t, c, t1, up) {
-  const n = held(t) - held(c), e = held(t) - held(t1); if (n < 0 || e >= 2 || x < -80) return; g.save(); g.font = `700 50px ${HAND}`; const w = g.measureText(s).width + 118, h = 92;
-  if (!tagPaper[s]) { const q = cv(w + 30, h + 30), o = q.getContext('2d', { willReadFrequently: true }); o.filter = 'blur(2px)'; o.beginPath(); o.moveTo(15, 15 + 28); o.lineTo(15 + 26, 15); o.lineTo(15 + w, 15); o.lineTo(15 + w, 15 + h); o.lineTo(15 + 26, 15 + h); o.lineTo(15, 15 + h - 28); o.closePath(); o.fill(); o.filter = 'none'; paper(q, '#ead9b5', 0.7, s.length); o.globalCompositeOperation = 'destination-out'; o.beginPath(); o.arc(15 + 34, 15 + h / 2, 8, 0, 7); o.fill(); o.globalCompositeOperation = 'source-over'; o.strokeStyle = '#a5542f'; o.lineWidth = 5; o.beginPath(); o.arc(15 + 34, 15 + h / 2, 12, 0, 7); o.stroke(); hand(o, s, 15 + 72, 15 + 62, 50, { color: '#2a1f16' }); tagPaper[s] = q; }
-  const hx = d < 0 ? Math.max(x - 70, w + 10) - w : x + 60, hy = y - up, sw = (n < 1 ? 0.3 : 0.05 * Math.exp(-(t - c)) * Math.sin((t - c) * 9)) - 0.035, off = n === 0 ? -40 : e === 1 ? -50 : 0;
-  g.strokeStyle = '#d9c7a0'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y - 6); g.quadraticCurveTo(mix(x, hx, 0.35), mix(y, hy, 0.25) + 34, hx, hy + off); g.stroke(); laid(g, 0.9); g.translate(hx, hy + off); g.rotate(sw); g.drawImage(tagPaper[s], -15 - 34, -15 - h / 2); g.restore();
-}
 const src = (g, s, t, a, b, color = C.mint) => text(g, s, 120, 1012, 25, color, { w: 600, a: 0.8 * p(t, a, a + 0.4) * (1 - p(t, b, b + 0.3)) });
 let dim = null;
 
-export function overlay(g, t, { img, anchors, BITE_T, MONTHS, TICK0, TICK }) {
+export function overlay(g, t, { img, BITE_T }) {
   if (t < 14) {
     cut(g, "It's payday.", 110, 560, 118, CREAM, t, 0.9, 2.5);
     cut(g, 'You send $200 home.', 960, 215, 118, CREAM, t, 3.5, 5.8, { align: 'center' });
     // The amount: only the digits that change are swapped for new pieces.
     if (t > 6.4) { const v = (k) => '$' + (200 - 12.72 * k / 6).toFixed(2), n = BITE_T.filter((b) => t > b).length, now = v(n), was = v(Math.max(0, n - 1)), ch = n ? BITE_T[n - 1] : 6.4; cut(g, now, 960, 205, 168, CREAM, t, 6.4, 12.6, { align: 'center', was: n ? was : null, when: (i) => (n && now[i] !== was[i] ? ch + (6 - i) * 0.03 : 6.4 + i * 0.04) }); }
-    if (anchors) { tag(g, 'Upfront fee', anchors[0], -1, t, BITE_T[0], 10.1, 150); tag(g, 'Exchange-rate markup', anchors[1], 1, t, BITE_T[2], 11.4, 235); }
+    cut(g, 'Upfront fee.', 110, 930, 104, CREAM, t, BITE_T[0], BITE_T[2] - 0.22, { step: 0.02 }); cut(g, 'Exchange-rate markup.', 110, 930, 104, CREAM, t, BITE_T[2], 11.35, { step: 0.018 });
     cut(g, '$12.72 never makes it.', 110, 930, 104, CREAM, t, 11.7, 12.75, { step: 0.02 });
     src(g, 'World average cost of sending $200: 6.36%. World Bank, Remittance Prices Worldwide, Q3 2025.', t, 11.9, 12.75);
   } else if (t < 20) {
-    notebook(g, t, MONTHS, TICK0, TICK);
-    cut(g, 'That was', 740, 330, 96, CREAM, t, 16.7, 17.95); cut(g, 'groceries.', 740, 434, 96, CREAM, t, 16.9, 17.95);
+    cut(g, 'That was groceries.', 110, 330, 104, CREAM, t, 16.7, 17.9);
     cut(g, 'That was medicine.', 110, 560, 112, CREAM, t, 18.35, 19.5);
     src(g, '$200 a month at the 6.36% world average. World Bank, Q3 2025.', t, 14.3, 19.2);
   } else if (t < 24) {
