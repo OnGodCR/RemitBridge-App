@@ -11,8 +11,9 @@ The seven-day rule is gone from the engine, the app's offline copy and the site'
 `supabase/migrations/20261223000000_no_price_age_limit.sql` changes the `compare_quotes` view;
 **live 2026-12-23**, run by Claude at Angad's word through the Supabase CLI, on its own (a plain
 `supabase db push` would also run five files the live history doesn't list). Compare now has 305
-hand prices on 25 routes. Smoke test 81 of 83: the two failures are the event limits in
-`20261111000000_write_ceilings.sql`, which still hasn't been run. Compare, Remmy and WhatsApp all read the view, so no deploy or app
+hand prices on 25 routes. `20261111000000_write_ceilings.sql`
+(D197) went live the same way that day; smoke test 83/83. Still to deploy from D197: the
+`remmy` and `scan-receipt` functions, live versions from 2026-10-18. Compare, Remmy and WhatsApp all read the view, so no deploy or app
 update is needed; the app's offline copy follows with its next build.
 `engine/manual/quotes/2026-12-23-weekly-rates.json` has 114 rates: 85 of the 113 moves Angad
 confirmed, 21 recovery rows, and 8 from the Nov 5 round where nothing newer exists. Dry run: 131
@@ -63,7 +64,7 @@ migration plus `local/checks.sql` on a local Postgres.
 
 **Not live yet. Angad runs these, in this order:**
 
-1. The migration. `supabase db push --project-ref gmzljjdnwndvqciqicbx`, or paste
+1. **Done 2026-12-23.** The migration. `supabase db push --project-ref gmzljjdnwndvqciqicbx`, or paste
    `supabase/migrations/20261111000000_write_ceilings.sql` into the SQL editor and then record
    it with `supabase migration repair --status applied 20261111000000`.
 2. `supabase functions deploy remmy --project-ref gmzljjdnwndvqciqicbx`

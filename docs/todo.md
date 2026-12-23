@@ -8,7 +8,7 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
 ## Security audit, 2026-11-11 (D197)
 
-- [ ] **Run the limits migration** (Angad): `20261111000000_write_ceilings.sql`, by `supabase db push` or the SQL editor.
+- [x] **Limits migration**: `20261111000000_write_ceilings.sql` live 2026-12-23, smoke test 83/83 (D197).
 - [ ] **Deploy `remmy` and `scan-receipt`** (Angad): the address-based limits. Commands in HANDOFF.md.
 - [ ] **Smoke test after both** (Claude): 83 checks; the two new ones pass once the migration is in.
 - [ ] **Public or private repo** (Angad decides): GitHub shows it public; D21 made it private.
