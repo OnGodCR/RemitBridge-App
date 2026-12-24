@@ -16,8 +16,8 @@ with the next build. No Wise token for now (D212).
 ## 2026-12-23: two email addresses only (D208)
 
 The Gmail is now remitbridgelabs@gmail.com, updated across the docs. Launch emails and the newsletter send from
-hello@ (both functions deployed 2026-12-23). The live sign-in sender, ImprovMX's forwarding and the admin account's email
-are Angad's to change or check: `docs/todo.md`, "Email change".
+hello@ (both functions deployed 2026-12-23). The live sign-in sender and ImprovMX's
+forwarding were changed the same day. The admin account is still under the old Gmail: `docs/todo.md`, "Email change".
 
 ## 2026-12-23: outreach drafts, a pilot list, and app store research (D209, D210)
 
