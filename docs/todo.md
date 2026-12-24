@@ -6,6 +6,26 @@ tick items here (`- [x]`) as they land. A `(due YYYY-MM-DD)` after a title puts 
 pane's Due group, and Claude's own dated items go into Claude's instructions every session.
 Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
+## Angad's marketing
+
+Only what Angad does himself. The "my marketing" mod shows this section and nothing else, so keep every other marketing job out of it.
+
+- [ ] **Post clips 2 and 3 on TikTok** (due 2026-12-24): "Zero fees still cost you" and "Scan an old receipt". Both are in Google Drive, captions in "Captions to copy".
+- [ ] **Post clips 1 and 4 on TikTok** (due 2026-12-25): "One paycheck, three households" and "Meet Remmy".
+- [ ] **Post clip 5 on TikTok** (due 2026-12-26): the WhatsApp bot.
+- [ ] **Pick what to post after Saturday** (due 2026-12-26): the ready clips run out then. Tell Claude how many new ones to make.
+- [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.
+- [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza goes through its web form.
+- [ ] **Send the 10 pilot emails** (due 2027-01-04): read them first and skip any you don't want.
+- [ ] **Watch the India video and say yes or no** (due 2027-01-01): Claude makes it by December 31, and it goes up January 2.
+- [ ] **Say yes to the new store listings**: Claude shows you the pictures and words before anything is sent.
+- [ ] **Try version 1.1.0 on your phone**: Claude sends you the link when it's ready.
+- [ ] **Ask people who already use the app for a rating**: one at a time, never for anything in return. The message is in "Emails and posts to send".
+- [ ] **Do YouTube's one-time verification**: it makes links in descriptions clickable and allows custom thumbnails.
+- [ ] **Say yes to clips 1 to 5 on YouTube Shorts**: Claude posts them.
+- [ ] **Message one Facebook group admin**: start with Indians in Seattle. The drafts are in "Facebook group posts".
+- [ ] **Reply to comments**: a few minutes whenever a video goes up.
+
 ## Wise's estimates of other providers (D211, 2026-12-23)
 
 - [x] **Migration and first live run**, done by Claude at Angad's request, 2026-12-23: 344 estimated prices on 20 routes, smoke test 83/83.
@@ -33,16 +53,12 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 - [x] **Marketing plan rewritten** (D206), 2026-12-23: two videos a week, December 29 to February 6, in `marketing/30-day-plan.md` and Google Drive.
 - [ ] **Video: what $500 becomes in India** (Claude, due 2026-12-31, so Angad can review it for January 2). Needs fresh prices.
 - [ ] **Videos: "It said no fee" and "Mom said the medicine costs more"** (Claude, due 2027-01-04, for January 5 and 9).
-- [ ] **Facebook groups** (Angad posts; 14 groups, links and drafts in `marketing/group-posts.md`): message an admin first, one or two groups a day. A fluent speaker reads the Spanish, Hindi, Tagalog and Vietnamese drafts.
 - [ ] **Fresh prices before the first push**: on 2026-12-23 only Wise's were from that day.
 - [x] **RemitBridge demo on YouTube**, 2026-12-23: https://youtu.be/W_eArDmC6X0.
 - [x] **Clip 6, "How I built it"** posted on TikTok and YouTube Shorts, 2026-12-23.
-- [ ] **Clips 1 to 5 on TikTok, two a day** (Angad, from his phone, D207): Dec 24 clips 2 and 3, Dec 25 clips 1 and 4, Dec 26 clip 5. All five are in his Google Drive, captions in "Captions to copy". Claude posts them on YouTube Shorts only after his yes.
-- [ ] **Keep up two a day after December 26**: the ready clips run out then. Angad picks how many new ones to make.
 - [x] **Angad's email and his WhatsApp contacts taken out** of the RemitBridge demo, and the contacts out of clip 5, 2026-12-23.
 - [x] **App website redone** (D203), 2026-12-23.
 - [ ] **remitbridgelabs.org redone** (its own session; needs about 5.4 GB free on the Mac to start).
-- [ ] **YouTube verification** (Angad, one time): makes the links in descriptions clickable and allows custom thumbnails.
 - [x] **Instagram links** added by Angad, 2026-12-23.
 
 ## Security audit, 2026-11-11 (D197)
@@ -210,10 +226,7 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
 ## Outreach
 
-- [ ] **Outreach emails** (D209): 19 drafts are in the RemitBridge Gmail since 2026-12-23 (tax help, 8 follow-ups, 10 pilot emails). None of the groups had replied. For each one, Angad picks hello@ as the sender, replaces the link, and sends. El Centro goes through its web form. Text: `docs/outreach/emails-from-home.md`.
-- [ ] **Nonprofit pilot** (D209): pick which of the ten in `docs/outreach/pilot-nonprofits.md` to email first.
 - [x] **RemitBridge inbox** cleaned 2026-12-23: 101 emails moved to Trash (Facebook alerts, newsletters, old automated notices, test messages). Replies, account and security mail kept. Gmail empties them after 30 days.
-- [ ] **The website's Supabase project is paused** (Supabase's email of 2026-12-13): Angad restores it in Supabase, then the website's contact form gets a test.
 - [ ] **Google Play listing** (D210, D213): the new text, trailer and screenshot order are a draft in Play Console. Waits for Angad's yes to send it for review.
 - [ ] **Version 1.1.0** (D213): the App Store text is entered, the rating box and languages are in the code, and the builds were started 2026-12-23. Left: try it on a phone, then Angad's yes to submit to both stores.
 - [ ] **Tablet screenshots for Play**: make new ones; the October set is mostly empty space with icons missing.

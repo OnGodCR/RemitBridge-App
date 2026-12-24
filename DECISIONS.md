@@ -2727,3 +2727,7 @@ across two days, at most once per version and once in 120 days, with no question
 (`mobile/src/lib/rate-app.ts`). Both stores are told about all five languages, which the App Store had listed as English only.
 The "internal beta" label on Google Play was only on Angad's own account: he was the one person on the internal test list, so
 that list is now off. The app itself has been public since 2026-10-23.
+
+**D214. App Store pages in the app's own languages** (Angad, 2026-12-23: "for apple tell them to list more languages since we
+have them. spanish and vietnamese are fine honestly"). Spanish (Mexico), Vietnamese and Hindi pages are in version 1.1.0, written
+by Claude without a second reader. Apple offers no Tagalog store page; the app itself still lists it.

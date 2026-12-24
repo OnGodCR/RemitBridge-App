@@ -153,6 +153,10 @@ Store Connect won't ask on each upload. The app uses HTTPS, and encrypts its own
 session on the phone with the operating system's AES (CryptoKit on iOS, through expo-crypto,
 D135): encryption that only protects the app's own data is exempt, so the answer stays no.
 
+**Other languages on the App Store** (2026-12-23, D214): Spanish (Mexico), Vietnamese and Hindi pages, each with its own name,
+subtitle, keywords and description, in `mobile/store.config.json`. Written by Claude; Angad said Spanish and Vietnamese are fine
+without another reader. Apple has no Tagalog store page. The pictures fall back to the English ones.
+
 ## Google Play
 
 **Short description** (80 max, this is 76):

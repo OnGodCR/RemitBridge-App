@@ -36,6 +36,73 @@
         "supportUrl": "https://app.remitbridgelabs.org/support",
         "privacyPolicyUrl": "https://app.remitbridgelabs.org/privacy",
         "releaseNotes": "The app now asks for a rating once in a while, after you have looked at a few prices. The App Store also lists all five languages: English, Hindi, Spanish, Tagalog and Vietnamese."
+      },
+      "es-MX": {
+        "title": "RemitBridge: Compara remesas",
+        "subtitle": "Comisiones y tipo de cambio",
+        "promoText": "Mira cuánto recibiría tu familia con cada empresa antes de enviar. Compara comisiones y tipos de cambio para México, Guatemala, Colombia, India y más.",
+        "keywords": [
+          "enviar",
+          "dinero",
+          "envio",
+          "transferencia",
+          "extranjero",
+          "mexico",
+          "guatemala",
+          "honduras",
+          "colombia",
+          "peru",
+          "familia",
+          "casa"
+        ],
+        "releaseNotes": "La app ahora pide una calificación de vez en cuando, después de que hayas visto algunos precios. La App Store también muestra los cinco idiomas: inglés, hindi, español, tagalo y vietnamita.",
+        "description": "RemitBridge compara apps de envío de dinero antes de que envíes dinero al extranjero. Elige un país y una cantidad, y mira cuánto recibiría tu familia con cada empresa, con la comisión y el tipo de cambio contados juntos. Es gratis, no tiene anuncios y no necesitas una cuenta para comparar.\n\nDigamos que envías $300 a casa cada mes. La app muestra una comisión de $3.99, así que parece que eso es lo que cuesta. Pero el tipo de cambio que te da es más bajo que el real, y esa diferencia puede quitarte más que la comisión. En un año, se convierte en dinero que tu familia nunca ve.\n\nRemitBridge te muestra esa diferencia.\n\nCOMPARA ENVÍOS\nLas empresas se ordenan por cuánto llega de verdad. La primera lleva la marca Elección de RemitBridge. Ninguna empresa puede pagar por estar ahí, porque ninguna nos paga nada. Toca cualquier precio para ver por separado la comisión y el margen en el tipo de cambio, y de dónde salió el precio. Los precios son para pagos desde una cuenta bancaria.\n\nREVISA UN RECIBO\n¿Ya enviaste dinero? Toma una foto del recibo. Tu nombre, tu dirección y tus números de cuenta se tapan en tu teléfono antes de que algo salga de él. Después verás cuánto costó de verdad ese envío, si te cobraron bien el impuesto federal del 1% a las remesas y cuánto habrías conservado con otra empresa.\n\nPREGÚNTALE A REMMY\nRemmy es el asistente de la app. Responde con los precios que hemos revisado y puede llevarte a la pantalla correcta. Es una IA, así que puede equivocarse, y no es asesoramiento financiero.\n\nAPRENDE Y PLANEA\nLecciones cortas y juegos sobre tipos de cambio, comisiones, márgenes y estafas. Hay herramientas para revisar un tipo de cambio, analizar un mensaje que te pide dinero y sumar un año de remesas. También puedes crear una alerta para cuando el precio de una empresa llegue a tu meta.\n\nDÓNDE FUNCIONA\nRemitBridge cubre envíos desde Estados Unidos a más de 20 países, entre ellos México, Guatemala, Colombia, India, Filipinas, Vietnam, Pakistán, Nepal, Bangladés, Ghana, Nigeria y Kenia.\n\nLO QUE NUNCA HARÁ\nNunca envía ni guarda tu dinero, y no hay botón de enviar. No hay enlaces de afiliados. No ganamos nada cuando eliges una empresa.\n\nRemitBridge es de RemitBridge Labs, una corporación sin fines de lucro. Los precios cambian, así que confirma la cantidad final con la empresa antes de enviar.",
+        "marketingUrl": "https://app.remitbridgelabs.org",
+        "supportUrl": "https://app.remitbridgelabs.org/support",
+        "privacyPolicyUrl": "https://app.remitbridgelabs.org/privacy"
+      },
+      "vi": {
+        "title": "RemitBridge: So sánh gửi tiền",
+        "subtitle": "Phí chuyển tiền và tỷ giá",
+        "promoText": "Xem gia đình bạn sẽ nhận được bao nhiêu qua từng công ty trước khi gửi. So sánh phí và tỷ giá cho Việt Nam, Ấn Độ, Mexico, Philippines và nhiều nước khác.",
+        "keywords": [
+          "việt nam",
+          "kiều hối",
+          "gia đình",
+          "nước ngoài",
+          "gui tien",
+          "ve viet nam",
+          "chuyen tien",
+          "ngoại tệ",
+          "vnd"
+        ],
+        "releaseNotes": "Ứng dụng nay thỉnh thoảng sẽ mời bạn đánh giá, sau khi bạn đã xem vài mức giá. App Store cũng hiển thị đủ năm ngôn ngữ: tiếng Anh, tiếng Hindi, tiếng Tây Ban Nha, tiếng Tagalog và tiếng Việt.",
+        "description": "RemitBridge so sánh các ứng dụng chuyển tiền trước khi bạn gửi tiền ra nước ngoài. Chọn quốc gia và số tiền, rồi xem gia đình bạn sẽ nhận được bao nhiêu qua từng công ty, với phí và tỷ giá được tính chung. Ứng dụng miễn phí, không có quảng cáo, và bạn không cần tài khoản để so sánh.\n\nGiả sử mỗi tháng bạn gửi $300 về nhà. Ứng dụng ghi phí $3.99, nên bạn nghĩ đó là chi phí. Nhưng tỷ giá họ đưa cho bạn thấp hơn tỷ giá thật, và khoản chênh lệch đó có thể lấy đi nhiều hơn cả phí. Sau một năm, đó là số tiền gia đình bạn không bao giờ nhìn thấy.\n\nRemitBridge cho bạn thấy khoản chênh lệch đó.\n\nSO SÁNH CHUYỂN TIỀN\nCác công ty được xếp theo số tiền thực sự đến nơi. Công ty đứng đầu được ghi là Lựa chọn của RemitBridge. Không công ty nào có thể trả tiền để được đứng ở đó, vì không ai trả cho chúng tôi đồng nào. Chạm vào một mức giá để xem riêng phí và phần chênh lệch tỷ giá, cùng nguồn của mức giá đó. Giá áp dụng khi bạn trả từ tài khoản ngân hàng.\n\nKIỂM TRA BIÊN LAI\nĐã gửi tiền rồi? Hãy chụp ảnh biên lai. Tên, địa chỉ và số tài khoản của bạn được che ngay trên điện thoại trước khi bất cứ thứ gì được gửi đi. Sau đó bạn sẽ thấy lần gửi đó thực sự tốn bao nhiêu, thuế kiều hối liên bang 1% có được tính đúng không, và bạn có thể đã giữ lại bao nhiêu nếu dùng công ty khác.\n\nHỎI REMMY\nRemmy là trợ lý trong ứng dụng. Remmy trả lời dựa trên những mức giá chúng tôi đã kiểm tra và có thể đưa bạn đến đúng màn hình. Đây là AI nên có thể trả lời sai, và đây không phải là lời khuyên tài chính.\n\nHỌC VÀ LÊN KẾ HOẠCH\nCác bài học ngắn và trò chơi về tỷ giá, phí, phần chênh lệch và lừa đảo. Có công cụ để kiểm tra tỷ giá, xem xét một tin nhắn xin tiền và cộng lại chi phí gửi tiền cả năm. Bạn cũng có thể đặt thông báo khi giá của một công ty đạt mức bạn muốn.\n\nNƠI HOẠT ĐỘNG\nRemitBridge hỗ trợ so sánh gửi tiền từ Mỹ đến hơn 20 quốc gia, gồm Việt Nam, Ấn Độ, Mexico, Philippines, Pakistan, Nepal, Bangladesh, Guatemala, Colombia, Ghana, Nigeria và Kenya.\n\nNHỮNG ĐIỀU ỨNG DỤNG KHÔNG BAO GIỜ LÀM\nỨng dụng không bao giờ gửi hay giữ tiền của bạn, và không có nút gửi tiền. Không có liên kết tiếp thị. Chúng tôi không nhận được gì khi bạn chọn một công ty.\n\nRemitBridge do RemitBridge Labs, một tổ chức phi lợi nhuận, thực hiện. Giá có thể thay đổi, nên hãy kiểm tra số tiền cuối cùng với công ty trước khi gửi.",
+        "marketingUrl": "https://app.remitbridgelabs.org",
+        "supportUrl": "https://app.remitbridgelabs.org/support",
+        "privacyPolicyUrl": "https://app.remitbridgelabs.org/privacy"
+      },
+      "hi": {
+        "title": "RemitBridge: रेमिटेंस तुलना",
+        "subtitle": "फ़ीस और एक्सचेंज रेट देखें",
+        "promoText": "भेजने से पहले देखें कि हर कंपनी से आपके परिवार को कितना मिलेगा। भारत, मेक्सिको, फ़िलीपींस, वियतनाम और दूसरे देशों के लिए फ़ीस और रेट की तुलना करें।",
+        "keywords": [
+          "remittance",
+          "india",
+          "paise",
+          "bhejna",
+          "send",
+          "money",
+          "पैसा",
+          "भारत",
+          "रुपये",
+          "विदेश"
+        ],
+        "releaseNotes": "कुछ कीमतें देखने के बाद ऐप अब कभी-कभी रेटिंग माँगता है। App Store में अब पाँचों भाषाएँ दिखती हैं: अंग्रेज़ी, हिंदी, स्पैनिश, टैगालोग और वियतनामी।",
+        "description": "विदेश पैसे भेजने से पहले RemitBridge पैसे भेजने वाले ऐप की तुलना करता है। देश और रकम चुनें, और देखें कि हर कंपनी से आपके परिवार को कितना मिलेगा, फ़ीस और एक्सचेंज रेट दोनों मिलाकर। यह मुफ़्त है, इसमें विज्ञापन नहीं हैं, और तुलना के लिए अकाउंट की ज़रूरत नहीं है।\n\nमान लीजिए आप हर महीने $300 घर भेजते हैं। ऐप $3.99 की फ़ीस दिखाता है, तो लगता है कि बस यही खर्च है। लेकिन वह जो एक्सचेंज रेट देता है, वह असली रेट से कम होता है, और यह फ़र्क फ़ीस से भी ज़्यादा पैसे ले सकता है। साल भर में यह वह पैसा बन जाता है जो आपके परिवार तक कभी पहुँचता ही नहीं।\n\nRemitBridge आपको यही फ़र्क दिखाता है।\n\nतुलना करें\nकंपनियाँ इस हिसाब से लगती हैं कि असल में कितना पहुँचता है। सबसे ऊपर वाली पर \"RemitBridge की पसंद\" लिखा होता है। कोई कंपनी पैसे देकर वहाँ नहीं आ सकती, क्योंकि कोई हमें कुछ नहीं देती। किसी भी कीमत पर टैप करके फ़ीस और एक्सचेंज रेट का मार्कअप अलग-अलग देखें, और यह भी कि कीमत कहाँ से आई। कीमतें बैंक अकाउंट से पेमेंट के लिए हैं।\n\nरसीद जाँचें\nपैसे भेज चुके हैं? रसीद की फ़ोटो लें। कुछ भी फ़ोन से बाहर जाने से पहले आपका नाम, पता और अकाउंट नंबर फ़ोन पर ही ढक दिए जाते हैं। फिर देखें कि भेजने का असली खर्च क्या था, 1% का फ़ेडरल रेमिटेंस टैक्स सही लगा या नहीं, और दूसरी कंपनी से आप कितना बचा सकते थे।\n\nREMMY से पूछें\nRemmy ऐप का असिस्टेंट है। वह हमारी जाँची हुई कीमतों से जवाब देता है और आपको सही स्क्रीन तक ले जा सकता है। यह AI है, इसलिए गलती हो सकती है, और यह वित्तीय सलाह नहीं है।\n\nसीखें और योजना बनाएँ\nरेट, फ़ीस, मार्कअप और ठगी पर छोटे पाठ और खेल। रेट जाँचने, पैसे माँगने वाले मैसेज को परखने और साल भर का खर्च जोड़ने के टूल भी हैं। किसी कंपनी की कीमत आपके लक्ष्य तक पहुँचे, तो उसके लिए अलर्ट भी लगा सकते हैं।\n\nकहाँ काम करता है\nRemitBridge अमेरिका से 20 से ज़्यादा देशों में पैसे भेजने की तुलना करता है, जैसे भारत, मेक्सिको, फ़िलीपींस, वियतनाम, पाकिस्तान, नेपाल, बांग्लादेश, ग्वाटेमाला, कोलंबिया, घाना, नाइजीरिया और केन्या।\n\nयह क्या कभी नहीं करेगा\nयह आपका पैसा न कभी भेजता है, न रखता है, और इसमें भेजने का बटन नहीं है। कोई एफ़िलिएट लिंक नहीं है। आप कोई कंपनी चुनें, तो हमें कुछ नहीं मिलता।\n\nRemitBridge को RemitBridge Labs ने बनाया है, जो एक गैर-लाभकारी संस्था है। कीमतें बदलती रहती हैं, इसलिए भेजने से पहले कंपनी से आखिरी रकम देख लें।",
+        "marketingUrl": "https://app.remitbridgelabs.org",
+        "supportUrl": "https://app.remitbridgelabs.org/support",
+        "privacyPolicyUrl": "https://app.remitbridgelabs.org/privacy"
       }
     }
   }
