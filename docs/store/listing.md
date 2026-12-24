@@ -284,7 +284,7 @@ You don't need an account, and the app never asks for money or bank details.
 
 Eight, in this order: the opening in two halves (1 and 2 must stay side by side, in order), Compare (Remmy spills into it from
 picture 2), hidden costs, Remmy, receipt, WhatsApp, games. Angad approved them on 2026-12-23. Google
-Play's went for review that day (D218); Apple's wait on the unsent 1.1.0. In `marketing/store-pictures/pictures/`: `iphone-6.9` (1320 x 2868), `ipad-13` (2064 x 2752), `play-phone`
+Play's went live that day (D218); Apple's wait on the unsent 1.1.0. In `marketing/store-pictures/pictures/`: `iphone-6.9` (1320 x 2868), `ipad-13` (2064 x 2752), `play-phone`
 (1080 x 1920), `play-tablet` (1440 x 2560, both tablet sizes) and `play-feature-graphic.png`. The screens in `screens/` are
 real, captured with live prices on 2026-12-23 by `capture.mjs`. `eas metadata:push` uploads Apple's; Google Play's go in by
 hand. Redraw: `node marketing/store-pictures/remmy3d.mjs` (Remmy), then
