@@ -10,7 +10,7 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
 - [ ] **Forwarding** (Angad): in ImprovMX, point hello@ at remitbridgelabs@gmail.com, then send hello@ a test.
 - [ ] **Sign-in emails** (Angad): in Supabase, Authentication > Emails > SMTP Settings, change the sender to hello@remitbridgelabs.org.
-- [ ] **Deploy** `notify-route-launch` and `send-newsletter` (Angad), so launch emails and the newsletter come from hello@.
+- [x] **Deployed** `notify-route-launch` and `send-newsletter`, 2026-12-23: launch emails and the newsletter come from hello@.
 - [ ] **RemitBridge admin account** (Angad): sign in to the app with remitbridgelabs@gmail.com and check that Add a price still shows.
 - [x] **Website repo's README** updated to the new Gmail, 2026-12-23.
 - [x] **Contact-form alerts**: `NOTIFY_TO` set to the new Gmail by Angad, 2026-12-23. Not tested with a real message yet.
