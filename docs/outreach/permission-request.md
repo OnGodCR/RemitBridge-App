@@ -51,7 +51,7 @@ appears as the media contact on the company's own press releases.
 | Provider | Send to | Where it's published | Sent | Reply |
 |---|---|---|---|---|
 | Wise | comparison@wise.com | Wise Platform Comparison API docs (the address for comparison sites) | 2026-09-28 | **Replied 2026-09-30** (Simon Bruins, simon.bruins@wise.com): the current Comparison API documentation is correct and we can use it, "if you are a considerate user it shouldn't be a problem". Later API versions will require authentication, so keep up with the docs. He also suggested partnerwise@wise.com for API questions and their affiliate program; the affiliate part doesn't apply (we never use affiliate links). Angad said to go ahead (2026-09-30): the `wise` adapter now uses the API for Wise's own quote only (D91). A thank-you reply is still Angad's to send. |
-| Remitly | press@remitly.com | page: news.remitly.com, Contact | 2026-09-28 | waiting |
+| Remitly | press@remitly.com | page: news.remitly.com, Contact | 2026-09-28 | No for now, 2026-11-23: they read it as a partner and affiliate application, and said the app is too new and has too little traffic. They would look again once it has steady use. Hand prices only |
 | MoneyGram | media@moneygram.com | page: corporate.moneygram.com/contact, "Media inquiries" | 2026-09-28 | waiting |
 | Western Union | media@westernunion.com | page: corporate.westernunion.com/media-contacts.html (our fetch was blocked; confirmed through search of that page) | 2026-09-28 | waiting |
 | Xoom (PayPal) | mediarelations@paypal.com | page: newsroom.paypal-corp.com/contact, "General and U.S. local media inquiries" (no Xoom-specific contact exists) | 2026-09-28 | waiting (2026-09-28: the media desk's standard auto-reply, no answer yet) |

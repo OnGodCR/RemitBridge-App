@@ -16,8 +16,10 @@ are Angad's to change or check: `docs/todo.md`, "Email change".
 Three files, each also a Google Doc in the RemitBridge Final Videos folder: `docs/outreach/emails-from-home.md` (every
 email and post), `docs/outreach/pilot-nonprofits.md` (nonprofits by country, ten to email first) and
 `marketing/app-store-research.md` (why other apps rank higher, new listing text). **Nothing has been sent and neither
-store listing has changed.** The RemitBridge Gmail connector was added but its tools hadn't loaded, so the drafts are not
-in Gmail yet, nobody has checked that inbox for replies from the 9 Seattle groups, and its cleanup hasn't started.
+store listing has changed.** The 19 emails are drafts in the RemitBridge
+Gmail; none of the Seattle groups had replied. That connector turns every link into a Google redirect page, so Angad swaps
+in the direct link before sending. Remitly said no for now on 2026-11-23 (`docs/outreach/permission-request.md`). The inbox
+cleanup waits for Angad's choice. Supabase paused the website's project on 2026-12-13, by its own email; not checked further.
 
 ## 2026-12-23: the app website redone (D203)
 
