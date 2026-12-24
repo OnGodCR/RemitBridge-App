@@ -19,7 +19,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Send the 10 pilot emails** (due 2027-01-04): read them first and skip any you don't want.
 - [ ] **Watch the India video and say yes or no** (due 2027-01-01): Claude makes it by December 31, and it goes up January 2.
 - [ ] **Say yes to the new store listings**: Claude shows you the pictures and words before anything is sent.
-- [ ] **Try version 1.1.0 on your phone**: Claude sends you the link when it's ready.
+- [ ] **Try version 1.1.0 on your phone**: open expo.dev/accounts/ongodcr/projects/remitbridge/builds/56d079e3-8af2-4264-aca3-fccc8b046fa9 in Samsung Internet and install it. Check a price, a scan and Remmy.
 - [ ] **Ask people who already use the app for a rating**: one at a time, never for anything in return. The message is in "Emails and posts to send".
 - [ ] **Do YouTube's one-time verification**: it makes links in descriptions clickable and allows custom thumbnails.
 - [ ] **Say yes to clips 1 to 5 on YouTube Shorts**: Claude posts them.
@@ -227,7 +227,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 ## Outreach
 
 - [x] **RemitBridge inbox** cleaned 2026-12-23: 101 emails moved to Trash (Facebook alerts, newsletters, old automated notices, test messages). Replies, account and security mail kept. Gmail empties them after 30 days.
-- [ ] **Google Play listing** (D210, D213): the new text, trailer and screenshot order are a draft in Play Console. Waits for Angad's yes to send it for review.
+- [ ] **Google Play listing** (D210, D213): the new text, trailer, Remmy pictures and tablet pictures are a draft in Play Console. Waits for Angad's yes to send it for review.
 - [ ] **Version 1.1.0** (D213): the App Store text is entered, the rating box and languages are in the code, and the builds were started 2026-12-23. Left: try it on a phone, then Angad's yes to submit to both stores.
 - [ ] **Tablet screenshots for Play**: make new ones; the October set is mostly empty space with icons missing.
 - [x] **Tax-help flyer** (2026-12-23): `marketing/flyer/RemitBridge-flyer-uwkc.pdf`, plus a general one.

@@ -78,7 +78,7 @@ type IconProps = Omit<SymbolViewProps, 'name' | 'weight'> & {
 export function Icon({ name, weight, ...rest }: IconProps) {
   return (
     <SymbolView
-      name={{ ios: name, android: ANDROID_SYMBOLS[name] }}
+      name={{ ios: name, android: ANDROID_SYMBOLS[name], web: ANDROID_SYMBOLS[name] }}
       {...(Platform.OS === 'ios' && weight ? { weight } : {})}
       {...rest}
     />

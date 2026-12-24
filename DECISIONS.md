@@ -2731,3 +2731,9 @@ that list is now off. The app itself has been public since 2026-10-23.
 **D214. App Store pages in the app's own languages** (Angad, 2026-12-23: "for apple tell them to list more languages since we
 have them. spanish and vietnamese are fine honestly"). Spanish (Mexico), Vietnamese and Hindi pages are in version 1.1.0, written
 by Claude without a second reader. Apple offers no Tagalog store page; the app itself still lists it.
+
+**D215. Store pictures with Remmy, bright and playful** (Angad, 2026-12-23: "can you add remmy and take inspiration from
+duolingo, it doesnt look very fun right now"). One flat color per picture, a short headline, Remmy doing something, and the
+real screen under it. The idea comes from Duolingo (a character with moods, solid color, chunky shapes); none of its
+characters, colors or art are used. Remmy gains white mittens in marketing art only. Every number is one the app showed that
+day, and the yearly figure carries its source.
