@@ -8,9 +8,9 @@ Two videos a week. Claude makes them and Angad posts them on TikTok from his pho
 
 ## 1. Week 1: Indian senders
 
-The first video is already made, so there is nothing to wait for.
+The videos Angad already has go on TikTok first, so clip 5 has no date yet.
 
-- Tuesday, December 29: The WhatsApp bot. You text "500 to India" and it answers. This is clip 5, for TikTok and YouTube only.
+- Once the trailer, How I built it and the full CAC video are on TikTok: The WhatsApp bot. You text "500 to India" and it answers. This is clip 5, for TikTok and YouTube only.
 - Saturday, January 2: What $500 becomes in India. One bar for each company, in rupees, using the prices in the app and the date they were checked.
 
 ## 2. Week 2: Indian senders

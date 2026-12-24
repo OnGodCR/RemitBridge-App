@@ -61,7 +61,9 @@ for review; the current versions are in `~/Downloads/RemitBridge/CAC clips`. No 
 Clip 1's caption must stay serious. The original CAC video shows Angad's email for a quarter second and his WhatsApp
 contacts for four frames, so only the cleaned copies in `~/Downloads/RemitBridge` ("RemitBridge full CAC video") may be
 posted. Clip 5 had the contacts too and is fixed; `marketing/cac-clips/comp.py` does it now if it's rendered again.
-Claude's Chrome upload stops at 10 MB a file and the Drive connector at about 7 MB.
+Claude's Chrome upload stops at 10 MB a file and the Drive connector at about 7 MB, so the full CAC video in his Drive
+folder is a 9.3 MB copy (1080p, H.265), uploaded through the Drive website. Clip 5 waits until the trailer, clip 6 and the
+CAC video are on TikTok (Angad).
 
 **Customer research (2026-12-23):** `marketing/customer-research.md` (Google Doc
 1uT6ZJgiwgjxOb076TUPJ-RY-kAbRWC5lVy38IsLWWXI): who sends money, with profiles, sources and kinds of video. Angad's

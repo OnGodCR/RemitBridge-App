@@ -14,13 +14,13 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 - [x] **Customer research** done, and Angad chose the order (D206), 2026-12-23. The report is `marketing/customer-research.md`.
 - [x] **Talk to 10 people who send money**: dropped, Angad wants no in-person interviews for now (D206). The January 12 video asks in the comments instead.
 - [x] **Marketing plan rewritten** (D206), 2026-12-23: two videos a week, December 29 to February 6, in `marketing/30-day-plan.md` and Google Drive.
-- [ ] **Clip 5, the WhatsApp bot** (Angad posts it on TikTok, due 2026-12-29; Claude posts it on YouTube after his yes).
+- [ ] **Clip 5, the WhatsApp bot**: waits until the trailer, clip 6 and the CAC video are on TikTok (Angad, 2026-12-23). The fixed copy is in Google Drive. Claude posts it on YouTube after his yes.
 - [ ] **Video: what $500 becomes in India** (Claude, due 2026-12-31, so Angad can review it for January 2). Needs fresh prices.
 - [ ] **Videos: "It said no fee" and "Mom said the medicine costs more"** (Claude, due 2027-01-04, for January 5 and 9).
 - [ ] **Facebook groups** (Angad posts; 14 groups, links and drafts in `marketing/group-posts.md`): message an admin first, one or two groups a day. A fluent speaker reads the Spanish, Hindi, Tagalog and Vietnamese drafts.
 - [ ] **Fresh prices before the first push**: on 2026-12-23 only Wise's were from that day.
 - [x] **CAC video on YouTube**, 2026-12-23: https://youtu.be/W_eArDmC6X0.
-- [ ] **CAC video on TikTok** (Angad, from his phone). Google's connector refuses files over about 7 MB, so he drags `RemitBridge full CAC video (for your phone).mp4` from Downloads/RemitBridge into the Drive folder himself, or uses the copy Claude sent to the chat.
+- [ ] **CAC video on TikTok** (Angad, from his phone): the cleaned video and its caption are in his Google Drive, "RemitBridge Final Videos", 2026-12-23.
 - [x] **Clip 6, "How I built it"** posted on TikTok and YouTube Shorts, 2026-12-23.
 - [ ] **Clips 1 to 5**: rendered without emojis; Angad reviews them, then they go up one at a time.
 - [x] **Angad's email and his WhatsApp contacts taken out** of the full CAC video, and the contacts out of clip 5, 2026-12-23.
