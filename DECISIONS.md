@@ -2737,3 +2737,10 @@ duolingo, it doesnt look very fun right now"). One flat color per picture, a sho
 real screen under it. The idea comes from Duolingo (a character with moods, solid color, chunky shapes); none of its
 characters, colors or art are used. Remmy gains white mittens in marketing art only. Every number is one the app showed that
 day, and the yearly figure carries its source.
+
+**D216. Store pictures: one palette, short taglines, money crossing home first** (Angad, 2026-12-23: "too many different
+colors", taglines "inspired from duolingo", "doesnt convey the actual purpose of the app"). Replaces D215's look. Every picture
+is brand green on pale mint, with gold for money only. Duolingo's own store pictures use two to four plain words on one chunky
+block, so ours do too: "Compare money transfers for free", "Spot the hidden costs", "See what you really paid", "Ask Remmy
+before you send", "Watch small costs add up", "Get prices on WhatsApp", "Learn with quick games". The first picture and Google
+Play's banner show dollars crossing a bridge from a US city to a home in India. Seven pictures, not eight: the Learn path went.

@@ -25,19 +25,17 @@ const [screens, out, ...only] = process.argv.slice(2);
 const font = (w, f) => `@font-face{font-family:J;font-weight:${w};src:url("${pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../site/fonts', f))}")}`;
 const css = `${font(700, 'PlusJakartaSans_700Bold.ttf')}${font(800, 'PlusJakartaSans_800ExtraBold.ttf')}
 *{box-sizing:border-box;margin:0}html,body{overflow:hidden}
-.page{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;font-family:J}
-h1{position:absolute;left:0;right:0;margin:0 auto;width:1160px;text-align:center;font-weight:800;font-size:128px;line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
-.device{position:absolute;background:#10332a;border-radius:128px;padding:24px;box-shadow:0 22px 0 rgba(16,51,42,.28)}
-.device.tablet{border-radius:72px;padding:34px}
-.screen{border-radius:104px;overflow:hidden;background:#f9fafb}.tablet .screen{border-radius:40px}
-.screen img{display:block;width:100%}
-.status{position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 62px;font-weight:800;font-size:36px}.tablet .status{font-size:26px;padding:0 40px}
-.status i{position:absolute;left:50%;top:24px;margin-left:-118px;width:236px;height:66px;border-radius:33px;background:#050a08}
-.status i.hole{margin-left:-20px;top:32px;width:40px;height:40px}
-.bubble,.chat{position:relative;background:#fff;color:#10332a;font-weight:800;font-size:50px;line-height:1.16;letter-spacing:-.015em;padding:34px 42px 38px;border-radius:44px;box-shadow:0 12px 0 rgba(16,51,42,.2)}
-.bubble:before{content:"";position:absolute;left:-26px;bottom:44px;width:60px;height:46px;background:#fff;clip-path:polygon(0 62%,100% 0,100% 100%)}
-.chat{display:inline-block;background:#d8fbd0;padding:28px 40px 32px;white-space:nowrap}
-.source{position:absolute;left:0;right:0;bottom:0;padding:26px 60px 34px;background:#ffb3c7;color:#10332a;font-weight:700;font-size:30px;line-height:1.3;text-align:center;text-wrap:balance}
+.page{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;font-family:J;background:#e4f1ec}
+h1{position:absolute;left:0;right:0;top:90px;text-align:center;font-weight:800;font-size:122px;line-height:1.06;letter-spacing:-.03em;color:#fff}
+h1 span{display:inline-block;width:1200px;padding:44px 30px 56px;border-radius:64px;background:#14705a;box-shadow:0 18px 0 #0d5443}
+h1.banner{left:56px;right:auto;top:64px;text-align:left;font-size:70px;color:#10332a}
+.ground{position:absolute;left:0;right:0;bottom:0;height:92px;background:#14705a}
+.panel{position:absolute;bottom:0;overflow:hidden;border-radius:72px 72px 0 0;box-shadow:0 0 0 14px #fff}
+.panel img{display:block;width:100%}
+.bubble,.chat{position:relative;background:#fff;color:#10332a;font-weight:800;font-size:58px;line-height:1.14;letter-spacing:-.015em;padding:38px 46px 42px;border-radius:48px;box-shadow:0 12px 0 #bcdccf}
+.bubble:before{content:"";position:absolute;left:-26px;bottom:48px;width:60px;height:46px;background:#fff;clip-path:polygon(0 62%,100% 0,100% 100%)}
+.chat{display:inline-block;background:#d8fbd0;white-space:nowrap}
+.source{position:absolute;left:0;right:0;bottom:0;padding:58px 60px 38px;background:#e4f1ec;color:#10332a;font-weight:700;font-size:32px;line-height:1.3;text-align:center;text-wrap:balance}
 .remmy{display:block}`;
 
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -48,7 +46,7 @@ for (const [name, [w, h, W, tablet = false]] of Object.entries(SIZES)) {
   const screen = (n) => pathToFileURL(path.resolve(screens, tablet ? 'tablet' : 'phone', `${n}.png`)).href;
   await Promise.all(SCENES.map(async (s, i) => {
     const file = path.join(path.resolve(out), `.${name}-${s.slug}.html`);
-    writeFileSync(file, `<!doctype html><meta charset="utf-8"><style>${css}</style><div class="page" style="width:${W}px;height:${H}px;transform:scale(${k});background:${s.bg}">${s.draw({ W, H, tablet, screen, android: name.startsWith('play') })}</div>`);
+    writeFileSync(file, `<!doctype html><meta charset="utf-8"><style>${css}</style><div class="page" style="width:${W}px;height:${H}px;transform:scale(${k});">${s.draw({ W, H, tablet, screen })}</div>`);
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     await page.goto(pathToFileURL(file).href, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
@@ -59,7 +57,7 @@ for (const [name, [w, h, W, tablet = false]] of Object.entries(SIZES)) {
 }
 if (!only.length || only.includes('feature-graphic')) {
   const file = path.join(path.resolve(out), '.feature-graphic.html');
-  writeFileSync(file, `<!doctype html><meta charset="utf-8"><style>${css}</style><div class="page" style="width:1024px;height:500px;background:${BANNER.bg}">${BANNER.draw()}</div>`);
+  writeFileSync(file, `<!doctype html><meta charset="utf-8"><style>${css}</style><div class="page" style="width:1024px;height:500px;">${BANNER.draw()}</div>`);
   const page = await browser.newPage({ viewport: { width: 1024, height: 500 } });
   await page.goto(pathToFileURL(file).href);
   await page.evaluate(() => document.fonts.ready);

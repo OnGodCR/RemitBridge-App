@@ -24,7 +24,8 @@ entered with `eas metadata:push` (its key is on EAS, so no Apple sign-in is need
 phone yet. The 1.1.0 production builds were started 2026-12-23.
 **Flyer:** `marketing/flyer/` (`node marketing/flyer/build.mjs uwkc`); the QR code reads back as /p/uwkc.
 **Other languages (D214):** Spanish (Mexico), Vietnamese and Hindi pages are on the same unsent App Store version.
-**Pictures (D215):** eight new ones with Remmy, for phones and tablets, plus Google Play's banner, in
+**Pictures (D216):** seven, redrawn in brand greens after Angad found the first bright set (D215) too colorful. The store
+drafts still hold the bright set until he likes these. With Remmy, for phones and tablets, plus Google Play's banner, in
 `marketing/store-pictures/`. They replace the October set in both unsent listings. Google Play's draft is saved, not sent.
 **On a phone:** Android build 56d079e3 (preview, 1.1.0) installs directly; the production build is an .aab, which can't.
 **Angad's own marketing jobs** are one section of `docs/todo.md`; the `my-marketing` mod shows only that section.

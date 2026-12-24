@@ -3,7 +3,7 @@
  * and smile use the same 64-unit shapes as the app (mobile/src/components/remmy.tsx), plus
  * two floating mittens so Remmy can point, hold and wave.
  */
-export const G = { body: '#14705a', shade: '#0d5443', light: '#2f9477', hand: '#ffffff', handShade: '#bcd3ca', pale: '#cde5dc', ink: '#10332a' };
+export const G = { body: '#14705a', shade: '#0d5443', light: '#2f9477', hand: '#ffffff', handShade: '#9cc6b7', pale: '#cde5dc', ink: '#10332a' };
 
 const mouths = {
   smile: '<path d="M25 39 Q32 44.5 39 39" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/>',
@@ -29,12 +29,20 @@ const mitten = ([x, y, r = 0, s = 1, kind = 'open']) => {
   return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><g fill="${G.handShade}" transform="translate(0 1.1)">${shape}</g><g fill="${G.hand}">${shape}</g></g>`;
 };
 
+// An arm from the body's edge to the hand, so a raised hand reads as Remmy's.
+const arm = ([x, y]) => {
+  const dx = x - 32, dy = y - 30, d = Math.hypot(dx, dy);
+  if (d < 27) return '';
+  const sx = 32 + (dx / d) * 21, sy = 30 + (dy / d) * 21, side = dx > 0 ? 1 : -1;
+  return `<path d="M${sx} ${sy + 6} Q${(sx + x) / 2 + side * 3} ${(sy + y) / 2 + 9} ${x} ${y + 2}" stroke="${G.shade}" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+};
+
 /** look: [x, y] from -1 to 1. eyes: open, big, closed, wink. hands: [x, y, turn, size, kind]. */
 export function remmy({ mood = 'smile', eyes = 'open', look = [0, 0], brow = 0, tilt = 0, hands = [], behind = '', front = '', blush = true, size = 600, style = '' } = {}) {
   const [lx, ly] = look;
   const left = eyes === 'closed' ? 'closed' : 'open', right = eyes === 'closed' || eyes === 'wink' ? 'closed' : 'open';
   return `<svg class="remmy" viewBox="-16 -14 96 88" width="${size}" style="${style}" overflow="visible">
-  <defs><clipPath id="b"><circle cx="32" cy="30" r="24"/></clipPath></defs>${behind}
+  <defs><clipPath id="b"><circle cx="32" cy="30" r="24"/></clipPath></defs>${behind}${hands.map(arm).join('')}
   <g transform="rotate(${tilt} 32 34)">
     <path d="M16 45 Q15 54 8.5 59.6 Q19 60.4 28 52.5Z" fill="${G.shade}" stroke="${G.shade}" stroke-width="2.4" stroke-linejoin="round"/>
     <circle cx="32" cy="30" r="24" fill="${G.shade}"/>

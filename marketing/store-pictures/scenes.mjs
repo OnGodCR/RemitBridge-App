@@ -1,86 +1,75 @@
 /**
- * The eight store pictures. Each one is its own little scene: a color, a headline, Remmy doing
- * something, and the real screen. W and H are the picture's size in design units (width 1320 on
- * phones, 1760 on tablets), so one scene fits every store size. Colors are flat, and the only
- * depth is the darker lip the app's own buttons have.
+ * The seven store pictures. A short tagline on one chunky green block, Remmy doing the thing it
+ * says, and the real screen, large, underneath. One palette: brand green, pale mint, white, and
+ * gold for money only. W and H are design units (1320 wide on phones, 1760 and 1500 on tablets).
  */
 import { G, remmy } from './remmy.mjs';
 
-const INK = '#10332a';
-const at = (x, y, html, more = '') => `<div style="position:absolute;left:${x}px;top:${y}px;${more}">${html}</div>`;
-const star = (x, y, s, c, r = 0) => `<svg style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${r}deg)" width="${s}" viewBox="0 0 24 24"><path d="M12 1.8l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.1l7.1-.7z" fill="${c}" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-const coin = (x, y, s, r = 0) => `<svg style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${r}deg)" width="${s}" viewBox="0 0 40 43" overflow="visible"><circle cx="20" cy="23" r="19" fill="#d99413"/><circle cx="20" cy="20" r="19" fill="#ffc93c"/><circle cx="20" cy="20" r="14" fill="none" stroke="#eaa91d" stroke-width="2.4"/><path d="M25.4 14.6c-1-1.9-3-2.6-5.4-2.6-3 0-5.3 1.4-5.3 3.9 0 5.4 11 2.6 11 8.1 0 2.6-2.5 4-5.7 4-2.7 0-5-.9-5.9-3M20 9.3v21.4" stroke="#b87708" stroke-width="2.7" stroke-linecap="round" fill="none"/></svg>`;
+const INK = '#10332a', GREEN = '#14705a', DARK = '#0d5443', MID = '#8fc2b1', SOFT = '#bcdccf', GOLD = '#f2bd42', GOLD_D = '#cf9420';
+const at = (x, y, html) => `<div style="position:absolute;left:${x}px;top:${y}px">${html}</div>`;
+const coinG = (x, y, r, turn = 0) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${r / 20})"><circle cy="3" r="19" fill="${GOLD_D}"/><circle r="19" fill="${GOLD}"/><circle r="14" fill="none" stroke="#dda62c" stroke-width="2.4"/><path d="M5.4-5.4c-1-1.9-3-2.6-5.4-2.6-3 0-5.3 1.4-5.3 3.9 0 5.4 11 2.6 11 8.1 0 2.6-2.5 4-5.7 4-2.7 0-5-.9-5.9-3M0-10.7v21.4" stroke="#a87413" stroke-width="2.7" stroke-linecap="round" fill="none"/></g>`;
+const draw = (w, h, inner) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;overflow:visible">${inner}</svg>`;
 const bubble = (html, w, tail = 'left') => `<div class="bubble ${tail}" style="width:${w}px">${html}</div>`;
-const hill = (H, y, c) => `<svg style="position:absolute;left:0;top:${y}px" width="100%" height="${H - y}" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 14 Q50 -14 100 14 V100 H0Z" fill="${c}"/></svg>`;
 
-/** The device, with the app's screen on it. `y` is its top edge. */
-export function device(ctx, name, y, { tilt = 0, dx = 0, bar = '#14705a', dark = false } = {}) {
-  const { W, tablet, android, screen } = ctx, w = tablet ? Math.min(1270, W) + (android ? 90 : 0) : 960, x = (W - w) / 2 + dx, ink = dark ? '#1c2024' : '#fff';
-  const status = tablet ? 64 : 104;
-  return `<div class="device${tablet ? ' tablet' : ''}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${tilt}deg)"><div class="screen"><div class="status" style="height:${status}px;background:${bar};color:${ink}"><span>9:41</span>${tablet ? '' : `<i${android ? ' class="hole"' : ''}></i>`}<svg width="60" viewBox="0 0 30 15"><rect x="1" y="1" width="24" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.6" y="3.6" width="18.8" height="7.8" rx="1.8" fill="currentColor"/><rect x="26.6" y="5" width="2" height="5" rx="1" fill="currentColor"/></svg></div><img src="${screen(name)}"></div></div>`;
+const FLAGS = {
+  us: '<g transform="translate(X Y)"><rect width="112" height="74" rx="8" fill="#fff"/><path d="M0 8a8 8 0 0 1 8-8H104a8 8 0 0 1 8 8v3H0Z M0 21H112V32H0Z M0 42H112V53H0Z M0 63H112v3a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8Z" fill="#c8434f"/><path d="M8 0H52V42H0V8a8 8 0 0 1 8-8Z" fill="#33507e"/><circle cx="10" cy="9" r="2.4" fill="#fff"/><circle cx="21" cy="9" r="2.4" fill="#fff"/><circle cx="32" cy="9" r="2.4" fill="#fff"/><circle cx="43" cy="9" r="2.4" fill="#fff"/><circle cx="10" cy="21" r="2.4" fill="#fff"/><circle cx="21" cy="21" r="2.4" fill="#fff"/><circle cx="32" cy="21" r="2.4" fill="#fff"/><circle cx="43" cy="21" r="2.4" fill="#fff"/><circle cx="10" cy="33" r="2.4" fill="#fff"/><circle cx="21" cy="33" r="2.4" fill="#fff"/><circle cx="32" cy="33" r="2.4" fill="#fff"/><circle cx="43" cy="33" r="2.4" fill="#fff"/></g>',
+  in: '<g transform="translate(X Y)"><rect width="112" height="74" rx="8" fill="#fff"/><path d="M0 24V8a8 8 0 0 1 8-8H104a8 8 0 0 1 8 8V24Z" fill="#ee9a43"/><path d="M0 50H112V66a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8Z" fill="#3b8f52"/><circle cx="56" cy="37" r="8.6" fill="none" stroke="#33507e" stroke-width="2.6"/><path d="M56 28.4V45.6M47.4 37H64.6M50 31L62 43M62 31L50 43" stroke="#33507e" stroke-width="1.5"/></g>',
+};
+
+/** Money crossing from a US city to a home abroad, over the bridge from the RemitBridge mark. */
+function crossing() {
+  const windows = (x, y, cols, rows, lit) => Array.from({ length: cols * rows }, (_, i) => `<rect x="${x + (i % cols) * 40}" y="${y + Math.floor(i / cols) * 48}" width="22" height="28" rx="5" fill="${lit.includes(i) ? GOLD : '#e6f2ed'}"/>`).join('');
+  const pole = (x, y, code) => `<rect x="${x}" y="${y}" width="9" height="150" rx="4.5" fill="${INK}"/>${FLAGS[code].replace('X Y', `${x + 9} ${y + 6}`)}`;
+  const Y = (x) => 470 - 210 * (1 - ((x - 600) / 370) ** 2);
+  const posts = [330, 420, 510, 600, 690, 780, 870].map((x) => `<path d="M${x} ${Y(x)} V520" stroke="${MID}" stroke-width="13"/>`).join('');
+  return draw(1200, 520, `
+    ${pole(196, 60, 'us')}
+    <rect x="20" y="250" width="118" height="280" rx="14" fill="${MID}"/>${windows(38, 276, 2, 5, [1, 6])}
+    <rect x="122" y="150" width="142" height="380" rx="14" fill="${GREEN}"/>${windows(144, 180, 3, 7, [2, 7, 12])}
+    ${posts}
+    <path d="M230 470 Q600 50 970 470" fill="none" stroke="${DARK}" stroke-width="40" stroke-linecap="round" transform="translate(0 9)"/>
+    <path d="M230 470 Q600 50 970 470" fill="none" stroke="${GREEN}" stroke-width="40" stroke-linecap="round"/>
+    ${pole(1072, 110, 'in')}
+    <rect x="952" y="330" width="216" height="200" rx="12" fill="#fff"/><path d="M924 340 L1060 222 L1196 340Z" fill="${GREEN}" stroke="${GREEN}" stroke-width="22" stroke-linejoin="round"/>
+    <rect x="1034" y="424" width="56" height="106" rx="10" fill="${INK}"/><rect x="976" y="376" width="44" height="44" rx="8" fill="${GOLD}"/><rect x="1104" y="376" width="44" height="44" rx="8" fill="${GOLD}"/>
+    ${coinG(352, 302, 35, -16)}${coinG(828, 288, 35, 14)}`);
 }
-const light = { bar: '#f9fafb', dark: true };
-const title = (html, color, y = 130) => `<h1 style="color:${color};top:${y}px">${html}</h1>`;
 
-/** Google Play's banner, 1024x500. No screen and no small print: Play shrinks it a lot. */
-export const BANNER = { slug: 'feature-graphic', bg: '#ffc93c', draw: () => coin(560, 40, 74, -14) + coin(930, 300, 84, 18) + coin(520, 390, 52, 10)
-  + '<h1 style="left:64px;right:auto;top:112px;width:500px;margin:0;text-align:left;font-size:76px;color:#10332a">Who gets your family the most?</h1>'
-  + at(566, 14, remmy({ mood: 'open', eyes: 'wink', brow: 1.6, tilt: 5, size: 470, hands: [[67, 6, 24, 1.15]] })) };
+/** The app's own screen, wide, running off the bottom. `from` is the first screenshot row shown. */
+function panel(ctx, name, y, from, bg = '#f9fafb') {
+  const { W, tablet, screen } = ctx, w = W - (tablet ? 180 : 100), src = tablet ? 2050 : 1320;
+  return `<div class="panel" style="left:${(W - w) / 2}px;top:${y}px;width:${w}px;background:${bg}"><img src="${screen(name)}" style="margin-top:${-from[tablet ? 1 : 0] * (w / src)}px"></div>`;
+}
+const tagline = (html) => `<h1><span>${html}</span></h1>`;
 
 export const SCENES = [
-  { slug: 'compare', bg: '#ffc93c', draw: (c) => {
-    const { W } = c, top = 900, s = 660;
-    return title('Who gets your family the most?', INK) + coin(W / 2 - 590, 640, 170, -14) + coin(W / 2 + 430, 560, 130, 16) + coin(W / 2 + 480, 760, 90, -8)
-      + at(W / 2 - s / 2, 470, remmy({ mood: 'open', look: [0, 0.9], brow: 2, size: s, blush: true }))
-      + device(c, 'compare', top)
-      + at(W / 2 - s / 2, 470, `<svg viewBox="-16 -14 96 88" width="${s}" overflow="visible">${['5', '59'].map((x) => `<g transform="translate(${x} 48.6)"><rect x="-7" y="-3.6" width="14" height="11.4" rx="5.6" fill="${G.handShade}"/><rect x="-7" y="-5" width="14" height="11.4" rx="5.6" fill="${G.hand}"/></g>`).join('')}</svg>`);
-  } },
-  { slug: 'true-cost', bg: '#ff8f6b', draw: (c) => {
-    const { W } = c, s = 640;
-    const glass = `<g transform="translate(66 36) rotate(28)"><rect x="-3" y="12" width="6" height="20" rx="3" fill="${INK}"/><circle r="14.5" fill="${INK}"/><circle r="11" fill="#e9fbff"/><path d="M-6 -3 A7 7 0 0 1 0 -7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>`;
-    return title('See where every dollar goes', INK) + at(W / 2 - 610, 440, remmy({ mood: 'smirk', look: [1, 0.5], brow: 1.4, tilt: -6, size: s, front: glass, hands: [[52, 63, 28, 1, 'grip']] }))
-      + at(W / 2 + 60, 560, bubble('The rate costs you too.', 440))
-      + device(c, 'quote', 960, light);
-  } },
-  { slug: 'remmy', bg: '#14a07c', draw: (c) => {
-    const { W } = c, s = 940;
-    return title('Hi, I’m Remmy. Ask me what it costs.', '#fff') + at(W / 2 - 660, 470, remmy({ mood: 'open', eyes: 'wink', brow: 1.6, tilt: 5, size: s, hands: [[66, 4, 24, 1.2]] }))
-      + `<svg style="position:absolute;left:${W / 2 + 190}px;top:500px" width="130" viewBox="0 0 30 30" fill="none" stroke="#ffc93c" stroke-width="3.4" stroke-linecap="round"><path d="M4 12 Q12 8 14 1"/><path d="M12 22 Q24 16 27 5"/></svg>`
-      + at(W / 2 + 190, 830, bubble('$500 to India? One second.', 420))
-      + device(c, 'remmy', 1230, light);
-  } },
-  { slug: 'scan', bg: '#8fd8ff', draw: (c) => {
-    const { W } = c, s = 640;
-    const receipt = `<g transform="translate(70 22) rotate(9)"><path d="M-13 -19 H13 V22 L8.7 19 4.3 22 0 19 -4.3 22 -8.7 19 -13 22Z" fill="#c9d6d1" transform="translate(0 1.6)"/><path d="M-13 -19 H13 V22 L8.7 19 4.3 22 0 19 -4.3 22 -8.7 19 -13 22Z" fill="#fff"/><rect x="-9" y="-14" width="18" height="3.4" rx="1" fill="${INK}"/><rect x="-9" y="-8.4" width="12" height="3.4" rx="1" fill="${INK}"/><path d="M-9 0 H2 M6 0 H9 M-9 6 H0 M5 6 H9" stroke="#a9bbb4" stroke-width="2" stroke-linecap="round"/><rect x="-9" y="10.4" width="18" height="4.6" rx="1.4" fill="#ffc93c"/></g>`;
-    return title('Scan a receipt, see the real cost', INK) + at(W / 2 - 600, 430, remmy({ mood: 'oh', eyes: 'big', look: [1, -0.1], brow: 3.4, size: s, front: receipt, hands: [[59, 42, 60, 1, 'grip']] }))
-      + at(W / 2 + 170, 620, bubble('I cover your name first.', 400))
-      + device(c, 'scan', 960);
-  } },
-  { slug: 'games', bg: '#8a6df0', draw: (c) => {
-    const { W } = c, s = 660;
-    const confetti = [[-560, 470, '#ffc93c', 20], [-470, 800, '#8fd8ff', -30], [520, 470, '#ff8f6b', 40], [430, 640, '#7fe3c4', -20], [560, 780, '#ffc93c', 10], [-600, 660, '#ff8f6b', 60], [360, 450, '#fff', 15], [-390, 450, '#7fe3c4', -10]]
-      .map(([x, y, f, r]) => `<div style="position:absolute;left:${W / 2 + x}px;top:${y}px;width:54px;height:26px;border-radius:9px;background:${f};transform:rotate(${r}deg)"></div>`).join('');
-    return title('Learn 80 money words by playing', '#fff') + confetti + at(W / 2 - s / 2, 445, remmy({ mood: 'open', eyes: 'closed', brow: 2.4, size: s, hands: [[-6, 4, -28, 1.15], [70, 4, 28, 1.15]] }))
-      + device(c, 'module', 960, light);
-  } },
-  { slug: 'learn', bg: '#7fe3c4', draw: (c) => {
-    const { W } = c, s = 600;
-    const flag = `<g transform="translate(74 28)"><rect x="-1.8" y="-32" width="3.6" height="52" rx="1.8" fill="${INK}"/><path d="M1.6 -31 L25 -23.4 L1.6 -14.6Z" fill="#ff8f6b" stroke="#ff8f6b" stroke-width="2" stroke-linejoin="round"/></g>`;
-    return title('Climb through 8 short modules', INK) + at(W / 2 - 430, 470, remmy({ mood: 'smile', look: [0.7, -0.5], brow: 1.4, tilt: 4, size: s, front: flag, hands: [[73, 44, 80, 1, 'grip']] }))
-      + star(W / 2 - 590, 560, 130, '#ffc93c', -12) + star(W / 2 + 460, 720, 100, '#ffc93c', 14) + star(W / 2 - 540, 780, 70, '#fff', 10)
-      + device(c, 'learn', 960);
-  } },
-  { slug: 'whatsapp', bg: '#2fc26e', draw: (c) => {
-    const { W } = c, s = 680;
-    return title('Or text me on WhatsApp', INK) + at(W / 2 - 640, 430, remmy({ mood: 'smile', look: [0.9, 0], brow: 1.6, tilt: -5, size: s, hands: [[-5, 12, -18, 1.1, 'thumb']] }))
-      + at(W / 2 + 236, 470, '<div class="chat me">500 to India</div>') + at(W / 2 + 60, 640, bubble('On it. Here’s what each company would deliver.', 520))
-      + device(c, 'whatsapp', 980);
-  } },
-  { slug: 'yearly-cost', bg: '#ffb3c7', draw: (c) => {
-    const { W } = c, s = 640;
-    return title('Small costs add up to $152.64 a year', INK) + coin(W / 2 + 130, 560, 170, 18) + coin(W / 2 + 330, 470, 130, -20) + coin(W / 2 + 480, 640, 150, 30) + coin(W / 2 + 300, 740, 100, 8)
-      + at(W / 2 - 620, 440, remmy({ mood: 'oh', eyes: 'big', look: [1, -0.4], brow: 3.4, blush: false, size: s, hands: [[8, 40, 24, 1.05], [56, 40, -24, 1.05]] }))
-      + device(c, 'yearly', 960, light)
-      + `<p class="source">Sending $200 a month at the world average cost of 6.36%. Source: World Bank, Q3 2025.</p>`;
-  } },
+  { slug: 'compare', draw: (c) => { const x = c.W / 2 - 600;
+    return tagline('Compare money<br>transfers for free') + at(x, 500, crossing()) + panel(c, 'compare', 1010, [405, 330], `linear-gradient(${GREEN} 40%, #f9fafb 40%)`)
+      + at(c.W / 2 - 175, 474, remmy({ mood: 'open', look: [0.8, 0.5], brow: 1.6, size: 350 })); } },
+  { slug: 'hidden-costs', draw: (c) => { const x = c.W / 2;
+    const lens = `<g transform="translate(88 26)"><path d="M13 17 L27 37" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><circle r="23" fill="${INK}"/><circle r="18.6" fill="#fff"/><text y="-2" text-anchor="middle" font-family="J" font-weight="800" font-size="6.6" fill="${INK}">Markup</text><text y="9" text-anchor="middle" font-family="J" font-weight="800" font-size="11" fill="${GREEN}">$0.87</text></g>`;
+    return tagline('Spot the<br>hidden costs') + at(x - 500, 500, remmy({ mood: 'smirk', look: [1, 0.2], brow: 1.6, tilt: -6, size: 620, front: lens, hands: [[108, 55, 54, 1.1, 'grip']] }))
+      + panel(c, 'quote', 1060, [150, 160]); } },
+  { slug: 'receipt', draw: (c) => { const x = c.W / 2;
+    const receipt = `<g transform="translate(73 24) rotate(9)"><path d="M-14 -21 H14 V23 L9.3 20 4.7 23 0 20 -4.7 23 -9.3 20 -14 23Z" fill="${MID}" transform="translate(0 1.6)"/><path d="M-14 -21 H14 V23 L9.3 20 4.7 23 0 20 -4.7 23 -9.3 20 -14 23Z" fill="#fff"/><rect x="-10" y="-16" width="20" height="3.6" rx="1" fill="${INK}"/><rect x="-10" y="-10" width="13" height="3.6" rx="1" fill="${INK}"/><path d="M-10 -1 H2 M7 -1 H10 M-10 5 H0 M6 5 H10" stroke="${MID}" stroke-width="2.2" stroke-linecap="round"/><rect x="-10" y="10" width="20" height="5" rx="1.5" fill="${GOLD}"/></g>`;
+    return tagline('See what you<br>really paid') + at(x - 560, 500, remmy({ mood: 'oh', eyes: 'big', look: [1, 0], brow: 3.4, size: 600, front: receipt, hands: [[61, 45, 60, 1, 'grip']] }))
+      + at(x + 180, 690, bubble('Got an old receipt?', 400)) + panel(c, 'scan', 1060, [690, 560]); } },
+  { slug: 'remmy', draw: (c) => { const x = c.W / 2;
+    return tagline('Ask Remmy<br>before you send') + at(x - 410, 500, remmy({ mood: 'open', eyes: 'wink', brow: 1.6, tilt: 5, size: 820, hands: [[68, 6, 24, 1.2]] }))
+      + panel(c, 'remmy', 1240, [20, 0]); } },
+  { slug: 'yearly-cost', draw: (c) => { const x = c.W / 2;
+    const pile = Array.from({ length: 12 }, (_, i) => { const col = [0, 0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2][i], n = [0, 1, 0, 1, 2, 0, 1, 2, 3, 4, 5, 6][i]; const cx = 80 + col * 170, cy = 440 - n * 46; return `<rect x="${cx - 70}" y="${cy}" width="140" height="42" rx="21" fill="${GOLD_D}"/><rect x="${cx - 70}" y="${cy - 9}" width="140" height="42" rx="21" fill="${GOLD}"/><path d="M${cx - 40} ${cy + 12} H${cx + 40}" stroke="#dda62c" stroke-width="7" stroke-linecap="round"/>`; }).join('');
+    return tagline('Watch small<br>costs add up') + at(x - 560, 500, remmy({ mood: 'oh', eyes: 'big', look: [1, -0.2], brow: 3.4, blush: false, size: 620, hands: [[8, 40, 24, 1.05], [56, 40, -24, 1.05]] }))
+      + at(x + 60, 575, draw(500, 480, pile)) + panel(c, 'yearly', 1060, [c.H < 2500 ? 945 : 170, 200])
+      + '<p class="source">$200 sent every month at the world average cost, 6.36%. Source: World Bank, Q3 2025.</p>'; } },
+  { slug: 'whatsapp', draw: (c) => { const x = c.W / 2;
+    return tagline('Get prices<br>on WhatsApp') + at(x - 560, 500, remmy({ mood: 'smile', look: [1, 0], brow: 1.8, tilt: -5, size: 620, hands: [[66, 50, 22, 1.1, 'thumb']] }))
+      + at(x + 90, 640, '<div class="chat">500 to India</div>') + panel(c, 'whatsapp', 1060, [600, 500]); } },
+  { slug: 'games', draw: (c) => { const x = c.W / 2;
+    return tagline('Learn with<br>quick games') + at(x - 400, 520, remmy({ mood: 'open', eyes: 'closed', brow: 2.4, size: 800, hands: [[-6, 6, -28, 1.15], [70, 6, 28, 1.15]] }))
+      + panel(c, 'match', 1240, [20, 0]); } },
 ];
+
+/** Google Play's banner, 1024x500. The bridge says what the app is about without small print. */
+export const BANNER = { draw: () => `<h1 class="banner">Compare<br>money<br>transfers<br>for free</h1>` + at(388, 136, `<div style="transform:scale(.52);transform-origin:0 0">${crossing()}</div>`)
+  + at(610, 122, remmy({ mood: 'open', look: [0.8, 0.5], brow: 1.6, size: 180 })) + '<div class="ground"></div>' };

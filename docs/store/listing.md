@@ -280,10 +280,10 @@ Thanks for testing RemitBridge! It shows what it really costs to send money abro
 You don't need an account, and the app never asks for money or bank details.
 ```
 
-## Pictures (2026-12-23, D215)
+## Pictures (2026-12-23, D216)
 
-Eight scenes with Remmy, in this order: Compare, where the money goes, Remmy, Scan, games, the Learn path, WhatsApp, Yearly
-cost. In `marketing/store-pictures/pictures/`: `iphone-6.9` (1320 x 2868), `ipad-13` (2064 x 2752), `play-phone`
+Seven, in this order: Compare, hidden costs, receipt, Remmy, yearly cost, WhatsApp, games. Both store drafts still hold the
+earlier bright set (D215) until Angad approves these. In `marketing/store-pictures/pictures/`: `iphone-6.9` (1320 x 2868), `ipad-13` (2064 x 2752), `play-phone`
 (1080 x 1920), `play-tablet` (1440 x 2560, both tablet sizes) and `play-feature-graphic.png`. Screens are real, captured with
 live prices on 2026-12-23. `eas metadata:push` uploads Apple's; Google Play's go in by hand. Redraw with `capture.mjs`,
 then `render.mjs`.
