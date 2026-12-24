@@ -828,6 +828,9 @@ the branch on 2026-09-30; the scanner uses the app-wide string catalogue.
    6.5 GB, ChatGPT Atlas 2.0 GB, Spotify 1.9 GB, and two app updaters' leftovers
    (`...ShipIt`) 1.6 GB. Clearing them from each app's own settings frees about 12 GB.
    The iOS 27 simulator runtime (7.5 GB) is needed; keep it.
+   2026-12-24: every simulator was erased to free space (Angad). They held the only copies
+   of the October simulator builds (the EAS downloads expired), so using the app on one needs
+   a new `--profile simulator` build.
 8. **Partners:** eight of nine sent (2026-09-30 and 2026-10-01). El Centro de la Raza's web
    form is yours: it needs a phone number and an anti-spam answer. Replies go in the log
    in `docs/outreach/partners.md`.
