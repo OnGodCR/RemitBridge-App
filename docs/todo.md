@@ -10,10 +10,13 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
 - [x] **YouTube, TikTok and Instagram profiles** set up, and the trailer posted on Instagram.
 - [x] **Trailer** posted on YouTube, 2026-12-23.
-- [ ] **TikTok, trailer and clip 6** again without the promotional label: the trailer is deleted, and Angad paused the upload. Nothing goes on TikTok until he says so.
+- [ ] **TikTok, trailer and clip 6** (Angad, from his phone): both videos and their captions are in his Google Drive, "RemitBridge Final Videos". Delete the old clip 6 first. Claude posts nothing on TikTok.
+- [ ] **Marketing plan** (Angad reads `marketing/marketing-plan.md` and picks where to start).
+- [ ] **Facebook groups** (Angad posts, drafts in `marketing/group-posts.md`): message an admin first, one or two groups a day. A fluent speaker reads the Spanish, Hindi, Tagalog and Vietnamese drafts.
+- [ ] **Fresh prices before the first push**: on 2026-12-23 only Wise's were from that day.
 - [ ] **CAC video on YouTube** (on hold until Angad says so).
 - [x] **Clip 6, "How I built it"** posted on TikTok and YouTube Shorts, 2026-12-23.
-- [ ] **Clips 1 to 5**: rendered; Angad reviews them, then they go up one at a time.
+- [ ] **Clips 1 to 5**: rendered without emojis; Angad reviews them, then they go up one at a time.
 - [ ] **Cover Angad's email in the full CAC video** (Claude), before it goes on YouTube.
 - [x] **App website redone** (D203), 2026-12-23.
 - [ ] **remitbridgelabs.org redone** (its own session; needs about 5.4 GB free on the Mac to start).

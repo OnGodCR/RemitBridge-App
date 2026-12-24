@@ -2648,3 +2648,12 @@ script. The privacy, terms, support and licenses pages keep the green band Angad
 and lose the floating card, the small label and the numbers on headings. Their words didn't change.
 The header button now goes to the store links ("Get the app"). This replaces D59's scroll story. The
 lab's website is a separate repository and gets its own session.
+
+**D204. How marketing starts** (Angad asked for a plan on 2026-12-23; the choices are Claude's defaults until he
+changes them). The push starts with India, Mexico, the Philippines and Vietnam, because Compare lists eight companies
+for each, more than for any other country. The message is what the family receives before you send, since the one
+sender survey found puts speed, reliability and safety slightly above price. Prices are refreshed before any push:
+that day only Wise's were current. No paid ads, no referral links, no paid reviews. Angad posts in groups and on
+TikTok himself, says he made the app each time, and uses a separate `/p/<name>` link per group so visits can be
+counted. He believes uploading from a computer gets TikTok videos hidden; no solid evidence was found for that, but
+posting from the phone costs nothing.

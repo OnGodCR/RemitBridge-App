@@ -61,6 +61,12 @@ for review; the current versions are in `~/Downloads/RemitBridge/CAC clips`. No 
 Clip 1's caption must stay serious. The CAC video shows Angad's own email for half a second, covered in
 clip 2 but not yet in the full video. Claude's upload tool stops at 10 MB a file, so make a lighter copy first.
 
+**Marketing (2026-12-23):** `marketing/marketing-plan.md` is the plan (reels Claude can make alone, reels with
+Angad's face, stock-footage reels, and every other channel, with a calendar), and `marketing/group-posts.md` has
+drafts for Facebook groups. Nothing in either has been posted or sent. Angad posts to TikTok himself from his phone:
+the trailer, clip 6 and the captions are in his Google Drive folder "RemitBridge Final Videos" (9 MB copies). He wants
+Facebook in Safari, which Claude can only read, not click.
+
 ## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)
 
 Source: `~/Downloads/remitbridge-exchange-rates-2026-12-16-partial.xlsx`, Current rates (409
