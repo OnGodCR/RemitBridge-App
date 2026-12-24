@@ -19,8 +19,8 @@ His grandparents and he are paper cutouts now, the letter has a made-up address,
 The new lines came from a second ElevenLabs take (`narration-fix.mp3`, not in git; word times in `words-fix.json`), which
 `narration.py` puts into the first one. The blockchain shot moved about half a second later to fit, and the film is still 1:59.
 Same file on his Mac: `marketing/story-video/RemitBridge-story-handmade.mp4`. Nothing is posted, and it stays off Instagram because
-his face is in it. He called it final the same day. Next: he drags the full file into the
-"RemitBridge Final Videos" Drive folder (Claude can upload only up to 10 MB), picks the ElevenLabs license, then records `script.md`.
+his face is in it. He called it final the same day. He put the full file in the
+"RemitBridge Final Videos" Drive folder himself (Claude can upload only up to 10 MB). Next: he picks the ElevenLabs license, then records `script.md`.
 
 ## 2026-12-24: the story film, handmade version sent
 

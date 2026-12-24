@@ -270,7 +270,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       (2026-12-23). The inbox was cleaned the same day. Left: Angad sends them.
 - [ ] **The RemitBridge story video (Angad's first priority, 2026-12-23):** like Wise's "The Wise Story". Script in
       `marketing/story-video/script.md`. Two versions (D219): the narrated one is made (`marketing/story-video/README.md`).
-      The handmade version, with real photos, was sent 2026-12-24 (D220, D221), then redone with his five notes (D222). **He called it final the same day.** Left: he drags the full file into Drive (over Claude's 10 MB upload limit), the ElevenLabs license choice before posting, then
+      The handmade version, with real photos, was sent 2026-12-24 (D220, D221), then redone with his five notes (D222). **He called it final the same day.** He put the full file in Drive (RemitBridge Final Videos). Left: the ElevenLabs license choice before posting, then
       his voiceover for the first-person one.
 - [ ] **Version 1.1.0 and the store listings (D213-D217, 2026-12-23):** the pictures were redrawn like Duolingo's listing (D217), approved by Angad. **Google Play's new listing is live (approved 2026-12-23, D218).** The App Store's text and pictures (English, Spanish, Vietnamese, Hindi) are entered as 1.1.0; the rating box and five languages are in the code; builds started. The tax-help flyer is in
       `marketing/flyer/`. Left: a try on a phone, then his yes to submit 1.1.0.
