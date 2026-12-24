@@ -22,8 +22,9 @@ Same file on his Mac: `marketing/story-video/RemitBridge-story-handmade.mp4`. He
 "RemitBridge Final Videos" Drive folder himself (Claude can upload only up to 10 MB). The free ElevenLabs voice stays (D223). Claude set it up on
 Instagram and YouTube and stopped before posting (D224). Instagram refused the first try with "post could not be shared", no reason
 given, so it was loaded again from a fresh 30 fps copy, and he shared that one: it is live on Instagram. Angad published it on YouTube the same day.
-YouTube won't take a custom thumbnail until the channel's phone number is verified (his), so a Remmy frame from the film is on it
-for now; `thumb.js` makes the real one, the last page with Remmy. Next: the phone check, TikTok, then he records `script.md`.
+He verified the channel's phone number, and the custom thumbnail from `thumb.js` (the last page with Remmy, "the story of
+RemitBridge") is on the video. Description links aren't clickable until YouTube's further channel verification is done (optional).
+Next: TikTok, then he records `script.md`.
 
 ## 2026-12-24: the story film, handmade version sent
 
