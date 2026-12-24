@@ -2758,3 +2758,11 @@ them"). Google Play now asks, for each listing, whether pictures and videos made
 Claude recommended labeling, since it made the banner, the pictures and the trailer with code (no image generator, real app
 screens); Angad chose not to. The choice can be changed later in Play Console's asset library. Seven changes went for review:
 short and full description, phone, 7-inch and 10-inch pictures, banner and trailer. No app version went with them.
+
+**D219. The story film comes in two versions, the narrated one first** (Angad, 2026-12-23: "one can be me recording it as the
+script currently reads, and the other can be a different script with the same content but in 3rd person", "make the third
+person script + video first"). The narrator is an ElevenLabs voice, "Mark - Natural Conversations", on the free plan. Its
+terms allow no commercial use and ask for "elevenlabs.io" in the title of anything published, so nothing is posted until
+Angad picks: that title credit, a paid month, or his own voice. The look is cut paper on a table, like stop motion: grandparents are
+shown as glasses and tea, never drawn people, and there is no footage of Angad. The one figure on screen is $12.72 of $200
+(6.36%, World Bank, Q3 2025) with its source; app prices carry the date they were checked.

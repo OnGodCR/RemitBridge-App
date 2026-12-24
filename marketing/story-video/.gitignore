@@ -1,0 +1,5 @@
+# Built files, and the narrator's audio (its license isn't settled, D219).
+work/
+*.mp3
+*.mp4
+*.wav

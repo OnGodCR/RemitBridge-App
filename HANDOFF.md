@@ -13,7 +13,13 @@ Nonprofits for a pilot, Why other apps rank above RemitBridge, Blog Posts, Remit
 Links are unchanged and his personal account can still edit them. The videos stay in his own Drive folder "RemitBridge
 Final Videos". Make new RemitBridge docs in the RemitBridge account; the Drive connector signs in as his personal one.
 
-## 2026-12-23: the RemitBridge story video (next up, Angad's first priority)
+## 2026-12-23: the story film, narrated version made
+
+Two versions (D219). The narrated one is done, 1:59, cut-paper stop motion made in code: `marketing/story-video/README.md`
+says how to rebuild it; the film is `marketing/story-video/RemitBridge-story-narrated.mp4` on Angad's Mac, not in git. Nothing
+is posted. Next: Angad's notes, how he says his name in it, and the ElevenLabs license choice; then his own recording of `script.md`.
+
+## 2026-12-23: the RemitBridge story video (the first-person version, waiting for his recording)
 
 Modeled on Wise's "The Wise Story". The voiceover script is `marketing/story-video/script.md`: about 400 words, two minutes, first person,
 read by Angad (ElevenLabs is the backup), no face. Second version: long spoken sentences, with the jokes in the pictures. Waiting on his edits, two facts only he can confirm (listed at the end of the script), and his recording.
