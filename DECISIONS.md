@@ -2751,4 +2751,4 @@ two pictures are one scene: "Get more money home" in very large letters running 
 the last word and spilling into the third picture, and one dry line, "remmy did the math". The other six are a two-line
 headline over the real screen, which fades out at the bottom. No scenery, props, hands or slogan blocks. Remmy is the intro
 film's 3D model with bigger eyes, eyelids and more moods. The layout idea is Duolingo's; its art, characters, colors and font
-are not used. Eight pictures: yearly cost went, and the opening takes two.
+are not used. Eight pictures: yearly cost went, and the opening takes two. Approved by Angad the same day ("Put them in").

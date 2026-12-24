@@ -268,7 +268,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       `docs/outreach/emails-from-home.md`, `docs/outreach/pilot-nonprofits.md` and
       `marketing/app-store-research.md`. 19 drafts are in the RemitBridge Gmail
       (2026-12-23). The inbox was cleaned the same day. Left: Angad sends them.
-- [ ] **Version 1.1.0 and the store listings (D213-D217, 2026-12-23):** the pictures were redrawn like Duolingo's listing (D217); both drafts still hold the old ones until Angad likes them. Google Play's new listing is a
+- [ ] **Version 1.1.0 and the store listings (D213-D217, 2026-12-23):** the pictures were redrawn like Duolingo's listing (D217), approved by Angad, and are in both unsent drafts. Google Play's new listing is a
       draft in Play Console; the App Store's text and pictures (English, Spanish, Vietnamese, Hindi) are entered as 1.1.0; the rating box and five languages are in the code; builds started. The tax-help flyer is in
       `marketing/flyer/`. Left: Angad's yes to send the Play listing, a try on a phone, then his yes to submit 1.1.0.
 
