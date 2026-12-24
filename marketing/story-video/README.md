@@ -1,7 +1,8 @@
 # The RemitBridge story film
 
 A two-minute cut-paper film, made the way stop motion is: one table, one lamp, twelve poses a second. Everything is
-modeled and moved in code. No image or video generator is used; the app screens are real.
+modeled and moved in code. No image or video generator is used; the app screens are real. It copies how stop motion goes
+wrong too: things land crooked, the lamp flickers, and the camera gets bumped (D220).
 
 | File | What it is |
 |---|---|
@@ -14,7 +15,10 @@ modeled and moved in code. No image or video generator is used; the app screens 
 | `scenes.js` | The story, timed to the words |
 | `film.js` | Camera and light |
 | `soundtrack.py` | The music and table sounds, made with numpy, timed to `work/events.json` |
-| `render.mjs` | Stills, a live preview, or the film |
+| `render.mjs`, `film.sh` | Stills, a live preview, or the film |
+| `photo-list.md` | Which photos the film needs, and where they come from |
+| `photos/` (not in git) | Real photos. `photos/grandparents.jpg` and `photos/india.jpg` fill the instant photos |
+| `cutout.swift` | Cuts the object out of a photo |
 
 To rebuild (needs Google Chrome, ffmpeg, `npm install` at the repo root and in `../intro-video`, which holds three.js):
 

@@ -13,6 +13,15 @@ Nonprofits for a pilot, Why other apps rank above RemitBridge, Blog Posts, Remit
 Links are unchanged and his personal account can still edit them. The videos stay in his own Drive folder "RemitBridge
 Final Videos". Make new RemitBridge docs in the RemitBridge account; the Drive connector signs in as his personal one.
 
+## 2026-12-24: the story film, reworked to look handmade (not rendered yet)
+
+Angad loved the script but the film still looked AI-made (D220). The code now puts it on one paper table with real-looking stop
+motion; every scene was checked in rough stills, but **no full render exists**: his Mac's disk filled up at 60 of 119 seconds. It
+needs about 3 GB free. Next: find free stock photos of the everyday objects (Openverse and Wikimedia Commons limited our searches;
+try Unsplash or Pexels in the browser), cut them out with `cutout.swift`, swap them in with `real()` in `things.js`, rebuild
+`work/events.json` and the soundtrack, delete `work/pieces`, then run `film.sh`. Two photos come from him (`photo-list.md`). The first
+version's code is in git at 6fda890.
+
 ## 2026-12-23: the story film, narrated version made
 
 Two versions (D219). The narrated one is done, 1:59, cut-paper stop motion made in code: `marketing/story-video/README.md`

@@ -2766,3 +2766,12 @@ terms allow no commercial use and ask for "elevenlabs.io" in the title of anythi
 Angad picks: that title credit, a paid month, or his own voice. The look is cut paper on a table, like stop motion: grandparents are
 shown as glasses and tea, never drawn people, and there is no footage of Angad. The one figure on screen is $12.72 of $200
 (6.36%, World Bank, Q3 2025) with its source; app prices carry the date they were checked.
+
+**D220. The story film gets handmade, with real photos** (Angad, 2026-12-24: "it still looks ai generated. Wise looked like it
+was handcrafted by real people with real stop motion", "would it be appropriate to add pictures?", then "i can provide you with
+photos too"). Wise's film is handmade: real objects and instant photos on one white table, jumping from pose to pose. So ours now
+happens on one sheet of paper under one lamp, instead of a new colored sheet per scene. Nothing falls from above or glides: things
+are set down crooked and straightened. The camera only moves between shots, the light flickers, labels are in marker, and Remmy is
+clay. Real photos replace the drawn objects: free stock photos for everyday things (Angad, the same day: "you can just generate it
+through stock images"), and his own only for his grandparents and India (`marketing/story-video/photo-list.md`). His stay out of
+git, because the repo is public. No photos of real dollar bills, and none of his face unless he says so.

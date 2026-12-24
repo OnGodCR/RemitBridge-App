@@ -7,7 +7,7 @@
 // Needs Google Chrome and ffmpeg.
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, join, normalize } from 'node:path';
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright-core');
 
 const [mode, out, ...rest] = process.argv.slice(2), FPS = 12, root = fileURLToPath(new URL('../..', import.meta.url));
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.ttf': 'font/ttf', '.wav': 'audio/wav' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.wav': 'audio/wav' };
 const ALLOWED = ['/marketing/story-video/', '/site/', '/marketing/intro-video/', '/marketing/store-pictures/screens/']; // nothing else in the repo is served
 const server = createServer(async (q, s) => { let u = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (u.endsWith('/')) u += 'index.html'; try { if (!ALLOWED.some((a) => u.startsWith(a)) || !TYPES[extname(u)]) throw 0; const b = await readFile(join(root, u)); s.writeHead(200, { 'content-type': TYPES[extname(u)] }); s.end(b); } catch { s.writeHead(404); s.end(); } });
 server.listen(mode === 'serve' ? 4178 : 0, '127.0.0.1'); await once(server, 'listening');
@@ -25,6 +25,7 @@ else {
   const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), page = await browser.newPage();
   page.on('pageerror', (e) => { console.error('PAGE ERROR', e.stack || e.message); process.exitCode = 1; });
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.error(m.type(), m.text().slice(0, 600)); });
+  const ls = async (d, k) => (await readdir(new URL(d, import.meta.url)).catch(() => [])).filter((f) => /\.(jpg|png)$/.test(f)).map((f) => k + f); await page.addInitScript((p) => { window.PHOTOS = p; }, [...await ls('./photos/', ''), ...await ls('./photos/cut/', 'cut/')]);
   await page.goto(url + '?render'); await page.evaluate(() => window.ready);
   const grab = async (t, q = Number(process.env.Q || 40)) => Buffer.from(await page.evaluate(([x, y]) => window.grab(x, y), [t, q]), 'base64');
   if (mode === 'events') await writeFile(out, JSON.stringify(await page.evaluate(() => window.EVENTS)));

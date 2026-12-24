@@ -10,7 +10,8 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
 Only what Angad does himself. The "my marketing" mod shows this section and nothing else, so keep every other marketing job out of it.
 
-- [ ] **Watch the narrated story film** and say what to change. Check how the narrator says your name.
+- [ ] **Two photos for the story film**: your grandparents (if they're okay with it; hands or backs work), and one from India. Send them in the chat.
+- [ ] **Watch the handmade version of the story film** once Claude sends it, and say what to change. Check how the narrator says your name.
 - [ ] **Pick how the narrator's voice is credited before the film is posted**: "elevenlabs.io" in the title (free), one paid ElevenLabs month, or your own voice.
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
 - [ ] **Post clips 2 and 3 on TikTok** (due 2026-12-24): "Zero fees still cost you" and "Scan an old receipt". Both are in Google Drive, captions in "Captions to copy".

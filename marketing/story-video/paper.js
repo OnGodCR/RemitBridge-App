@@ -12,7 +12,7 @@ export const p = (t, a, b) => clamp((t - a) / (b - a));
 export const mix = (a, b, k) => a + (b - a) * k;
 export const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 export const ease = {
-  hand: (x) => { const k = 1 - Math.pow(1 - x, 3); return k + 0.045 * Math.sin(k * Math.PI) * (1 - x); }, // pushed by a hand: quick, then settles
+  hand: (x) => { return 0.55 * x + 0.45 * (1 - Math.pow(1 - x, 2.4)); }, // pushed by a hand, a bit less each time
   out: (x) => 1 - Math.pow(1 - x, 3), in: (x) => x * x * x, io: (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, lin: (x) => x,
   drop: (x) => x < 0.62 ? Math.pow(x / 0.62, 2) : 1 - 0.09 * Math.sin((x - 0.62) / 0.38 * Math.PI),
 };
@@ -20,20 +20,22 @@ export const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---- paper ----
 const PAPER = `
-varying vec3 vP; uniform float uSeed, uInk;
+varying vec3 vP; uniform float uSeed, uInk, uTable;
 float ph(vec2 p){ p=fract(p*vec2(123.34,456.21)+uSeed); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float pn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(ph(i),ph(i+vec2(1,0)),f.x),mix(ph(i+vec2(0,1)),ph(i+vec2(1,1)),f.x),f.y); }
 float tooth(vec2 p){ float a=0.; a+=.5*pn(p*26.); a+=.3*pn(p*61.+7.); a+=.2*pn(mat2(.8,.6,-.6,.8)*p*vec2(18.,95.)); return a; }
+float buckle(vec2 p){ vec2 q=p*.33+uSeed*9.; float a=pn(q), b=pn(q*2.1+4.); return a*.7+.3*b; } // a big sheet never lies flat
+float crumb(vec2 p){ vec2 i=floor(p*2.3), f=fract(p*2.3)-.5; float h=ph(i+3.7); vec2 o=(vec2(ph(i+11.),ph(i+23.))-.5)*.8; float a=ph(i+31.)*6.3, r=.012+.03*ph(i+41.); vec2 d=mat2(cos(a),sin(a),-sin(a),cos(a))*(f-o); d.x*=.45; return step(.94,h)*(1.-smoothstep(r*.55,r,length(d))); }
 float fiber(vec2 p){ float s=0.; for(int i=0;i<3;i++){ float a=float(i)*1.9+uSeed*6.; vec2 q=mat2(cos(a),sin(a),-sin(a),cos(a))*p*vec2(3.1,46.); s+=smoothstep(.86,.97,pn(q+float(i)*13.)); } return s; }`;
-export function paperMat(color, { map = null, seed = 1, rough = 0.93, side = THREE.FrontSide } = {}) {
+export function paperMat(color, { map = null, seed = 1, rough = 0.93, side = THREE.FrontSide, table = false } = {}) {
   const m = new THREE.MeshStandardMaterial({ color, map, roughness: rough, metalness: 0, side });
-  m.onBeforeCompile = (s) => { s.uniforms.uSeed = { value: rnd(seed) }; s.uniforms.uInk = { value: map ? 0.35 : 1 };
+  m.onBeforeCompile = (s) => { s.uniforms.uSeed = { value: rnd(seed) }; s.uniforms.uInk = { value: map ? 0.35 : 1 }; s.uniforms.uTable = { value: table ? 1 : 0 };
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + PAPER)
       .replace('#include <color_fragment>', `#include <color_fragment>
-{ float t=tooth(vP.xy), b=pn(vP.xy*1.3+3.); diffuseColor.rgb*=1.+(.09*(t-.5)+.05*(b-.5))*mix(.6,1.,uInk); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.12+.02,.35*fiber(vP.xy)*uInk); }`)
+{ float t=tooth(vP.xy), b=pn(vP.xy*1.3+3.); diffuseColor.rgb*=1.+(.09*(t-.5)+.05*(b-.5))*mix(.6,1.,uInk); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.12+.02,.35*fiber(vP.xy)*uInk); if(uTable>.5){ diffuseColor.rgb*=.965+.07*pn(vP.xy*.5+8.); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.2,.16,.12),.62*crumb(vP.xy)+.4*crumb(vP.xy*2.9+5.)); } }`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-{ float hh=(tooth(vP.xy)+.25*fiber(vP.xy))*.0075; vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1); vec3 g=sign(dt)*(dFdx(hh)*r1+dFdy(hh)*r2); normal=normalize(abs(dt)*normal-g); }`); };
+{ float hh=(tooth(vP.xy)+.25*fiber(vP.xy))*.0075+uTable*.115*buckle(vP.xy); vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1); vec3 g=sign(dt)*(dFdx(hh)*r1+dFdy(hh)*r2); normal=normalize(abs(dt)*normal-g); }`); };
   m.customProgramCacheKey = () => 'paper'; return m;
 }
 export const lighten = (c, k) => '#' + new THREE.Color(c).lerp(new THREE.Color('#ffffff'), k).getHexString();
@@ -47,7 +49,8 @@ function cutLine(pts, wob, seed) {
 }
 const tess = new Map();
 // shape: a THREE.Shape. th: thickness. curl: how much the sheet lifts at its ends.
-export function cut(shape, color, { th = 0.05, curl = 0, wob = 0.022, seed = 1, map = null, div = 14, core = 0.42, box = null, rough } = {}) {
+export function cut(shape, color, { th = 0.05, curl = 0, wob = 0.022, seed = 1, map = null, div = 14, core = 0.42, box = null, rough, table = false } = {}) {
+  wob *= 1.7; // shaky on purpose
   const gapMin = Math.max(1e-4, wob * 2.2), ex = shape.extractPoints(div), clean = (a) => { const q = []; a.forEach((v) => { if (!q.length || v.distanceTo(q.at(-1)) > gapMin) q.push(v); }); while (q.length > 3 && q[0].distanceTo(q.at(-1)) <= gapMin) q.pop(); return q; }; // points closer than the wobble would cross over
   const s = new THREE.Shape(cutLine(clean(ex.shape), wob, seed)); s.holes = ex.holes.map((h, i) => new THREE.Path(cutLine(clean(h), wob * 0.7, seed + i + 5)));
   let g = new THREE.ExtrudeGeometry(s, { depth: th, bevelEnabled: true, bevelSize: 0.007, bevelThickness: 0.007, bevelSegments: 1, bevelOffset: -0.007, curveSegments: 1 });
@@ -58,7 +61,7 @@ export function cut(shape, color, { th = 0.05, curl = 0, wob = 0.022, seed = 1, 
     for (let i = 0; i < P.count; i++) { const u = (P.getX(i) - cx) / hw, v = (P.getY(i) - cy) / hh; P.setZ(i, P.getZ(i) + curl * (0.55 * (a > 0.5 ? u * u : v * v) + 0.45 * Math.pow(clamp((u * (c2 > 0.5 ? 1 : -1) + v) / 2), 2) * 2)); }
     g.computeVertexNormals(); const E = g.attributes.color, front = [], edge = []; for (let i = 0; i < P.count; i += 3) (E.getX(i) < 0.5 ? front : edge).push(i, i + 1, i + 2); g.setIndex([...front, ...edge]); g.clearGroups(); g.addGroup(0, front.length, 0); g.addGroup(front.length, edge.length, 1); g.deleteAttribute('color'); }
   const P = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < P.count; i++) uv.setXY(i, (P.getX(i) - b[0]) / (b[2] - b[0]), (P.getY(i) - b[1]) / (b[3] - b[1]));
-  const m = new THREE.Mesh(g, [paperMat(map ? '#ffffff' : color, { map, seed, rough }), paperMat(lighten(color, core), { seed })]); m.castShadow = m.receiveShadow = true; m.userData.th = th; return m;
+  const m = new THREE.Mesh(g, [paperMat(map ? '#ffffff' : color, { map, seed, rough, table }), paperMat(lighten(color, core), { seed })]); m.castShadow = m.receiveShadow = true; m.userData.th = th; return m;
 }
 export function rectShape(w, h, r = 0.06) { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; r = Math.min(r, w / 2, h / 2); s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5); return s; }
 export const rect = (w, h, color, o = {}) => cut(rectShape(w, h, o.r ?? 0.05), color, o);
@@ -74,7 +77,7 @@ export function svg(d, color, { s = 1, ox = 0, oy = 0, ...o } = {}) {
 }
 export function letters(font, str, size, color, o = {}) { const g = new THREE.Group(), track = o.track ?? 0.012 * size; let x = 0; [...str].forEach((ch, i) => { if (ch === ' ') { x += size * 0.32; return; } const sh = font.generateShapes(ch, size); const l = new THREE.Group(); let mnx = 1e9, mxx = -1e9; sh.forEach((s) => s.getPoints(8).forEach((q) => { mnx = Math.min(mnx, q.x); mxx = Math.max(mxx, q.x); })); const c = (mnx + mxx) / 2; sh.forEach((s, j) => { const m = cut(s, color, { th: 0.05, wob: 0.013 * size, div: 10, ...o, seed: (o.seed || 3) + i * 5 + j }); m.position.x = -c; l.add(m); }); l.position.x = x + (mxx - mnx) / 2; x += mxx - mnx + track + size * 0.05; g.add(l); }); const w = x - track; g.children.forEach((l) => { l.position.x -= w / 2; l.userData.home = l.position.x; }); g.userData.w = w; return g; }
 export function canvasTex(w, h, draw, o = {}) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = o.data ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.anisotropy = 16; return t; }
-export const print = (w, h, draw, o = {}) => rect(w, h, o.color || C.white, { map: canvasTex(Math.round(w * (o.px || 220)), Math.round(h * (o.px || 220)), (g, W, H) => { g.fillStyle = o.color || C.white; g.fillRect(0, 0, W, H); g.save(); g.scale(o.px || 220, o.px || 220); draw(g, w, h); g.restore(); }), ...o });
+export const print = (w, h, draw, o = {}) => rect(w, h, o.color || C.white, { map: canvasTex(Math.round(w * (o.px || 220)), Math.round(h * (o.px || 220)), (g, W, H) => { g.fillStyle = o.color || C.white; g.fillRect(0, 0, W, H); g.save(); g.scale(o.px || 220, o.px || 220); draw(g, w, h); g.restore(); }), curl: Math.min(0.09, w * 0.022), ...o });
 
 // ---- the things that aren't paper ----
 export const env = { map: null };
@@ -107,9 +110,14 @@ export const EVENTS = []; // every move, so the sound effects land where the pic
 const size = new THREE.Vector3();
 export function act(o, keys, { stay = false, jit = 1 } = {}) { o.userData.seed ??= seedN++;
   { const st = { x: 0, y: 0, z: 0 }; new THREE.Box3().setFromObject(o).getSize(size); keys.forEach(([t, k, e], i) => { const q = { ...st }; Object.assign(st, k); if (i && Object.keys(k).length) { const d = Math.hypot(st.x - q.x, st.y - q.y, st.z - q.z); if (d > 0.25) EVENTS.push({ a: keys[i - 1][0], b: t, d: +d.toFixed(2), drop: e === 'drop', out: Math.abs(st.x) > 10 || Math.abs(st.y) > 6.5, coin: !!o.userData.coin, area: +(size.x * size.y).toFixed(2) }); } }); }
-  return (t) => { const T = Math.floor(t * FPS + 1e-6) / FPS; if (T < keys[0][0] - 1e-6 && !stay) { o.visible = false; return; } o.visible = true; let i = 0; while (i < keys.length - 1 && T >= keys[i + 1][0] - 1e-6) i++;
-    let st = {}; for (let j = 0; j <= i; j++) Object.assign(st, keys[j][1]); let mv = 0; const nx = keys[i + 1]; if (nx && T > keys[i][0] + 1e-6 && !nx[3]) { const k = p(T, keys[i][0], nx[0]), e = ease[nx[2] || 'hand'](k), goal = { ...st, ...nx[1] }; for (const q in goal) st[q] = mix(st[q] ?? (q === 's' ? 1 : 0), goal[q], e); mv = Object.keys(nx[1]).length ? 1 : 0; }
-    const f = Math.round(T * FPS), J = (n) => jit * (rnd(o.userData.seed * 17 + (mv ? f : Math.floor((f + o.userData.seed) / 5)) * 3.7 + n) - 0.5) * (mv || 0.22); o.position.set((st.x || 0) + J(1) * 0.05, (st.y || 0) + J(2) * 0.05, st.z || 0); o.rotation.set(st.rx || 0, st.ry || 0, (st.rz || 0) + J(3) * 0.035); o.scale.setScalar(st.s ?? 1); if (st.sy) o.scale.y *= st.sy; if (st.hide) o.visible = false; };
+  return (t) => { let f = Math.floor(t * FPS + 1e-6), T = f / FPS; if (T < keys[0][0] - 1e-6 && !stay) { o.visible = false; return; } o.visible = true; const sd = o.userData.seed;
+    let i = 0; while (i < keys.length - 1 && T >= keys[i + 1][0] - 1e-6) i++;
+    let st = {}; for (let j = 0; j <= i; j++) Object.assign(st, keys[j][1]); let mv = 0; const nx = keys[i + 1]; let wx = 0, wy = 0;
+    if (nx && nx[2] === 'drop') { Object.assign(st, nx[1]); const n = Math.round((T - keys[i][0]) * FPS); if (n < 2) { st.rz = (st.rz || 0) + (rnd(sd * 5 + 2) - 0.5) * 0.34 * jit; wx = (rnd(sd * 5 + 3) - 0.5) * 0.3 * jit; wy = (rnd(sd * 5 + 4) - 0.5) * 0.3 * jit; } } // set down crooked, then straightened
+    else if (nx && T > keys[i][0] + 1e-6 && !nx[3]) { let k = p(T, keys[i][0], nx[0]); const goal = { ...st, ...nx[1] }, moves = Object.keys(nx[1]).length > 0, L = nx[0] - keys[i][0];
+      if (moves && jit) { if (k > 0.1 && k < 0.9) k = clamp(k + (rnd(sd * 3 + f * 1.9) - 0.5) * 0.22 * Math.min(1, 0.4 / L)); const dx = (goal.x || 0) - (st.x || 0), dy = (goal.y || 0) - (st.y || 0), D = Math.hypot(dx, dy); if (D > 0.6 && k < 0.98) { const w = (rnd(sd * 9 + f * 2.3) - 0.5) * Math.min(0.42, D * 0.05) * jit; wx = -dy / D * w; wy = dx / D * w; } } // no two pushes are the same length, or quite in line
+      const e = ease[nx[2] || 'hand'](k); for (const q in goal) st[q] = mix(st[q] ?? (q === 's' ? 1 : 0), goal[q], e); mv = moves ? 1 : 0; }
+    const nudge = Math.floor((f + sd * 5) / 9), J = (n) => jit * (rnd(sd * 17 + (mv ? f : nudge) * 3.7 + n) - 0.5) * (mv || (rnd(sd + nudge * 1.3) > 0.55 ? 0.3 : 0.12)); o.position.set((st.x || 0) + J(1) * 0.06 + wx, (st.y || 0) + J(2) * 0.06 + wy, st.z || 0); o.rotation.set(st.rx || 0, st.ry || 0, (st.rz || 0) + J(3) * 0.085); o.scale.setScalar(st.s ?? 1); if (st.sy) o.scale.y *= st.sy; if (st.hide) o.visible = false; };
 }
 // Shorthands for the usual ways a thing arrives.
 export const slideIn = (o, t0, from, to, d = 0.5) => act(o, [[t0, { ...to, ...from }], [t0 + d, to]]);

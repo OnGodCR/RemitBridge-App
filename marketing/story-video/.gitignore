@@ -3,3 +3,5 @@ work/
 *.mp3
 *.mp4
 *.wav
+# Family photos and stock photos. The repo is public.
+photos/
