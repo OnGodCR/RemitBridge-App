@@ -2792,5 +2792,10 @@ the exchange rate", because the World Bank average it comes from counts both. Th
 blockchain could make remittances better".
 
 **D223. The story film keeps the ElevenLabs narrator on the free plan** (Angad, 2026-12-24: "this isnt commercial use we will be
-fine"). RemitBridge is free and sells nothing, so no paid month. The free plan still asks for "elevenlabs.io" in the title of
-anything posted, so the title Claude drafts includes it. If the film is ever used as a paid ad, look at this again.
+fine"). RemitBridge is free and sells nothing, so no paid month. If the film is ever used as a paid ad, look at this again.
+(Changed by D224: no ElevenLabs credit in titles or descriptions.)
+
+**D224. Posting the story film** (Angad, 2026-12-24). It may go on Instagram as well as YouTube, though his face is in it; the
+other videos with his face still stay off Instagram. Claude sets posts up and stops before Share or Publish, and Angad does TikTok.
+No mention of ElevenLabs in the title or description ("i said this already"). The YouTube thumbnail has no faces ("dont include our
+faces"): it is "$0 fee?" in cut paper over a bill being snipped (`marketing/story-video/thumb.js`).

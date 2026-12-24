@@ -3,6 +3,7 @@
 //   node render.mjs video <out.mp4> <soundtrack.wav> [from] [to]
 //                                    (- in place of the soundtrack makes a silent piece)
 //   node render.mjs events <out.json>          every move on the table, for soundtrack.py
+//   THUMB=1 node render.mjs stills <dir> 90 0  the YouTube thumbnail (thumb.js)
 //   node render.mjs serve            a live preview at http://localhost:4178/marketing/story-video/
 // Needs Google Chrome and ffmpeg.
 import { spawn } from 'node:child_process';
@@ -26,7 +27,7 @@ else {
   page.on('pageerror', (e) => { console.error('PAGE ERROR', e.stack || e.message); process.exitCode = 1; });
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.error(m.type(), m.text().slice(0, 600)); });
   const ls = async (d, k) => (await readdir(new URL(d, import.meta.url)).catch(() => [])).filter((f) => /\.(jpg|png)$/.test(f)).map((f) => k + f); await page.addInitScript((p) => { window.PHOTOS = p; }, [...await ls('./photos/', ''), ...await ls('./photos/cut/', 'cut/')]);
-  await page.goto(url + '?render'); await page.evaluate(() => window.ready);
+  await page.goto(url + '?render' + (process.env.THUMB ? '&thumb' : '')); await page.evaluate(() => window.ready);
   const grab = async (t, q = Number(process.env.Q || 40)) => Buffer.from(await page.evaluate(([x, y]) => window.grab(x, y), [t, q]), 'base64');
   if (mode === 'events') await writeFile(out, JSON.stringify(await page.evaluate(() => window.EVENTS)));
   else if (mode === 'stills') { const [q, ...ts] = rest.map(Number); for (const t of ts) { const s = Date.now(); await writeFile(`${out}/${t.toFixed(2).padStart(5, '0')}.jpg`, await grab(t, q)); if (process.env.TIME) console.log(t, Date.now() - s, 'ms'); } }

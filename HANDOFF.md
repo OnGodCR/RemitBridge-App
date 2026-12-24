@@ -18,9 +18,11 @@ Final Videos". Make new RemitBridge docs in the RemitBridge account; the Drive c
 His grandparents and he are paper cutouts now, the letter has a made-up address, a stamp and a postmark, and two lines are new (D222).
 The new lines came from a second ElevenLabs take (`narration-fix.mp3`, not in git; word times in `words-fix.json`), which
 `narration.py` puts into the first one. The blockchain shot moved about half a second later to fit, and the film is still 1:59.
-Same file on his Mac: `marketing/story-video/RemitBridge-story-handmade.mp4`. Nothing is posted, and it stays off Instagram because
-his face is in it. He called it final the same day. He put the full file in the
-"RemitBridge Final Videos" Drive folder himself (Claude can upload only up to 10 MB). The free ElevenLabs voice stays (D223). Next: he posts it, then records `script.md`.
+Same file on his Mac: `marketing/story-video/RemitBridge-story-handmade.mp4`. He called it final the same day. He put the full file in the
+"RemitBridge Final Videos" Drive folder himself (Claude can upload only up to 10 MB). The free ElevenLabs voice stays (D223). Claude set it up on
+Instagram and YouTube and stopped before posting (D224). Instagram refused the first try with "post could not be shared", no reason
+given, so it was loaded again from a fresh 30 fps copy. YouTube didn't take the custom thumbnail from Claude; Angad is finishing
+YouTube himself. The thumbnail is made by `thumb.js`. Next: he posts, then records `script.md`.
 
 ## 2026-12-24: the story film, handmade version sent
 

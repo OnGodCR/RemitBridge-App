@@ -16,6 +16,7 @@ wrong too: things land crooked, the lamp flickers, and the camera gets bumped (D
 | `scenes.js` | The story, timed to the words |
 | `film.js` | Camera and light |
 | `soundtrack.py` | The music and table sounds, made with numpy, timed to `work/events.json` |
+| `thumb.js` | The YouTube thumbnail: `THUMB=1 node render.mjs stills <dir> 90 0` |
 | `render.mjs`, `film.sh` | Stills, a live preview, or the film |
 | `photo-list.md` | Which photos the film needs, and where they come from |
 | `photos/` (not in git) | Real photos. Angad and his grandparents are paper cutouts in `photos/cut/`, and `photos/india.jpg` fills the instant photo |
