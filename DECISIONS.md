@@ -2790,3 +2790,7 @@ film only. It stays off Instagram until he says so. The letter's address is made
 He suggested the twelve or thirteen dollars "goes to the exchange rate or something along those lines". The film says "fees and
 the exchange rate", because the World Bank average it comes from counts both. The other line now says he got "really into how
 blockchain could make remittances better".
+
+**D223. The story film keeps the ElevenLabs narrator on the free plan** (Angad, 2026-12-24: "this isnt commercial use we will be
+fine"). RemitBridge is free and sells nothing, so no paid month. The free plan still asks for "elevenlabs.io" in the title of
+anything posted, so the title Claude drafts includes it. If the film is ever used as a paid ad, look at this again.
