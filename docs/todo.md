@@ -10,7 +10,8 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
 Only what Angad does himself. The "my marketing" mod shows this section and nothing else, so keep every other marketing job out of it.
 
-- [ ] **Post the story film** on YouTube (set up in Chrome, press Publish) and TikTok (from your phone). It's on Instagram since 2026-12-24. The YouTube thumbnail is `RemitBridge-youtube-thumbnail.jpg` in Downloads.
+- [ ] **Post the story film on TikTok** from your phone. It's on Instagram and YouTube since 2026-12-24.
+- [ ] **Verify the YouTube channel's phone number** (YouTube Studio, Settings, Channel, Feature eligibility, Intermediate features). YouTube blocks custom thumbnails until then. The one to add is `RemitBridge-youtube-thumbnail.jpg` in Downloads; Claude can add it after.
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
 - [ ] **Post clips 2 and 3 on TikTok** (due 2026-12-24): "Zero fees still cost you" and "Scan an old receipt". Both are in Google Drive, captions in "Captions to copy".
 - [ ] **Post clips 1 and 4 on TikTok** (due 2026-12-25): "One paycheck, three households" and "Meet Remmy".
