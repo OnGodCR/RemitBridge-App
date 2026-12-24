@@ -15,8 +15,8 @@ Final Videos". Make new RemitBridge docs in the RemitBridge account; the Drive c
 
 ## 2026-12-23: the RemitBridge story video (next up, Angad's first priority)
 
-Modeled on Wise's "The Wise Story". The voiceover script is `marketing/story-video/script.md`: about 300 words, 1:45, read by
-Angad, no face. Waiting on his edits, two facts only he can confirm (listed at the end of the script), and his recording.
+Modeled on Wise's "The Wise Story". The voiceover script is `marketing/story-video/script.md`: about 400 words, two minutes, first person,
+read by Angad (ElevenLabs is the backup), no face. Second version: long spoken sentences, with the jokes in the pictures. Waiting on his edits, two facts only he can confirm (listed at the end of the script), and his recording.
 No pictures or animation exist yet.
 
 ## 2026-12-23: version 1.1.0 and the store listings (D213)
