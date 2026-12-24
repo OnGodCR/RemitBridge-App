@@ -2657,3 +2657,10 @@ that day only Wise's were current. No paid ads, no referral links, no paid revie
 TikTok himself, says he made the app each time, and uses a separate `/p/<name>` link per group so visits can be
 counted. He believes uploading from a computer gets TikTok videos hidden; no solid evidence was found for that, but
 posting from the phone costs nothing.
+
+**D205. Customers first, then videos** (Angad, 2026-12-23: a marketing plan should start from who the target customers
+are and how they behave). The research proposes Indian senders with parents in India first, around the Eastside, then
+Filipino, then Mexican once the Spanish is reviewed. Those rankings are Claude's judgment and wait for Angad's yes. Why
+Indian first: India is one of the best covered routes, 79% of immigrants from India speak English well (Pew), and Angad
+can reach them in person. The weak point is that a small saving may not matter at their incomes, so ten conversations
+come before new videos. D204's four starting countries give way to this order if he agrees.

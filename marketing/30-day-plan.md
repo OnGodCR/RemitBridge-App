@@ -1,5 +1,7 @@
 # RemitBridge: 30-day marketing plan
 
+**On hold (2026-12-23).** Written before [customer-research.md](customer-research.md); it gets rewritten once Angad answers that report's questions.
+
 **Monday, December 28 to Sunday, January 24.** Draft for Angad to review. Nothing here has been posted or sent.
 
 **The goal:** get the first real users outside your own circle, and learn which one or two channels are worth doing more of.

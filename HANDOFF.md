@@ -61,7 +61,12 @@ for review; the current versions are in `~/Downloads/RemitBridge/CAC clips`. No 
 Clip 1's caption must stay serious. The CAC video shows Angad's own email for half a second, covered in
 clip 2 but not yet in the full video. Claude's upload tool stops at 10 MB a file, so make a lighter copy first.
 
-**Marketing (2026-12-23):** `marketing/30-day-plan.md` is the plan Angad is reviewing: December 28 to January 24,
+**Customer research (2026-12-23):** Angad wanted the customers researched before any video plan. The report is
+`marketing/customer-research.md` (Google Doc 1uT6ZJgiwgjxOb076TUPJ-RY-kAbRWC5lVy38IsLWWXI): Indian senders first, Filipino
+second, Mexican third, with profiles, sources, five kinds of video and ten interview questions. It waits on his answers,
+and the 30-day plan below is on hold until then.
+
+**Marketing (2026-12-23), on hold:** `marketing/30-day-plan.md` is a plan for December 28 to January 24,
 dated, with 12 video scripts, the group posts and the emails word for word. He reviews the Google Doc copy, so read its
 comments (Drive file 1w7-JtuMDNouj4iHNKyvLfUevwetFPaSbkFo-dUffVnE) before making anything. `marketing/marketing-plan.md` is the
 longer list of ideas behind it (reels Claude can make alone, reels with
