@@ -10,7 +10,7 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
 Only what Angad does himself. The "my marketing" mod shows this section and nothing else, so keep every other marketing job out of it.
 
-- [ ] **Watch the story film with your five changes** (2026-12-24) and say if anything else should change. Check how the narrator says your name. If you have your own photo from India, send it to replace the stock one.
+- [ ] **Drag the finished story film into Drive** (approved 2026-12-24): `RemitBridge-story-handmade.mp4` (139 MB) into "RemitBridge Final Videos". Claude's uploads stop at 10 MB. Before posting it, pick the voice license.
 - [ ] **Pick how the narrator's voice is credited before the film is posted**: "elevenlabs.io" in the title (free), one paid ElevenLabs month, or your own voice.
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
 - [ ] **Post clips 2 and 3 on TikTok** (due 2026-12-24): "Zero fees still cost you" and "Scan an old receipt". Both are in Google Drive, captions in "Captions to copy".
