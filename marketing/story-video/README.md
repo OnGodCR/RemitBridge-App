@@ -9,7 +9,8 @@ wrong too: things land crooked, the lamp flickers, and the camera gets bumped (D
 | `script.md` | The first-person script, for Angad to record |
 | `script-third-person.md` | The narrated version, made first |
 | `narration.mp3` (not in git) | The narrator's take, from ElevenLabs |
-| `narration.py`, `words.json` | Adds breaths between scenes and writes when each word is said to `cues.js` |
+| `narration-fix.mp3` (not in git), `words-fix.json` | A second take, for the two sentences Angad changed |
+| `narration.py`, `words.json` | Adds breaths between scenes, puts in the changed sentences, and writes when each word is said to `cues.js` |
 | `paper.js` | Paper, coins, thread, and how things are moved by hand |
 | `things.js` | Every object |
 | `scenes.js` | The story, timed to the words |
@@ -17,7 +18,8 @@ wrong too: things land crooked, the lamp flickers, and the camera gets bumped (D
 | `soundtrack.py` | The music and table sounds, made with numpy, timed to `work/events.json` |
 | `render.mjs`, `film.sh` | Stills, a live preview, or the film |
 | `photo-list.md` | Which photos the film needs, and where they come from |
-| `photos/` (not in git) | Real photos. `photos/grandparents.jpg` and `photos/india.jpg` fill the instant photos |
+| `photos/` (not in git) | Real photos. Angad and his grandparents are paper cutouts in `photos/cut/`, and `photos/india.jpg` fills the instant photo |
+| `people.swift`, `people.py` | Cut people out one by one and give them a trimmed paper edge |
 | `cutout.swift`, `cutthin.py` | Cut the object out of a photo; the second is for thin or see-through things |
 
 To rebuild (needs Google Chrome, ffmpeg, `npm install` at the repo root and in `../intro-video`, which holds three.js):

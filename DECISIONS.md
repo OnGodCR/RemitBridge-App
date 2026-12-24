@@ -2782,3 +2782,11 @@ city photo with a "Haryana Junction" logo and asked for the logo cropped off. Cl
 credit, and this is a public video. A free Unsplash photo of similar rooftops stands in, captioned only "India" because its exact
 place isn't confirmed. His own photo, or Haryana Junction's permission, can replace it. The everyday objects are Unsplash photos
 with maker's names removed; every source is in `marketing/story-video/photo-list.md`.
+
+**D222. Angad and his grandparents appear as paper cutouts, and two lines change** (Angad, 2026-12-24). His notes on the handmade
+film: cutouts of both grandparents in place of the instant photo, a picture of him from his headshot when the narrator says his
+name, something written on the letter, and two new lines. So his face is now in this film, which changes D220's last line for this
+film only. It stays off Instagram until he says so. The letter's address is made up, and 110000 isn't meant to be a real PIN code.
+He suggested the twelve or thirteen dollars "goes to the exchange rate or something along those lines". The film says "fees and
+the exchange rate", because the World Bank average it comes from counts both. The other line now says he got "really into how
+blockchain could make remittances better".

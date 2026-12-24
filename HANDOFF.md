@@ -3,7 +3,7 @@
 This file shows where the project stands right now. Read it first when you
 resume. Update it at the end of every working session.
 
-**Last updated:** 2026-12-23 (see the sections just below; the older status after them is kept for history)
+**Last updated:** 2026-12-24 (see the sections just below; the older status after them is kept for history)
 
 ## 2026-12-23: RemitBridge's Google Docs moved to the RemitBridge Drive
 
@@ -12,6 +12,14 @@ marketing plan, Marketing ideas, Customer research, Facebook group posts, Emails
 Nonprofits for a pilot, Why other apps rank above RemitBridge, Blog Posts, Remitbridge App and Hindi App Corrections.
 Links are unchanged and his personal account can still edit them. The videos stay in his own Drive folder "RemitBridge
 Final Videos". Make new RemitBridge docs in the RemitBridge account; the Drive connector signs in as his personal one.
+
+## 2026-12-24: the story film, Angad's five changes made
+
+His grandparents and he are paper cutouts now, the letter has a made-up address, a stamp and a postmark, and two lines are new (D222).
+The new lines came from a second ElevenLabs take (`narration-fix.mp3`, not in git; word times in `words-fix.json`), which
+`narration.py` puts into the first one. The blockchain shot moved about half a second later to fit, and the film is still 1:59.
+Same file on his Mac: `marketing/story-video/RemitBridge-story-handmade.mp4`. Nothing is posted, and it stays off Instagram because
+his face is in it. Next: his OK, how the narrator says his name, the ElevenLabs license, then his recording of `script.md`.
 
 ## 2026-12-24: the story film, handmade version sent
 

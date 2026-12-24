@@ -2,7 +2,10 @@
 
 The files live in `photos/`, which never goes to GitHub: this repo is public.
 
-From Angad: `photos/grandparents.jpg`, his grandparents, cropped from a photo he put in Drive on 2026-12-24.
+From Angad, shown as paper cutouts (`people.py`):
+
+- His grandparents, from a photo he put in Drive on 2026-12-24: `cut/grandpa.png`, and `cut/grandma.png` in front of him with the plate.
+- Angad himself, from his own `angad-headshot.jpg`: `cut/angad.png`.
 
 From Unsplash, downloaded 2026-12-24 with its own download button. The Unsplash License allows free use with no credit needed.
 Each page is `https://unsplash.com/photos/` plus the ID.
@@ -25,5 +28,5 @@ Each page is `https://unsplash.com/photos/` plus the ID.
 To swap one, save over the file with the same name. `swift cutout.swift photos/x.jpg` cuts out a solid object; `cutthin.py` does thin
 or see-through ones such as glasses. Without a photo, the film draws a paper version.
 
-Leave out real dollar bills (there are rules about pictures of money), brand logos, other people's watermarked photos, strangers'
-faces, and Angad's own face.
+Leave out real dollar bills (there are rules about pictures of money), brand logos, other people's watermarked photos, and
+strangers' faces.

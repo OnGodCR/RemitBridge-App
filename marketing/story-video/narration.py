@@ -16,6 +16,17 @@ for i, (a, b, w) in enumerate(W):
         s = x[last:cut].copy(); f = int(.006*SR); s[-f:] *= np.linspace(1, 0, f); out.append(s); out.append(np.zeros(int(PAUSE[i]*SR), np.float32)); last = cut; shift += PAUSE[i]
     cues.append([round(a+shift, 2), round(b+shift, 2), FIX.get(i, w)])
 out.append(x[last:]); y = np.concatenate(out)
+# Two sentences Angad changed later, from a second take in the same voice (narration-fix.mp3, its word times in words-fix.json).
+def patch(y, cues, first, last, lo, hi, start, end, moved=None):  # cues first..last become the fix's words lo..hi, starting at `start` and fitted to `end`
+    F = json.load(open('words-fix.json')); p, q = F[lo][0]-.04, F[hi][1]+.12; k = max(1.0, (q-p)/(end-start))
+    z = np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-ss',str(p),'-t',str(q-p),'-i','narration-fix.mp3','-af',f'atempo={k:.4f}','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout, np.float32).copy()
+    i0, i1 = int((cues[first][0]-.12)*SR), int((cues[last][1]+.2)*SR); loud = lambda v: np.sqrt(np.mean(np.square(v[np.abs(v) > .02])))
+    z *= loud(y[i0:i1])/loud(z); f = int(.012*SR); z[:f] *= np.linspace(0, 1, f); z[-f:] *= np.linspace(1, 0, f)
+    y[i0:i1] = 0
+    if moved: a, b, d = moved; s0, s1 = int((cues[a][0]-.32)*SR), int((cues[b][1]+.2)*SR); s = y[s0:s1].copy(); y[s0:s1] = 0; y[s0+int(d*SR):s1+int(d*SR)] += s; cues[a:b+1] = [[round(u+d, 2), round(v+d, 2), w] for u, v, w in cues[a:b+1]]
+    j = int((start-.04)*SR); y[j:j+len(z)] += z; cues[first:last+1] = [[round(start+(u-p-.04)/k, 2), round(start+(v-p-.04)/k, 2), w] for u, v, w in F[lo:hi+1]]; print('patched', round(len(z)/SR, 2), 's, sped up', round(k, 3))
+patch(y, cues, 174, 197, 32, 60, 57.12, 66.0, moved=(198, 219, .4))
+patch(y, cues, 85, 103, 10, 31, 26.72, 34.1)
 y *= 0.8/np.abs(y).max()
 with wave.open('work/voice.wav', 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((y*32767).astype(np.int16).tobytes())
 open('cues.js', 'w').write('// Written by narration.py: [start, end, word] for every word the narrator says.\nexport const CUES = ' + json.dumps(cues) + ';\n')

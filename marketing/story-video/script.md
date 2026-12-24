@@ -12,11 +12,11 @@ surest way not to sound made by AI. ElevenLabs is the backup.
 
 Okay, so it's the summer of 2026, the World Cup is in Seattle, everybody's phone can write their essays for them, and somehow it's still really hard to figure out what it costs to send money to your grandparents.
 
-Which sounds like it should be easy, because the app tells you the fee, right? But the fee is only part of it. The other part is the exchange rate, and a lot of apps give you one that's a little worse than the real one and keep the difference. So it can say zero fees and you're still paying, you just don't see it. If you send two hundred dollars, on average somewhere around twelve or thirteen of it goes to all that.
+Which sounds like it should be easy, because the app tells you the fee, right? But the fee is only part of it. The other part is the exchange rate, and a lot of apps give you one that's a little worse than the real one and keep the difference. So it can say zero fees and you're still paying, you just don't see it. If you send two hundred dollars, on average somewhere around twelve or thirteen of it goes to fees and the exchange rate.
 
 I'm Angad, I'm in high school, and my grandparents live in India. My family sends them money sometimes, and when I went to visit them one summer I started wondering how much of it really gets there. For us it's kind of a bonus, like maybe they take a nice vacation. But there are a lot of families where that money is the rent, or somebody's medicine, and then twelve dollars is a big deal.
 
-So I started researching it, and I got really into the blockchain side of things, which was interesting, but it wasn't going to help anybody's grandma anytime soon. What people needed was a lot simpler than that. They just wanted to know, if I send this much, how much is going to show up on the other side?
+So I started researching it, and I got really into how blockchain could make remittances better, which was interesting, but it wasn't going to help anybody's grandma anytime soon. What people needed was a lot simpler than that. They just wanted to know, if I send this much, how much is going to show up on the other side?
 
 So I made an app that tells you. It's called RemitBridge. You put in the country and how much you're sending, and it shows you what your family would get with different apps, with the best one at the top. Nobody can pay me to be at the top, and I never touch your money, which is probably for the best.
 
