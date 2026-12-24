@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { receiptCost, taxCheck, valuesFrom, type ConfirmResponse } from '@remitbridge/receipt';
@@ -14,6 +14,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { dayIn, useCopy, useLanguage } from '@/i18n';
 import { money, pct } from '@/lib/format';
 import { openCompare } from '@/lib/open-compare';
+import { noteResult } from '@/lib/rate-app';
 import { formatValue, fundingWord } from '@/lib/receipt-format';
 import { ROUTES, type DeliveryMethod } from '@/lib/routes';
 
@@ -45,6 +46,7 @@ export function ReceiptResult({
 }) {
   const t = useTheme();
   const [details, setDetails] = useState(false);
+  useEffect(noteResult, []);
   const copy = useCopy();
   const { language } = useLanguage();
   const s = copy.result;

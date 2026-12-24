@@ -19,6 +19,7 @@ import { money, moneySpoken, pct } from '@/lib/format';
 import { writeToUs } from '@/lib/links';
 import { atAmount, fetchQuote, fetchQuoteHistory, type HistoryPoint, type LatestQuote } from '@/lib/quotes';
 import { DELIVERY_LABELS, ROUTES } from '@/lib/routes';
+import { noteResult } from '@/lib/rate-app';
 import { track } from '@/lib/track';
 
 
@@ -44,6 +45,7 @@ export default function QuoteDetail() {
       setRaw({ id, value });
       if (typeof value === 'object') {
         track('quote_opened', { provider: value.provider_id, route: value.route_id });
+        noteResult();
         fetchQuoteHistory(value).then((h) => live && setHistory({ id, value: h }));
       }
     });

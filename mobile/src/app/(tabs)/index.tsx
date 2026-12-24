@@ -33,6 +33,7 @@ import { prefs } from '@/lib/prefs';
 import { fundingWord } from '@/lib/receipt-format';
 import { atAmount, fetchQuotes, type QuotesResult, type ShownQuote } from '@/lib/quotes';
 import { checkedAmountFor, ROUTES, routeFor, type DeliveryMethod, type Route } from '@/lib/routes';
+import { askForRating } from '@/lib/rate-app';
 import { track } from '@/lib/track';
 import { useTabFocus } from '@/lib/current-tab';
 import { FocusRise, RiseIn } from '@/components/motion-views';
@@ -87,6 +88,15 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
   const checked = checkedAmountFor(amount);
   const quotes = useQuotes(route, checked, activeMethod);
   const large = useLargeText();
+
+  // Back on Compare is the quiet moment to ask for a rating, never over a price someone is
+  // reading. The short wait lets the screen finish sliding back first.
+  useFocusEffect(
+    useCallback(() => {
+      const timer = setTimeout(askForRating, 1000);
+      return () => clearTimeout(timer);
+    }, []),
+  );
 
   return (
     <View style={[styles.fill, { backgroundColor: t.background }]}>

@@ -24,6 +24,7 @@ jest.mock('@/components/motion-views', () => {
   const { View } = require('react-native');
   return { FocusRise: View, Rise: View, RiseIn: View, GrowIn: View, GrowBar: View };
 });
+jest.mock('@/lib/rate-app', () => ({ noteResult: () => undefined }));
 jest.mock('@/lib/prefs', () => ({
   prefs: {
     language: () => mockSavedLanguage,

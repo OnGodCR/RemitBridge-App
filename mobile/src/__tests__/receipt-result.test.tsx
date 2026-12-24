@@ -12,6 +12,7 @@ import { ReceiptResult } from '@/components/receipt-result';
 import { money } from '@/lib/format';
 import { openCompare } from '@/lib/open-compare';
 
+jest.mock('@/lib/rate-app', () => ({ noteResult: () => undefined }));
 jest.mock('@/lib/prefs', () => ({ prefs: { language: () => null, setLanguage: () => undefined } }));
 jest.mock('@/lib/open-compare', () => ({ openCompare: jest.fn() }));
 jest.mock('expo-symbols', () => ({ SymbolView: () => null }));

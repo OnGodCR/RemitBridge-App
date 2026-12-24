@@ -10,7 +10,7 @@ Character limits are the stores' own, and every field below fits.
 
 | Field | Value |
 |---|---|
-| App name | RemitBridge |
+| App name | RemitBridge: Compare Transfers (30 of 30, both stores; D210) |
 | Bundle ID / package | `org.remitbridgelabs.app` (both stores) |
 | Category | Finance (Apple secondary: Education) |
 | Price | Free. No in-app purchases, no ads, no subscriptions |
@@ -24,48 +24,58 @@ Character limits are the stores' own, and every field below fits.
 
 ## App Store
 
-**Subtitle** (30 max, this is 26):
+**Subtitle** (30 max, this is 29):
 
 ```
-True cost of sending money
+Money transfer fees and rates
 ```
 
 **Promotional text** (170 max):
 
 ```
-Compare bank-funded transfers, scan receipts and ask Remmy about costs. See who delivers the most, learn with games, and check each price's collection time.
+See what your family would receive from each provider before you send. Compare fees and exchange rates for India, Mexico, the Philippines, Vietnam and more.
 ```
 
-**Keywords** (100 max, no spaces after commas):
+**Keywords** (100 max, no spaces after commas; words already in the name or subtitle are left out, because Apple counts those anyway):
 
 ```
-remittance,send money,exchange rate,transfer fee,compare,India,Mexico,Philippines,Vietnam,receipt
+remittance,send,abroad,global,exchange,currency,india,mexico,philippines,vietnam,pakistan,nepal,home
 ```
 
-**Description** (4000 max; Angad approved this wording on 2026-10-17, written to read like a story):
+**Description** (4000 max; both stores. Angad approved the story on 2026-10-17; the first paragraph, headings and country list were added 2026-12-23 for search, D210):
 
 ```
+RemitBridge compares money transfer apps before you send money abroad. Pick a country and an amount, and see how much your family would receive from each provider, with the fee and the exchange rate counted together. It's free, there are no ads, and you don't need an account to compare.
+
 Say you send $300 home every month. The app shows a $3.99 fee, so that feels like the cost. But the exchange rate it gives you is lower than the real one, and that gap can take more than the fee does. Over a year, it adds up to money your family never sees.
 
 RemitBridge shows you that gap.
 
-Pick a country and an amount. You'll see what your family would get from each provider, ranked by how much actually arrives. The one at the top is marked RemitBridge choice. No company can pay to be there, because none of them pay us anything. Tap any price to see the fee and the exchange-rate markup split apart, and where the price came from. Prices are for paying from a bank account. Comparing doesn't need an account.
+COMPARE TRANSFERS
+Providers are ranked by how much actually arrives. The one at the top is marked RemitBridge choice. No company can pay to be there, because none of them pay us anything. Tap any price to see the fee and the exchange-rate markup split apart, and where the price came from. Prices are for paying from a bank account.
 
+CHECK A RECEIPT
 Already sent money? Take a photo of the receipt. Your name, address and account numbers are covered on your phone before anything leaves it. Then you'll see what that transfer really cost, whether the 1% federal remittance tax was charged right, and what you could have kept with another provider.
 
-Got a question? Ask Remmy, the assistant in the app. It answers from the prices we've checked and can take you to the right screen. It's an AI, so it can get things wrong, and it isn't financial advice.
+ASK REMMY
+Remmy is the assistant in the app. It answers from the prices we've checked and can take you to the right screen. It's an AI, so it can get things wrong, and it isn't financial advice.
 
-Want to know what the words on a receipt mean? Short lessons and games cover rates, fees, markups and scams. There are tools to check a rate, look over a message asking for money, and add up a year of sending. You can also set an alert for when a provider's price reaches your target.
+LEARN AND PLAN
+Short lessons and games cover rates, fees, markups and scams. There are tools to check a rate, look over a message asking for money, and add up a year of remittances. You can also set an alert for when a provider's price reaches your target.
 
-A few things RemitBridge will never do. It never sends or holds your money, and there's no send button. There are no ads and no affiliate links. We don't make anything when you pick a provider.
+WHERE IT WORKS
+RemitBridge covers sending from the US to more than 20 countries, including India, Mexico, the Philippines, Vietnam, Pakistan, Nepal, Bangladesh, Guatemala, Colombia, Ghana, Nigeria and Kenya.
 
-RemitBridge is made by RemitBridge Labs, a nonprofit corporation. It covers sending from the US to more than 20 countries, including India, Mexico, the Philippines and Vietnam. Prices change, so check the final amount with the provider before you send.
+WHAT IT WILL NEVER DO
+It never sends or holds your money, and there's no send button. There are no affiliate links. We don't make anything when you pick a provider.
+
+RemitBridge is made by RemitBridge Labs, a nonprofit corporation. Prices change, so check the final amount with the provider before you send.
 ```
 
-**What's New** (first version):
+**What's New** (1.1.0):
 
 ```
-The first version of RemitBridge.
+The app now asks for a rating once in a while, after you have looked at a few prices. The App Store also lists all five languages: English, Hindi, Spanish, Tagalog and Vietnamese.
 ```
 
 ### App Privacy ("nutrition label")
@@ -145,10 +155,10 @@ D135): encryption that only protects the app's own data is exempt, so the answer
 
 ## Google Play
 
-**Short description** (80 max, this is 79):
+**Short description** (80 max, this is 76):
 
 ```
-See the fee, the hidden exchange-rate cost, and who sends your family the most.
+Compare money transfer fees and exchange rates before you send money abroad.
 ```
 
 **Full description**: the App Store description above (it fits Play's 4000 too).
@@ -223,7 +233,9 @@ the build blocks the `AD_ID` permission so no library can add it.
 
 ### Store settings and graphics
 
-- App category: **Finance**. Tags: personal finance, money transfer, education.
+- App category: **Finance**. Tags: Finance, Personal finance (Google has no money-transfer tag; checked 2026-12-23).
+- Screenshot order: compare, true cost, scan, Remmy, WhatsApp, games, learn, yearly cost. Until 2026-12-23 the live page showed yearly cost first and Compare fifth.
+- Video: the trailer, https://www.youtube.com/watch?v=mrIK1KUyOSg.
 - Contact: hello@remitbridgelabs.org, website https://app.remitbridgelabs.org.
 - App icon: `docs/store/play-icon-512.png` (512 × 512).
 - Feature graphic: `docs/store/play-feature-graphic.png` (1024 × 500).

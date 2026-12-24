@@ -2719,3 +2719,11 @@ Dry run on that evening's answers at $500: 71 published, 39 of them fresher than
 **D212. No Wise token for now** (Angad, 2026-12-23: "lets just ride until the api stops working"). Wise's docs now say
 every comparison request needs a login, but it still answers without one (checked 2026-12-23). If it stops, Wise's prices,
 D211's estimates and D166's tiebreaker all stop, and the Scrape workflow fails. The fix then is a token from a Wise account.
+
+**D213. Version 1.1.0 is for being found** (Angad, 2026-12-23: "app store and google play optimization is our biggest
+priority"). The name, subtitle, keywords and description carry the words people search (D210), and Google Play gets the
+trailer and Compare as the first screenshot. The app asks for a rating with the phone's own sheet, only after three results
+across two days, at most once per version and once in 120 days, with no question of its own first and nothing offered
+(`mobile/src/lib/rate-app.ts`). Both stores are told about all five languages, which the App Store had listed as English only.
+The "internal beta" label on Google Play was only on Angad's own account: he was the one person on the internal test list, so
+that list is now off. The app itself has been public since 2026-10-23.

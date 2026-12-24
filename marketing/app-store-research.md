@@ -47,7 +47,7 @@ The App Store order comes from Apple's public search tool, so a phone may show a
 
    1. Name: RemitBridge: Compare Transfers (30 of 30 letters, and the same as Google Play).
    2. Subtitle: Money transfer fees and rates (29 of 30).
-   3. Keywords: remittance,send,international,exchange,currency,india,mexico,philippines,vietnam,abroad,receipt (95 of 100). Apple says not to repeat words that are already in the name or subtitle.
+   3. Keywords: remittance,send,abroad,global,exchange,currency,india,mexico,philippines,vietnam,pakistan,nepal,home (100 of 100). Apple says not to repeat words that are already in the name or subtitle.
    4. Add Spanish (Mexico) and Vietnamese listings. Apple offers both to phones in the US. A fluent speaker has to check them first.
    5. Tell Apple the app has five languages. This needs a small change in the app and a new version.
 
@@ -56,7 +56,7 @@ The App Store order comes from Apple's public search tool, so a phone may show a
 *These don't need a new version.*
 
    1. Keep the title. It already says Compare Transfers.
-   2. Short description: Compare money transfer apps by what arrives: fees, exchange rates, remittances. (79 of 80)
+   2. Short description: Compare money transfer fees and exchange rates before you send money abroad. (76 of 80)
    3. Put this at the top of the full description, on both stores: "RemitBridge compares money transfer apps before you send money abroad. Pick a country and an amount, and see how much your family would receive from each company, with the fee and the exchange rate counted together."
    4. Then name the countries once, in one sentence. Google punishes repeating words over and over.
 

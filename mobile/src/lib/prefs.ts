@@ -15,6 +15,7 @@ const KEYS = {
   aiConsent: 'rb.aiConsent',
   remmyConsent: 'rb.remmyConsent.v2',
   ageGate: 'rb.ageGate',
+  rating: 'rb.rating',
 } as const;
 
 function get(key: string): string | null {
@@ -57,6 +58,9 @@ export const prefs = {
     return v === 'ok' || v === 'blocked' ? v : null;
   },
   setAgeGate: (v: 'ok' | 'blocked') => set(KEYS.ageGate, v),
+  /** When to ask for a store rating (lib/rate-app.ts), as JSON. */
+  rating: () => get(KEYS.rating),
+  setRating: (json: string) => set(KEYS.rating, json),
   installId: (): string => {
     let id = get(KEYS.installId);
     if (!id) {
