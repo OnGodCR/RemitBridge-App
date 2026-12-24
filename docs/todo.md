@@ -13,7 +13,7 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 - [ ] **Deploy** `notify-route-launch` and `send-newsletter` (Angad), so launch emails and the newsletter come from hello@.
 - [ ] **RemitBridge admin account** (Angad): sign in to the app with remitbridgelabs@gmail.com and check that Add a price still shows.
 - [x] **Website repo's README** updated to the new Gmail, 2026-12-23.
-- [ ] **Contact-form alerts** (Angad): set `NOTIFY_TO` to remitbridgelabs@gmail.com in the website's Supabase project.
+- [x] **Contact-form alerts**: `NOTIFY_TO` set to the new Gmail by Angad, 2026-12-23. Not tested with a real message yet.
 
 ## Social channels (D202, 2026-12-23)
 

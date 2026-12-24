@@ -254,7 +254,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 
 - [ ] **Email change (D208, 2026-12-23):** only hello@ and remitbridgelabs@gmail.com (review@ stays for
       the store reviewers). Docs and code done. Left: ImprovMX forwarding, Supabase's live SMTP sender,
-      deploying `notify-route-launch` and `send-newsletter`, the admin account's email, the website's `NOTIFY_TO` secret.
+      deploying `notify-route-launch` and `send-newsletter`, the admin account's email. The website's `NOTIFY_TO` is set (Angad, 2026-12-23).
 
 ### Thank-yous and outreach (Angad sends)
 
