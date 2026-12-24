@@ -19,7 +19,7 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 - [x] **Deployed** `notify-route-launch` and `send-newsletter`, 2026-12-23: launch emails and the newsletter come from hello@.
 - [x] **RemitBridge admin account** moved to remitbridgelabs@gmail.com in Supabase, still an admin, 2026-12-23.
 - [x] **New addresses tested** with real emails, 2026-12-23: hello@ forwarding, a sign-in code and a contact-form alert all reached the new Gmail.
-- [ ] **Keep the website's database awake**: Supabase paused it on 2026-12-12 for inactivity, which broke the contact form until it was resumed on 2026-12-23. It can happen again on the free plan.
+- [x] **Keep the website's database awake**, 2026-12-23: Supabase had paused it since 2026-12-12, which broke the contact form. A job in the website repo now reads from it every other day, and fails if it is down.
 - [x] **Website repo's README** updated to the new Gmail, 2026-12-23.
 - [x] **Contact-form alerts**: `NOTIFY_TO` set to the new Gmail by Angad, 2026-12-23.
 

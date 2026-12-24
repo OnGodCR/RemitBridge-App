@@ -19,7 +19,8 @@ The Gmail is now remitbridgelabs@gmail.com, updated across the docs. Launch emai
 hello@ (both functions deployed 2026-12-23). The live sign-in sender and ImprovMX's
 forwarding were changed the same day. The admin account moved to the new
 Gmail too. All tested with real emails. The website's
-Supabase project had been paused since 2026-12-12, so its contact form was down; resumed 2026-12-23. It can pause again.
+Supabase project had been paused since 2026-12-12, so its contact form was down; resumed 2026-12-23. The website repo's
+"Keep database awake" workflow reads from it every other day so it isn't paused again.
 
 ## 2026-12-23: outreach drafts, a pilot list, and app store research (D209, D210)
 
