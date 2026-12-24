@@ -12,11 +12,69 @@ Fill in anything in [brackets], and change the wording so it sounds like you.
 5. **Any price you mention must be one you checked that day**, with the amount, the way it's received, and the time.
 6. **Stay in the comments for the first hour.** Skip private messages from strangers, and never look at anyone's account, password or code.
 
-**Links that count visits:** use one per group, such as `app.remitbridgelabs.org/p/fb-india-seattle`. Any name with small letters, numbers and dashes works (40 characters at most). It counts the visit and doesn't identify the person. The app's admin screen doesn't show these counts yet, so ask Claude for them.
+**Links that count visits:** use one per group, listed in the table below. For a new group, any name with small letters, numbers and dashes works (40 characters at most). It counts the visit and doesn't identify the person. The app's admin screen doesn't show these counts yet, so ask Claude for them.
 
 ## Message to the admin (send this first)
 
 > Hi [name], I'm Angad, a student in the Seattle area. I built a free app called RemitBridge that compares how much money really arrives when someone sends money abroad. It has no ads, and we don't earn anything when someone picks a company. Would it be okay to post about it once in the group? If links aren't allowed, I can leave the link out. Thanks either way.
+
+## The groups
+
+Found on 2026-12-23. The first table was opened that day without signing in, so names, sizes and privacy are what the group pages showed. **No visible rule doesn't mean promotion is allowed**, so read the About tab and ask an admin.
+
+| Group | Country | Members | Link to use | Notes |
+|---|---|---|---|---|
+| [Indians in Seattle, Bellevue, Redmond and nearby](https://www.facebook.com/groups/indiansingreaterseattle) | India | 97.6K, public | `app.remitbridgelabs.org/p/fb-india-seattle` | **Start here.** Closest to home, and India has eight companies in Compare |
+| [Colombianos en Estados Unidos](https://www.facebook.com/groups/colombianosenestadosunidos1) | Colombia | 74.4K, private | `app.remitbridgelabs.org/p/fb-colombia-us` | About 3,000 posts last month. Spanish |
+| [Colombianos en Nueva York](https://www.facebook.com/groups/5106892082) | Colombia | 65.7K, public | `app.remitbridgelabs.org/p/fb-colombia-ny` | Spanish |
+| [Colombianos en U.S.A.](https://www.facebook.com/groups/colombianosenusa) | Colombia | 40.1K, private | `app.remitbridgelabs.org/p/fb-colombia-usa` | About 1,700 posts last month. Spanish |
+| [Ukrainians in Seattle](https://www.facebook.com/groups/ukehromada) | Ukraine | 17.3K, public | `app.remitbridgelabs.org/p/fb-ukraine-seattle` | Only four companies in Compare so far |
+| [Дошка оголошень Сіетлу (Seattle classifieds)](https://www.facebook.com/groups/425192711455542) | Ukraine | 10.0K, public | `app.remitbridgelabs.org/p/fb-ukraine-ads` | **Made for ads**, with a rule on how posts are written. Read it first |
+| [Colombianos En Atlanta](https://www.facebook.com/groups/23329252428) | Colombia | 8.5K, public | `app.remitbridgelabs.org/p/fb-colombia-atl` | Spanish |
+| [Colombianos en Portland](https://www.facebook.com/groups/colombianosenpdx) | Colombia | 6.2K, public | `app.remitbridgelabs.org/p/fb-colombia-pdx` | Spanish |
+| [Ukrainian parents of Seattle](https://www.facebook.com/groups/780887002890343) | Ukraine | 1.7K, private | `app.remitbridgelabs.org/p/fb-ukraine-parents` | Washington residents only. A parent may need to post |
+| [Colombianos en la ciudad de New York](https://www.facebook.com/groups/752856568094545) | Colombia | 1.3K, public | `app.remitbridgelabs.org/p/fb-colombia-nyc` | A transfer company's link was the latest post |
+| [Filipino-American Association of Greater Atlanta](https://www.facebook.com/groups/89505614391) | Philippines | 1.3K, private | `app.remitbridgelabs.org/p/fb-ph-atlanta` | Members of the association only. Message them instead |
+| [Alabama Nepalese Association](https://www.facebook.com/groups/210963678941449) | Nepal | about 1K, private | `app.remitbridgelabs.org/p/fb-nepal-al` | Quiet: 2 posts last month |
+| [Seattle University Vietnamese Student Association](https://www.facebook.com/groups/SeattleUniversityVSA) | Vietnam | about 1K, public | `app.remitbridgelabs.org/p/fb-vn-seattleu` | Students. Better as a place to find a Vietnamese reviewer |
+| [Mabuhay, Inc.](https://www.facebook.com/groups/307166396029188) | Philippines | 322, private | `app.remitbridgelabs.org/p/fb-ph-dc` | DC, Maryland and Virginia |
+
+**Leave out:** Colombianos en Dallas (it silences people who post to promote a page) and Ukrainian IT Seattle (only tech or immigration ads, one a month).
+
+**Links from community sites that wouldn't open without signing in**, so nothing else is known about them: [Latinas in Seattle](https://www.facebook.com/groups/Latinasinseattle), [Filipino American Association of Portland](https://www.facebook.com/groups/1531715027052164), [Florida Pinoy](https://www.facebook.com/groups/133927293300255), [South Asian Seniors in the US](https://www.facebook.com/groups/284286973838426), [Brasileiros nos Estados Unidos](https://www.facebook.com/groups/741155662562405), [NRNA North Carolina (Nepal)](https://www.facebook.com/groups/867321853349975), [Colombianos en San Francisco Bay Area](https://www.facebook.com/groups/colombianos.bayarea), [Colombianos en Charlotte](https://www.facebook.com/groups/123450222215), [Colombianos en USA](https://www.facebook.com/groups/273478562759621).
+
+### Searches to open yourself
+
+No group turned up for Mexico, and few for the Philippines and Vietnam, because Facebook hides them from people who aren't signed in. These open the group search directly:
+
+- [Mexicanos en Yakima](https://www.facebook.com/search/groups/?q=Mexicanos%20en%20Yakima)
+- [Latinos en Seattle](https://www.facebook.com/search/groups/?q=Latinos%20en%20Seattle)
+- [Mexicanos en Estados Unidos](https://www.facebook.com/search/groups/?q=Mexicanos%20en%20Estados%20Unidos)
+- [Mga Pinoy sa Seattle](https://www.facebook.com/search/groups/?q=Mga%20Pinoy%20sa%20Seattle)
+- [Filipinos in USA](https://www.facebook.com/search/groups/?q=Filipinos%20in%20USA)
+- [Người Việt ở Seattle](https://www.facebook.com/search/groups/?q=Ng%C6%B0%E1%BB%9Di%20Vi%E1%BB%87t%20%E1%BB%9F%20Seattle)
+- [Cộng đồng người Việt tại Mỹ](https://www.facebook.com/search/groups/?q=C%E1%BB%99ng%20%C4%91%E1%BB%93ng%20ng%C6%B0%E1%BB%9Di%20Vi%E1%BB%87t%20t%E1%BA%A1i%20M%E1%BB%B9)
+- [Indians in USA](https://www.facebook.com/search/groups/?q=Indians%20in%20USA)
+- [Indians in New Jersey](https://www.facebook.com/search/groups/?q=Indians%20in%20New%20Jersey)
+- [अमेरिका में भारतीय](https://www.facebook.com/search/groups/?q=%E0%A4%85%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A4%BE%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%E0%A5%80%E0%A4%AF)
+- [Guatemaltecos en Estados Unidos](https://www.facebook.com/search/groups/?q=Guatemaltecos%20en%20Estados%20Unidos)
+- [Ghanaians in USA](https://www.facebook.com/search/groups/?q=Ghanaians%20in%20USA)
+- [Nepali community in USA](https://www.facebook.com/search/groups/?q=Nepali%20community%20in%20USA)
+- [Pakistanis in USA](https://www.facebook.com/search/groups/?q=Pakistanis%20in%20USA)
+- [Kenyans in Washington State](https://www.facebook.com/search/groups/?q=Kenyans%20in%20Washington%20State)
+- [Ethiopians in Seattle](https://www.facebook.com/search/groups/?q=Ethiopians%20in%20Seattle)
+- [Haitians in Florida](https://www.facebook.com/search/groups/?q=Haitians%20in%20Florida)
+
+**Good signs:** posts from this week, admins who answer, people asking everyday questions. **Stay out of** groups where members swap currency with each other ("best rate, DM me"), sell referral codes or offer loans.
+
+### Beyond Facebook
+
+| Where | Who's there | Watch out |
+|---|---|---|
+| [r/nri](https://www.reddit.com/r/nri) | Indians abroad, the closest match | Reddit dislikes promotion. Answer questions for a few weeks first. Rules not read, since Reddit blocks Claude |
+| [r/phmigrate](https://www.reddit.com/r/phmigrate) | Filipinos abroad | Same |
+| [VisaJourney](https://www.visajourney.com/forums/topic/769730-sending-money-to-philippines) | US and Philippines families, with threads about sending money | No advertising without written permission. Ask the site first |
+| Nextdoor | Your neighbors | Promoting needs a free Business Page |
 
 ## The posts
 

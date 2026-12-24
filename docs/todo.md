@@ -12,7 +12,7 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 - [x] **Trailer** posted on YouTube, 2026-12-23.
 - [ ] **TikTok, trailer and clip 6** (Angad, from his phone): both videos and their captions are in his Google Drive, "RemitBridge Final Videos". Delete the old clip 6 first. Claude posts nothing on TikTok.
 - [ ] **Marketing plan** (Angad reads `marketing/marketing-plan.md` and picks where to start).
-- [ ] **Facebook groups** (Angad posts, drafts in `marketing/group-posts.md`): message an admin first, one or two groups a day. A fluent speaker reads the Spanish, Hindi, Tagalog and Vietnamese drafts.
+- [ ] **Facebook groups** (Angad posts; 14 groups, links and drafts in `marketing/group-posts.md`): message an admin first, one or two groups a day. A fluent speaker reads the Spanish, Hindi, Tagalog and Vietnamese drafts.
 - [ ] **Fresh prices before the first push**: on 2026-12-23 only Wise's were from that day.
 - [ ] **CAC video on YouTube** (on hold until Angad says so).
 - [x] **Clip 6, "How I built it"** posted on TikTok and YouTube Shorts, 2026-12-23.

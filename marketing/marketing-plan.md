@@ -106,7 +106,7 @@ Ranked by how much I expect for the effort. The ratings are judgment, not data.
 | **Tax-help sites (January to April)** | [United Way of King County](https://www.uwkc.org/access-to-resources/free-tax-help-is-here/) helps lower-income families, often with ITINs and other languages. Many of them likely send money home | Ask if a flyer with a QR code can sit at check-in. Ask now, before the sites open | You ask, Claude writes it |
 | **Temples, gurdwaras, churches, mosques** | People trust who introduces you | Start where your family already knows someone. Offer a 10-minute demo after the service | You |
 | **WhatsApp forwards** | Used by 56% of Hispanic and 51% of Asian adults (Pew) | A short message and one image family can forward to their own groups | Claude makes it |
-| **Facebook groups** | People already ask "what do you use?" there | [group-posts.md](group-posts.md) | You post |
+| **Facebook groups** | People already ask "what do you use?" there. Start with [Indians in Seattle](https://www.facebook.com/groups/indiansingreaterseattle) (97.6K members). The list and the posts are in [group-posts.md](group-posts.md) | You post |
 | **Store listings in Spanish and Vietnamese** | The US App Store [accepts both](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations). It doesn't take Hindi or Tagalog | Claude drafts, a fluent speaker checks | Both |
 | **Ratings** | A listing with no reviews looks risky for a money app | Ask people who already used it, one by one. Never offer anything for a review | You |
 
