@@ -194,6 +194,11 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
 ## Outreach
 
+- [ ] **Outreach emails** (D209): Claude puts them in the RemitBridge Gmail as drafts once the connector loads, after checking for replies from the 9 Seattle groups. You send. Text: `docs/outreach/emails-from-home.md`.
+- [ ] **Nonprofit pilot** (D209): pick which of the ten in `docs/outreach/pilot-nonprofits.md` to email first.
+- [ ] **RemitBridge inbox**: clear the clutter (Angad, 2026-12-23), keeping replies and account or legal mail.
+- [ ] **Store listings** (D210): approve the new wording in `marketing/app-store-research.md`; Google Play can change now, the App Store with the next version, which also adds a rating box and lists the app's languages.
+
 - [ ] **Provider permissions**: if still silent by 2026-10-25, find a named partnerships contact at each (log in `docs/outreach/permission-request.md`).
 - [ ] **Run the ChatGPT research task**: `docs/outreach/chatgpt-research-task.md` (providers per route, APIs, terms, official contacts, Xoom's new contact); bring the results to Claude to check and log.
 - [ ] **Xoom by another route**: the follow-up to PayPal's media desk bounced on 2026-10-11 (now an Asana inbox); use the newsroom contact form or find a named contact.

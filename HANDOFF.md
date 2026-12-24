@@ -5,6 +5,14 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-23 (see the sections just below; the older status after them is kept for history)
 
+## 2026-12-23: outreach drafts, a pilot list, and app store research (D209, D210)
+
+Three files, each also a Google Doc in the RemitBridge Final Videos folder: `docs/outreach/emails-from-home.md` (every
+email and post), `docs/outreach/pilot-nonprofits.md` (nonprofits by country, ten to email first) and
+`marketing/app-store-research.md` (why other apps rank higher, new listing text). **Nothing has been sent and neither
+store listing has changed.** The RemitBridge Gmail connector was added but its tools hadn't loaded, so the drafts are not
+in Gmail yet, nobody has checked that inbox for replies from the 9 Seattle groups, and its cleanup hasn't started.
+
 ## 2026-12-23: the app website redone (D203)
 
 `site/index.html`, `site/styles.css` and `docLayout()` in `site/build.mjs`. One landing page of plain

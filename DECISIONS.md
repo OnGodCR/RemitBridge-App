@@ -2678,3 +2678,14 @@ the Congressional App Challenge is now the "RemitBridge demo", with no mention o
 day). It replaces D206's two videos a week for now, and is a try. The order is Claude's: clips 2 and 3, then 1 and 4,
 then 5, because he wanted clip 5 after everything else. The five clips run out on December 26, so the rate needs new
 videos or a slower pace from then on.
+
+**D209. Reach out to nonprofits abroad about a pilot, and send outreach from the RemitBridge email** (Angad,
+2026-12-23: "reach out to tons of non-profit organizations in different countries ... regarding launching a pilot"; "for
+these drafts they have to be through remitbridge email"). The list is `docs/outreach/pilot-nonprofits.md` and the drafts
+are `docs/outreach/emails-from-home.md`. Claude's defaults: the pilot is four weeks, online and free, with no names
+collected, and starts with groups whose families have someone in the US, because the app only covers sending from the US.
+
+**D210. Match the words people search, without copying other companies' names** (Angad, 2026-12-23: "why do their apps
+show up so high and mine doesnt? we need to try and copy them in that way"). Findings and new listing text are in
+`marketing/app-store-research.md`. Proposed, not applied to either store yet. Left out: competitor names as keywords, and
+paid, traded or rewarded ratings.
