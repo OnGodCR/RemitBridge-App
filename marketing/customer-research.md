@@ -4,6 +4,8 @@ Final report, December 23, 2026. It replaces the separate research updates. Noth
 
 **How to read it.** Anything with a link comes from that source. **Judgment** means it's Claude's opinion. **Untested** means it sounds reasonable but nothing found proves it.
 
+**Angad's answer (2026-12-23, D206):** Indian senders first with a big push, then all three groups evenly. No in-person interviews for now, so section 7 is kept only as a list of questions to use later.
+
 ## 1. The short version
 
 1. **Start with Indian immigrants aged about 30 to 50 who have parents in India**, first around Bellevue, Redmond and Sammamish. They're the best match for what the app does today (judgment, section 4).
@@ -209,7 +211,7 @@ Question 8 matters most. If most people say $20 and our usual gap is $5, the mes
 2. **Can you talk to 10 people before we post?** Your parents can probably introduce most of them.
 3. **Is six weeks at three videos a week realistic with school?**
 
-The dated 30-day plan was written before this research. Once you answer, Claude rewrites it to match.
+The [plan](30-day-plan.md) was rewritten on 2026-12-23 to match his answer.
 
 ## How solid this is
 

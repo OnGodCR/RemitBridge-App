@@ -7,7 +7,7 @@
 | Instagram | instagram.com/remitbridgelabs | Logo, bio, links and the trailer reel live. Nothing with Angad's face, until he says so |
 
 Angad's pace (2026-12-23): two videos each on TikTok and YouTube to start, the trailer and clip 6. The
-CAC video and clips 1 to 5 go up gradually, each when he says so.
+The CAC video went on YouTube the same day; clips 1 to 5 go up gradually, each when he says so.
 
 Both TikTok posts were marked "Your brand", so TikTok showed "Promotional content" under them. Angad
 doesn't want that label (2026-12-23). TikTok can't change it once a video is posted, so he asked for
@@ -41,9 +41,11 @@ World average cost of sending $200: 6.36%. Source: World Bank, Remittance Prices
 
 Sending $200 home costs about $12.72 on average (World Bank, Q3 2025). The fee is easy to see, but the part they take from the exchange rate usually isn't. So I built an app that shows you both before you send. It's free, app.remitbridgelabs.org #sendingmoney #immigrantfamily #exchangerate #remittance
 
-## YouTube: the Congressional App Challenge video (on hold)
+## YouTube: the Congressional App Challenge video (posted 2026-12-23)
 
-File: `RemitBridge CAC v11 1440p (upload this).mp4`. Thumbnail: `RemitBridge CAC thumbnail.png`. Not made for kids.
+https://youtu.be/W_eArDmC6X0. The posted file is a 10 MB copy (1080p), because Claude's upload tool stops at 10 MB; the text is sharp and Angad's face is slightly soft. The full-quality file is `RemitBridge full CAC video (upload this).mp4`.
+
+Never post `RemitBridge CAC v11 1440p (upload this).mp4`: it shows Angad's email at 72.4 s and his WhatsApp contacts at 113.0 s. In every posted copy the phone holds the screen before for those few frames (2172 to 2179 and 3391 to 3394). The thumbnail is a frame YouTube offered, until Angad does the one-time verification and `RemitBridge CAC thumbnail.png` can go up. Not made for kids.
 
 **Title:** Why "zero fee" transfers still cost you | RemitBridge, Congressional App Challenge 2026
 
@@ -66,6 +68,10 @@ iPhone: https://apps.apple.com/us/app/remitbridge/id6828251107
 Android: https://play.google.com/store/apps/details?id=org.remitbridgelabs.app
 RemitBridge Labs: https://www.remitbridgelabs.org
 Contact: hello@remitbridgelabs.org
+
+App screens are from 2026, and prices change.
+
+**TikTok caption (Angad posts it):** This is the video I made for the Congressional App Challenge. "Zero fee" transfers can still cost your family money, so I built an app that shows you how much before you send. It's free, app.remitbridgelabs.org #sendingmoney #immigrantfamily #appdev #remittance
 
 ## Vertical clips from the CAC video (Angad approves before posting)
 

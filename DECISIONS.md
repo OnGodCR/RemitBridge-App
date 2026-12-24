@@ -2664,3 +2664,10 @@ Filipino, then Mexican once the Spanish is reviewed. Those rankings are Claude's
 Indian first: India is one of the best covered routes, 79% of immigrants from India speak English well (Pew), and Angad
 can reach them in person. The weak point is that a small saving may not matter at their incomes, so ten conversations
 come before new videos. D204's four starting countries give way to this order if he agrees.
+
+**D206. India first, then evenly, and nothing in person** (Angad, 2026-12-23, after reading the research: "focus on all
+3 groups evenly at the end but we can start with a big push on indian migrants", and keep it minimal because interviews
+in person are hard). Three weeks of Indian videos come first, then two each for Indian, Filipino and Mexican families.
+It is two videos a week, down from three, and the ten conversations in D205 are dropped: a video on January 12 asks the
+same question in the comments. That is weaker evidence than a conversation, since only people who already watch will
+answer. This settles the order D205 left open, and replaces the first 30-day plan.

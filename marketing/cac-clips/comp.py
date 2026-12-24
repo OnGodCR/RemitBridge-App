@@ -1,7 +1,7 @@
 # Puts one clip together: python comp.py 0..5 (after plan.py and shot.mjs). Writes work/outN.mp4.
 import json, subprocess, sys, os, wave, numpy as np, cv2
 cv2.setNumThreads(3)
-D=os.path.dirname(os.path.abspath(__file__)); H=os.path.expanduser('~'); V=H+'/Downloads/RemitBridge/RemitBridge CAC v11 1440p (upload this).mp4'
+D=os.path.dirname(os.path.abspath(__file__)); H=os.path.expanduser('~'); V=H+'/Downloads/RemitBridge/RemitBridge full CAC video (upload this).mp4'
 n=int(sys.argv[1]); test=len(sys.argv)>2; p=json.load(open(D+'/work/plan.json'))[n]; rows=json.load(open(f'{D}/work/o{n}/rows.json')); fps,k,BR=p['fps'],p['k'],p['BR']
 def crop(f,x,y,w,h,W,H): return cv2.resize(f[y:y+h,x:x+w],(W,H),interpolation=cv2.INTER_AREA if w>W else cv2.INTER_CUBIC)
 # audio: slow each part without changing the voice, then open the pauses
@@ -31,9 +31,8 @@ class R:
         return s.f
 out=f'{D}/work/out{n}.mp4'
 enc=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r',str(fps),'-i','-','-i',au,'-c:v','libx264','-preset','medium','-crf','19','-maxrate','6M','-bufsize','12M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:a','aac','-b:a','160k','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
-# Angad's own email address is on the Account screen for these frames of the CAC video: frame -> the
-# top and bottom of the line on the phone. The header's green, from just left of the text, covers it.
-MAIL={**{f:(632,672) for f in (2172,2173,2174,2175)},2176:(609,649),2177:(582,622),2178:(526,566),2179:(494,514)}
+# V is the cleaned copy: the original shows Angad's email (frames 2172 to 2179) and his WhatsApp contacts
+# (3391 to 3394), so the phone holds the screen before for those frames. Never render from the original.
 cur=-1; pid=-1; hold=None; first=None
 CLEAN={'code':(119.95,121.8),'git':(128.5,130.38)}
 def still(t):
@@ -49,7 +48,6 @@ for i,(o,kind,v,mp,wide) in enumerate(rows):
         if mp and st>=4.8: c[473:942,666:943]=crop(f,850,370,550,930,277,469)
     elif kind=='phone':
         c[440:1487,60:560]=crop(f,833,73,618,1294,500,1047); c[440:876,628:1024]=crop(f,1623,206,834,918,396,436)
-        if ni in MAIL: y,z=MAIL[ni]; c[y:z,86:400]=np.median(c[y:z,82:86],axis=(0,1)).astype(np.uint8)
     else:
         A,B=CLEAN[v]
         if st<A:

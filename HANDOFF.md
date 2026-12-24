@@ -54,26 +54,26 @@ a lighter copy, with its still `trailer-poster.jpg`).
 **Social channels (2026-12-23):** YouTube @RemitBridgeLabs, TikTok @remitbridgelabs and Instagram
 @remitbridgelabs are set up. The trailer is on all three, and clip 6 ("How I built it") is on TikTok
 and YouTube Shorts. Angad's rules: nothing with his face on Instagram for now, and post slowly, so the
-CAC video and clips 1 to 5 wait until he says so. Links, titles and captions are in
+CAC video waited until he asked for it (YouTube, 2026-12-23: https://youtu.be/W_eArDmC6X0), and clips 1 to 5 wait until he says so. Links, titles and captions are in
 `marketing/social-posts.md`. All clips now use a lower layout, because TikTok's top bar covered the
 caption (about y 120 to 245 of 1920). Clips 1 to 5 are rendered on it with the opening and went to Angad
 for review; the current versions are in `~/Downloads/RemitBridge/CAC clips`. No emojis in them (Angad).
-Clip 1's caption must stay serious. The CAC video shows Angad's own email for half a second, covered in
-clip 2 but not yet in the full video. Claude's upload tool stops at 10 MB a file, so make a lighter copy first.
+Clip 1's caption must stay serious. The original CAC video shows Angad's email for a quarter second and his WhatsApp
+contacts for four frames, so only the cleaned copies in `~/Downloads/RemitBridge` ("RemitBridge full CAC video") may be
+posted. Clip 5 had the contacts too and is fixed; `marketing/cac-clips/comp.py` does it now if it's rendered again.
+Claude's Chrome upload stops at 10 MB a file and the Drive connector at about 7 MB.
 
-**Customer research (2026-12-23):** Angad wanted the customers researched before any video plan. The report is
-`marketing/customer-research.md` (Google Doc 1uT6ZJgiwgjxOb076TUPJ-RY-kAbRWC5lVy38IsLWWXI): Indian senders first, Filipino
-second, Mexican third, with profiles, sources, five kinds of video and ten interview questions. It waits on his answers,
-and the 30-day plan below is on hold until then.
+**Customer research (2026-12-23):** `marketing/customer-research.md` (Google Doc
+1uT6ZJgiwgjxOb076TUPJ-RY-kAbRWC5lVy38IsLWWXI): who sends money, with profiles, sources and kinds of video. Angad's
+answer (D206): a big push on Indian senders first, then all three groups evenly, and nothing in person.
 
-**Marketing (2026-12-23), on hold:** `marketing/30-day-plan.md` is a plan for December 28 to January 24,
-dated, with 12 video scripts, the group posts and the emails word for word. He reviews the Google Doc copy, so read its
-comments (Drive file 1w7-JtuMDNouj4iHNKyvLfUevwetFPaSbkFo-dUffVnE) before making anything. `marketing/marketing-plan.md` is the
-longer list of ideas behind it (reels Claude can make alone, reels with
-Angad's face, stock-footage reels, and every other channel, with a calendar), and `marketing/group-posts.md` has
-drafts for Facebook groups. Nothing in either has been posted or sent. Angad posts to TikTok himself from his phone:
-the trailer, clip 6 and the captions are in his Google Drive folder "RemitBridge Final Videos" (9 MB copies). He wants
-Facebook in Safari, which Claude can only read, not click.
+**Marketing (2026-12-23):** `marketing/30-day-plan.md` is the current plan: two videos a week from December 29 to
+February 6. Angad reads the Google Doc copy (Drive file 1w7-JtuMDNouj4iHNKyvLfUevwetFPaSbkFo-dUffVnE), so change both.
+Every Google Doc for him is a plain numbered list like his Carnegie Changemakers doc; he called the first version, full
+of tables, an eyesore. `marketing/marketing-plan.md` is the longer list of ideas, and `marketing/group-posts.md` has
+drafts for Facebook groups. Nothing in either has been posted or sent. Angad posts to TikTok himself from his phone,
+out of his Google Drive folder "RemitBridge Final Videos". He wants Facebook in Safari, which Claude can only read, not
+click.
 
 ## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)
 

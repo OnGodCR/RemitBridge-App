@@ -9,7 +9,7 @@ with a short animation that leads into it, and has one line of text over the who
 - `plan.py`: which parts each clip uses, the speed, the pauses and the captions (from `words.json`).
 - `scenes.js`, `page.html`: the graphics, with times from the original video.
 - `shot.mjs`: draws them in Chrome (uses `playwright-core` from `../intro-video`).
-- `comp.py`: puts the video, graphics and slowed sound together, and covers Angad's email address where the Account screen shows it (`MAIL`). Writes `work/outN.mp4`.
+- `comp.py`: puts the video, graphics and slowed sound together. Writes `work/outN.mp4`.
 - `intro.js`, `intro.html`: the opening, in 3D with the trailer's cast from `../intro-video`. A coin
   breaks dark glass, Remmy lands and puts on the sunglasses, and the camera goes through a lens into
   the clip. The times of the hit, the sunglasses, the dive and the end are at the top of `intro.js`.
@@ -19,10 +19,10 @@ with a short animation that leads into it, and has one line of text over the who
 - `intro.py`: the opening's sound, made with the trailer's instruments. Same times as `intro.js`.
 - `join.py`: puts the opening, its sound and the text on the clip. Writes `work/finalN.mp4`.
 
-Clip numbers in the commands run from 0 to 5. The CAC video is read from `~/Downloads/RemitBridge`; everything made here goes to `work/`, which git ignores.
+Clip numbers in the commands run from 0 to 5. The CAC video is read from `~/Downloads/RemitBridge`: always the cleaned copy, because the original shows Angad's email and his WhatsApp contacts; everything made here goes to `work/`, which git ignores.
 
 ```bash
-ffmpeg -i "$HOME/Downloads/RemitBridge/RemitBridge CAC v11 1440p (upload this).mp4" -ac 1 -ar 16000 work/cac16.wav
+ffmpeg -i "$HOME/Downloads/RemitBridge/RemitBridge full CAC video (upload this).mp4" -ac 1 -ar 16000 work/cac16.wav
 uv run --no-project --python 3.12 --with pillow --with numpy python plan.py
 node shot.mjs 0,1,2,3,4,5
 uv run --no-project --python 3.12 --with numpy --with opencv-python-headless python comp.py 5
