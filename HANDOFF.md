@@ -141,7 +141,8 @@ his Google Drive on "Browser 1".
  YouTube @RemitBridgeLabs, TikTok @remitbridgelabs and Instagram
 @remitbridgelabs are set up. The trailer is on all three, and clip 6 ("How I built it") is on TikTok
 and YouTube Shorts. Angad's rules: nothing with his face on Instagram for now, and post slowly, so the
-RemitBridge demo waited until he asked for it (YouTube, 2026-12-23: https://youtu.be/W_eArDmC6X0), and clips 1 to 5 follow at two a day. Links, titles and captions are in
+RemitBridge demo waited until he asked for it (YouTube, 2026-12-23: https://youtu.be/W_eArDmC6X0), and clips 1 to 5 follow at two a day. Clip 2 ("Zero fees") went up as a YouTube Short on 2026-12-24 at his request;
+1, 3, 4 and 5 wait for his yes there. Links, titles and captions are in
 `marketing/social-posts.md`. All clips now use a lower layout, because TikTok's top bar covered the
 caption (about y 120 to 245 of 1920). Clips 1 to 5 are rendered on it with the opening and went to Angad
 for review; the current versions are in `~/Downloads/RemitBridge/CAC clips`. No emojis in them (Angad).

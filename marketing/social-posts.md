@@ -2,7 +2,7 @@
 
 | Channel | Address | State (2026-12-23) |
 |---|---|---|
-| YouTube | youtube.com/@RemitBridgeLabs | Banner, description, four links and contact email live. Trailer: https://youtu.be/mrIK1KUyOSg. Clip 6 as a Short: https://youtube.com/shorts/1hRSGXAz234 |
+| YouTube | youtube.com/@RemitBridgeLabs | Banner, description, four links and contact email live. Trailer: https://youtu.be/mrIK1KUyOSg. Clip 6 as a Short: https://youtube.com/shorts/1hRSGXAz234. Added 2026-12-24: the story film, https://youtu.be/TI3fdtz-HRk, and clip 2 as a Short, https://youtube.com/shorts/qghADpNmEX0 |
 | TikTok | tiktok.com/@remitbridgelabs | Name and bio live. The trailer, clip 6 and the RemitBridge demo were posted by Angad from his phone, 2026-12-23 (he told us; links not recorded) |
 | Instagram | instagram.com/remitbridgelabs | Logo, bio, links and the trailer reel live. Nothing with Angad's face, until he says so |
 
@@ -99,7 +99,7 @@ Contact: hello@remitbridgelabs.org
 - YouTube Shorts title: How I built RemitBridge, a free money transfer comparison app #Shorts
 - YouTube Shorts description: How I built RemitBridge: React Native, Supabase, Python and a lot of checking. Then the lines above.
 
-### Clips 1 to 5: two a day on TikTok from December 24 (YouTube waits for Angad's yes)
+### Clips 1 to 5: two a day on TikTok from December 24 (on YouTube, clip 2 is up; the rest wait for Angad's yes)
 
 **1. One paycheck, three households** (32 s)
 
@@ -108,7 +108,7 @@ Contact: hello@remitbridgelabs.org
 - YouTube Shorts title: One paycheck, three households #Shorts
 - YouTube Shorts description: One income, three households, three countries. This is why every dollar of a transfer matters. Then the lines above.
 
-**2. Zero fees still cost you** (24 s)
+**2. Zero fees still cost you** (24 s; on YouTube since 2026-12-24)
 
 - Text over the video: “zero fees” still cost you
 - TikTok caption: Next time an app says zero fees, look up the real exchange rate and then look at the one they gave you. That gap is money your family doesn't get #sendingmoney #exchangerate #moneytips #remittance
