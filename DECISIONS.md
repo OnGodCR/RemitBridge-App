@@ -2798,4 +2798,4 @@ fine"). RemitBridge is free and sells nothing, so no paid month. If the film is 
 **D224. Posting the story film** (Angad, 2026-12-24). It may go on Instagram as well as YouTube, though his face is in it; the
 other videos with his face still stay off Instagram. Claude sets posts up and stops before Share or Publish, and Angad does TikTok.
 No mention of ElevenLabs in the title or description ("i said this already"). The YouTube thumbnail has no faces ("dont include our
-faces"); after a "$0 fee?" version he picked the film's last page with Remmy on it (`marketing/story-video/thumb.js`).
+faces"); after a "$0 fee?" version he picked the film's last page with Remmy on it, titled "the story of RemitBridge" (`marketing/story-video/thumb.js`).
