@@ -11,7 +11,7 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 - [x] **YouTube, TikTok and Instagram profiles** set up, and the trailer posted on Instagram.
 - [x] **Trailer** posted on YouTube, 2026-12-23.
 - [ ] **TikTok, trailer and clip 6** (Angad, from his phone): both videos and their captions are in his Google Drive, "RemitBridge Final Videos". Delete the old clip 6 first. Claude posts nothing on TikTok.
-- [ ] **Marketing plan** (Angad reads `marketing/marketing-plan.md` and picks where to start).
+- [ ] **30-day marketing plan** (due 2026-12-28) (Angad reviews it in Google Drive, "30-day marketing plan (review this)", and answers its six questions; the copy here is `marketing/30-day-plan.md`). Claude makes nothing from it until he does.
 - [ ] **Facebook groups** (Angad posts; 14 groups, links and drafts in `marketing/group-posts.md`): message an admin first, one or two groups a day. A fluent speaker reads the Spanish, Hindi, Tagalog and Vietnamese drafts.
 - [ ] **Fresh prices before the first push**: on 2026-12-23 only Wise's were from that day.
 - [ ] **CAC video on YouTube** (on hold until Angad says so).

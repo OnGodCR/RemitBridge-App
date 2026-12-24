@@ -12,7 +12,7 @@ Fill in anything in [brackets], and change the wording so it sounds like you.
 5. **Any price you mention must be one you checked that day**, with the amount, the way it's received, and the time.
 6. **Stay in the comments for the first hour.** Skip private messages from strangers, and never look at anyone's account, password or code.
 
-**Links that count visits:** use one per group, listed in the table below. For a new group, any name with small letters, numbers and dashes works (40 characters at most). It counts the visit and doesn't identify the person. The app's admin screen doesn't show these counts yet, so ask Claude for them.
+**Links that count visits:** use one per group, listed in the table below. For a new group, any name with small letters, numbers and dashes works (40 characters at most). It counts the visit and doesn't identify the person. The app's admin screen doesn't show these counts yet, so ask Claude for the query to run in Supabase.
 
 ## Message to the admin (send this first)
 
