@@ -1,7 +1,7 @@
 # Puts one clip together: python comp.py 0..5 (after plan.py and shot.mjs). Writes work/outN.mp4.
 import json, subprocess, sys, os, wave, numpy as np, cv2
 cv2.setNumThreads(3)
-D=os.path.dirname(os.path.abspath(__file__)); H=os.path.expanduser('~'); V=H+'/Downloads/RemitBridge/RemitBridge full CAC video (upload this).mp4'
+D=os.path.dirname(os.path.abspath(__file__)); H=os.path.expanduser('~'); V=H+'/Downloads/RemitBridge/RemitBridge demo (upload this).mp4'
 n=int(sys.argv[1]); test=len(sys.argv)>2; p=json.load(open(D+'/work/plan.json'))[n]; rows=json.load(open(f'{D}/work/o{n}/rows.json')); fps,k,BR=p['fps'],p['k'],p['BR']
 def crop(f,x,y,w,h,W,H): return cv2.resize(f[y:y+h,x:x+w],(W,H),interpolation=cv2.INTER_AREA if w>W else cv2.INTER_CUBIC)
 # audio: slow each part without changing the voice, then open the pauses

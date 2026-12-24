@@ -1,4 +1,4 @@
-# Vertical clips from the CAC video
+# Vertical clips from the RemitBridge demo
 
 Six 1080x1920 clips for TikTok and YouTube Shorts, cut from Angad's Congressional App Challenge
 video. Clips 1 to 5 run at 87 to 90% of the original speed, with 0.24 s of silence added after each
@@ -19,10 +19,10 @@ with a short animation that leads into it, and has one line of text over the who
 - `intro.py`: the opening's sound, made with the trailer's instruments. Same times as `intro.js`.
 - `join.py`: puts the opening, its sound and the text on the clip. Writes `work/finalN.mp4`.
 
-Clip numbers in the commands run from 0 to 5. The CAC video is read from `~/Downloads/RemitBridge`: always the cleaned copy, because the original shows Angad's email and his WhatsApp contacts; everything made here goes to `work/`, which git ignores.
+Clip numbers in the commands run from 0 to 5. The demo is read from `~/Downloads/RemitBridge`: always the cleaned copy, because the original shows Angad's email and his WhatsApp contacts; everything made here goes to `work/`, which git ignores.
 
 ```bash
-ffmpeg -i "$HOME/Downloads/RemitBridge/RemitBridge full CAC video (upload this).mp4" -ac 1 -ar 16000 work/cac16.wav
+ffmpeg -i "$HOME/Downloads/RemitBridge/RemitBridge demo (upload this).mp4" -ac 1 -ar 16000 work/cac16.wav
 uv run --no-project --python 3.12 --with pillow --with numpy python plan.py
 node shot.mjs 0,1,2,3,4,5
 uv run --no-project --python 3.12 --with numpy --with opencv-python-headless python comp.py 5

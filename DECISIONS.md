@@ -2671,4 +2671,5 @@ in person are hard). Three weeks of Indian videos come first, then two each for 
 It is two videos a week, down from three, and the ten conversations in D205 are dropped: a video on January 12 asks the
 same question in the comments. That is weaker evidence than a conversation, since only people who already watch will
 answer. This settles the order D205 left open, and replaces the first 30-day plan. Later the same day he moved clip 5 (the
-WhatsApp bot) off December 29: "will deal with clip 5 when everything else is on" TikTok. It has no date until then.
+WhatsApp bot) off December 29: "will deal with clip 5 when everything else is on" TikTok. It has no date until then. And the video made for
+the Congressional App Challenge is now the "RemitBridge demo", with no mention of the challenge in public.

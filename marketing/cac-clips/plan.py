@@ -2,7 +2,7 @@
 import json, os, re, subprocess, sys, wave
 import numpy as np
 from PIL import ImageFont
-D=os.path.dirname(os.path.abspath(__file__)); H=os.path.expanduser('~'); V=H+'/Downloads/RemitBridge/RemitBridge full CAC video (upload this).mp4'
+D=os.path.dirname(os.path.abspath(__file__)); H=os.path.expanduser('~'); V=H+'/Downloads/RemitBridge/RemitBridge demo (upload this).mp4'
 F=ImageFont.truetype(D+'/../../site/fonts/PlusJakartaSans_800ExtraBold.ttf',58)
 # speech recognition's mistakes, by the word's start time (None joins it to the word before)
 FIX={78.10:None,77.96:'TrueCost',87.29:'TrueCost',87.40:None,82.74:'redaction',83.66:'sensitive',93.90:'Remmy,',103.06:'gamified',103.20:None,103.30:None,106.12:'scam',115.82:'quotes,',120.04:'RemitBridge’s',120.32:None,124.32:'Supabase',124.74:'PostgreSQL',125.18:None,130.16:'Actions',130.78:'quotes',132.56:'scraping.',144.12:'Frankfurter',144.40:None,144.72:None,149.48:'Supabase',149.82:'webhooks,',150.98:None,153.60:'Groq',155.64:'RemitBridge',155.68:'spans',173.54:'.org/app.',174.04:None,174.30:None,63.02:'50'}

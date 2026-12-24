@@ -51,19 +51,22 @@ is a labeled sample. Angad picked
 version 2 (2026-12-23). It is the trailer on app.remitbridgelabs.org (`site/video/trailer.mp4`,
 a lighter copy, with its still `trailer-poster.jpg`).
 
-**Social channels (2026-12-23):** YouTube @RemitBridgeLabs, TikTok @remitbridgelabs and Instagram
+**Social channels (2026-12-23):** The long video is called the "RemitBridge demo"; Angad wants no
+mention of the CAC anywhere public. Chrome has two profiles connected: the YouTube channel is signed in on "Browser 2",
+his Google Drive on "Browser 1".
+ YouTube @RemitBridgeLabs, TikTok @remitbridgelabs and Instagram
 @remitbridgelabs are set up. The trailer is on all three, and clip 6 ("How I built it") is on TikTok
 and YouTube Shorts. Angad's rules: nothing with his face on Instagram for now, and post slowly, so the
-CAC video waited until he asked for it (YouTube, 2026-12-23: https://youtu.be/W_eArDmC6X0), and clips 1 to 5 wait until he says so. Links, titles and captions are in
+RemitBridge demo waited until he asked for it (YouTube, 2026-12-23: https://youtu.be/W_eArDmC6X0), and clips 1 to 5 wait until he says so. Links, titles and captions are in
 `marketing/social-posts.md`. All clips now use a lower layout, because TikTok's top bar covered the
 caption (about y 120 to 245 of 1920). Clips 1 to 5 are rendered on it with the opening and went to Angad
 for review; the current versions are in `~/Downloads/RemitBridge/CAC clips`. No emojis in them (Angad).
-Clip 1's caption must stay serious. The original CAC video shows Angad's email for a quarter second and his WhatsApp
-contacts for four frames, so only the cleaned copies in `~/Downloads/RemitBridge` ("RemitBridge full CAC video") may be
+Clip 1's caption must stay serious. The original recording of the demo shows Angad's email for a quarter second and his WhatsApp
+contacts for four frames, so only the cleaned copies in `~/Downloads/RemitBridge` ("RemitBridge demo") may be
 posted. Clip 5 had the contacts too and is fixed; `marketing/cac-clips/comp.py` does it now if it's rendered again.
-Claude's Chrome upload stops at 10 MB a file and the Drive connector at about 7 MB, so the full CAC video in his Drive
+Claude's Chrome upload stops at 10 MB a file and the Drive connector at about 7 MB, so the RemitBridge demo in his Drive
 folder is a 9.3 MB copy (1080p, H.265), uploaded through the Drive website. Clip 5 waits until the trailer, clip 6 and the
-CAC video are on TikTok (Angad).
+RemitBridge demo are on TikTok (Angad).
 
 **Customer research (2026-12-23):** `marketing/customer-research.md` (Google Doc
 1uT6ZJgiwgjxOb076TUPJ-RY-kAbRWC5lVy38IsLWWXI): who sends money, with profiles, sources and kinds of video. Angad's
