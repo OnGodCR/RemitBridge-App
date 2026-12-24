@@ -18,7 +18,7 @@ wrong too: things land crooked, the lamp flickers, and the camera gets bumped (D
 | `render.mjs`, `film.sh` | Stills, a live preview, or the film |
 | `photo-list.md` | Which photos the film needs, and where they come from |
 | `photos/` (not in git) | Real photos. `photos/grandparents.jpg` and `photos/india.jpg` fill the instant photos |
-| `cutout.swift` | Cuts the object out of a photo |
+| `cutout.swift`, `cutthin.py` | Cut the object out of a photo; the second is for thin or see-through things |
 
 To rebuild (needs Google Chrome, ffmpeg, `npm install` at the repo root and in `../intro-video`, which holds three.js):
 

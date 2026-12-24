@@ -2775,3 +2775,10 @@ are set down crooked and straightened. The camera only moves between shots, the 
 clay. Real photos replace the drawn objects: free stock photos for everyday things (Angad, the same day: "you can just generate it
 through stock images"), and his own only for his grandparents and India (`marketing/story-video/photo-list.md`). His stay out of
 git, because the repo is public. No photos of real dollar bills, and none of his face unless he says so.
+
+**D221. Which photos the story film uses** (2026-12-24). Angad put three family photos in Drive. The film uses the one of his
+grandparents holding a plate, cropped. The other two show more relatives, including a child, so they stay out. He also sent a
+city photo with a "Haryana Junction" logo and asked for the logo cropped off. Claude didn't: the logo is that photographer's
+credit, and this is a public video. A free Unsplash photo of similar rooftops stands in, captioned only "India" because its exact
+place isn't confirmed. His own photo, or Haryana Junction's permission, can replace it. The everyday objects are Unsplash photos
+with maker's names removed; every source is in `marketing/story-video/photo-list.md`.

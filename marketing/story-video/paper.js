@@ -20,7 +20,7 @@ export const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---- paper ----
 const PAPER = `
-varying vec3 vP; uniform float uSeed, uInk, uTable;
+varying vec3 vP; uniform float uSeed, uInk, uTable,uGrain;
 float ph(vec2 p){ p=fract(p*vec2(123.34,456.21)+uSeed); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float pn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(ph(i),ph(i+vec2(1,0)),f.x),mix(ph(i+vec2(0,1)),ph(i+vec2(1,1)),f.x),f.y); }
 float tooth(vec2 p){ float a=0.; a+=.5*pn(p*26.); a+=.3*pn(p*61.+7.); a+=.2*pn(mat2(.8,.6,-.6,.8)*p*vec2(18.,95.)); return a; }
@@ -29,13 +29,13 @@ float crumb(vec2 p){ vec2 i=floor(p*2.3), f=fract(p*2.3)-.5; float h=ph(i+3.7); 
 float fiber(vec2 p){ float s=0.; for(int i=0;i<3;i++){ float a=float(i)*1.9+uSeed*6.; vec2 q=mat2(cos(a),sin(a),-sin(a),cos(a))*p*vec2(3.1,46.); s+=smoothstep(.86,.97,pn(q+float(i)*13.)); } return s; }`;
 export function paperMat(color, { map = null, seed = 1, rough = 0.93, side = THREE.FrontSide, table = false } = {}) {
   const m = new THREE.MeshStandardMaterial({ color, map, roughness: rough, metalness: 0, side });
-  m.onBeforeCompile = (s) => { s.uniforms.uSeed = { value: rnd(seed) }; s.uniforms.uInk = { value: map ? 0.35 : 1 }; s.uniforms.uTable = { value: table ? 1 : 0 };
+  m.onBeforeCompile = (s) => { s.uniforms.uSeed = { value: rnd(seed) }; s.uniforms.uInk = { value: map ? 0.35 : 1 }; s.uniforms.uTable = { value: table ? 1 : 0 }; s.uniforms.uGrain = { value: rough < 0.6 ? 0.1 : 1 }; /* photo paper is smooth */
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + PAPER)
       .replace('#include <color_fragment>', `#include <color_fragment>
-{ float t=tooth(vP.xy), b=pn(vP.xy*1.3+3.); diffuseColor.rgb*=1.+(.09*(t-.5)+.05*(b-.5))*mix(.6,1.,uInk); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.12+.02,.35*fiber(vP.xy)*uInk); if(uTable>.5){ diffuseColor.rgb*=.965+.07*pn(vP.xy*.5+8.); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.2,.16,.12),.62*crumb(vP.xy)+.4*crumb(vP.xy*2.9+5.)); } }`)
+{ float t=tooth(vP.xy), b=pn(vP.xy*1.3+3.); diffuseColor.rgb*=1.+(.09*(t-.5)+.05*(b-.5))*mix(.6,1.,uInk)*uGrain; diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.12+.02,.35*fiber(vP.xy)*uInk); if(uTable>.5){ diffuseColor.rgb*=.965+.07*pn(vP.xy*.5+8.); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.2,.16,.12),.62*crumb(vP.xy)+.4*crumb(vP.xy*2.9+5.)); } }`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-{ float hh=(tooth(vP.xy)+.25*fiber(vP.xy))*.0075+uTable*.115*buckle(vP.xy); vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1); vec3 g=sign(dt)*(dFdx(hh)*r1+dFdy(hh)*r2); normal=normalize(abs(dt)*normal-g); }`); };
+{ float hh=(tooth(vP.xy)+.25*fiber(vP.xy))*.0075*uGrain+uTable*.115*buckle(vP.xy); vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1); vec3 g=sign(dt)*(dFdx(hh)*r1+dFdy(hh)*r2); normal=normalize(abs(dt)*normal-g); }`); };
   m.customProgramCacheKey = () => 'paper'; return m;
 }
 export const lighten = (c, k) => '#' + new THREE.Color(c).lerp(new THREE.Color('#ffffff'), k).getHexString();
