@@ -18,7 +18,8 @@ with the next build. No Wise token for now (D212).
 The Gmail is now remitbridgelabs@gmail.com, updated across the docs. Launch emails and the newsletter send from
 hello@ (both functions deployed 2026-12-23). The live sign-in sender and ImprovMX's
 forwarding were changed the same day. The admin account moved to the new
-Gmail too. Left: real tests, in `docs/todo.md`, "Email change".
+Gmail too. All tested with real emails. The website's
+Supabase project had been paused since 2026-12-12, so its contact form was down; resumed 2026-12-23. It can pause again.
 
 ## 2026-12-23: outreach drafts, a pilot list, and app store research (D209, D210)
 

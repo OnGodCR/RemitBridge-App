@@ -256,9 +256,9 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **WhatsApp:** text "500 to India", then send a receipt photo.
 - [ ] **Launch email:** the first real send, when a requested route goes live.
 
-- [ ] **Email change (D208, 2026-12-23):** only hello@ and remitbridgelabs@gmail.com (review@ stays for
+- [x] **Email change (D208, 2026-12-23):** only hello@ and remitbridgelabs@gmail.com (review@ stays for
       the store reviewers). Docs and code done. ImprovMX forwarding and Supabase's sender are live too. The admin account
-      moved to the new Gmail. Left: Angad tests hello@ and a sign-in code. The website's `NOTIFY_TO` is set (Angad, 2026-12-23).
+      moved to the new Gmail. All tested with real emails. The website's `NOTIFY_TO` is set (Angad, 2026-12-23).
 
 ### Thank-yous and outreach (Angad sends)
 

@@ -14,13 +14,14 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
 ## Email change (D208, 2026-12-23)
 
-- [x] **Forwarding**: ImprovMX sends hello@ to remitbridgelabs@gmail.com, 2026-12-23. Not tested with a real email yet.
-- [x] **Sign-in emails** come from hello@ (Supabase SMTP settings), 2026-12-23. Not tested with a real code yet.
+- [x] **Forwarding**: ImprovMX sends hello@ to remitbridgelabs@gmail.com, 2026-12-23.
+- [x] **Sign-in emails** come from hello@ (Supabase SMTP settings), 2026-12-23.
 - [x] **Deployed** `notify-route-launch` and `send-newsletter`, 2026-12-23: launch emails and the newsletter come from hello@.
 - [x] **RemitBridge admin account** moved to remitbridgelabs@gmail.com in Supabase, still an admin, 2026-12-23.
-- [ ] **Test the new addresses** (Angad): email hello@ and see it arrive, then sign in to the app with a code sent to remitbridgelabs@gmail.com and check that Add a price shows.
+- [x] **New addresses tested** with real emails, 2026-12-23: hello@ forwarding, a sign-in code and a contact-form alert all reached the new Gmail.
+- [ ] **Keep the website's database awake**: Supabase paused it on 2026-12-12 for inactivity, which broke the contact form until it was resumed on 2026-12-23. It can happen again on the free plan.
 - [x] **Website repo's README** updated to the new Gmail, 2026-12-23.
-- [x] **Contact-form alerts**: `NOTIFY_TO` set to the new Gmail by Angad, 2026-12-23. Not tested with a real message yet.
+- [x] **Contact-form alerts**: `NOTIFY_TO` set to the new Gmail by Angad, 2026-12-23.
 
 ## Social channels (D202, 2026-12-23)
 
