@@ -261,7 +261,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **Emails, nonprofit pilot and store wording (D209, D210, 2026-12-23):** drafted in
       `docs/outreach/emails-from-home.md`, `docs/outreach/pilot-nonprofits.md` and
       `marketing/app-store-research.md`. 19 drafts are in the RemitBridge Gmail
-      (2026-12-23). Left: Angad sends them, and picks how to clear that inbox; the new store text, a rating box and the app's languages need his yes.
+      (2026-12-23). The inbox was cleaned the same day. Left: Angad sends them; the new store text, a rating box and the app's languages need his yes.
 
 - [ ] **Permission requests:** all 8 sent 2026-09-28; Wise said yes, the rest only
       auto-replies (Xoom's media desk, Xe ticket 26724746). Follow-ups sent 2026-10-04 to

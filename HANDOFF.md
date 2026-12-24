@@ -19,7 +19,7 @@ email and post), `docs/outreach/pilot-nonprofits.md` (nonprofits by country, ten
 store listing has changed.** The 19 emails are drafts in the RemitBridge
 Gmail; none of the Seattle groups had replied. That connector turns every link into a Google redirect page, so Angad swaps
 in the direct link before sending. Remitly said no for now on 2026-11-23 (`docs/outreach/permission-request.md`). The inbox
-cleanup waits for Angad's choice. Supabase paused the website's project on 2026-12-13, by its own email; not checked further.
+was cleaned the same day (101 emails to Trash). Supabase paused the website's project on 2026-12-13, by its own email; not checked further.
 
 ## 2026-12-23: the app website redone (D203)
 

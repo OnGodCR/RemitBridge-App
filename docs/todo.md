@@ -205,7 +205,7 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
 - [ ] **Outreach emails** (D209): 19 drafts are in the RemitBridge Gmail since 2026-12-23 (tax help, 8 follow-ups, 10 pilot emails). None of the groups had replied. For each one, Angad picks hello@ as the sender, replaces the link, and sends. El Centro goes through its web form. Text: `docs/outreach/emails-from-home.md`.
 - [ ] **Nonprofit pilot** (D209): pick which of the ten in `docs/outreach/pilot-nonprofits.md` to email first.
-- [ ] **RemitBridge inbox**: about 105 of its roughly 190 emails are Facebook alerts, newsletters and old automated notices. Waiting for Angad to pick how to clean it.
+- [x] **RemitBridge inbox** cleaned 2026-12-23: 101 emails moved to Trash (Facebook alerts, newsletters, old automated notices, test messages). Replies, account and security mail kept. Gmail empties them after 30 days.
 - [ ] **The website's Supabase project is paused** (Supabase's email of 2026-12-13): Angad restores it in Supabase, then the website's contact form gets a test.
 - [ ] **Store listings** (D210): approve the new wording in `marketing/app-store-research.md`; Google Play can change now, the App Store with the next version, which also adds a rating box and lists the app's languages.
 
