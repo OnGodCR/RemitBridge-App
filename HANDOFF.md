@@ -21,7 +21,7 @@ The new lines came from a second ElevenLabs take (`narration-fix.mp3`, not in gi
 Same file on his Mac: `marketing/story-video/RemitBridge-story-handmade.mp4`. He called it final the same day. He put the full file in the
 "RemitBridge Final Videos" Drive folder himself (Claude can upload only up to 10 MB). The free ElevenLabs voice stays (D223). Claude set it up on
 Instagram and YouTube and stopped before posting (D224). Instagram refused the first try with "post could not be shared", no reason
-given, so it was loaded again from a fresh 30 fps copy. YouTube didn't take the custom thumbnail from Claude; Angad is finishing
+given, so it was loaded again from a fresh 30 fps copy, and he shared that one: it is live on Instagram. YouTube didn't take the custom thumbnail from Claude; Angad is finishing
 YouTube himself. The thumbnail is made by `thumb.js`. Next: he posts, then records `script.md`.
 
 ## 2026-12-24: the story film, handmade version sent
