@@ -2744,3 +2744,11 @@ is brand green on pale mint, with gold for money only. Duolingo's own store pict
 block, so ours do too: "Compare money transfers for free", "Spot the hidden costs", "See what you really paid", "Ask Remmy
 before you send", "Watch small costs add up", "Get prices on WhatsApp", "Learn with quick games". The first picture and Google
 Play's banner show dollars crossing a bridge from a US city to a home in India. Seven pictures, not eight: the Learn path went.
+
+**D217. Store pictures laid out like Duolingo's listing** (Angad, 2026-12-23: D216's set "still looks very ai slopped", then a
+screenshot of Duolingo's page: "this is what i was thinking closer to"). Replaces D216's look and keeps its greens. The first
+two pictures are one scene: "Get more money home" in very large letters running across both, with a giant 3D Remmy sitting on
+the last word and spilling into the third picture, and one dry line, "remmy did the math". The other six are a two-line
+headline over the real screen, which fades out at the bottom. No scenery, props, hands or slogan blocks. Remmy is the intro
+film's 3D model with bigger eyes, eyelids and more moods. The layout idea is Duolingo's; its art, characters, colors and font
+are not used. Eight pictures: yearly cost went, and the opening takes two.

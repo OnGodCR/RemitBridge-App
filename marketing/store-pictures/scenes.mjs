@@ -1,75 +1,44 @@
 /**
- * The seven store pictures. A short tagline on one chunky green block, Remmy doing the thing it
- * says, and the real screen, large, underneath. One palette: brand green, pale mint, white, and
- * gold for money only. W and H are design units (1320 wide on phones, 1760 and 1500 on tablets).
+ * The eight store pictures. The first two are one spread: lettering that runs across the seam and
+ * a giant Remmy in the way of it. The other six are a plain line of type over the real screen,
+ * which fades out at the bottom. W and H are design units: 1320 wide on phones, 1760 on tablets.
  */
-import { G, remmy } from './remmy.mjs';
+const at = (x, y, w, name, z = 2) => `<img class="r" src="${name}" style="left:${x}px;top:${y}px;width:${w}px;z-index:${z}">`;
+// Faint shapes behind everything: the money, and the arch from the mark. Only ever a few.
+const ghost = (x, y, size, turn, s) => `<div class="ghost" style="left:${x}px;top:${y}px;font-size:${size}px;transform:rotate(${turn}deg)">${s}</div>`;
+const arch = (x, y, w, turn) => `<svg class="ghost" style="left:${x}px;top:${y}px;transform:rotate(${turn}deg)" width="${w}" height="${w * 0.62}" viewBox="0 0 100 62"><path d="M8 34Q50-14 92 34M28 56V46Q50 22 72 46V56" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg>`;
 
-const INK = '#10332a', GREEN = '#14705a', DARK = '#0d5443', MID = '#8fc2b1', SOFT = '#bcdccf', GOLD = '#f2bd42', GOLD_D = '#cf9420';
-const at = (x, y, html) => `<div style="position:absolute;left:${x}px;top:${y}px">${html}</div>`;
-const coinG = (x, y, r, turn = 0) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${r / 20})"><circle cy="3" r="19" fill="${GOLD_D}"/><circle r="19" fill="${GOLD}"/><circle r="14" fill="none" stroke="#dda62c" stroke-width="2.4"/><path d="M5.4-5.4c-1-1.9-3-2.6-5.4-2.6-3 0-5.3 1.4-5.3 3.9 0 5.4 11 2.6 11 8.1 0 2.6-2.5 4-5.7 4-2.7 0-5-.9-5.9-3M0-10.7v21.4" stroke="#a87413" stroke-width="2.7" stroke-linecap="round" fill="none"/></g>`;
-const draw = (w, h, inner) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;overflow:visible">${inner}</svg>`;
-const bubble = (html, w, tail = 'left') => `<div class="bubble ${tail}" style="width:${w}px">${html}</div>`;
+/** Where the big Remmy sits in the spread: just right of the seam, his right side just past the end. */
+const seat = ({ W, H, tablet }) => { const body = Math.min(W * 1.09, (tablet && H / W < 1.5 ? H * 0.56 : H * 0.515)), R = body / 0.785, x = W * 2.045 - body - R * 0.112; return [x, H * 0.985 - R * 0.95, R, W * 2.045 - body, body]; };
 
-const FLAGS = {
-  us: '<g transform="translate(X Y)"><rect width="112" height="74" rx="8" fill="#fff"/><path d="M0 8a8 8 0 0 1 8-8H104a8 8 0 0 1 8 8v3H0Z M0 21H112V32H0Z M0 42H112V53H0Z M0 63H112v3a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8Z" fill="#c8434f"/><path d="M8 0H52V42H0V8a8 8 0 0 1 8-8Z" fill="#33507e"/><circle cx="10" cy="9" r="2.4" fill="#fff"/><circle cx="21" cy="9" r="2.4" fill="#fff"/><circle cx="32" cy="9" r="2.4" fill="#fff"/><circle cx="43" cy="9" r="2.4" fill="#fff"/><circle cx="10" cy="21" r="2.4" fill="#fff"/><circle cx="21" cy="21" r="2.4" fill="#fff"/><circle cx="32" cy="21" r="2.4" fill="#fff"/><circle cx="43" cy="21" r="2.4" fill="#fff"/><circle cx="10" cy="33" r="2.4" fill="#fff"/><circle cx="21" cy="33" r="2.4" fill="#fff"/><circle cx="32" cy="33" r="2.4" fill="#fff"/><circle cx="43" cy="33" r="2.4" fill="#fff"/></g>',
-  in: '<g transform="translate(X Y)"><rect width="112" height="74" rx="8" fill="#fff"/><path d="M0 24V8a8 8 0 0 1 8-8H104a8 8 0 0 1 8 8V24Z" fill="#ee9a43"/><path d="M0 50H112V66a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8Z" fill="#3b8f52"/><circle cx="56" cy="37" r="8.6" fill="none" stroke="#33507e" stroke-width="2.6"/><path d="M56 28.4V45.6M47.4 37H64.6M50 31L62 43M62 31L50 43" stroke="#33507e" stroke-width="1.5"/></g>',
-};
-
-/** Money crossing from a US city to a home abroad, over the bridge from the RemitBridge mark. */
-function crossing() {
-  const windows = (x, y, cols, rows, lit) => Array.from({ length: cols * rows }, (_, i) => `<rect x="${x + (i % cols) * 40}" y="${y + Math.floor(i / cols) * 48}" width="22" height="28" rx="5" fill="${lit.includes(i) ? GOLD : '#e6f2ed'}"/>`).join('');
-  const pole = (x, y, code) => `<rect x="${x}" y="${y}" width="9" height="150" rx="4.5" fill="${INK}"/>${FLAGS[code].replace('X Y', `${x + 9} ${y + 6}`)}`;
-  const Y = (x) => 470 - 210 * (1 - ((x - 600) / 370) ** 2);
-  const posts = [330, 420, 510, 600, 690, 780, 870].map((x) => `<path d="M${x} ${Y(x)} V520" stroke="${MID}" stroke-width="13"/>`).join('');
-  return draw(1200, 520, `
-    ${pole(196, 60, 'us')}
-    <rect x="20" y="250" width="118" height="280" rx="14" fill="${MID}"/>${windows(38, 276, 2, 5, [1, 6])}
-    <rect x="122" y="150" width="142" height="380" rx="14" fill="${GREEN}"/>${windows(144, 180, 3, 7, [2, 7, 12])}
-    ${posts}
-    <path d="M230 470 Q600 50 970 470" fill="none" stroke="${DARK}" stroke-width="40" stroke-linecap="round" transform="translate(0 9)"/>
-    <path d="M230 470 Q600 50 970 470" fill="none" stroke="${GREEN}" stroke-width="40" stroke-linecap="round"/>
-    ${pole(1072, 110, 'in')}
-    <rect x="952" y="330" width="216" height="200" rx="12" fill="#fff"/><path d="M924 340 L1060 222 L1196 340Z" fill="${GREEN}" stroke="${GREEN}" stroke-width="22" stroke-linejoin="round"/>
-    <rect x="1034" y="424" width="56" height="106" rx="10" fill="${INK}"/><rect x="976" y="376" width="44" height="44" rx="8" fill="${GOLD}"/><rect x="1104" y="376" width="44" height="44" rx="8" fill="${GOLD}"/>
-    ${coinG(352, 302, 35, -16)}${coinG(828, 288, 35, 14)}`);
+/** The spread is laid out once, two pictures wide, and cut up. */
+export function spread(c) {
+  const { W, H, remmy } = c, f = Math.min(W * 0.428, H * (H / W < 1.5 ? 0.225 : 0.205)), lh = f * 0.96, x0 = W * 0.085, y0 = H * 0.05;
+  const word = (s, x, i) => `<b style="left:${x}px;top:${y0 + i * lh}px;font-size:${f}px">${s}</b>`;
+  // The last word slides along until Remmy is sitting on its last letter, whatever the page's shape.
+  const [rx, ry, R, left, body] = seat(c), homeX = left + body * 0.1 - f * (H / W < 1.5 ? 2.5 : 2.2);
+  return ghost(W * -0.07, y0 + lh * 0.98, f * 1.02, -12, '₹') + arch(W * -0.12, H * 0.8, H * 0.27, -14) + ghost(W * 0.56, H * 0.76, H * 0.17, 12, '$')
+    + word('Get more', x0, 0) + word('money', x0 + f * 0.92, 1) + word('home', homeX, 2)
+    + `<i style="left:${Math.min(homeX + f * 0.06, W * 0.95 - f * 1.44)}px;top:${y0 + 3 * lh + f * 0.2}px;font-size:${f * 0.158}px">remmy did the math</i>` + at(rx, ry, R, remmy('unimpressed'));
 }
 
-/** The app's own screen, wide, running off the bottom. `from` is the first screenshot row shown. */
-function panel(ctx, name, y, from, bg = '#f9fafb') {
-  const { W, tablet, screen } = ctx, w = W - (tablet ? 180 : 100), src = tablet ? 2050 : 1320;
-  return `<div class="panel" style="left:${(W - w) / 2}px;top:${y}px;width:${w}px;background:${bg}"><img src="${screen(name)}" style="margin-top:${-from[tablet ? 1 : 0] * (w / src)}px"></div>`;
-}
-const tagline = (html) => `<h1><span>${html}</span></h1>`;
+/** Type over a screen. `crop` is [x0, y0, x1] in screenshot pixels, for phone and tablet. */
+const screen = (c, name, crop, y, { h, w } = {}) => { const [x0, y0, x1] = crop[c.tablet ? 1 : 0], src = c.tablet ? 2050 : 1320, pw = w ?? c.W * 0.87, k = pw / (x1 - x0);
+  return `<div class="panel${h ? ' whole' : ''}" style="left:${(c.W - pw) / 2}px;top:${y}px;width:${pw}px;${h ? `height:${h}px` : 'bottom:-40px'}"><img src="${c.screen(name)}" style="width:${src * k}px;margin-left:${-x0 * k}px;margin-top:${-y0 * k}px"></div>`; };
+const title = (c, s) => `<h1 style="top:${c.H * 0.042}px;font-size:${Math.min(c.W * 0.114, c.H * 0.062)}px">${s}</h1>`;
+const page = (c, line, name, crop) => title(c, line) + screen(c, name, crop, c.H * 0.2);
+// Remmy coming up from the bottom edge, `share` of the page tall, over the empty end of a screen.
+const popUp = (c, name, share, dx = 0) => { const R = Math.min(c.W * 1.12, c.H * share / 0.72); return at((c.W - R) / 2 + dx * c.W, c.H * (1 - share), R, c.remmy(name), 5); };
 
 export const SCENES = [
-  { slug: 'compare', draw: (c) => { const x = c.W / 2 - 600;
-    return tagline('Compare money<br>transfers for free') + at(x, 500, crossing()) + panel(c, 'compare', 1010, [405, 330], `linear-gradient(${GREEN} 40%, #f9fafb 40%)`)
-      + at(c.W / 2 - 175, 474, remmy({ mood: 'open', look: [0.8, 0.5], brow: 1.6, size: 350 })); } },
-  { slug: 'hidden-costs', draw: (c) => { const x = c.W / 2;
-    const lens = `<g transform="translate(88 26)"><path d="M13 17 L27 37" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><circle r="23" fill="${INK}"/><circle r="18.6" fill="#fff"/><text y="-2" text-anchor="middle" font-family="J" font-weight="800" font-size="6.6" fill="${INK}">Markup</text><text y="9" text-anchor="middle" font-family="J" font-weight="800" font-size="11" fill="${GREEN}">$0.87</text></g>`;
-    return tagline('Spot the<br>hidden costs') + at(x - 500, 500, remmy({ mood: 'smirk', look: [1, 0.2], brow: 1.6, tilt: -6, size: 620, front: lens, hands: [[108, 55, 54, 1.1, 'grip']] }))
-      + panel(c, 'quote', 1060, [150, 160]); } },
-  { slug: 'receipt', draw: (c) => { const x = c.W / 2;
-    const receipt = `<g transform="translate(73 24) rotate(9)"><path d="M-14 -21 H14 V23 L9.3 20 4.7 23 0 20 -4.7 23 -9.3 20 -14 23Z" fill="${MID}" transform="translate(0 1.6)"/><path d="M-14 -21 H14 V23 L9.3 20 4.7 23 0 20 -4.7 23 -9.3 20 -14 23Z" fill="#fff"/><rect x="-10" y="-16" width="20" height="3.6" rx="1" fill="${INK}"/><rect x="-10" y="-10" width="13" height="3.6" rx="1" fill="${INK}"/><path d="M-10 -1 H2 M7 -1 H10 M-10 5 H0 M6 5 H10" stroke="${MID}" stroke-width="2.2" stroke-linecap="round"/><rect x="-10" y="10" width="20" height="5" rx="1.5" fill="${GOLD}"/></g>`;
-    return tagline('See what you<br>really paid') + at(x - 560, 500, remmy({ mood: 'oh', eyes: 'big', look: [1, 0], brow: 3.4, size: 600, front: receipt, hands: [[61, 45, 60, 1, 'grip']] }))
-      + at(x + 180, 690, bubble('Got an old receipt?', 400)) + panel(c, 'scan', 1060, [690, 560]); } },
-  { slug: 'remmy', draw: (c) => { const x = c.W / 2;
-    return tagline('Ask Remmy<br>before you send') + at(x - 410, 500, remmy({ mood: 'open', eyes: 'wink', brow: 1.6, tilt: 5, size: 820, hands: [[68, 6, 24, 1.2]] }))
-      + panel(c, 'remmy', 1240, [20, 0]); } },
-  { slug: 'yearly-cost', draw: (c) => { const x = c.W / 2;
-    const pile = Array.from({ length: 12 }, (_, i) => { const col = [0, 0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2][i], n = [0, 1, 0, 1, 2, 0, 1, 2, 3, 4, 5, 6][i]; const cx = 80 + col * 170, cy = 440 - n * 46; return `<rect x="${cx - 70}" y="${cy}" width="140" height="42" rx="21" fill="${GOLD_D}"/><rect x="${cx - 70}" y="${cy - 9}" width="140" height="42" rx="21" fill="${GOLD}"/><path d="M${cx - 40} ${cy + 12} H${cx + 40}" stroke="#dda62c" stroke-width="7" stroke-linecap="round"/>`; }).join('');
-    return tagline('Watch small<br>costs add up') + at(x - 560, 500, remmy({ mood: 'oh', eyes: 'big', look: [1, -0.2], brow: 3.4, blush: false, size: 620, hands: [[8, 40, 24, 1.05], [56, 40, -24, 1.05]] }))
-      + at(x + 60, 575, draw(500, 480, pile)) + panel(c, 'yearly', 1060, [c.H < 2500 ? 945 : 170, 200])
-      + '<p class="source">$200 sent every month at the world average cost, 6.36%. Source: World Bank, Q3 2025.</p>'; } },
-  { slug: 'whatsapp', draw: (c) => { const x = c.W / 2;
-    return tagline('Get prices<br>on WhatsApp') + at(x - 560, 500, remmy({ mood: 'smile', look: [1, 0], brow: 1.8, tilt: -5, size: 620, hands: [[66, 50, 22, 1.1, 'thumb']] }))
-      + at(x + 90, 640, '<div class="chat">500 to India</div>') + panel(c, 'whatsapp', 1060, [600, 500]); } },
-  { slug: 'games', draw: (c) => { const x = c.W / 2;
-    return tagline('Learn with<br>quick games') + at(x - 400, 520, remmy({ mood: 'open', eyes: 'closed', brow: 2.4, size: 800, hands: [[-6, 6, -28, 1.15], [70, 6, 28, 1.15]] }))
-      + panel(c, 'match', 1240, [20, 0]); } },
+  { slug: '03-compare', tone: 'a', draw: (c) => { const [x, y, R] = seat(c); return page(c, 'See what your<br>family gets', 'compare', [[0, 395, 1320], [230, 330, 1820]]) + at(x - 2 * c.W, y, R, c.remmy('unimpressed'), 5); } },
+  { slug: '04-hidden-costs', tone: 'b', draw: (c) => page(c, 'Spot the<br>hidden costs', 'quote', [[0, 200, 1320], [230, 150, 1820]]) },
+  { slug: '05-ask-remmy', tone: 'c', draw: (c) => page(c, 'Ask Remmy<br>before you send', 'remmy', [[0, 0, 1320], [230, 0, 1820]]) + '<div class="fade" style="height:16%;background:linear-gradient(rgba(255,255,255,0),#fff 60%)"></div>' + popUp(c, 'proud', 0.31) },
+  { slug: '06-receipt', tone: 'a', draw: (c) => page(c, 'Check an<br>old receipt', 'scan', [[0, 690, 1320], [230, 510, 1820]]) + (c.tablet && c.H / c.W > 1.5 ? popUp(c, 'peek', 0.27) : '') },
+  { slug: '07-whatsapp', tone: 'b', draw: (c) => page(c, 'Or just text us<br>on WhatsApp', 'whatsapp', [[0, 592, 1320], [230, 492, 1820]]) },
+  { slug: '08-games', tone: 'c', draw: (c) => page(c, 'Learn with<br>quick games', 'match', [[0, 0, 1320], [230, 0, 1820]]) + popUp(c, 'wink', 0.36) },
 ];
 
-/** Google Play's banner, 1024x500. The bridge says what the app is about without small print. */
-export const BANNER = { draw: () => `<h1 class="banner">Compare<br>money<br>transfers<br>for free</h1>` + at(388, 136, `<div style="transform:scale(.52);transform-origin:0 0">${crossing()}</div>`)
-  + at(610, 122, remmy({ mood: 'open', look: [0.8, 0.5], brow: 1.6, size: 180 })) + '<div class="ground"></div>' };
+/** Google Play's banner, 1024x500. */
+export const banner = ({ remmy }) => ghost(408, 268, 190, 12, '₹') + arch(-40, 400, 230, -14)
+  + `<b style="left:56px;top:34px;font-size:128px">Get more</b><b style="left:56px;top:152px;font-size:128px">money</b><b style="left:56px;top:270px;font-size:128px">home</b><i style="left:62px;top:428px;font-size:30px">remmy did the math</i>` + at(478, 2, 590, remmy('unimpressed'));

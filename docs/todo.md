@@ -227,7 +227,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 ## Outreach
 
 - [x] **RemitBridge inbox** cleaned 2026-12-23: 101 emails moved to Trash (Facebook alerts, newsletters, old automated notices, test messages). Replies, account and security mail kept. Gmail empties them after 30 days.
-- [ ] **Google Play listing** (D210, D213): the new text, trailer, Remmy pictures and tablet pictures are a draft in Play Console. Waits for Angad's yes to send it for review.
+- [ ] **Google Play listing** (D210, D213): the new text and trailer are a draft in Play Console, with the first, bright pictures. The redrawn ones (D217) go in once Angad likes them. Waits for Angad's yes to send it for review.
 - [ ] **Version 1.1.0** (D213): the App Store text is entered, the rating box and languages are in the code, and the builds were started 2026-12-23. Left: try it on a phone, then Angad's yes to submit to both stores.
 - [ ] **Tablet screenshots for Play**: make new ones; the October set is mostly empty space with icons missing.
 - [x] **Tax-help flyer** (2026-12-23): `marketing/flyer/RemitBridge-flyer-uwkc.pdf`, plus a general one.
