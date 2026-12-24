@@ -5,6 +5,14 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-23 (see the sections just below; the older status after them is kept for history)
 
+## 2026-12-23: RemitBridge's Google Docs moved to the RemitBridge Drive
+
+Eleven docs that were in Angad's personal Google account now belong to remitbridgelabs@gmail.com, in its My Drive: the
+marketing plan, Marketing ideas, Customer research, Facebook group posts, Emails and posts to send, Captions to copy,
+Nonprofits for a pilot, Why other apps rank above RemitBridge, Blog Posts, Remitbridge App and Hindi App Corrections.
+Links are unchanged and his personal account can still edit them. The videos stay in his own Drive folder "RemitBridge
+Final Videos". Make new RemitBridge docs in the RemitBridge account; the Drive connector signs in as his personal one.
+
 ## 2026-12-23: version 1.1.0 and the store listings (D213)
 
 **Google Play:** new text, the trailer and a new screenshot order are saved as a draft in the default store listing. Not
