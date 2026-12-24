@@ -9,7 +9,7 @@ with a short animation that leads into it, and has one line of text over the who
 - `plan.py`: which parts each clip uses, the speed, the pauses and the captions (from `words.json`).
 - `scenes.js`, `page.html`: the graphics, with times from the original video.
 - `shot.mjs`: draws them in Chrome (uses `playwright-core` from `../intro-video`).
-- `comp.py`: puts the video, graphics and slowed sound together. Writes `work/outN.mp4`.
+- `comp.py`: puts the video, graphics and slowed sound together, and covers Angad's email address where the Account screen shows it (`MAIL`). Writes `work/outN.mp4`.
 - `intro.js`, `intro.html`: the opening, in 3D with the trailer's cast from `../intro-video`. A coin
   breaks dark glass, Remmy lands and puts on the sunglasses, and the camera goes through a lens into
   the clip. The times of the hit, the sunglasses, the dive and the end are at the top of `intro.js`.

@@ -9,7 +9,8 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 ## Social channels (D202, 2026-12-23)
 
 - [x] **YouTube, TikTok and Instagram profiles** set up, and the trailer posted on Instagram.
-- [x] **Trailer** posted on YouTube and TikTok, 2026-12-23.
+- [x] **Trailer** posted on YouTube, 2026-12-23.
+- [ ] **TikTok, trailer and clip 6** again without the promotional label: the trailer is deleted, and Angad paused the upload. Nothing goes on TikTok until he says so.
 - [ ] **CAC video on YouTube** (on hold until Angad says so).
 - [x] **Clip 6, "How I built it"** posted on TikTok and YouTube Shorts, 2026-12-23.
 - [ ] **Clips 1 to 5**: rendered; Angad reviews them, then they go up one at a time.

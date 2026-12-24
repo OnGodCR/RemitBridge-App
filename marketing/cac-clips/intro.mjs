@@ -5,7 +5,7 @@ const D = import.meta.dirname, R = join(D, '../..'), n = +process.argv[2], still
 const { chromium } = createRequire(R + '/marketing/intro-video/x.js')('playwright-core');
 const LEAD = 0.34; // how long the clip runs before the opening ends
 // The caption over the whole video.
-const HOOK = ['Remittances: one paycheck, three households', '“zero fees” still cost you 😭', 'what your old transfer really cost 👀', 'meet remmy 😎', 'sending money home? text this bot first 📲', 'how angad built remitbridge 👀'];
+const HOOK = ['Remittances: one paycheck, three households', '“zero fees” still cost you', 'what your old transfer really cost', 'meet remmy', 'sending money home? text this bot first', 'how angad built remitbridge'];
 const p = JSON.parse(await readFile(D + '/work/plan.json'))[n], fps = p.fps, out = `${D}/work/i${n}`;
 await rm(out, { recursive: true, force: true }); await mkdir(out, { recursive: true });
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', `${D}/work/out${n}.mp4`, '-frames:v', String(Math.ceil(LEAD * fps) + 2), '-start_number', '0', out + '/c%02d.png']);
@@ -17,7 +17,7 @@ const END = await g.evaluate(() => window.film.END), N = Math.round(END * fps), 
 const url = (i) => `/marketing/cac-clips/work/i${n}/c${String(Math.max(0, i - first)).padStart(2, '0')}.png`;
 for (const i of stills ? stills.map((t) => Math.round(t * fps)) : Array.from({ length: N }, (_, i) => i)) await writeFile(`${out}/${String(i).padStart(3, '0')}.png`, Buffer.from(await g.evaluate(([t, f, u]) => window.film.grab(t, f, u), [i / fps, fps, url(i)]), 'base64'));
 await writeFile(out + '/info.json', JSON.stringify({ frames: N, first, fps })); console.log('opening', N, 'frames, clip starts at frame', first);
-// The caption, with the emoji, as a transparent picture.
+// The caption as a transparent picture.
 const h = await b.newPage({ viewport: { width: 1080, height: 1920 } }); await h.goto(`http://127.0.0.1:${sv.address().port}/marketing/cac-clips/intro.html`);
 await h.evaluate(async (s) => { const f = new FontFace('PJ', 'url(/site/fonts/PlusJakartaSans_800ExtraBold.ttf)'); document.fonts.add(await f.load()); document.body.innerHTML = '<div id=t></div>'; document.body.style.background = 'none'; const t = document.getElementById('t'); t.textContent = s; t.style.cssText = 'position:absolute;left:40px;right:40px;top:254px;text-align:center;white-space:nowrap;font:800 54px PJ;letter-spacing:-.01em;color:#fff;-webkit-text-stroke:11px #000;paint-order:stroke fill;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))'; const r = document.createRange(); r.selectNodeContents(t); const w = r.getBoundingClientRect().width; if (w > 960) t.style.fontSize = 54 * 960 / w + 'px'; }, HOOK[n]);
 await h.screenshot({ path: out + '/hook.png', omitBackground: true });
