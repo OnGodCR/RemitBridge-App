@@ -1,16 +1,18 @@
 # RemitBridge marketing plan
 
-Runs December 29 to February 6. It is based on the [customer research report](customer-research.md). Angad reads the Google Doc copy (Drive file 1w7-JtuMDNouj4iHNKyvLfUevwetFPaSbkFo-dUffVnE).
+Runs December 24 to February 6. It is based on the [customer research report](customer-research.md). Angad reads the Google Doc copy (Drive file 1w7-JtuMDNouj4iHNKyvLfUevwetFPaSbkFo-dUffVnE).
 
 Indian senders come first, for three weeks. After that, Indian, Filipino and Mexican families get two videos each.
 
-Two videos a week. Claude makes them and Angad posts them on TikTok from his phone. There are no interviews, calls or meetings.
+Two clips a day from Thursday, December 24, as a try. The five clips that are ready last until Saturday, and the dates after that still show two a week until we pick what comes next. Claude makes them and Angad posts them on TikTok from his phone. There are no interviews, calls or meetings.
 
 ## 1. Week 1: Indian senders
 
-The videos Angad already has go on TikTok first, so clip 5 has no date yet.
+The trailer, How I built it and the RemitBridge demo are already on TikTok.
 
-- Once the trailer, How I built it and the RemitBridge demo are on TikTok: The WhatsApp bot. You text "500 to India" and it answers. This is clip 5, for TikTok and YouTube only.
+- Thursday, December 24: Zero fees still cost you (clip 2) and Scan an old receipt (clip 3).
+- Friday, December 25: One paycheck, three households (clip 1) and Meet Remmy (clip 4).
+- Saturday, December 26: The WhatsApp bot (clip 5), and one new video if it is ready.
 - Saturday, January 2: What $500 becomes in India. One bar for each company, in rupees, using the prices in the app and the date they were checked.
 
 ## 2. Week 2: Indian senders
@@ -25,7 +27,7 @@ One about the hidden cost, and one about family.
 The comments take the place of interviews.
 
 - Tuesday, January 12: "What do you use to send money to India, and why?" A short question for people to answer in the comments.
-- Saturday, January 16: Scan an old receipt. This is clip 3, already made, for TikTok and YouTube only.
+- Saturday, January 16: A new video, since clip 3 now goes up in week 1.
 
 ## 4. Week 4: Filipino and Mexican families
 

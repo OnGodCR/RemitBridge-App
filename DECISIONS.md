@@ -2673,3 +2673,8 @@ same question in the comments. That is weaker evidence than a conversation, sinc
 answer. This settles the order D205 left open, and replaces the first 30-day plan. Later the same day he moved clip 5 (the
 WhatsApp bot) off December 29: "will deal with clip 5 when everything else is on" TikTok. It has no date until then. And the video made for
 the Congressional App Challenge is now the "RemitBridge demo", with no mention of the challenge in public.
+
+**D207. Two clips a day, starting December 24** (Angad, 2026-12-23: "lets try and do 2 clips a day", nothing more that
+day). It replaces D206's two videos a week for now, and is a try. The order is Claude's: clips 2 and 3, then 1 and 4,
+then 5, because he wanted clip 5 after everything else. The five clips run out on December 26, so the rate needs new
+videos or a slower pace from then on.

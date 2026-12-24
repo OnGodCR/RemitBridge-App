@@ -3,16 +3,16 @@
 | Channel | Address | State (2026-12-23) |
 |---|---|---|
 | YouTube | youtube.com/@RemitBridgeLabs | Banner, description, four links and contact email live. Trailer: https://youtu.be/mrIK1KUyOSg. Clip 6 as a Short: https://youtube.com/shorts/1hRSGXAz234 |
-| TikTok | tiktok.com/@remitbridgelabs | Name and bio live. Trailer: deleted 2026-12-23, not posted again yet (Angad paused the upload). Clip 6, still the old copy with the label and an emoji: https://www.tiktok.com/@remitbridgelabs/video/7722612180989775117 |
+| TikTok | tiktok.com/@remitbridgelabs | Name and bio live. The trailer, clip 6 and the RemitBridge demo were posted by Angad from his phone, 2026-12-23 (he told us; links not recorded) |
 | Instagram | instagram.com/remitbridgelabs | Logo, bio, links and the trailer reel live. Nothing with Angad's face, until he says so |
 
 Angad's pace (2026-12-23): two videos each on TikTok and YouTube to start, the trailer and clip 6. The
-demo went on YouTube the same day; clips 1 to 5 go up gradually, each when he says so.
+demo went on YouTube the same day; clips 1 to 5 go up from December 24, two a day on TikTok (D207): 2 and 3, then 1 and 4, then 5.
 
 Both TikTok posts were marked "Your brand", so TikTok showed "Promotional content" under them. Angad
 doesn't want that label (2026-12-23). TikTok can't change it once a video is posted, so he asked for
-both to be deleted and posted again without it. The trailer is deleted; he then paused the upload, so
-nothing more goes on TikTok, and clip 6 stays, until he says so. TikTok's help page says posts that
+both to be deleted and posted again without it. The trailer was deleted. He then took over TikTok
+and posts there himself from his phone; Claude posts nothing on it. TikTok's help page says posts that
 promote your own business must have the setting on, and that it may remove or restrict posts without
 it. It also says the label doesn't affect how many people see a post.
 
@@ -99,7 +99,7 @@ Contact: hello@remitbridgelabs.org
 - YouTube Shorts title: How I built RemitBridge, a free money transfer comparison app #Shorts
 - YouTube Shorts description: How I built RemitBridge: React Native, Supabase, Python and a lot of checking. Then the lines above.
 
-### Clips 1 to 5: NOT approved for posting yet
+### Clips 1 to 5: two a day on TikTok from December 24 (YouTube waits for Angad's yes)
 
 **1. One paycheck, three households** (32 s)
 

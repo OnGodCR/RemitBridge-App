@@ -10,19 +10,18 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
 - [x] **YouTube, TikTok and Instagram profiles** set up, and the trailer posted on Instagram.
 - [x] **Trailer** posted on YouTube, 2026-12-23.
-- [ ] **TikTok, trailer and clip 6** (Angad, from his phone): both videos and their captions are in his Google Drive, "RemitBridge Final Videos". Delete the old clip 6 first. Claude posts nothing on TikTok.
+- [x] **Trailer, clip 6 and the RemitBridge demo on TikTok**: posted by Angad from his phone, 2026-12-23.
 - [x] **Customer research** done, and Angad chose the order (D206), 2026-12-23. The report is `marketing/customer-research.md`.
 - [x] **Talk to 10 people who send money**: dropped, Angad wants no in-person interviews for now (D206). The January 12 video asks in the comments instead.
 - [x] **Marketing plan rewritten** (D206), 2026-12-23: two videos a week, December 29 to February 6, in `marketing/30-day-plan.md` and Google Drive.
-- [ ] **Clip 5, the WhatsApp bot**: waits until the trailer, clip 6 and the RemitBridge demo are on TikTok (Angad, 2026-12-23). The fixed copy is in Google Drive. Claude posts it on YouTube after his yes.
 - [ ] **Video: what $500 becomes in India** (Claude, due 2026-12-31, so Angad can review it for January 2). Needs fresh prices.
 - [ ] **Videos: "It said no fee" and "Mom said the medicine costs more"** (Claude, due 2027-01-04, for January 5 and 9).
 - [ ] **Facebook groups** (Angad posts; 14 groups, links and drafts in `marketing/group-posts.md`): message an admin first, one or two groups a day. A fluent speaker reads the Spanish, Hindi, Tagalog and Vietnamese drafts.
 - [ ] **Fresh prices before the first push**: on 2026-12-23 only Wise's were from that day.
 - [x] **RemitBridge demo on YouTube**, 2026-12-23: https://youtu.be/W_eArDmC6X0.
-- [ ] **RemitBridge demo on TikTok** (Angad, from his phone): the cleaned video and its caption are in his Google Drive, "RemitBridge Final Videos", 2026-12-23.
 - [x] **Clip 6, "How I built it"** posted on TikTok and YouTube Shorts, 2026-12-23.
-- [ ] **Clips 1 to 5**: rendered without emojis; Angad reviews them, then they go up one at a time.
+- [ ] **Clips 1 to 5 on TikTok, two a day** (Angad, from his phone, D207): Dec 24 clips 2 and 3, Dec 25 clips 1 and 4, Dec 26 clip 5. All five are in his Google Drive, captions in "Captions to copy". Claude posts them on YouTube Shorts only after his yes.
+- [ ] **Keep up two a day after December 26**: the ready clips run out then. Angad picks how many new ones to make.
 - [x] **Angad's email and his WhatsApp contacts taken out** of the RemitBridge demo, and the contacts out of clip 5, 2026-12-23.
 - [x] **App website redone** (D203), 2026-12-23.
 - [ ] **remitbridgelabs.org redone** (its own session; needs about 5.4 GB free on the Mac to start).

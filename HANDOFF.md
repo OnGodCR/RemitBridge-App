@@ -57,7 +57,7 @@ his Google Drive on "Browser 1".
  YouTube @RemitBridgeLabs, TikTok @remitbridgelabs and Instagram
 @remitbridgelabs are set up. The trailer is on all three, and clip 6 ("How I built it") is on TikTok
 and YouTube Shorts. Angad's rules: nothing with his face on Instagram for now, and post slowly, so the
-RemitBridge demo waited until he asked for it (YouTube, 2026-12-23: https://youtu.be/W_eArDmC6X0), and clips 1 to 5 wait until he says so. Links, titles and captions are in
+RemitBridge demo waited until he asked for it (YouTube, 2026-12-23: https://youtu.be/W_eArDmC6X0), and clips 1 to 5 follow at two a day. Links, titles and captions are in
 `marketing/social-posts.md`. All clips now use a lower layout, because TikTok's top bar covered the
 caption (about y 120 to 245 of 1920). Clips 1 to 5 are rendered on it with the opening and went to Angad
 for review; the current versions are in `~/Downloads/RemitBridge/CAC clips`. No emojis in them (Angad).
@@ -65,8 +65,9 @@ Clip 1's caption must stay serious. The original recording of the demo shows Ang
 contacts for four frames, so only the cleaned copies in `~/Downloads/RemitBridge` ("RemitBridge demo") may be
 posted. Clip 5 had the contacts too and is fixed; `marketing/cac-clips/comp.py` does it now if it's rendered again.
 Claude's Chrome upload stops at 10 MB a file and the Drive connector at about 7 MB, so the RemitBridge demo in his Drive
-folder is a 9.3 MB copy (1080p, H.265), uploaded through the Drive website. Clip 5 waits until the trailer, clip 6 and the
-RemitBridge demo are on TikTok (Angad).
+folder is a 9.3 MB copy (1080p, H.265), uploaded through the Drive website. The trailer, clip 6 and
+the demo are on TikTok (Angad, from his phone, 2026-12-23). From December 24 he posts two clips a day (D207): 2 and 3,
+then 1 and 4, then 5; all five are in the same Drive folder. After December 26 there is nothing ready to post.
 
 **Customer research (2026-12-23):** `marketing/customer-research.md` (Google Doc
 1uT6ZJgiwgjxOb076TUPJ-RY-kAbRWC5lVy38IsLWWXI): who sends money, with profiles, sources and kinds of video. Angad's
