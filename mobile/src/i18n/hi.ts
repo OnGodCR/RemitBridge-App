@@ -288,6 +288,7 @@ export const hi: Copy = {
       api: 'आधिकारिक API',
       manual: 'हाथ से जाँचा गया',
       partner: 'साथी संस्था',
+      'Wise estimate': 'Wise का अनुमान',
     },
     stale: 'पुरानी',
     estimatedFrom: (amount) => `${amount} की जाँच से अनुमान`,

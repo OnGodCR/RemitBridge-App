@@ -181,6 +181,7 @@ with your name and the date.
 | quote.sources.api | Official API | आधिकारिक API | |
 | quote.sources.manual | Checked by hand | हाथ से जाँचा गया | |
 | quote.sources.partner | Partner | साथी संस्था | |
+| quote.sources.Wise estimate | Estimated by Wise | Wise का अनुमान | |
 | quote.stale | Stale | पुरानी | |
 | quote.estimatedFrom | Estimated from the {amount} check | {amount} की जाँच से अनुमान | |
 | quote.arrived | Arrived | पहुँचे | |

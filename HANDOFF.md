@@ -5,6 +5,14 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-23 (see the sections just below; the older status after them is kept for history)
 
+## 2026-12-23: Wise's estimates of other providers (D211)
+
+`engine/src/remitbridge_engine/adapters/wise_estimates.py` reads Remitly, Western Union, Xoom, WorldRemit, OFX, PayPal,
+Wells Fargo and Chase from the answers the Wise adapter already gets, once a day. **Waiting on Angad** to run
+`supabase/migrations/20261224000000_wise_estimates.sql` in the SQL editor; until then each run prints that it's waiting
+and saves none. Not yet run live. Installed apps will show the source as "Wise estimate"; the translated label comes
+with the next build. No Wise token for now (D212).
+
 ## 2026-12-23: two email addresses only (D208)
 
 The Gmail is now remitbridgelabs@gmail.com, updated across the docs. Launch emails and the newsletter send from

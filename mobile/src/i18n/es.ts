@@ -288,6 +288,7 @@ export const es: Copy = {
       api: 'API oficial',
       manual: 'Revisado a mano',
       partner: 'Organización aliada',
+      'Wise estimate': 'Estimado por Wise',
     },
     stale: 'Desactualizado',
     estimatedFrom: (amount) => `Calculado a partir de la revisión de ${amount}`,

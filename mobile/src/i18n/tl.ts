@@ -288,6 +288,7 @@ export const tl: Copy = {
       api: 'Opisyal na API',
       manual: 'Sinuri nang mano-mano',
       partner: 'Partner',
+      'Wise estimate': 'Tantiya ng Wise',
     },
     stale: 'Luma na',
     estimatedFrom: (amount) => `Tantiya mula sa pagsuri sa ${amount}`,

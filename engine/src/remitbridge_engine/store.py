@@ -62,6 +62,7 @@ class Store(Protocol):
     async def set_adapter_state(self, adapter_id: str, **fields: Any) -> None: ...
     async def pending_manual_observations(self) -> list[dict[str, Any]]: ...
     async def record_manual_outcomes(self, outcomes: list[tuple[int, str, list[str]]]) -> None: ...
+    async def takes_wise_estimates(self) -> bool: ...
 
 
 def _nearest_mid(rows: list[dict[str, Any]], at: datetime) -> MidMarketRate | None:
@@ -149,6 +150,9 @@ class LocalStore:
             by_id[row_id].update(status=str(status), result_notes=notes,
                                  processed_at=datetime.now(UTC).isoformat())
         self._flush()
+
+    async def takes_wise_estimates(self) -> bool:
+        return True
 
 
 class SupabaseStore:
@@ -279,3 +283,11 @@ class SupabaseStore:
                 headers=self.headers,
             )
             r.raise_for_status()
+
+    async def takes_wise_estimates(self) -> bool:
+        """Whether the D211 migration has run: it adds OFX and allows the new source together."""
+        r = await self.client.get(
+            f"{self.rest}/providers", params={"id": "eq.ofx", "select": "id"}, headers=self.headers,
+        )
+        r.raise_for_status()
+        return bool(r.json())

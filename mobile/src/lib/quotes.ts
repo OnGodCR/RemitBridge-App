@@ -32,7 +32,7 @@ export interface LatestQuote {
   total_cost_pct: number;
   delivery_time: string | null;
   is_promotional: boolean;
-  source: 'scraper' | 'api' | 'manual' | 'partner';
+  source: 'scraper' | 'api' | 'manual' | 'partner' | 'Wise estimate';
   captured_at: string;
   is_stale: boolean;
   /** Past 48 hours: only hand-checked prices get here, and they remain in the shared ranking (D179). */

@@ -287,6 +287,7 @@ export const vi: Copy = {
       api: 'API chính thức',
       manual: 'Kiểm tra thủ công',
       partner: 'Đối tác',
+      'Wise estimate': 'Ước tính của Wise',
     },
     stale: 'Đã cũ',
     estimatedFrom: (amount) => `Ước tính từ lần kiểm tra ${amount}`,

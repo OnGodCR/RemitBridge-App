@@ -2696,3 +2696,26 @@ collected, and starts with groups whose families have someone in the US, because
 show up so high and mine doesnt? we need to try and copy them in that way"). Findings and new listing text are in
 `marketing/app-store-research.md`. Proposed, not applied to either store yet. Left out: competitor names as keywords, and
 paid, traded or rewarded ratings.
+
+**D211. Wise's estimates of other providers count as prices, labelled as Wise's** (Angad, 2026-12-23: "we should use
+this, itll be more updatd than the manual stuff i do"). Replaces D91's rule against using them. Wise's Comparison API
+already returns Remitly, Western Union, Xoom, WorldRemit, OFX, PayPal, Wells Fargo and Chase in the answers we fetch, so
+no extra price request is made and no provider's site is visited. Against the December hand checks at $500, fees matched
+in all but a few rows and the typical gap in total cost was 0.19 points for Xoom (14 routes), 0.28 for WorldRemit (3) and
+0.43 for Western Union (13), with up to nine days between the two readings; the worst were Xoom Nigeria (3.3) and Western
+Union Philippines (1.7). Defaults picked by Claude:
+- They carry their own source, "Wise estimate" (app label "Estimated by Wise"), never "Official API". The value is plain
+  words because app versions already installed show an unknown source as it is written.
+- Refused: a rate better than mid-market (almost always a first-transfer offer, which Wise doesn't label), and any route
+  where Wise's own mid-market rate is over 0.5% from our cross-checked one (Nigeria, Colombia and Ukraine that day), since
+  every estimate there is off by as much. Then the usual publish gate.
+- Saved once a day, not on all four runs, to stay inside the free database's 500 MB.
+- They replace an older hand price for the same provider and amount, through D201's rule. Hand checks still matter for
+  Xe, Ria and MoneyGram, which Wise doesn't list, for cash pickup, and for first-transfer offers. Known cost: a regular
+  estimate also replaces an old hand-checked first-transfer offer for the same provider (6 at $500 in the dry run).
+- They also reach receipt results, rate alerts, Remmy and WhatsApp, which read the same published prices.
+Dry run on that evening's answers at $500: 71 published, 39 of them fresher than a hand price and 32 not listed before.
+
+**D212. No Wise token for now** (Angad, 2026-12-23: "lets just ride until the api stops working"). Wise's docs now say
+every comparison request needs a login, but it still answers without one (checked 2026-12-23). If it stops, Wise's prices,
+D211's estimates and D166's tiebreaker all stop, and the Scrape workflow fails. The fix then is a token from a Wise account.

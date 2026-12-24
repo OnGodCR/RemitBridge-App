@@ -6,6 +6,12 @@ tick items here (`- [x]`) as they land. A `(due YYYY-MM-DD)` after a title puts 
 pane's Due group, and Claude's own dated items go into Claude's instructions every session.
 Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
+## Wise's estimates of other providers (D211, 2026-12-23)
+
+- [ ] **Run the migration** (Angad): paste `supabase/migrations/20261224000000_wise_estimates.sql` into the Supabase SQL editor. Nothing new shows until then; the next Scrape run after it fills Compare.
+- [ ] **Check the first live run** (Claude), after the migration.
+- [ ] **If Wise starts refusing requests** (D212): a token from a Wise account. Nothing to do until then.
+
 ## Email change (D208, 2026-12-23)
 
 - [ ] **Forwarding** (Angad): in ImprovMX, point hello@ at remitbridgelabs@gmail.com, then send hello@ a test.

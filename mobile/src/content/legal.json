@@ -353,7 +353,7 @@
         "kind": "item",
         "spans": [
           {
-            "text": "Prices come from providers' public websites, provider APIs used with the provider's permission (such as Wise's), prices entered by RemitBridge staff, and mid-market references such as Frankfurter, ExchangeRate-API and Wise. Prices change during the day, so one may be out of date."
+            "text": "Prices come from providers' public websites, provider APIs used with the provider's permission (such as Wise's), Wise's estimates of other providers' prices, prices entered by RemitBridge staff, and mid-market references such as Frankfurter, ExchangeRate-API and Wise. Prices change during the day, so one may be out of date."
           }
         ]
       },

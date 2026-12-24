@@ -120,3 +120,7 @@ PROMO_KEYWORDS = (
 # --- Freshness (PRD 9.5) --------------------------------------------------------------
 STALE_AFTER_S = 24 * 60 * 60
 DROP_FROM_RANKINGS_AFTER_S = 48 * 60 * 60
+# Wise's estimates of other providers (D211) are kept once a day, not on all four runs: about
+# 400 rows each time, and the free database has 500 MB. Just under a day, so a run that
+# starts a little early still counts.
+WISE_ESTIMATES_EVERY_S = 20 * 60 * 60

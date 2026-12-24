@@ -272,6 +272,7 @@ export const en = {
       api: 'Official API',
       manual: 'Checked by hand',
       partner: 'Partner',
+      'Wise estimate': 'Estimated by Wise',
     } as Record<string, string>,
     stale: 'Stale',
     estimatedFrom: (amount: string) => `Estimated from the ${amount} check`,

@@ -6,10 +6,10 @@ request: the Comparison API's current documentation "is correct and you can use 
 are a considerate user it shouldn't be a problem." This adapter uses that API and nothing
 else, never wise.com's pages.
 
-The API returns a list of providers. Only Wise's own entry is used. The other providers'
-figures are Wise's estimates of its competitors (their docs say so), not prices those
-providers published, so they are never read, stored or shown. The whole response is still
-archived, as every response is (PRD 9.9).
+The API returns a list of providers. Only Wise's own entry is used here. The other
+providers' figures are Wise's estimates (their docs say so); wise_estimates.py reads them
+from the answers kept below and labels them that way (D211). The whole response is archived,
+as every response is (PRD 9.9).
 
 Wise's comparison quotes are for a bank-transfer pay-in and a bank payout only, so every
 quote here is a bank deposit paid from a bank account. Card pay-in costs more and would
@@ -60,6 +60,10 @@ class WiseAdapter(Adapter):
     source = Source.API
     strategies = (Strategy.JSON_ENDPOINT,)
 
+    def __init__(self) -> None:
+        # This run's answers, body and address, for wise_estimates.py to read.
+        self.answers: dict[QuoteRequest, tuple[bytes, str]] = {}
+
     def corridors(self) -> list[RouteSupport]:
         return [RouteSupport(route_id, (DeliveryMethod.BANK_DEPOSIT,)) for route_id in ROUTES_BY_ID]
 
@@ -72,6 +76,7 @@ class WiseAdapter(Adapter):
                 "sendAmount": _amount(req.send_amount),
             },
         )
+        self.answers[req] = (r.content, str(r.url))
         return RawResponse(r.content, r.headers.get("content-type", ""), str(r.url), r.status_code, strategy)
 
     def parse(self, raw: RawResponse, req: QuoteRequest) -> ParsedQuote:

@@ -31,6 +31,8 @@ class Source(StrEnum):
     API = "api"
     MANUAL = "manual"
     PARTNER = "partner"
+    # Shown as it is written by app versions that have no translation for it (D211).
+    WISE_ESTIMATE = "Wise estimate"
 
 
 class Strategy(StrEnum):

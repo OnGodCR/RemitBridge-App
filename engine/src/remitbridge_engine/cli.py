@@ -15,18 +15,21 @@ import argparse
 import asyncio
 import logging
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
 
 from . import config as C
 from .adapters.manual import ManualAdapter
+from .adapters.wise import WiseAdapter
+from .adapters.wise_estimates import estimate_adapters
 from .archive import LocalArchive, SupabaseArchive
 from .fx import FxUnavailable, fetch_mid_market
 from .http import PoliteClient
-from .models import RunStatus
+from .models import MidMarketRate, RunStatus
 from .registry import MANUAL_DIR, all_adapters
-from .runner import run_adapter
+from .runner import RunReport, run_adapter
 from .store import LocalStore, SupabaseStore
 
 ENGINE_DIR = Path(__file__).resolve().parents[2]
@@ -67,6 +70,8 @@ async def _run(args) -> int:
                 except Exception as e:  # noqa: BLE001
                     print(f"{adapter.meta.adapter_id}: crashed: {e!r}", file=sys.stderr)
                     reports.append(None)
+                if isinstance(adapter, WiseAdapter):
+                    reports += await _run_estimates(adapter, store, archive, http)
         finally:
             await http.aclose()
     for r in reports:
@@ -74,6 +79,37 @@ async def _run(args) -> int:
             print(r.line())
     bad = [r for r in reports if r is None or r.status in (RunStatus.FAILED, RunStatus.BLOCKED)]
     return 1 if bad else 0
+
+
+async def _run_estimates(wise: WiseAdapter, store, archive, http: PoliteClient) -> list[RunReport | None]:
+    """The other providers in the answers Wise just gave (D211), once a day, no new requests."""
+    due = []
+    try:
+        if not await store.takes_wise_estimates():
+            print("wise estimates: waiting for migration 20261224000000_wise_estimates")
+            return []
+        for a in estimate_adapters(wise):
+            last = (await store.get_adapter_state(a.meta.adapter_id)).get("last_success_at")
+            age = (datetime.now(UTC) - datetime.fromisoformat(last)).total_seconds() if last else None
+            if a.requests() and (age is None or age >= C.WISE_ESTIMATES_EVERY_S):
+                due.append(a)
+        if not due:
+            return []
+        # One set of mid-market rates for all of them, rather than one lookup each.
+        rates = await fetch_mid_market("USD", sorted({r.receive_currency for a in due for r in a.requests()}))
+        await store.save_mid_market([m for m in rates.values() if isinstance(m, MidMarketRate)])
+    except Exception as e:  # noqa: BLE001 - never costs Wise's own prices or the next adapter
+        print(f"wise estimates: crashed: {e!r}", file=sys.stderr)
+        return [None]
+    reports: list[RunReport | None] = []
+    for a in due:
+        a.mids = {ccy: m.rate for ccy, m in rates.items() if isinstance(m, MidMarketRate)}
+        try:
+            reports.append(await run_adapter(a, store=store, archive=archive, http=http, mid_rates=rates))
+        except Exception as e:  # noqa: BLE001
+            print(f"{a.meta.adapter_id}: crashed: {e!r}", file=sys.stderr)
+            reports.append(None)
+    return reports
 
 
 async def _health(args) -> int:
