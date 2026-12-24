@@ -8,8 +8,7 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
 ## Wise's estimates of other providers (D211, 2026-12-23)
 
-- [ ] **Run the migration** (Angad): paste `supabase/migrations/20261224000000_wise_estimates.sql` into the Supabase SQL editor. Nothing new shows until then; the next Scrape run after it fills Compare.
-- [ ] **Check the first live run** (Claude), after the migration.
+- [x] **Migration and first live run**, done by Claude at Angad's request, 2026-12-23: 344 estimated prices on 20 routes, smoke test 83/83.
 - [ ] **If Wise starts refusing requests** (D212): a token from a Wise account. Nothing to do until then.
 
 ## Email change (D208, 2026-12-23)

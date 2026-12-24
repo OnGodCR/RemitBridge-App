@@ -241,9 +241,8 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       257 of 486 paired and pushed (Xoom and Xe count as bank-account rates, Angad). Second round 2026-10-24: 248 of 533 paired (over-2% moves confirmed by Angad 2026-10-25), dry run 202 published, 10 quarantined, 36 held on DOP/NGN sources. Third round 2026-10-31 (partial): 104 of 170 paired (Mexico moves confirmed by Angad), dry run 94 published, 6 quarantined, 4 held on GHS; Ria and Xoom Mexico still need a fee. December round 2026-12-16 (partial, no screenshots D198, October fees D199): 159 of 409 paired and pushed, dry run 132 published, 6 quarantined (Ethiopia), 21 held on COP/GHS/KRW/NGN. **2026-12-23: no age limit any more (D201)**; the 113 moves confirmed, 114 more rates pushed, the view live (305 hand prices, 25 routes). Left: Angad's yes on Xoom Uganda and Xe Egypt, Remitly fees, the WU gaps,
       the fee's date in Compare (app update), a fee pass.
 
-- [ ] **Wise's estimates of other providers (D211, 2026-12-23):** built, not live. Left: Angad runs
-      `20261224000000_wise_estimates.sql` in the SQL editor, then Claude checks the first run. No Wise
-      token until the API stops answering (D212).
+- [x] **Wise's estimates of other providers (D211):** live 2026-12-23, migration run, 344 prices on 20
+      routes, smoke test 83/83. No Wise token until the API stops answering (D212).
 
 ### Testing (once the features are set up)
 
