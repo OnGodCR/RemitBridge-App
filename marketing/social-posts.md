@@ -16,7 +16,7 @@ nothing more goes on TikTok, and clip 6 stays, until he says so. TikTok's help p
 promote your own business must have the setting on, and that it may remove or restrict posts without
 it. It also says the label doesn't affect how many people see a post.
 
-No emojis in the text over the clips or in the captions (Angad, 2026-12-23). YouTube makes links in descriptions clickable, and takes custom thumbnails, only
+No emojis in the text over the clips or in the captions (Angad, 2026-12-23). Captions sound like Angad talking, in the first person, with 3 or 4 plain hashtags (he asked for more human ones the same day; TikTok reportedly caps a post at 5). YouTube makes links in descriptions clickable, and takes custom thumbnails, only
 after Angad does its one-time verification, so both thumbnails are frames YouTube offered.
 
 ## YouTube: the trailer (posted 2026-12-23)
@@ -39,7 +39,7 @@ World average cost of sending $200: 6.36%. Source: World Bank, Remittance Prices
 
 ## TikTok: the trailer (deleted 2026-12-23, waiting to be posted again)
 
-Sending $200 home costs $12.72 on average, and part of that can hide in the exchange rate. RemitBridge shows you both. Free on iPhone and Android: app.remitbridgelabs.org. Source: World Bank, Q3 2025. #remittances #sendmoneyhome
+Sending $200 home costs about $12.72 on average (World Bank, Q3 2025). The fee is easy to see, but the part they take from the exchange rate usually isn't. So I built an app that shows you both before you send. It's free, app.remitbridgelabs.org #sendingmoney #immigrantfamily #exchangerate #remittance
 
 ## YouTube: the Congressional App Challenge video (on hold)
 
@@ -87,7 +87,7 @@ Contact: hello@remitbridgelabs.org
 **6. How I built it** (49 s)
 
 - Text over the video: how angad built remitbridge
-- TikTok caption: How I built RemitBridge: React Native, Supabase, Python and a lot of checking. #coding #studentdeveloper
+- TikTok caption: How I built my app. It's React Native, Supabase and Python, and then a LOT of double checking, because 1 wrong price would make the whole thing pointless. If you want to know how any part of it works, ask me in the comments #coding #studentdeveloper #reactnative #appdev
 - YouTube Shorts title: How I built RemitBridge, a free money transfer comparison app #Shorts
 - YouTube Shorts description: How I built RemitBridge: React Native, Supabase, Python and a lot of checking. Then the lines above.
 
@@ -96,34 +96,34 @@ Contact: hello@remitbridgelabs.org
 **1. One paycheck, three households** (32 s)
 
 - Text over the video: Remittances: one paycheck, three households
-- TikTok caption: One income, three households, three countries. This is why every dollar of a transfer matters. #remittance #immigrantfamilies
+- TikTok caption: 1 paycheck, 3 households, 3 countries. When the money is already split that many ways, losing even a little of it on a transfer matters. #immigrantfamily #familyabroad #remittance
 - YouTube Shorts title: One paycheck, three households #Shorts
 - YouTube Shorts description: One income, three households, three countries. This is why every dollar of a transfer matters. Then the lines above.
 
 **2. Zero fees still cost you** (24 s)
 
 - Text over the video: “zero fees” still cost you
-- TikTok caption: "Zero fees" can still cost you. Check the exchange rate. #sendingmoney #remittance
+- TikTok caption: Next time an app says zero fees, look up the real exchange rate and then look at the one they gave you. That gap is money your family doesn't get #sendingmoney #exchangerate #moneytips #remittance
 - YouTube Shorts title: "Zero fees" can still cost you #Shorts
 - YouTube Shorts description: "Zero fees" can still cost you. Check the exchange rate. Then the lines above.
 
 **3. Scan an old receipt** (22 s)
 
 - Text over the video: what your old transfer really cost
-- TikTok caption: Scan an old transfer receipt and see what it really cost. #remittance #moneytips
+- TikTok caption: If you still have a receipt from the last time you sent money home, scan it. It shows you what the fee took and what the exchange rate took. Your name and account number get covered on your phone first #sendingmoney #moneytips #immigrantfamily
 - YouTube Shorts title: Scan an old transfer receipt, see what it really cost #Shorts
 - YouTube Shorts description: Scan an old transfer receipt and see what it really cost. Then the lines above.
 
 **4. Meet Remmy** (18 s)
 
 - Text over the video: meet remmy
-- TikTok caption: Meet Remmy, the assistant inside RemitBridge. #appdeveloper #remittance
+- TikTok caption: This is Remmy. You can ask him something like "how much would $500 to India be" and he answers from prices we already checked. He is an AI though, so he can still get things wrong #appdev #ai #sendingmoney
 - YouTube Shorts title: Meet Remmy, the assistant inside RemitBridge #Shorts
 - YouTube Shorts description: Meet Remmy, the assistant inside RemitBridge. Then the lines above.
 
 **5. The WhatsApp bot** (17 s)
 
 - Text over the video: sending money home? text this bot first
-- TikTok caption: Don't want another app? Ask on WhatsApp, in English or Hindi. #whatsapp #remittance
+- TikTok caption: You don't even need to download anything for this one. Text the bot "500 to India" on WhatsApp and it tells you what each company would give your family. It works in English and Hindi #whatsapp #india #nri #sendingmoney
 - YouTube Shorts title: Compare the cost of sending money, on WhatsApp #Shorts
 - YouTube Shorts description: Don't want another app? Ask on WhatsApp, in English or Hindi. Then the lines above.
