@@ -3,7 +3,15 @@
 This file shows where the project stands right now. Read it first when you
 resume. Update it at the end of every working session.
 
-**Last updated:** 2026-12-22 (see the sections just below; the older status after them is kept for history)
+**Last updated:** 2026-12-23 (see the sections just below; the older status after them is kept for history)
+
+## 2026-12-23: the app website redone (D203)
+
+`site/index.html`, `site/styles.css` and `docLayout()` in `site/build.mjs`. One landing page of plain
+sections with real screens from `site/screens/`, plus `remmy.webp`, a frame of the trailer. Checked at
+six widths from 320 to 1440 on every page: nothing scrolls sideways, text contrast passes, keyboard
+focus is visible, and it reads without script. remitbridgelabs.org (separate repository) is waiting: its
+session couldn't start because the Mac had too little free disk space (it needs about 5.4 GB).
 
 ## 2026-12-23: no age limit on hand-checked prices (D201)
 
@@ -48,10 +56,10 @@ a lighter copy, with its still `trailer-poster.jpg`).
 and YouTube Shorts. Angad's rules: nothing with his face on Instagram for now, and post slowly, so the
 CAC video and clips 1 to 5 wait until he says so. Links, titles and captions are in
 `marketing/social-posts.md`. All clips now use a lower layout, because TikTok's top bar covered the
-caption (about y 120 to 245 of 1920). Only clip 6 has been rendered on it. Next for clips 1 to 5: render
-them again with the opening (`marketing/cac-clips/README.md`), look closely at the phone and map
-scenes, which nobody has checked on the new layout, and send them to Angad. Clip 1's caption must stay
-serious. Claude's upload tool stops at 10 MB a file, so make a lighter copy first.
+caption (about y 120 to 245 of 1920). Clips 1 to 5 are rendered on it with the opening and went to Angad
+for review; the current versions are in `~/Downloads/RemitBridge/CAC clips`. No emojis in them (Angad).
+Clip 1's caption must stay serious. The CAC video shows Angad's own email for half a second, covered in
+clip 2 but not yet in the full video. Claude's upload tool stops at 10 MB a file, so make a lighter copy first.
 
 ## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)
 
@@ -749,7 +757,7 @@ the branch on 2026-09-30; the scanner uses the app-wide string catalogue.
 - **WhatsApp bot:** Meta Cloud API, webhook on Supabase Edge Functions (D68).
 - **Supabase:** Postgres with RLS on every table, storage (raw archive), auth, Edge Functions.
 - **Look:** the website's (D18, D62): brand green `#14705A`, Plus Jakarta Sans, the tiled
-  bridge mark, eyebrows, two-tone titles, divided lists, the green left rule.
+  bridge mark, eyebrows, two-tone titles, divided lists, the green left rule. The app's website is plainer (D203).
 
 ## What exists
 

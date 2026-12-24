@@ -2629,4 +2629,22 @@ that leads into it, and a TikTok-style caption over the whole video, such as "ho
 remitbridge". He approved both on clip 6. The caption first sat under
 TikTok's top bar, so every clip's layout moved down. Posting starts small (Angad, same day): only the
 trailer and clip 6, on TikTok and on YouTube. The CAC video and clips 1 to 5 follow gradually. TikTok
-posts carry its "Your brand" label, a default picked for him, because they promote our own app.
+posts first carried its "Your brand" label, a default picked for him. He doesn't want it (same day) and
+asked for both posts to be deleted and posted again without it. TikTok's rules ask for the label on posts that
+promote your own business and say it may restrict posts without it; Angad was told. He also asked for no
+emojis, so the text over the clips and the captions have none. The CAC video shows
+Angad's own email address for half a second on the Account screen: clip 2 covers it (`MAIL` in `comp.py`),
+and the full video needs the same before it goes on YouTube.
+
+**D203. A plainer app website** (Angad, 2026-12-23: "make the app website and remitbridge website look
+cleaner and less vibecoded, use the impeccable skill"). app.remitbridgelabs.org was a refinement, so the
+green, the logo, the typeface, the facts and the addresses stay. Gone are the things that read as
+machine-made: tilted phones, "01 · Scan" labels above headings, a word in green in the headline, a
+scroll story pinned across eight screens, a phone drawn in code, icon tiles, the tiled pattern with a
+light following the pointer, and a feature list that said everything twice. The page is now the
+headline, the trailer, real app screens beside short lists, and Remmy from the trailer. It is about a
+third shorter on a desktop and a quarter shorter on a phone, and only the trailer's play button needs
+script. The privacy, terms, support and licenses pages keep the green band Angad chose on 2026-10-09
+and lose the floating card, the small label and the numbers on headings. Their words didn't change.
+The header button now goes to the store links ("Get the app"). This replaces D59's scroll story. The
+lab's website is a separate repository and gets its own session.

@@ -12,9 +12,12 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 - [x] **Trailer** posted on YouTube and TikTok, 2026-12-23.
 - [ ] **CAC video on YouTube** (on hold until Angad says so).
 - [x] **Clip 6, "How I built it"** posted on TikTok and YouTube Shorts, 2026-12-23.
-- [ ] **Clips 1 to 5** (Claude renders them with the opening, Angad reviews them, then they go up one at a time).
+- [ ] **Clips 1 to 5**: rendered; Angad reviews them, then they go up one at a time.
+- [ ] **Cover Angad's email in the full CAC video** (Claude), before it goes on YouTube.
+- [x] **App website redone** (D203), 2026-12-23.
+- [ ] **remitbridgelabs.org redone** (its own session; needs about 5.4 GB free on the Mac to start).
 - [ ] **YouTube verification** (Angad, one time): makes the links in descriptions clickable and allows custom thumbnails.
-- [ ] **Instagram website link** (Angad, in the phone app: Edit profile, Links).
+- [x] **Instagram links** added by Angad, 2026-12-23.
 
 ## Security audit, 2026-11-11 (D197)
 
