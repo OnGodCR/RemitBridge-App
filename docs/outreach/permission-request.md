@@ -1,13 +1,13 @@
 # Permission request: pricing data
 
-The request Angad sent from remitbridgesystemlabs@gmail.com to each Tier 1 provider
+The request Angad sent from remitbridgelabs@gmail.com to each Tier 1 provider
 (D52). Log every send and every reply in the table
 at the bottom, and record any written permission in DECISIONS.md before building
 an adapter.
 
 ## What was sent
 
-Sent 2026-09-28 from remitbridgesystemlabs@gmail.com, one email per provider. Most
+Sent 2026-09-28 from remitbridgelabs@gmail.com, one email per provider. Most
 got the standard version below. Wise's asked about its Comparison API instead,
 Western Union's noted that its US terms are silent on automated access, and Xoom's
 went to PayPal's media desk with a line saying so.
@@ -30,7 +30,7 @@ If this should go to someone else on your team, I'd appreciate a pointer. Thanks
 Best,
 Angad Kochar
 RemitBridge
-remitbridgesystemlabs@gmail.com
+remitbridgelabs@gmail.com
 ```
 
 Wise's third paragraph:

@@ -19,7 +19,7 @@ import { publishableKey, secretKey } from '../_shared/keys.ts';
 import { CONTACT_EMAIL, LEGAL_NAME, MAILING_ADDRESS } from '../_shared/site-config.ts';
 import { buildEmail, type Issue } from './email.ts';
 
-const FROM = 'RemitBridge <RemitBridge@remitbridgelabs.org>';
+const FROM = `RemitBridge <${CONTACT_EMAIL}>`;
 const SITE = 'https://app.remitbridgelabs.org';
 const BATCH = 100;
 const COOLDOWN_MS = 10 * 60 * 1000;

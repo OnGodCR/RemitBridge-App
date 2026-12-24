@@ -126,7 +126,7 @@ inactivity shutoff for scheduled workflows. The method is still public, on the
 methodology screen. Opening the source later stays possible. **The repo was
 public as of this entry; Angad flips it in GitHub settings.**
 
-**D22. The contact email is remitbridgesystemlabs@gmail.com.** It goes in the
+**D22. The contact email is remitbridgelabs@gmail.com.** It goes in the
 scraper's user agent and on the methodology screen.
 
 **D23. Engine alerts (PRD 9.9) go to Angad by email.** They're for maintainers,
@@ -443,7 +443,7 @@ through (D32).
 
 **D61. Google sign-in uses a web OAuth client in the RemitBridge Google account.** The
 client "RemitBridge via Supabase" (web application) lives in the Google Cloud project
-"Remittances Benchmarking", owned by remitbridgesystemlabs@gmail.com (which needed
+"Remittances Benchmarking", owned by remitbridgelabs@gmail.com (which needed
 2-Step Verification turned on first: Google Cloud enforces it since September 2, 2026).
 Its only redirect URI is Supabase's `/auth/v1/callback`. The consent screen is named
 "RemitBridge", links the home page and privacy policy, authorizes remitbridgelabs.org and
@@ -2678,6 +2678,13 @@ the Congressional App Challenge is now the "RemitBridge demo", with no mention o
 day). It replaces D206's two videos a week for now, and is a try. The order is Claude's: clips 2 and 3, then 1 and 4,
 then 5, because he wanted clip 5 after everything else. The five clips run out on December 26, so the rate needs new
 videos or a slower pace from then on.
+
+**D208. Two email addresses only** (Angad, 2026-12-23): hello@remitbridgelabs.org for the public, and
+remitbridgelabs@gmail.com for the account behind the services. The Gmail address changed that day, and older entries
+here were updated to the new one, so emails logged before then went out under the previous address. App mail (sign-in
+codes, launch emails, the newsletter) moves from RemitBridge@remitbridgelabs.org, set in D53, to hello@. One exception,
+Claude's default: review@remitbridgelabs.org stays, because it is the store reviewers' sign-in, built into the
+published apps, and not a contact address.
 
 **D209. Reach out to nonprofits abroad about a pilot, and send outreach from the RemitBridge email** (Angad,
 2026-12-23: "reach out to tons of non-profit organizations in different countries ... regarding launching a pilot"; "for

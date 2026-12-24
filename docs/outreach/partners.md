@@ -63,7 +63,7 @@ Thanks for reading, and I'm happy to answer any questions.
 Best,
 Angad Kochar
 RemitBridge
-remitbridgesystemlabs@gmail.com
+remitbridgelabs@gmail.com
 https://app.remitbridgelabs.org
 ```
 
@@ -100,7 +100,7 @@ El Centro de la Raza takes messages through its web form, so paste the standard 
 | Filipino Community of Seattle | 2026-10-01, to info@filcommsea.org | |
 | Indian American Community Services | 2026-10-01, to Contactus@iaww.org | |
 | Casa Latina | 2026-10-01, to info@casa-latina.org | |
-| El Centro de la Raza | 2026-10-01, by Angad through the web form at elcentrodelaraza.org/contact-us (program: Financial Empowerment; reply to remitbridgesystemlabs@gmail.com) | |
+| El Centro de la Raza | 2026-10-01, by Angad through the web form at elcentrodelaraza.org/contact-us (program: Financial Empowerment; reply to remitbridgelabs@gmail.com) | |
 | Financial Empowerment Network of Washington | 2026-10-01, to hello@fenwa.org | |
 | Seattle Office of Immigrant and Refugee Affairs | 2026-10-01, to OIRA@seattle.gov | |
 | Kandelia | 2026-10-01, to info@kandelia.org | |

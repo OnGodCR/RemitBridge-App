@@ -7,13 +7,13 @@
 // hasn't happened. Each address is cleared in the same update that stamps notified_at,
 // and the table's check makes it impossible to keep one after notifying.
 //
-// Mail goes through Resend's API from the address auth mail already uses (D53).
+// Mail goes through Resend's API from the contact address (D208).
 // RESEND_API_KEY is a Supabase secret; until it's set this sends nothing and says so.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { publishableKey, secretKey } from '../_shared/keys.ts';
 import { CONTACT_EMAIL, LEGAL_NAME, MAILING_ADDRESS } from '../_shared/site-config.ts';
 
-const FROM = 'RemitBridge <RemitBridge@remitbridgelabs.org>';
+const FROM = `RemitBridge <${CONTACT_EMAIL}>`;
 const REPLY_TO = CONTACT_EMAIL;
 const SITE = 'https://app.remitbridgelabs.org';
 

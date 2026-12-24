@@ -235,7 +235,8 @@ host = "smtp.resend.com"
 port = 465
 user = "resend"
 pass = "env(SUPABASE_AUTH_SMTP_PASS)"
-admin_email = "RemitBridge@remitbridgelabs.org"
+# D208: hello@ replaces RemitBridge@. The live setting is changed by hand in the dashboard.
+admin_email = "hello@remitbridgelabs.org"
 sender_name = "RemitBridge"
 
 # Sign-in is by a 6-digit code typed into the app, not a link (DECISIONS.md D29).

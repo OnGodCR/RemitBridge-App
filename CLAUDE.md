@@ -191,7 +191,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       - [x] `CONTACT_EMAIL` is hello@remitbridgelabs.org (2026-10-03): site, functions
         redeployed; the app with its next build, the engine on its next run.
         Forwarding set up 2026-10-03: ImprovMX (free; Angad's account, signed up with the
-        RemitBridge Gmail), alias hello@ to remitbridgesystemlabs@gmail.com, plus ImprovMX's
+        RemitBridge Gmail), alias hello@ to remitbridgelabs@gmail.com, plus ImprovMX's
         catch-all `*` (Angad to decide whether to keep it); GoDaddy DNS gained MX
         mx1.improvmx.com (10), mx2.improvmx.com (20) and TXT `v=spf1 include:spf.improvmx.com
         ~all`; ImprovMX shows the domain Active; Angad's test arrived (in Spam at first, marked
@@ -251,6 +251,10 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       animations kept views from taking taps for a few seconds; all replaced. Confirm on a real phone.
 - [ ] **WhatsApp:** text "500 to India", then send a receipt photo.
 - [ ] **Launch email:** the first real send, when a requested route goes live.
+
+- [ ] **Email change (D208, 2026-12-23):** only hello@ and remitbridgelabs@gmail.com (review@ stays for
+      the store reviewers). Docs and code done. Left: ImprovMX forwarding, Supabase's live SMTP sender,
+      deploying `notify-route-launch` and `send-newsletter`, the admin account's email, the website repo.
 
 ### Thank-yous and outreach (Angad sends)
 
@@ -460,7 +464,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [x] WhatsApp bot built and tested: parser, replies in English and Hindi, webhook with
       signature checks and a keyed hash in place of the number (D68). Built 2026-09-29;
       going live is Meta setup.
-- [x] remitbridgesystemlabs@gmail.com made an admin (Angad, 2026-09-29), so Add a price
+- [x] remitbridgelabs@gmail.com made an admin (Angad, 2026-09-29), so Add a price
       shows on its Account tab.
 - [x] Email sign-in through Resend on remitbridgelabs.org, code template live
       (D53). Done 2026-09-28.
@@ -589,7 +593,7 @@ left edge on what counts. Use tokens from constants/theme.ts, never a hex value.
   the TrueCost formula. Never write to it.
 - **Contact** (scraper user agent, methodology screen, every page): `CONTACT_EMAIL` in
   `site/site.config.json`, read everywhere (D141): hello@remitbridgelabs.org, which
-  forwards to remitbridgesystemlabs@gmail.com (the account behind every service).
+  forwards to remitbridgelabs@gmail.com (the account behind every service).
 - **Name:** RemitBridge Labs in full; RemitBridge for short. Never "charity", "501(c)(3)" or
   "tax-deductible" until Angad says the IRS approved it; "nonprofit corporation" only once
   `INCORPORATED` is true (D141).

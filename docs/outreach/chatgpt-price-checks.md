@@ -104,7 +104,7 @@ insert into public.manual_observations
 values
   ('remitly', 'us-in', 501.99, 'bank_deposit', 'bank_account', 1.99, 96.11, 48055.00, 0,
    'Within minutes', NULL, 'https://www.remitly.com/us/en/india',
-   (select id from auth.users where email = 'remitbridgesystemlabs@gmail.com'));
+   (select user_id from public.profiles where is_admin order by created_at limit 1));
 
 (That row is an example of the shape only, not a real price.)
 

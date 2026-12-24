@@ -5,6 +5,12 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-23 (see the sections just below; the older status after them is kept for history)
 
+## 2026-12-23: two email addresses only (D208)
+
+The Gmail is now remitbridgelabs@gmail.com, updated across the docs. Launch emails and the newsletter send from
+hello@ in the code; **not deployed**. The live sign-in sender, ImprovMX's forwarding and the admin account's email
+are Angad's to change or check: `docs/todo.md`, "Email change".
+
 ## 2026-12-23: outreach drafts, a pilot list, and app store research (D209, D210)
 
 Three files, each also a Google Doc in the RemitBridge Final Videos folder: `docs/outreach/emails-from-home.md` (every

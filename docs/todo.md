@@ -6,6 +6,14 @@ tick items here (`- [x]`) as they land. A `(due YYYY-MM-DD)` after a title puts 
 pane's Due group, and Claude's own dated items go into Claude's instructions every session.
 Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
+## Email change (D208, 2026-12-23)
+
+- [ ] **Forwarding** (Angad): in ImprovMX, point hello@ at remitbridgelabs@gmail.com, then send hello@ a test.
+- [ ] **Sign-in emails** (Angad): in Supabase, Authentication > Emails > SMTP Settings, change the sender to hello@remitbridgelabs.org.
+- [ ] **Deploy** `notify-route-launch` and `send-newsletter` (Angad), so launch emails and the newsletter come from hello@.
+- [ ] **RemitBridge admin account** (Angad): sign in to the app with remitbridgelabs@gmail.com and check that Add a price still shows.
+- [ ] **Website repo**: three mentions of the old Gmail in `supabase/functions/README.md`, and the live `NOTIFY_TO` secret.
+
 ## Social channels (D202, 2026-12-23)
 
 - [x] **YouTube, TikTok and Instagram profiles** set up, and the trailer posted on Instagram.
