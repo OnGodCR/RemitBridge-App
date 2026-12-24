@@ -12,7 +12,8 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 - [ ] **Sign-in emails** (Angad): in Supabase, Authentication > Emails > SMTP Settings, change the sender to hello@remitbridgelabs.org.
 - [ ] **Deploy** `notify-route-launch` and `send-newsletter` (Angad), so launch emails and the newsletter come from hello@.
 - [ ] **RemitBridge admin account** (Angad): sign in to the app with remitbridgelabs@gmail.com and check that Add a price still shows.
-- [ ] **Website repo**: three mentions of the old Gmail in `supabase/functions/README.md`, and the live `NOTIFY_TO` secret.
+- [x] **Website repo's README** updated to the new Gmail, 2026-12-23.
+- [ ] **Contact-form alerts** (Angad): set `NOTIFY_TO` to remitbridgelabs@gmail.com in the website's Supabase project.
 
 ## Social channels (D202, 2026-12-23)
 
