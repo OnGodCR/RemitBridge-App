@@ -5,6 +5,18 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-23 (see the sections just below; the older status after them is kept for history)
 
+## 2026-12-23: version 1.1.0 and the store listings (D213)
+
+**Google Play:** new text, the trailer and a new screenshot order are saved as a draft in the default store listing. Not
+sent for review: that waits for Angad's yes. The public page has been live since 2026-10-23; the "internal beta" label
+showed only for Angad's own account, the one tester on the internal track, and that track is now inactive.
+**App Store:** the new name, subtitle, keywords, promotional text and description are in App Store Connect as version 1.1.0,
+entered with `eas metadata:push` (its key is on EAS, so no Apple sign-in is needed). Nothing is submitted and no build is attached.
+**In the app:** a rating box (`mobile/src/lib/rate-app.ts`) and all five languages declared to both stores. Not tried on a
+phone yet. The 1.1.0 production builds were started 2026-12-23.
+**Flyer:** `marketing/flyer/` (`node marketing/flyer/build.mjs uwkc`); the QR code reads back as /p/uwkc.
+The tablet screenshots from October stay off Play: mostly empty space, with icons missing. New ones are worth making.
+
 ## 2026-12-23: Wise's estimates of other providers (D211)
 
 `engine/src/remitbridge_engine/adapters/wise_estimates.py` reads Remitly, Western Union, Xoom, WorldRemit, OFX, PayPal,

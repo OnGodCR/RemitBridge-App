@@ -74,7 +74,6 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 - [x] **Play Console, Content rating**: IARC terms accepted, questionnaire filled (2026-10-17).
 - [x] **New production builds for D184, D185 and D186**: built 2026-10-18, iOS 1.0.0 (6) and Android 1.0.0 (10), since superseded.
 - [x] **13-inch iPad screenshots for App Store Connect (D185)**: taken 2026-10-28 from the web render at iPad size (the simulator wouldn't take taps) and uploaded.
-- [ ] **Upload Play's tablet screenshots (D187)**: `Desktop/RemitBridge-App-Store/play-upload/4-tablet-7-inch` and `5-tablet-10-inch` (8 each) into the store listing's 7-inch and 10-inch slots.
 - [ ] **Hindi for the terms and privacy step (D188)**: 12 new rows in `docs/translation-review/hi.md`.
 - [ ] **Hindi for the licenses row and the "cheapest we found" line (D189)**: 3 rows in `docs/translation-review/hi.md`.
 - [x] **Google Play badge on the site** (2026-10-24): home, `/p/<partner>` and support link to the Play listing. The App Store badge joined it 2026-11-09 (Apple's official artwork, self-hosted as `site/app-store-badge.svg`).
@@ -214,7 +213,10 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 - [ ] **Nonprofit pilot** (D209): pick which of the ten in `docs/outreach/pilot-nonprofits.md` to email first.
 - [x] **RemitBridge inbox** cleaned 2026-12-23: 101 emails moved to Trash (Facebook alerts, newsletters, old automated notices, test messages). Replies, account and security mail kept. Gmail empties them after 30 days.
 - [ ] **The website's Supabase project is paused** (Supabase's email of 2026-12-13): Angad restores it in Supabase, then the website's contact form gets a test.
-- [ ] **Store listings** (D210): approve the new wording in `marketing/app-store-research.md`; Google Play can change now, the App Store with the next version, which also adds a rating box and lists the app's languages.
+- [ ] **Google Play listing** (D210, D213): the new text, trailer and screenshot order are a draft in Play Console. Waits for Angad's yes to send it for review.
+- [ ] **Version 1.1.0** (D213): the App Store text is entered, the rating box and languages are in the code, and the builds were started 2026-12-23. Left: try it on a phone, then Angad's yes to submit to both stores.
+- [ ] **Tablet screenshots for Play**: make new ones; the October set is mostly empty space with icons missing.
+- [x] **Tax-help flyer** (2026-12-23): `marketing/flyer/RemitBridge-flyer-uwkc.pdf`, plus a general one.
 
 - [ ] **Provider permissions**: if still silent by 2026-10-25, find a named partnerships contact at each (log in `docs/outreach/permission-request.md`).
 - [ ] **Run the ChatGPT research task**: `docs/outreach/chatgpt-research-task.md` (providers per route, APIs, terms, official contacts, Xoom's new contact); bring the results to Claude to check and log.
