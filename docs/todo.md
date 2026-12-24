@@ -18,7 +18,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza goes through its web form.
 - [ ] **Send the 10 pilot emails** (due 2027-01-04): read them first and skip any you don't want.
 - [ ] **Watch the India video and say yes or no** (due 2027-01-01): Claude makes it by December 31, and it goes up January 2.
-- [ ] **Say yes to the new store listings**: Claude shows you the pictures and words before anything is sent.
+- [ ] **Say yes to sending version 1.1.0 to both stores**: after you've tried it on your phone. The new Google Play page already went for review on December 23.
 - [ ] **Try version 1.1.0 on your phone**: open expo.dev/accounts/ongodcr/projects/remitbridge/builds/56d079e3-8af2-4264-aca3-fccc8b046fa9 in Samsung Internet and install it. Check a price, a scan and Remmy.
 - [ ] **Ask people who already use the app for a rating**: one at a time, never for anything in return. The message is in "Emails and posts to send".
 - [ ] **Do YouTube's one-time verification**: it makes links in descriptions clickable and allows custom thumbnails.
@@ -227,9 +227,9 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 ## Outreach
 
 - [x] **RemitBridge inbox** cleaned 2026-12-23: 101 emails moved to Trash (Facebook alerts, newsletters, old automated notices, test messages). Replies, account and security mail kept. Gmail empties them after 30 days.
-- [ ] **Google Play listing** (D210, D213): the new text and trailer and the new pictures (D217) are a draft in Play Console. Waits for Angad's yes to send it for review.
+- [ ] **Google Play listing** (D210, D213): the new text and trailer and the new pictures (D217) were sent for review 2026-12-23 (D218). Waits for Google, usually within 7 days.
 - [ ] **Version 1.1.0** (D213): the App Store text is entered, the rating box and languages are in the code, and the builds were started 2026-12-23. Left: try it on a phone, then Angad's yes to submit to both stores.
-- [ ] **Tablet screenshots for Play**: make new ones; the October set is mostly empty space with icons missing.
+- [x] **Tablet screenshots for Play**: new ones made and sent with the listing, 2026-12-23 (D217, D218).
 - [x] **Tax-help flyer** (2026-12-23): `marketing/flyer/RemitBridge-flyer-uwkc.pdf`, plus a general one.
 
 - [ ] **Provider permissions**: if still silent by 2026-10-25, find a named partnerships contact at each (log in `docs/outreach/permission-request.md`).

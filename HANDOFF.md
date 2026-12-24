@@ -15,8 +15,8 @@ Final Videos". Make new RemitBridge docs in the RemitBridge account; the Drive c
 
 ## 2026-12-23: version 1.1.0 and the store listings (D213)
 
-**Google Play:** new text, the trailer and a new screenshot order are saved as a draft in the default store listing. Not
-sent for review: that waits for Angad's yes. The public page has been live since 2026-10-23; the "internal beta" label
+**Google Play:** the new text, trailer, pictures and banner were sent for review 2026-12-23 with Angad's yes (D218), without an
+app version. The public page has been live since 2026-10-23; the "internal beta" label
 showed only for Angad's own account, the one tester on the internal track, and that track is now inactive.
 **App Store:** the new name, subtitle, keywords, promotional text and description are in App Store Connect as version 1.1.0,
 entered with `eas metadata:push` (its key is on EAS, so no Apple sign-in is needed). Nothing is submitted and no build is attached.
@@ -25,8 +25,9 @@ phone yet. The 1.1.0 production builds were started 2026-12-23.
 **Flyer:** `marketing/flyer/` (`node marketing/flyer/build.mjs uwkc`); the QR code reads back as /p/uwkc.
 **Other languages (D214):** Spanish (Mexico), Vietnamese and Hindi pages are on the same unsent App Store version.
 **Pictures (D217):** the third set, laid out like the Duolingo listing Angad sent: eight, for phones and tablets, plus Google
-Play's banner, in `marketing/store-pictures/`. Angad approved them the same day, and both unsent store drafts hold them now
-(`eas metadata:push` for Apple, by hand for Google Play). Neither has been sent for review.
+Play's banner, in `marketing/store-pictures/`. Angad approved them the same day, and both store pages have them
+(`eas metadata:push` for Apple, by hand for Google Play). **Google Play's listing was sent for review 2026-12-23** (D218); it goes
+live by itself once approved. Apple's waits for 1.1.0.
 **On a phone:** Android build 56d079e3 (preview, 1.1.0) installs directly; the production build is an .aab, which can't.
 **Angad's own marketing jobs** are one section of `docs/todo.md`; the `my-marketing` mod shows only that section.
 

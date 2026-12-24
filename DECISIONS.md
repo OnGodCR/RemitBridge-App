@@ -2752,3 +2752,9 @@ the last word and spilling into the third picture, and one dry line, "remmy did 
 headline over the real screen, which fades out at the bottom. No scenery, props, hands or slogan blocks. Remmy is the intro
 film's 3D model with bigger eyes, eyelids and more moods. The layout idea is Duolingo's; its art, characters, colors and font
 are not used. Eight pictures: yearly cost went, and the opening takes two. Approved by Angad the same day ("Put them in").
+
+**D218. Google Play listing sent, pictures and trailer not labeled as AI** (Angad, 2026-12-23: "Send it", then "Don't label
+them"). Google Play now asks, for each listing, whether pictures and videos made or edited with AI should carry a public label.
+Claude recommended labeling, since it made the banner, the pictures and the trailer with code (no image generator, real app
+screens); Angad chose not to. The choice can be changed later in Play Console's asset library. Seven changes went for review:
+short and full description, phone, 7-inch and 10-inch pictures, banner and trailer. No app version went with them.
