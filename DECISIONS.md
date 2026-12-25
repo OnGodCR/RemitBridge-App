@@ -2910,3 +2910,10 @@ week). Our posts promote the app, and TikTok's "Commercial use of music" page sa
 confirm you hold the rights. Instagram's help page calls its licensed library "personal, non-commercial". So Claude picks what's trending inside TikTok's
 Commercial Music Library, and Meta's Sound Collection or sounds marked for business on Instagram (Claude's reading of the rules). Weekly lists found on
 2026-12-25 were mostly Christmas songs and didn't mark which are cleared, so January's picks wait until the week they go up.
+
+**D246. RemitTok: our own videos, in the app and on the website** (Angad, 2026-12-25). One video to a screen, swiped through, with the wide and
+longer ones under Full videos. Claude's defaults, his to change: it opens from a button beside Account on every tab, because the bottom bar already has
+the five tabs Android allows; Learn's library shows only videos that teach something; there are no likes, view counts or comments; sound is on, and with
+Reduce Motion nothing plays until it's tapped. The videos come from our own site, so watching one tells no video platform who is watching. Only videos that are
+already posted get in, so his OK on a post (D242) covers this too. The RemitBridge Story opens on YouTube instead, because his family's photos
+are in it and this repo is public (D220). Metrics count RemitTok opened and a video watched for three seconds, by video.

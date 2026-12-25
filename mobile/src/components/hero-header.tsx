@@ -6,6 +6,7 @@ import Svg, { G, Path } from 'react-native-svg';
 
 import { AccountButton } from '@/components/account-button';
 import { Icon } from '@/components/icon';
+import { RemitTokButton } from '@/components/remittok-button';
 import { AppText } from '@/components/ui';
 import { Fonts, Spacing } from '@/constants/theme';
 import { useGutter } from '@/hooks/use-gutter';
@@ -20,7 +21,7 @@ import { firstName, partOfDay } from '@/lib/name';
  * Behind the title, the website's bridge mark, drawn large and faint, so the band has some
  * texture instead of being a flat slab of green (D112).
  *
- * Every tab shows Account's button in the top-right corner (D147); Account itself, a pushed
+ * Every tab shows RemitTok (D246) and Account's button in the top-right corner (D147); Account itself, a pushed
  * screen, shows a back button there instead (onBack).
  */
 export function HeroHeader({
@@ -57,7 +58,10 @@ export function HeroHeader({
             <Icon name="chevron.left" size={22} weight="semibold" tintColor={t.heroText} fallback={null} />
           </Pressable>
         ) : (
-          <AccountButton />
+          <>
+            <RemitTokButton />
+            <AccountButton />
+          </>
         )}
       </View>
       {/* "Good evening, Angad!" above every tab's title (D114, D128). */}

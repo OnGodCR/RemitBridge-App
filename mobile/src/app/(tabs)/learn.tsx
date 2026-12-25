@@ -9,6 +9,7 @@ import { GlossaryArt, ObservatoryArt, RemitBenchArt, RouteBoardArt } from '@/com
 import { LearnPath, Ring } from '@/components/learn-path';
 import { ListGroup, ListRow } from '@/components/list-row';
 import { AppText, Button, Segmented } from '@/components/ui';
+import { VideoStrip } from '@/components/video-card';
 import { Fonts, Spacing } from '@/constants/theme';
 import { POSTS } from '@/data/blog';
 import { TERMS } from '@/data/glossary';
@@ -18,6 +19,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { useCopy } from '@/i18n';
 import { nextStep, useLearnStats, useLearned } from '@/lib/learn-progress';
 import { useTabFocus } from '@/lib/current-tab';
+import { useRemitTok } from '@/lib/remittok';
 import { FocusRise } from '@/components/motion-views';
 
 
@@ -27,7 +29,8 @@ const FIRST_POST = POSTS.find((post) => post.id === 1)!;
 /**
  * Learn (DECISIONS.md D33, D58, D104, D107, D111), in two parts under a fixed green band:
  * Modules, with how far you've got, Continue, and the path, which starts at the bottom
- * and climbs; and Library, with the blog, the glossary A to Z and the research.
+ * and climbs; and Library, with the blog, videos that teach something (D246), the glossary A
+ * to Z and the research.
  */
 export default function LearnScreen() {
   useTabFocus('/learn');
@@ -41,6 +44,8 @@ export default function LearnScreen() {
   const done = MODULES.reduce((n, m) => n + m.terms.filter((id) => learned.has(id)).length, 0);
   const next = nextStep(learned);
   const stats = useLearnStats();
+  // Our videos that teach something (D246). None, or no connection, and the row isn't there.
+  const watch = (useRemitTok().videos ?? []).filter((v) => v.learn).slice(0, 10);
   const open = (m: Module) => router.push({ pathname: '/module/[id]', params: { id: m.id } });
   // Continue starts the next lesson itself (D136), the way Duolingo's big button does.
   const lesson = (m: Module) => router.push({ pathname: '/lesson/[id]', params: { id: m.id } });
@@ -119,6 +124,13 @@ export default function LearnScreen() {
             <PostCard post={FIRST_POST} />
             <ListRow icon="newspaper" title={l.allPosts} subtitle={l.blogSub} onPress={() => router.push('/blog')} />
           </ListGroup>
+
+          {watch.length ? (
+            <ListGroup title={copy.remittok.watch} cards>
+              <VideoStrip videos={watch} color={t.text} muted={t.textSecondary} gutter={gutter} />
+              <ListRow icon="play.fill" title={copy.remittok.name} subtitle={copy.remittok.sub} onPress={() => router.push('/remittok')} />
+            </ListGroup>
+          ) : null}
 
           <ListGroup title={l.deeper} cards>
             <ListRow art={<GlossaryArt />} title={copy.titles.glossary} subtitle={l.glossarySub(TERMS.length)} onPress={() => router.push('/glossary')} />

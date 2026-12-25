@@ -462,6 +462,27 @@ export const es: Copy = {
     rateHistorySub: 'El tipo de cambio, día a día',
   },
 
+  /** RemitTok, our own videos to scroll through (D246). The name stays in English. */
+  remittok: {
+    name: 'RemitTok',
+    shorts: 'Cortos',
+    full: 'Videos completos',
+    watch: 'Mira',
+    sub: 'Todos nuestros videos, uno tras otro',
+    loading: 'Cargando videos',
+    empty: 'Todavía no hay videos.',
+    failed: 'No se pudieron cargar los videos. Revisa tu conexión.',
+    videoFailed: 'Este video no cargó.',
+    gone: 'Este video ya no está aquí.',
+    play: (title: string) => `Reproducir: ${title}`,
+    pause: (title: string) => `Pausar: ${title}`,
+    soundOn: 'Activar el sonido',
+    soundOff: 'Quitar el sonido',
+    share: 'Compartir',
+    readPost: 'Leer la entrada',
+    onYouTube: 'Se ve en YouTube',
+  },
+
   learn: {
     title: 'Aprender',
     library: 'Biblioteca',

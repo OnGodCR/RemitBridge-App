@@ -17,6 +17,7 @@ account first. `open.command` opens the same address.
 
 - **Before posting anything:** bring his marks down (`live`, below), then run `dashboard.py ok <id>`. If it fails, don't post. After posting, run
   `dashboard.py posted <id> <platform> <link>`, which refuses a post he hasn't approved.
+  Then run `feed.py`, which puts the video in RemitTok, in the app and on the website (D246). `feed.py learn <id>` shows it in Learn too.
 - **When a post is finished or changed:** put the video at `data/media/<id>.mp4` and a picture at `data/thumbs/<id>.jpg`, run
   `dashboard.py made <id>`, commit, push, then `live`. It then asks for his OK.
 - **`dashboard.py live '<share link>'`** sends new videos, pictures and numbers up and brings his approvals, change requests and "I filmed it"

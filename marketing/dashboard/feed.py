@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RemitTok: the list of our own videos that the app and remitbridgelabs.org scroll through (DECISIONS.md D243).
+"""RemitTok: the list of our own videos that the app and remitbridgelabs.org scroll through (DECISIONS.md D246).
 
   feed.py                        rebuild site/videos from what is up, then commit and push it
   feed.py check                  say what would change, write nothing

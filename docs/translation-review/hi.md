@@ -1171,3 +1171,27 @@ themselves stay in English for now.
 | account.licenses | Open-source licenses | ओपन-सोर्स लाइसेंस | | NEW 2026-10-17; review pending |
 | account.licensesSub | The software, fonts and images we use | हमारे इस्तेमाल किए सॉफ़्टवेयर, फ़ॉन्ट और तस्वीरें | | NEW 2026-10-17; review pending |
 | result.savingsNone | Your receipt was already the cheapest we found. | हमें मिली कीमतों में आपकी रसीद पहले से सबसे सस्ती थी। | | CHANGED 2026-10-17 ("we found" added); review pending |
+
+
+## RemitTok, 2026-12-25 (D246)
+
+The name RemitTok stays in English.
+
+| Key | English | Hindi | Reviewer notes | Status |
+|---|---|---|---|---|
+| remittok.shorts | Shorts | छोटे वीडियो | | NEW 2026-12-25; review pending |
+| remittok.full | Full videos | पूरे वीडियो | | NEW 2026-12-25; review pending |
+| remittok.watch | Watch | देखें | | NEW 2026-12-25; review pending |
+| remittok.sub | All our videos, one swipe at a time | हमारे सभी वीडियो, एक-एक स्वाइप में | | NEW 2026-12-25; review pending |
+| remittok.loading | Loading videos | वीडियो लोड हो रहे हैं | | NEW 2026-12-25; review pending |
+| remittok.empty | No videos yet. | अभी कोई वीडियो नहीं है। | | NEW 2026-12-25; review pending |
+| remittok.failed | Couldn’t load the videos. Check your connection. | वीडियो लोड नहीं हो सके। अपना कनेक्शन देखें। | | NEW 2026-12-25; review pending |
+| remittok.videoFailed | This video didn’t load. | यह वीडियो लोड नहीं हुआ। | | NEW 2026-12-25; review pending |
+| remittok.gone | This video isn’t here any more. | यह वीडियो अब यहाँ नहीं है। | | NEW 2026-12-25; review pending |
+| remittok.play | Play: (title) | चलाएँ: (title) | | NEW 2026-12-25; review pending |
+| remittok.pause | Pause: (title) | रोकें: (title) | | NEW 2026-12-25; review pending |
+| remittok.soundOn | Turn sound on | आवाज़ चालू करें | | NEW 2026-12-25; review pending |
+| remittok.soundOff | Turn sound off | आवाज़ बंद करें | | NEW 2026-12-25; review pending |
+| remittok.share | Share | शेयर करें | | NEW 2026-12-25; review pending |
+| remittok.readPost | Read the post | पोस्ट पढ़ें | | NEW 2026-12-25; review pending |
+| remittok.onYouTube | Plays on YouTube | YouTube पर चलता है | | NEW 2026-12-25; review pending |

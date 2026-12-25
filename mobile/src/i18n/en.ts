@@ -446,6 +446,27 @@ export const en = {
     rateHistorySub: 'The rate, day by day',
   },
 
+  /** RemitTok, our own videos to scroll through (D246). The name stays in English. */
+  remittok: {
+    name: 'RemitTok',
+    shorts: 'Shorts',
+    full: 'Full videos',
+    watch: 'Watch',
+    sub: 'All our videos, one swipe at a time',
+    loading: 'Loading videos',
+    empty: 'No videos yet.',
+    failed: 'Couldn’t load the videos. Check your connection.',
+    videoFailed: 'This video didn’t load.',
+    gone: 'This video isn’t here any more.',
+    play: (title: string) => `Play: ${title}`,
+    pause: (title: string) => `Pause: ${title}`,
+    soundOn: 'Turn sound on',
+    soundOff: 'Turn sound off',
+    share: 'Share',
+    readPost: 'Read the post',
+    onYouTube: 'Plays on YouTube',
+  },
+
   learn: {
     title: 'Learn',
     library: 'Library',

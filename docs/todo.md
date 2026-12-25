@@ -184,6 +184,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 ## Test on real phones (Angad)
 
+- [ ] **RemitTok (D246)**: the button beside Account. Swipe through, turn the sound off, open a full video sideways, and share one.
 - [ ] **Sign in with Apple and Google on the iPhone**
 - [ ] **Delete an Apple-signed-in test account**: checks the Apple revoke (D145).
 - [ ] **A blurry receipt**: a shaky photo is turned back, a sharp one isn't (D131).
@@ -247,6 +248,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 ## Translations
 
 - [x] **Hindi review**: your mom finished every row, including the NEW and CHANGED ones and the bot's Hindi, with nothing more to change (2026-10-12). Six newsletter rows were added after, marked NEW.
+- [ ] **Hindi for RemitTok (D246)**: 16 new rows in `docs/translation-review/hi.md`.
 - [ ] **Spanish, Tagalog and Vietnamese reviewers**: a fluent volunteer for each, named with the date in `languages.ts`.
 - [ ] **The site in Hindi**: after the legal review.
 

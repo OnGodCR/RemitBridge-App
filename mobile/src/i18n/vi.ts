@@ -461,6 +461,27 @@ export const vi: Copy = {
     rateHistorySub: 'Tỷ giá theo từng ngày',
   },
 
+  /** RemitTok, our own videos to scroll through (D246). The name stays in English. */
+  remittok: {
+    name: 'RemitTok',
+    shorts: 'Video ngắn',
+    full: 'Video đầy đủ',
+    watch: 'Xem',
+    sub: 'Tất cả video của chúng tôi, vuốt để xem tiếp',
+    loading: 'Đang tải video',
+    empty: 'Chưa có video nào.',
+    failed: 'Không tải được video. Hãy kiểm tra kết nối.',
+    videoFailed: 'Video này không tải được.',
+    gone: 'Video này không còn ở đây.',
+    play: (title: string) => `Phát: ${title}`,
+    pause: (title: string) => `Tạm dừng: ${title}`,
+    soundOn: 'Bật tiếng',
+    soundOff: 'Tắt tiếng',
+    share: 'Chia sẻ',
+    readPost: 'Đọc bài viết',
+    onYouTube: 'Phát trên YouTube',
+  },
+
   learn: {
     title: 'Tìm hiểu',
     library: 'Thư viện',

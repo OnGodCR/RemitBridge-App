@@ -462,6 +462,27 @@ export const hi: Copy = {
     rateHistorySub: 'रेट, दिन-ब-दिन',
   },
 
+  /** RemitTok, our own videos to scroll through (D246). The name stays in English. */
+  remittok: {
+    name: 'RemitTok',
+    shorts: 'छोटे वीडियो',
+    full: 'पूरे वीडियो',
+    watch: 'देखें',
+    sub: 'हमारे सभी वीडियो, एक-एक स्वाइप में',
+    loading: 'वीडियो लोड हो रहे हैं',
+    empty: 'अभी कोई वीडियो नहीं है।',
+    failed: 'वीडियो लोड नहीं हो सके। अपना कनेक्शन देखें।',
+    videoFailed: 'यह वीडियो लोड नहीं हुआ।',
+    gone: 'यह वीडियो अब यहाँ नहीं है।',
+    play: (title: string) => `चलाएँ: ${title}`,
+    pause: (title: string) => `रोकें: ${title}`,
+    soundOn: 'आवाज़ चालू करें',
+    soundOff: 'आवाज़ बंद करें',
+    share: 'शेयर करें',
+    readPost: 'पोस्ट पढ़ें',
+    onYouTube: 'YouTube पर चलता है',
+  },
+
   learn: {
     title: 'जानें',
     library: 'लाइब्रेरी',

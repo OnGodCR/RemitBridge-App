@@ -462,6 +462,27 @@ export const tl: Copy = {
     rateHistorySub: 'Ang rate, araw-araw',
   },
 
+  /** RemitTok, our own videos to scroll through (D246). The name stays in English. */
+  remittok: {
+    name: 'RemitTok',
+    shorts: 'Maiikling video',
+    full: 'Buong video',
+    watch: 'Panoorin',
+    sub: 'Lahat ng video namin, isang swipe bawat isa',
+    loading: 'Nilo-load ang mga video',
+    empty: 'Wala pang video.',
+    failed: 'Hindi na-load ang mga video. Tingnan ang koneksyon mo.',
+    videoFailed: 'Hindi na-load ang video na ito.',
+    gone: 'Wala na rito ang video na ito.',
+    play: (title: string) => `I-play: ${title}`,
+    pause: (title: string) => `I-pause: ${title}`,
+    soundOn: 'Buksan ang tunog',
+    soundOff: 'Patayin ang tunog',
+    share: 'Ibahagi',
+    readPost: 'Basahin ang post',
+    onYouTube: 'Sa YouTube ito mapapanood',
+  },
+
   learn: {
     title: 'Matuto',
     library: 'Aklatan',

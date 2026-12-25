@@ -24,6 +24,18 @@ jest.mock('@/components/motion-views', () => ({
 }));
 jest.mock('@/lib/prefs', () => ({ prefs: { language: () => null, setLanguage: () => undefined } }));
 jest.mock('@/lib/links', () => ({ openPage: jest.fn() }));
+const mockOpenVideo = jest.fn();
+jest.mock('expo-image', () => ({ Image: () => null }));
+jest.mock('@/lib/remittok', () => ({
+  useRemitTok: () => ({
+    videos: [
+      { id: 'a', title: 'Teaches', seconds: 26, tall: true, learn: true, video: 'x', poster: 'x', links: {} },
+      { id: 'b', title: 'Only for fun', seconds: 20, tall: true, learn: false, video: 'x', poster: 'x', links: {} },
+    ],
+  }),
+  openVideo: (v: unknown) => mockOpenVideo(v),
+  videoLength: () => '0:26',
+}));
 jest.mock('@/data/blog-images', () => ({ BLOG_IMAGES: {} }));
 
 it('features post 1 under Start here and keeps All posts immediately below it', () => {
@@ -46,4 +58,18 @@ it('features post 1 under Start here and keeps All posts immediately below it', 
   expect(buttons[featured + 1].props.accessibilityLabel).toBe('All posts. Stories and explainers');
   fireEvent.press(screen.getByRole('button', { name: 'All posts. Stories and explainers' }));
   expect(mockPush).toHaveBeenLastCalledWith('/blog');
+});
+
+it('shows the videos that teach something in Library, and leads to the rest', () => {
+  render(
+    <LanguageProvider>
+      <LearnScreen />
+    </LanguageProvider>,
+  );
+  fireEvent.press(screen.getByRole('radio', { name: 'Library' }));
+  expect(screen.queryByText('Only for fun')).toBeNull();
+  fireEvent.press(screen.getByRole('button', { name: 'Play: Teaches. 0:26' }));
+  expect(mockOpenVideo).toHaveBeenCalledWith(expect.objectContaining({ id: 'a' }));
+  fireEvent.press(screen.getByRole('button', { name: /^RemitTok/ }));
+  expect(mockPush).toHaveBeenLastCalledWith('/remittok');
 });

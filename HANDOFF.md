@@ -3,7 +3,7 @@
 This file shows where the project stands right now. Read it first when you
 resume. Update it at the end of every working session.
 
-**Last updated:** 2026-12-24 (see the sections just below; the older status after them is kept for history)
+**Last updated:** 2026-12-25 (see the sections just below; the older status after them is kept for history)
 
 ## 2026-12-24: the app website redone, with About and Full lab (D236 to D238)
 
@@ -14,6 +14,16 @@ receipt and the WhatsApp exchange, and the "checked on December 23, 2026" line. 
 goes stale when that page changes. Checked in Chrome from 320 to 1280, with reduced motion and with no script. Not tried on a real phone.
 First screens are sized from the window (`--sh` and `--pw` in `landing.css`, D239); check 1280x720 after changing anything above the fold.
 The next app version carries the new privacy date, so signed-in people will be asked to accept again.
+
+## 2026-12-25: RemitTok (D246)
+
+The list is `site/videos/feed.json`, written by `marketing/dashboard/feed.py` and live at app.remitbridgelabs.org/videos/feed.json. **Run `feed.py` after
+each `dashboard.py posted`**, and a new video shows up with no app update. In the app: `src/app/remittok.tsx` (the scroll and Full videos),
+`src/app/video/[id].tsx` (the full player), `src/lib/remittok.ts` (reads the list, drops anything it can't show or that isn't on our site), and a Watch
+row in Learn's library. Checked in a web render at phone size: it plays, only the video on screen makes sound, and the whole frame fits.
+**Not tried on a phone yet.** `expo-video` is a native module, so store builds made before this don't have RemitTok; it needs new ones. Expo Go has it.
+The app doesn't run on the web as it is: `getLastNotificationResponse`, `isBoldTextEnabled` and `Image.resolveAssetSource` each need a guard
+for a render, which was put in and taken out again. The website's page is being built in its own repo.
 
 ## 2026-12-25: connecting the platforms, and the Overtime look
 
