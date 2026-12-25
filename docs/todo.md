@@ -21,7 +21,6 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Film 19 short videos** (due 2026-12-31).
 - [ ] **Film the first long video** (due 2027-01-02): sideways, about four minutes. After that, one every Saturday.
 - [ ] **Connect the four platforms to the dashboard**: YouTube (press Create, copy the key), Instagram (accept the tester invite as remitbridgelabs, then make the token), Facebook (generate and extend the token), TikTok (sign up for a developer account). Paste each one on the Analytics page.
-- [ ] **Pick the songs for the carousels.**
 - [ ] **Say yes or no to applying for ElevenLabs' free year for nonprofits.** January is covered without it.
 - [ ] **TikTok account check** on your phone: profile, menu, TikTok Studio, Account check. Tell Claude if anything isn't green.
 - [ ] **Take Safari out of full screen** with Instagram's automations open, for the REMIT reply (Claude sees a blank picture in full screen): business.facebook.com/latest/inbox/automated_responses, choose RemitBridge, then Create automation.
@@ -46,6 +45,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] Claude: captions for February and March (due 2027-01-24)
 - [ ] Claude: thumbnails, once Angad says go
 - [ ] Claude: the 28 blog carousels (due 2026-12-30)
+- [ ] Claude: pick a trending song cleared for businesses for each of the first week's carousels (D245) (due 2026-12-31)
 - [ ] Claude: January's AI videos, once the voice is settled (due 2026-12-31)
 - [ ] Claude: cut the first recordings, with captions and the outro (due 2026-12-30)
 - [ ] Claude: scripts for February and March's long videos (due 2027-01-23)

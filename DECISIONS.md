@@ -2904,3 +2904,9 @@ Which songs go on them is his to say.
 **D244. One ElevenLabs account, no extras** (Claude, 2026-12-24; Angad had offered several). ElevenLabs allows one free account per person and its use
 policy rules out extra ones for more credits, so a second could get his first shut off. One free month (10,000 credits) covers January's AI videos
 (7,899 characters). February and March run about 1,200 and 2,500 over. Its Impact Program gives approved nonprofits a year of Pro for free; applying is Angad's call.
+
+**D245. Trending songs on the carousels, from the libraries cleared for businesses** (Angad, 2026-12-25: trending songs, one suggested per carousel that
+week). Our posts promote the app, and TikTok's "Commercial use of music" page says its other licenses don't cover that: with the content label on, you have to
+confirm you hold the rights. Instagram's help page calls its licensed library "personal, non-commercial". So Claude picks what's trending inside TikTok's
+Commercial Music Library, and Meta's Sound Collection or sounds marked for business on Instagram (Claude's reading of the rules). Weekly lists found on
+2026-12-25 were mostly Christmas songs and didn't mark which are cleared, so January's picks wait until the week they go up.

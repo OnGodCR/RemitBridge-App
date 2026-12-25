@@ -14,3 +14,5 @@ The look comes from @overtime's still posts, which Angad asked for on 2026-12-24
 
 Take the idea, never their photos, logo or wording. No strangers' faces, no real dollar bills, no emojis. The last slide sends people to the app.
 Photos stay out of git, like the story film's.
+
+Songs: something trending that week from TikTok's Commercial Music Library or Meta's Sound Collection, never a chart song from the personal library (D245).
