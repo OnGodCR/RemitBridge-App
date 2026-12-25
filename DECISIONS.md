@@ -2854,3 +2854,20 @@ page from my own account as long as people cant trace me back to my account"). I
 out, nothing on it shows his name or profile. So Facebook posts never tag him, unlike the other three (D234). The story film carries
 Facebook's AI label, which is Claude's choice: Meta requires it for a realistic made voice. It doesn't name the voice tool. His "Don't label
 them" (D218) was about the Google Play pictures.
+
+**D236. The app website moves like cluely.com, with the Google Play screens** (Angad, 2026-12-24: "closer to that of cluely in terms of
+animations", this site only, then "replace the screenshots with the newer screenshots that are on the google play store"). Sections rise in
+once, the product plays itself in panels, the header is translucent, and Remmy floats at the end. This loosens D203's "fewer effects" on
+movement only: still no pinned scrolling, tilted phones, tiled pattern or labels above headings. The demos move pieces of the real
+screenshots; only the example receipt and the WhatsApp exchange are drawn, using the figures in those screenshots and the bot's own wording.
+Fair rate, TrueCost, Rate history and Scam check aren't in the Play set and keep their October screens. Visitors who ask for less motion, or
+have no script, get every screen still and complete, and one button pauses the demos.
+
+**D237. One line per section** (Angad, 2026-12-24: "there's just too much text right now. it still doesn't have the poremium feel that cluely
+has"). The first version of D236 kept the old feature lists. Now each section has a heading, one line and the app; the details people need
+(freshness of prices, receipts, AI answers, accounts) are in Questions, closed until tapped. About 170 words show, down from about 920.
+
+**D238. An About page and a Full lab page** (Angad, 2026-12-24). About is built around The RemitBridge Story, which he chose as its main
+point. The film plays from YouTube's no-cookie player and only after someone presses play; the file stays out of git because his family's
+photos are in it (D220). The privacy policy says so, on Angad's yes, dated December 24. That date asks signed-in people to accept again once an
+app version carrying it ships (D188). Full lab (`/lab`) leads to remitbridgelabs.org. Privacy and Terms moved from the header to the footer.

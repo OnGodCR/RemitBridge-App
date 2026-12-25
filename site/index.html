@@ -11,123 +11,127 @@
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preload" href="/fonts/PlusJakartaSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/styles.css">
-<style>
-/*
- * The landing page (DECISIONS.md D203). Real screens and the trailer, in the order someone
- * would use the app. No labels above headings, no pinned scrolling, no drawn phone: the page
- * works the same with and without script, which only the trailer's play button needs.
- */
-body.landing { background: #ffffff; }
-.landing h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.08; margin: 0; padding: 0; border: 0; text-wrap: balance; }
-.landing .lead { font-size: 18px; line-height: 1.6; color: var(--muted); margin: 18px 0 0; max-width: 46ch; }
-.landing section { padding: 112px 0; }
-
-/* Hero: the headline, the two stores, then the trailer. */
-.landing .hero { padding: 72px 0 0; }
-.hero-top { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 56px; align-items: end; }
-.hero h1 { font-size: clamp(42px, 6.6vw, 80px); line-height: 1; letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
-.hero .lead { margin: 0 0 22px; }
-.hero .badges { margin: 0; }
-.trailer { margin-top: 56px; scroll-margin-top: 88px; }
-.trailer-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #04211d; }
-.trailer-frame a { color: #ffffff; }
-.trailer-frame video { display: block; width: 100%; height: 100%; }
-.trailer-play { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
-.trailer-play[hidden] { display: none; }
-.trailer-play > span { position: absolute; right: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px; background: #ffffff; color: var(--foreground); font-weight: 700; transition: background 0.15s; }
-.trailer-play svg { width: 14px; height: 14px; }
-.trailer-play:hover > span { background: var(--accent); }
-.trailer-play:focus-visible { outline: 3px solid #ffffff; outline-offset: -8px; border-radius: 16px; }
-.trailer details { max-width: 70ch; margin-top: 10px; }
-.trailer summary { display: inline-block; padding: 10px 0; color: var(--primary); font-weight: 600; cursor: pointer; }
-.trailer details p { margin: 4px 0 12px; color: var(--muted); }
-
-/* A screenshot in a plain phone edge. The pictures already carry their own status bar. */
-.screen { display: block; width: 100%; height: auto; border: 6px solid var(--ink); border-radius: 36px; background: #f9fafb; }
-.part { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: center; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.items { margin: 36px 0 0; }
-.items div { padding: 16px 0; border-top: 1px solid var(--border); }
-.items dt { font-weight: 700; }
-.items dd { margin: 4px 0 0; color: var(--muted); max-width: 52ch; }
-
-.landing .scan { padding-top: 0; }
-.scan .part { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 96px; }
-.scan .screen { max-width: 330px; }
-
-/* The five tools, side by side on green. */
-.landing .tools { background: var(--primary); color: #ffffff; }
-.tools .lead { color: rgba(255, 255, 255, 0.85); }
-.tool-row { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
-.landing .tool-row li { margin: 0; padding: 0; }
-.landing .tool-row li::before { display: none; }
-.tool-row .crop { height: 340px; overflow: hidden; border-radius: 24px 24px 0 0; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
-.tool-row .screen { border-width: 5px; border-radius: 28px; }
-.landing .tool-row h3 { color: #ffffff; font-size: 18px; margin: 14px 0 6px; }
-.tool-row p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, 0.85); }
-.tool-row a { display: inline-block; margin-top: 4px; padding: 6px 0; font-size: 15px; font-weight: 600; color: #ffffff; }
-
-.halves { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; }
-.halves .screen { max-width: 300px; margin-top: 44px; }
-
-/* Remmy, from the trailer. */
-.landing .remmy { padding-top: 0; }
-.remmy img { display: block; width: 100%; height: auto; border-radius: 16px; }
-.remmy-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; margin-top: 44px; }
-.remmy-text p { margin: 0 0 14px; color: var(--muted); max-width: 60ch; }
-
-.landing .know { background: var(--accent); }
-.know .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; }
-.know .items div { border-color: rgba(20, 112, 90, 0.2); }
-.know .items dd { color: #46515c; }
-
-.get h2 { max-width: 16ch; font-size: clamp(36px, 5.6vw, 68px); letter-spacing: -0.03em; line-height: 1.02; }
-.get .lead { max-width: 62ch; }
-.get .badges { margin: 32px 0 20px; }
-.get .more { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; font-weight: 600; }
-.get .more a { padding: 10px 0; }
-
-@media (max-width: 1000px) {
-  .part, .scan .part { gap: 48px; }
-  .halves { gap: 48px; }
-  /* The tools slide sideways, with the next one showing at the edge. */
-  .tool-row { grid-template-columns: repeat(5, 210px); overflow-x: auto; scroll-snap-type: x proximity; margin-right: -16px; padding: 0 16px 12px 0; }
-  .tool-row li { scroll-snap-align: start; }
+<script>
+// Movement only where it's wanted, and only if motion.js arrives to finish what this starts.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('motion');
+  setTimeout(function () { if (!window.remitMotion) document.documentElement.classList.remove('motion'); }, 4000);
 }
-@media (max-width: 760px) {
-  .landing section { padding: 72px 0; }
-  .landing .hero { padding-top: 40px; }
-  .hero-top, .part, .scan .part, .halves, .remmy-text, .know .items { grid-template-columns: minmax(0, 1fr); }
-  .hero-top { gap: 22px; }
-  .trailer { margin-top: 36px; }
-  .part, .scan .part { gap: 40px; }
-  .halves { gap: 72px; }
-  .remmy-text { gap: 18px; margin-top: 28px; }
-  .pair { gap: 12px; }
-  .pair .screen { border-width: 4px; border-radius: 24px; }
-  .scan .screen, .halves .screen { max-width: 270px; }
-  .scan .screen { order: 2; }
-  .remmy img { aspect-ratio: 4 / 3; object-fit: cover; }
-}
-@media (max-width: 520px) { .trailer-frame { border-radius: 12px; } .trailer-play > span { right: 10px; bottom: 10px; min-height: 44px; padding: 0 16px; } .trailer-play .long { display: none; } }
-</style>
+</script>
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/motion.css">
 </head>
 <body class="landing">
-<header><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>RemitBridge</a><nav><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a class="cta" href="/#get">Get the app</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>RemitBridge</a><nav><a href="/about">About</a><a href="/lab">Full lab</a><a href="/support">Support</a><a class="cta" href="/#get">Get the app</a></nav></div></header>
 
 <main>
   <section class="hero" aria-label="RemitBridge">
     <div class="wrap">
-      <div class="hero-top">
-        <h1>See what your family really receives.</h1>
-        <div>
-          <p class="lead">The fee is only part of what a transfer costs. The rest hides in the exchange rate. RemitBridge shows you both.</p>
-          <div class="badges">
+      <h1><span style="--i:0">See</span> <span style="--i:1">what</span> <span style="--i:2">your</span> <span style="--i:3">family</span> <span style="--i:4">really</span> <span style="--i:5">receives.</span></h1>
+      <p class="lead">Compare money transfers by what arrives, not by what’s advertised.</p>
+      <div class="badges">
           <a class="appstore" href="https://apps.apple.com/us/app/remitbridge/id6828251107"><img src="/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a>
           <a class="play" href="https://play.google.com/store/apps/details?id=org.remitbridgelabs.app"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
         </div>
-        </div>
+      <div class="show d-compare">
+        <button type="button" class="pause" aria-label="Pause the animations"><svg class="stop" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg><svg class="go" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg></button>
+        <img class="screen side l" src="/screens/learn.webp" alt="" width="1100" height="2390">
+        <img class="screen side r" src="/screens/yearly-cost.webp" alt="" width="1100" height="2390">
+        <div class="screen phone">
+              <img src="/screens/compare.webp" alt="Compare: $500 from the US to India, providers ranked by rupees received, WorldRemit first with ₹46,163" width="1100" height="2390" loading="eager">
+              <span class="typed"><i></i></span>
+              <span class="cover" style="top:46.20%;height:53.80%"></span><span class="slice a4" style="--t:0.4620;--h:0.0291;background-image:url(/screens/compare.webp)"></span><span class="slice a4" style="--t:0.4969;--h:0.1320;background-image:url(/screens/compare.webp)"></span><span class="slice a5" style="--t:0.6366;--h:0.1328;background-image:url(/screens/compare.webp)"></span><span class="slice a5" style="--t:0.7772;--h:0.2228;background-image:url(/screens/compare.webp)"></span>
+              <span class="tap" style="left:50%;top:56%"></span>
+              <img class="next" src="/screens/quote.webp" alt="" width="1100" height="2390" loading="lazy"></div>
       </div>
+      <p class="dated">Prices shown were checked on December 23, 2026.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="hidden">
+    <div class="wrap">
+      <h2 id="hidden">The fee is the part they show you</h2>
+      <p class="lead">The rest hides in the exchange rate.</p>
+      <div class="cards">
+      <article class="card green d-scan">
+        <button type="button" class="pause" aria-label="Pause the animations"><svg class="stop" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg><svg class="go" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg></button>
+        <h3>Scan a receipt</h3>
+        <p>See what your last transfer really cost.</p>
+        <div class="demo"><img class="screen" src="/screens/scan.webp" alt="The Scan tab: take or choose a photo of a transfer receipt" width="1100" height="2390" loading="lazy">
+        <figure class="receipt">
+          <figcaption>Example receipt</figcaption>
+          <p class="private"><span>To</span><b aria-label="Name, covered">Family name</b></p>
+          <p><span>You sent</span><b>$500.00</b></p>
+          <p><span>Fee</span><b>$0.99</b></p>
+          <p><span>Rate</span><b>92.509</b></p>
+          <p><span>Arrives</span><b>₹46,163</b></p>
+          <p class="found"><span>Hidden in the rate</span><b>$0.87</b></p>
+          <p class="total"><b>Real cost</b><b>$1.86</b></p>
+          <span class="line"></span>
+        </figure></div>
+      </article>
+      <article class="card  d-remmy">
+        <button type="button" class="pause" aria-label="Pause the animations"><svg class="stop" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg><svg class="go" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg></button>
+        <h3>Ask Remmy</h3>
+        <p>A straight answer before you send.</p>
+        <div class="demo"><div class="screen phone">
+            <img src="/screens/remmy-chat.webp" alt="Remmy, asked who gives the most for $500 to India, answers WorldRemit with ₹46,163 and a comparison to open" width="1100" height="2390" loading="lazy">
+            <span class="cover" style="top:7.38%;height:41.93%"></span><span class="slice a1" style="--t:0.0815;--h:0.0796;background-image:url(/screens/remmy-chat.webp)"></span><span class="dots a2" aria-hidden="true"><i></i><i></i><i></i></span><span class="slice a3" style="--t:0.1689;--h:0.0932;background-image:url(/screens/remmy-chat.webp)"></span><span class="slice a4" style="--t:0.2776;--h:0.0272;background-image:url(/screens/remmy-chat.webp)"></span><span class="slice a5" style="--t:0.3164;--h:0.1759;background-image:url(/screens/remmy-chat.webp)"></span>
+          </div>
+</div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools" aria-labelledby="tools">
+    <div class="wrap">
+      <h2 id="tools">Five quick checks</h2>
+      <p class="lead">Try any of them on the web.</p>
+      <ul class="tool-row" aria-label="The five tools">
+        <li><a href="https://www.remitbridgelabs.org/fair-rate"><span class="crop"><img class="screen" src="/screens/fair-rate.webp" alt="The Fair rate tool: 200 US dollars to Mexican pesos at a 2.3% markup" width="1206" height="2622" loading="lazy"></span><b>Fair rate</b></a></li>
+        <li><a href="https://www.remitbridgelabs.org/truecost"><span class="crop"><img class="screen" src="/screens/true-cost.webp" alt="TrueCost: a transfer’s fee and hidden markup added up" width="1206" height="2622" loading="lazy"></span><b>TrueCost</b></a></li>
+        <li><a href="https://www.remitbridgelabs.org/reckoner"><span class="crop"><img class="screen" src="/screens/yearly-cost.webp" alt="Yearly cost: $200 a month costs $152.64 a year at the global average, or $72 at the UN target" width="1100" height="2390" loading="lazy"></span><b>Yearly cost</b></a></li>
+        <li><a href="https://www.remitbridgelabs.org/rate-history"><span class="crop"><img class="screen" src="/screens/rate-history.webp" alt="Rate history: three months of US dollars to Mexican pesos" width="1206" height="2622" loading="lazy"></span><b>Rate history</b></a></li>
+        <li><a href="https://www.remitbridgelabs.org/scam-check"><span class="crop"><img class="screen" src="/screens/scam-check.webp" alt="Scam check: the first of eight questions" width="1206" height="2622" loading="lazy"></span><b>Scam check</b></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="more">
+    <div class="wrap">
+      <h2 id="more">Prices in a chat. Lessons in a minute.</h2>
+      <div class="cards">
+      <article class="card  d-chat">
+        <button type="button" class="pause" aria-label="Pause the animations"><svg class="stop" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg><svg class="go" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg></button>
+        <h3>Text it on WhatsApp</h3>
+        <p>No app needed.</p>
+        <div class="demo"><img class="screen" src="/screens/whatsapp.webp" alt="The WhatsApp tab: what to send the bot, from a transfer to a receipt photo" width="1100" height="2390" loading="lazy">
+          <div class="chat">
+            <p class="me a1">500 to India</p>
+            <span class="dots a2" aria-hidden="true"><i></i><i></i><i></i></span>
+            <p class="bot a3"><span>Sending $500 to India (bank deposit)</span><span>1. WorldRemit: <b>₹46,163</b> arrives · 0.4% total cost</span><span>2. Western Union: <b>₹46,138</b> arrives · 0.4%</span><span>3. Xe: <b>₹46,024</b> arrives · 0.4%</span></p>
+          </div></div>
+      </article>
+      <article class="card  d-learn">
+        <button type="button" class="pause" aria-label="Pause the animations"><svg class="stop" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg><svg class="go" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg></button>
+        <h3>Learn with quick games</h3>
+        <p>Fees and rates, in plain words.</p>
+        <div class="demo"><div class="screen phone">
+            <img src="/screens/learn.webp" alt="The Learn tab, with its path of lesson modules" width="1100" height="2390" loading="lazy">
+            <span class="tap t1" style="left:50%;top:33%"></span>
+            <img class="next n1" src="/screens/module.webp" alt="" width="1100" height="2390" loading="lazy">
+            <span class="tap t2" style="left:25%;top:39%"></span>
+            <img class="next n2" src="/screens/match.webp" alt="" width="1100" height="2390" loading="lazy"></div></div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="film">
+    <div class="wrap">
+      <h2 id="film">Where $12.72 goes</h2>
+      <p class="lead">One $200 transfer, in 50 seconds.</p>
       <!-- Made in marketing/intro-video (D200); this is a lighter copy of version 2. -->
       <div class="trailer" id="trailer">
       <div class="trailer-frame">
@@ -145,139 +149,30 @@ body.landing { background: #ffffff; }
     </div>
   </section>
 
-  <section aria-labelledby="compare">
-    <div class="wrap part">
-      <div>
-        <h2 id="compare">Ranked by what arrives</h2>
-        <p class="lead">Banks, credit unions and transfer companies, ordered by how much your family receives. No provider can pay to rank higher.</p>
-        <dl class="items">
-        <div><dt>Every cost split out</dt><dd>Each price shows the fee and exchange-rate markup. Tap it for its source and original collection time.</dd></div>
-        <div><dt>What a price leaves out</dt><dd>Agent fees charged in person, taxes where the money arrives, and rate moves since the last check.</dd></div>
-        <div><dt>Rate alerts</dt><dd>Set a target and get one notification when a price reaches it, at most once a day.</dd></div>
-        <div><dt>Ask for a route</dt><dd>Request a country that is not covered yet, and see which routes are live, being built or requested.</dd></div>
-      </dl>
-      </div>
-      <div class="pair">
-        <img class="screen" src="/screens/compare.webp" alt="Compare: $200 from the US to India, providers ranked by rupees received" width="1206" height="2622" loading="lazy">
-        <img class="screen" src="/screens/quote.webp" alt="One provider’s quote, with the fee and the exchange-rate markup split out" width="1206" height="2622" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <section class="scan" aria-labelledby="scan">
-    <div class="wrap part">
-      <img class="screen" src="/screens/scan.webp" alt="The Scan tab: take or choose a photo of a transfer receipt" width="1206" height="2622" loading="lazy">
-      <div>
-        <h2 id="scan">What did your last transfer really cost?</h2>
-        <p class="lead">Photograph the receipt and see the fee and the markup hidden in the rate, as one real cost.</p>
-        <dl class="items">
-        <div><dt>Covered before it leaves</dt><dd>Names, addresses and account numbers are covered on your phone first, and you see exactly what would be sent.</dd></div>
-        <div><dt>Check each value</dt><dd>Every figure read from the receipt is shown for you to confirm or correct before the result.</dd></div>
-        <div><dt>What people really paid</dt><dd>Share a receipt if you choose, and it joins totals shown only for groups of five or more.</dd></div>
-      </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="tools" aria-labelledby="tools">
+  <section class="faq" aria-labelledby="questions">
     <div class="wrap">
-      <h2 id="tools">Five checks, before or after you send</h2>
-      <ul class="tool-row" tabindex="0" aria-label="The five tools">
-        <li>
-          <div class="crop"><img class="screen" src="/screens/fair-rate.webp" alt="The Fair rate tool: 200 US dollars to Mexican pesos at a 2.3% markup" width="1206" height="2622" loading="lazy"></div>
-          <h3>Fair rate</h3>
-          <p>How far your rate is from the mid-market rate, and what each point costs.</p>
-          <a href="https://www.remitbridgelabs.org/fair-rate" aria-label="Try Fair rate on the web">Try it on the web</a>
-        </li>
-        <li>
-          <div class="crop"><img class="screen" src="/screens/true-cost.webp" alt="TrueCost: a transfer’s fee and hidden markup added up" width="1206" height="2622" loading="lazy"></div>
-          <h3>TrueCost</h3>
-          <p>Check a receipt by hand when you would rather not scan it.</p>
-          <a href="https://www.remitbridgelabs.org/truecost" aria-label="Try TrueCost on the web">Try it on the web</a>
-        </li>
-        <li>
-          <div class="crop"><img class="screen" src="/screens/yearly-cost.webp" alt="Yearly cost: $200 a month at 1.7%, against the global average and the UN target" width="1206" height="2622" loading="lazy"></div>
-          <h3>Yearly cost</h3>
-          <p>The same transfer, every month for a year. What it adds up to.</p>
-          <a href="https://www.remitbridgelabs.org/reckoner" aria-label="Try Yearly cost on the web">Try it on the web</a>
-        </li>
-        <li>
-          <div class="crop"><img class="screen" src="/screens/rate-history.webp" alt="Rate history: three months of US dollars to Mexican pesos" width="1206" height="2622" loading="lazy"></div>
-          <h3>Rate history</h3>
-          <p>The mid-market rate, day by day. Drag across the chart to read any day.</p>
-          <a href="https://www.remitbridgelabs.org/rate-history" aria-label="Try Rate history on the web">Try it on the web</a>
-        </li>
-        <li>
-          <div class="crop"><img class="screen" src="/screens/scam-check.webp" alt="Scam check: the first of eight questions" width="1206" height="2622" loading="lazy"></div>
-          <h3>Scam check</h3>
-          <p>Eight questions from FTC and CFPB guidance. Your answers stay on your phone.</p>
-          <a href="https://www.remitbridgelabs.org/scam-check" aria-label="Try Scam check on the web">Try it on the web</a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section aria-label="WhatsApp and Learn">
-    <div class="wrap halves">
-      <div>
-        <h2>Prices in a chat</h2>
-        <p class="lead">Text the WhatsApp bot an amount and a country, like “500 to India”, and get what each provider gives your family today. No app needed.</p>
-        <img class="screen" src="/screens/whatsapp.webp" alt="The WhatsApp tab: what to send the bot, from a transfer to a receipt photo" width="1206" height="2622" loading="lazy">
-        <dl class="items">
-        <div><dt>Send a receipt photo</dt><dd>The bot reads it, covers your details, and says what that transfer really cost.</dd></div>
-        <div><dt>WHY and SCAM</dt><dd>Ask where the hidden cost is, or check a message asking you for money.</dd></div>
-        <div><dt>Link it to your account</dt><dd>Then “SAVE 500 to India” adds the comparison to your saved list in the app.</dd></div>
-      </dl>
+      <h2 id="questions">Questions</h2>
+      <div class="qa">
+        <details><summary>Is it free?</summary><p>Yes. No ads, no affiliate links and no paid placement. No provider can pay to rank higher.</p></details>
+        <details><summary>Does RemitBridge send my money?</summary><p>No. It never sends, holds or exchanges money. It shows prices, and you send with the provider you choose.</p></details>
+        <details><summary>Where can I send to?</summary><p>It compares sending from the US to 26 countries, India, Mexico, the Philippines and Vietnam included. You can ask for a country that isn’t covered yet.</p></details>
+        <details><summary>How fresh are the prices?</summary><p>Tap any price for its source and when it was collected. Hand-checked prices stay listed until we check them again, which can take weeks, so confirm the provider’s final quote before you send. Compare shows prices paid from a bank account, and promotions are kept separate.</p></details>
+        <details><summary>What happens to my receipt?</summary><p>Names, addresses and account numbers are covered on your phone first, and you see exactly what would be sent. Sharing a receipt’s figures is your choice, and they only appear in totals for groups of five or more.</p></details>
+        <details><summary>Can I trust what Remmy says?</summary><p>AI answers can be wrong, so check before you send. Chat uses Cloudflare or Groq after your permission. Avoid personal or bank details, and report a bad reply inside the app. Our <a href="/privacy">privacy policy</a> says how chats and scans are handled.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. An account only keeps your saved comparisons, and you can delete it in the app at any time.</p></details>
+        <details><summary>Which languages?</summary><p>English and Hindi. Spanish, Tagalog and Vietnamese are marked Draft until a fluent speaker checks them.</p></details>
       </div>
-      <div>
-        <h2>Short lessons, in plain words</h2>
-        <p class="lead">From what a transfer really costs to staying safe and how banks move money, one small step at a time.</p>
-        <img class="screen" src="/screens/learn.webp" alt="The Learn tab, with its path of lesson modules" width="1206" height="2622" loading="lazy">
-        <dl class="items">
-        <div><dt>One word at a time</dt><dd>Short lessons and six game modes help you practise fees, rates and staying safe.</dd></div>
-        <div><dt>The lab’s blog</dt><dd>Posts from RemitBridge Labs, inside the app.</dd></div>
-        <div><dt>Glossary</dt><dd>Every term the research relies on, in plain words.</dd></div>
-      </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="remmy" aria-labelledby="remmy-heading">
-    <div class="wrap">
-      <img src="/screens/remmy.webp" alt="Remmy, a round green speech bubble with a face, under a row of bridge arches" width="1920" height="822" loading="lazy">
-      <div class="remmy-text">
-        <h2 id="remmy-heading">Ask Remmy</h2>
-        <div>
-          <p>Ask about transfer costs, open a comparison or account settings, and start a lesson or game. Remmy opens a screen when you ask, and saving a comparison always needs your tap. It never moves money.</p>
-          <p>AI answers can be wrong. Chat uses Cloudflare or Groq after your permission; avoid personal or bank details. Report a reply inside the app. Read our <a href="/privacy">privacy policy</a> for chat, scan and report handling.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="know" aria-labelledby="know">
-    <div class="wrap">
-      <h2 id="know">About the prices, and your account</h2>
-      <dl class="items">
-        <div><dt>Which prices are shown</dt><dd>Compare shows bank-account-funded prices. RemitBridge choice marks the highest amount received among listed standard quotes; promotions are separate.</dd></div>
-        <div><dt>How old a price can be</dt><dd>Hand-checked quotes stay listed until we check them again, which can take weeks, so confirm the provider’s final quote before sending.</dd></div>
-        <div><dt>No account needed</dt><dd>Comparing prices needs no sign-up. If you make one, you can delete it in the app at any time.</dd></div>
-        <div><dt>Saved comparisons</dt><dd>Save comparisons and transfers you enter yourself, and reopen them in one tap.</dd></div>
-        <div><dt>Your language</dt><dd>English and Hindi, with Spanish, Tagalog and Vietnamese marked Draft until fluent review.</dd></div>
-        <div><dt>Newsletter</dt><dd>Optional, and off until you turn it on.</dd></div>
-      </dl>
     </div>
   </section>
 
   <section class="get" id="get" aria-labelledby="get-heading">
     <div class="wrap">
-      <h2 id="get-heading">Ranked by what arrives. Nothing else.</h2>
-      <p class="lead">No affiliate links, no paid placement and no ads. RemitBridge never sends, holds or exchanges money: it shows prices, and you send with the provider you choose. It compares sending from the US to 26 countries, from India, Mexico, the Philippines and Vietnam to Kenya, Nigeria, Pakistan and Brazil.</p>
+      <img class="remmy3d" src="/screens/remmy-proud.webp" alt="" width="900" height="881" loading="lazy">
+      <h2 id="get-heading">Get more money home.</h2>
       <div class="badges">
           <a class="appstore" href="https://apps.apple.com/us/app/remitbridge/id6828251107"><img src="/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a>
           <a class="play" href="https://play.google.com/store/apps/details?id=org.remitbridgelabs.app"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
         </div>
-      <p class="more"><a href="https://www.remitbridgelabs.org/truecost">Try the tools on the web</a><a href="/support">Get help</a><a href="/terms">Terms of use</a></p>
     </div>
   </section>
 </main>
@@ -295,5 +190,6 @@ body.landing { background: #ffffff; }
   });
 })();
 </script>
+<script src="/motion.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 {
-  "version": "terms December 23, 2026; privacy October 18, 2026",
+  "version": "terms December 23, 2026; privacy December 24, 2026",
   "terms": {
     "title": "Terms of use",
     "updated": "Last updated December 23, 2026",
@@ -311,7 +311,7 @@
   },
   "privacy": {
     "title": "Privacy policy",
-    "updated": "Last updated October 18, 2026",
+    "updated": "Last updated December 24, 2026",
     "blocks": [
       {
         "kind": "paragraph",
@@ -414,6 +414,21 @@
         "spans": [
           {
             "text": "This site sets no cookies and loads no third-party trackers. Only partner links (pages at /p/ followed by a partner's name) count a visit: they keep a random ID in your browser's storage and record the visit and the partner's name, so we know which partners send people to RemitBridge."
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "The story video on the About page plays from YouTube. Nothing loads from YouTube until you press play; after that, "
+          },
+          {
+            "text": "YouTube's own privacy policy",
+            "href": "https://policies.google.com/privacy"
+          },
+          {
+            "text": " applies."
           }
         ]
       },

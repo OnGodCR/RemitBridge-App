@@ -44,7 +44,16 @@ header nav a:hover { color: var(--foreground); }
 header nav a.cta { color: var(--primary-foreground); background: var(--primary); border-radius: 999px; padding: 8px 16px; }
 header nav a.cta:hover { color: var(--primary-foreground); filter: brightness(1.08); }
 header nav a.cta { white-space: nowrap; }
-@media (max-width: 600px) { header nav a:not(.cta) { display: none; } header nav a.cta { padding: 7px 14px; font-size: 13px; } }
+@media (max-width: 600px) {
+  /* Phones keep About and Full lab; everything else is in the footer. */
+  header .wrap { gap: 8px; }
+  header nav { gap: 11px; font-size: 13px; white-space: nowrap; }
+  header nav a[href="/support"] { display: none; }
+  header nav a.cta { padding: 7px 14px; font-size: 13px; }
+}
+/* Narrower still, About stays: it leads to the lab. */
+@media (max-width: 410px) { header nav a[href="/lab"]:not(.cta) { display: none; } }
+@media (max-width: 340px) { header nav a:not(.cta) { display: none; } }
 
 /* Document pages, as laid out by docLayout() in build.mjs: a green band (Angad preferred it to
    mint, 2026-10-09) with the title, then a contents list beside the text. */

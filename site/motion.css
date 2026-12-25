@@ -1,0 +1,150 @@
+/*
+ * The landing page's movement (DECISIONS.md D236), after cluely.com: things rise in once as you
+ * reach them, and the app's screens play themselves. Everything here is under html.motion, which
+ * the page's first script adds only when the visitor allows motion. Without it, every screen and
+ * every word is simply there, so nothing on the page depends on this file or on motion.js.
+ */
+
+.phone { position: relative; overflow: hidden; }
+.show .phone { position: absolute; }
+.phone img { display: block; width: 100%; height: auto; }
+.slice, .tap, .dots, .phone .next { display: none; }
+
+/* An example receipt, with the figures from the WorldRemit quote in the hero: $500, a $0.99 fee,
+   92.509 against 92.67. (500 - 0.99) x 92.509 = 46,163. */
+.landing .d-scan .screen { margin-left: 0; }
+.receipt { position: absolute; right: 0; top: 70px; width: 256px; margin: 0; padding: 22px 22px 30px; background: #ffffff; color: var(--foreground); font-size: 14px; line-height: 1.4; box-shadow: 0 24px 48px rgba(4, 33, 29, 0.18);
+  --t: 10px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 14px 7px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 7px) no-repeat; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 14px 7px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 7px) no-repeat; }
+.receipt figcaption { font-weight: 700; margin-bottom: 10px; }
+.receipt p { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 7px 0; border-top: 1px solid var(--border); }
+.receipt b { font-weight: 700; }
+.receipt .private b { position: relative; }
+.receipt .private b::after { content: ""; position: absolute; inset: -1px -3px; border-radius: 3px; background: var(--ink); transform-origin: left; }
+.receipt .found { margin: 8px -10px 0; padding: 9px 10px; border: 0; border-radius: 8px; background: var(--accent); color: var(--primary); font-weight: 700; }
+.receipt .total { font-size: 17px; border: 0; padding-top: 12px; }
+.receipt .line { display: none; }
+
+/* A WhatsApp exchange, in the bot's own wording (packages/bot/src/messages.ts). */
+.chat { position: absolute; left: 0; right: 0; top: 218px; display: grid; gap: 10px; font-size: 14px; line-height: 1.45; }
+.landing .chat p { margin: 0; padding: 11px 15px; border-radius: 16px; box-shadow: 0 12px 30px rgba(4, 33, 29, 0.16); }
+.chat .me { justify-self: end; background: var(--primary); color: #ffffff; border-bottom-right-radius: 4px; }
+.chat .bot { justify-self: start; background: #ffffff; border-bottom-left-radius: 4px; }
+.chat .bot span { display: block; }
+
+.pause { display: none; }
+
+@media (max-width: 1000px) {
+  .d-scan .screen { max-width: 84%; }
+}
+@media (max-width: 760px) {
+  .receipt { top: 60px; width: min(236px, 86%); padding: 16px 16px 24px; font-size: 13px; }
+  .chat { top: 170px; font-size: 13px; }
+}
+
+/* ---- Movement ---- */
+
+.landing header { transition: background 0.3s, border-color 0.3s; }
+html.motion .landing header { background: transparent; }
+html.motion .landing header.scrolled { background: rgba(255, 255, 255, 0.72); -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); border-color: var(--border); }
+
+/* The headline, a word at a time, then what follows it. */
+.motion .hero h1 span { display: inline-block; animation: word 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 70ms); }
+.motion .hero .lead, .motion .hero .badges, .motion .hero .act, .motion .hero .film, .motion .hero .window { animation: word 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both; }
+.motion .hero .badges, .motion .hero .act { animation-delay: 0.5s; }
+.motion .hero .film, .motion .hero .window { animation-delay: 0.6s; }
+/* Then the phones come up, the outer two from behind the middle one. */
+.motion .show { animation: word 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.55s both; }
+.motion .show > .screen { animation: up 1.3s cubic-bezier(0.16, 0.8, 0.2, 1) 0.65s both; }
+.motion .show > .side { animation-name: out; animation-delay: 1s; }
+.motion .show > .side.r { --from: -60%; }
+@keyframes up { from { transform: translateY(160px); } to { transform: none; } }
+@keyframes out { from { opacity: 0; transform: translate(var(--from, 60%), 60px) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes word { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Rises in once. motion.js adds .in, and --i for things that arrive as a group. */
+.motion .rise { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease-out, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 90ms); }
+.motion .rise.in { opacity: 1; transform: none; }
+
+.motion .badges a, .motion .cta { transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.15s; }
+.motion .badges a:hover, .motion .cta:hover { transform: translateY(-2px); }
+.motion .badges a:active, .motion .cta:active { transform: scale(0.97); }
+
+/* The trailer grows to its full width as you scroll to it, where the browser can do that alone. */
+@supports (animation-timeline: view()) {
+  .motion .trailer-frame { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  @keyframes grow { from { transform: scale(0.92); } to { transform: none; } }
+}
+
+/* Point at a tool and its screen scrolls to the bottom. */
+@media (hover: hover) {
+  .motion .tool-row .screen { transition: transform 1.4s cubic-bezier(0.3, 0, 0.2, 1); }
+  .motion .tool-row li:hover .screen { transform: translateY(calc(262px - 100%)); }
+}
+
+.motion .remmy3d { animation: float 5s ease-in-out infinite alternate; }
+.motion.paused .remmy3d { animation-play-state: paused; }
+@keyframes float { from { transform: translateY(-8px) rotate(-3deg); } to { transform: translateY(10px) rotate(3deg); } }
+
+/*
+ * The demos. motion.js walks each one through numbered steps, adding .s1, .s2 and so on, and
+ * takes them all off to start again. A screen is played by covering part of the real screenshot
+ * and bringing the same part back as a slice of that image: --t and --h are the slice's top and
+ * height as shares of the picture.
+ */
+.motion .cover { position: absolute; left: 0; width: 100%; background: #f9fafb; }
+.motion .slice { display: block; position: absolute; left: 0; width: 100%; top: calc(var(--t) * 100%); height: calc(var(--h) * 100%); background-repeat: no-repeat; background-size: 100% auto; background-position: 0 calc(var(--t) / (1 - var(--h)) * 100%); }
+.motion .slice, .motion .chat p, .motion .dots { opacity: 0; transform: translateY(18px); transition: opacity 0.4s ease-out, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.motion .s1 .a1, .motion .s2 .a2, .motion .s3 .a3, .motion .s4 .a4, .motion .s5 .a5, .motion .s6 .a6 { opacity: 1; transform: none; }
+
+.motion .phone .next { display: block; position: absolute; inset: 0; transform: translateX(101%); transition: transform 0.55s cubic-bezier(0.3, 0.1, 0.1, 1); }
+.motion .d-compare.s7 .next, .motion .d-learn.s2 .n1, .motion .d-learn.s4 .n2 { transform: none !important; }
+
+/* The amount is typed: a white strip steps off "500", with a caret at its edge. */
+.motion .typed { position: absolute; left: 11.9%; top: 26.7%; width: 14%; height: 3.6%; overflow: hidden; }
+.motion .typed i { position: absolute; inset: 0; background: #ffffff; border-left: 2px solid var(--primary); }
+.motion .d-compare.s1 .typed i { transform: translateX(32%); }
+.motion .d-compare.s2 .typed i { transform: translateX(62%); }
+.motion .d-compare.s3 .typed i { transform: translateX(94%); }
+.motion .d-compare.s4 .typed i { border-color: transparent; }
+
+.motion .tap { display: block; position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(20, 112, 90, 0.35); opacity: 0; transform: scale(1.6); transition: opacity 0.2s, transform 0.3s; }
+.motion .d-compare.s6 .tap, .motion .d-learn.s1 .t1, .motion .d-learn.s3 .t2 { opacity: 1; transform: scale(1); }
+.motion .d-compare.s7 .tap, .motion .d-learn.s2 .t1, .motion .d-learn.s4 .t2 { opacity: 0; }
+
+/* The receipt: a light passes over it, the private line is covered, then the markup shows. */
+.motion .receipt .line { display: block; position: absolute; left: 0; right: 0; top: 0; height: 70px; background: linear-gradient(transparent, rgba(20, 112, 90, 0.22)); border-bottom: 2px solid var(--primary); opacity: 0; transform: translateY(-70px); }
+.motion .d-scan.s1 .line { opacity: 1; transform: translateY(320px); transition: transform 1.7s ease-in-out; }
+.motion .d-scan.s3 .line { opacity: 0; transition: opacity 0.3s; }
+.motion .receipt .private b::after { transform: scaleX(0); transition: transform 0.45s ease-out; }
+.motion .d-scan.s2 .private b::after { transform: none; }
+.motion .receipt .found, .motion .receipt .total { opacity: 0; transform: translateY(10px); transition: opacity 0.4s, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.motion .d-scan.s3 .found, .motion .d-scan.s4 .total { opacity: 1; transform: none; }
+
+/* Three dots while the answer is worked out. */
+.motion .dots { display: flex; gap: 5px; align-items: center; width: max-content; padding: 12px 14px; border-radius: 16px 16px 16px 4px; background: #ffffff; box-shadow: 0 6px 18px rgba(4, 33, 29, 0.12); }
+.motion .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: dot 1s ease-in-out infinite alternate; }
+.motion .dots i:nth-child(2) { animation-delay: 0.2s; }
+.motion .dots i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dot { from { opacity: 0.25; } to { opacity: 1; } }
+.motion .card .phone .dots { position: absolute; left: 12.3%; top: 18%; }
+.motion .chat .dots { position: absolute; left: 0; bottom: 0; }
+.motion .s3 .dots.a2 { opacity: 0; transition: none; }
+
+/* Motion that keeps going needs a way to stop it (WCAG 2.2.2). One button stops every demo. */
+.motion .pause { display: inline-flex; align-items: center; justify-content: center; position: absolute; right: 12px; top: 12px; z-index: 2; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; opacity: 0.55; cursor: pointer; }
+.motion .show .pause { color: #ffffff; }
+.motion .pause:hover, .motion .pause:focus-visible { opacity: 1; }
+.pause svg { width: 14px; height: 14px; }
+.pause .go, .paused .pause .stop { display: none; }
+.paused .pause .go { display: block; }
+.paused .dots i { animation-play-state: paused; }
+
+/* Answers open smoothly where the browser can size to content. */
+@supports (interpolate-size: allow-keywords) {
+  .motion .qa details { interpolate-size: allow-keywords; }
+  .motion .qa details::details-content { height: 0; overflow: clip; transition: height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), content-visibility 0.35s allow-discrete; }
+  .motion .qa details[open]::details-content { height: auto; }
+}
+.motion .qa summary::after { transition: transform 0.3s; }
+
+@media print { .motion .rise { opacity: 1; transform: none; } }

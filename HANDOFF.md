@@ -5,6 +5,15 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-24 (see the sections just below; the older status after them is kept for history)
 
+## 2026-12-24: the app website redone, with About and Full lab (D236 to D238)
+
+`site/index.html`, `about.html` and `lab.html` share `landing.css` (layout), `motion.css` (what each step of a demo looks like) and
+`motion.js` (when). A demo is a list of waits; the CSS answers to `.s1`, `.s2` and so on. **Compare and Remmy cut their screenshots into slices
+by position, so replacing `compare.webp` or `remmy-chat.webp` means redoing the `--t`/`--h` numbers in `index.html`**, the figures in the example
+receipt and the WhatsApp exchange, and the "checked on December 23, 2026" line. `screens/lab.webp` is a picture of the lab's home page and
+goes stale when that page changes. Checked in Chrome from 320 to 1280, with reduced motion and with no script. Not tried on a real phone.
+The next app version carries the new privacy date, so signed-in people will be asked to accept again.
+
 ## 2026-12-24: samples of the new post types, and the dashboard on hold
 
 Angad asked for samples before the January posts are made. Sent the same day, none posted: a silent true or false short (story 101), an app

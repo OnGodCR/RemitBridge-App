@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | RemitBridge</title>
+<meta name="description" content="Why RemitBridge exists: a two-minute film about sending money to family, and how much of it really gets there.">
+<meta name="theme-color" content="#ffffff">
+<!--HEAD-->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preload" href="/fonts/PlusJakartaSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script>
+// Movement only where it's wanted, and only if motion.js arrives to finish what this starts.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('motion');
+  setTimeout(function () { if (!window.remitMotion) document.documentElement.classList.remove('motion'); }, 4000);
+}
+</script>
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/motion.css">
+</head>
+<body class="landing">
+<header><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>RemitBridge</a><nav><a href="/about">About</a><a href="/lab">Full lab</a><a href="/support">Support</a><a class="cta" href="/#get">Get the app</a></nav></div></header>
+
+<main>
+  <section class="hero" aria-labelledby="about">
+    <div class="wrap">
+      <h1 id="about"><span style="--i:0">It</span> <span style="--i:1">started</span> <span style="--i:2">with</span> <span style="--i:3">one</span> <span style="--i:4">question.</span></h1>
+      <p class="lead">Angad’s family sends money to his grandparents in India. How much of it really gets there?</p>
+      <!-- The story film (D220 to D224). YouTube is not contacted until someone presses play, and the
+           file stays out of this public repo because family photos are in it. -->
+      <div class="trailer film">
+        <div class="trailer-frame">
+          <a class="trailer-play" href="https://www.youtube.com/watch?v=TI3fdtz-HRk" data-film="TI3fdtz-HRk" aria-label="Play The RemitBridge Story, 2 minutes, from YouTube"><img src="/video/story-poster.webp" alt="" width="1280" height="720"><span><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2.5 1.2v11.6c0 .6.7 1 1.2.7l9.3-5.8c.5-.3.5-1.1 0-1.4L3.7.5c-.5-.3-1.2.1-1.2.7z"/></svg><b>Play<span class="long"> the story</span></b></span></a>
+        </div>
+        <p class="note">2 minutes. Plays from YouTube when you press play.</p>
+        <details><summary>Read the story instead</summary><p>It’s the summer of 2026. The World Cup is in Seattle, phones are writing everybody’s essays, and sending money to your grandparents is still weirdly confusing.</p><p>You’d think it would be simple, because the app tells you the fee. But see, the fee is only part of it. The other part is the exchange rate, and a lot of apps give you one that’s a little worse than the real one, and keep the difference. So it can say zero fees and you’re still paying, it’s just harder to see. Send two hundred dollars, and on average, twelve or thirteen of it goes to fees and the exchange rate.</p><p>Now, this is Angad. He’s in high school, and his grandparents live in India. His family sends them money sometimes, and when he went to visit them one summer, he started wondering how much of it really gets there.</p><p>For his family it’s a bonus, like maybe a nice vacation. But for a lot of families, that money is the rent, or somebody’s medicine, and then twelve dollars matters a lot.</p><p>So he started researching it, and he got really into how blockchain could make remittances better, which was interesting, but it wasn’t going to help anybody’s grandma anytime soon. What people needed was a lot simpler than that. If I send this much, how much shows up on the other side?</p><p>So he built an app that tells you. It’s called RemitBridge. You pick a country, type in how much you’re sending, and it shows you what your family would get with different apps, with the best one at the top. Nobody can pay to be at the top, and it never touches your money.</p><p>If you’ve already sent some, you can scan the receipt and see what you really paid. And if any of it gets confusing, there’s Remmy. He’s a little green guy with sunglasses, and he’s read the fine print.</p><p>It’s free, and it’s on iPhone and Android. So next time you send money home, check it first. Your grandma won’t ask about the exchange rate. She’ll ask if you ate. But she’d probably like the extra money too.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cost">
+    <div class="wrap">
+      <p class="figure">$12.72</p>
+      <h2 id="cost">is what sending $200 costs, on average</h2>
+      <p class="lead">For a lot of families, that’s part of the rent, or somebody’s medicine.</p>
+      <p class="dated">World average, 6.36%. World Bank, Remittance Prices Worldwide, Q3 2025.</p>
+    </div>
+  </section>
+
+  <section aria-label="How RemitBridge works">
+    <div class="wrap facts">
+      <div class="fact"><h3>Free</h3><p>No ads, and nothing to buy.</p></div>
+      <div class="fact"><h3>No paid spots</h3><p>Nobody can pay to be at the top.</p></div>
+      <div class="fact"><h3>Hands off</h3><p>It never touches your money.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="behind">
+    <div class="wrap">
+      <div class="band">
+        <h2 id="behind">There’s a whole lab behind it</h2>
+        <p class="lead">RemitBridge Labs is student-led, and it studies what sending money really costs.</p>
+        <p class="act"><a class="button light" href="/lab">See the full lab</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="get" id="get" aria-labelledby="get-heading">
+    <div class="wrap">
+      <img class="remmy3d" src="/screens/remmy-proud.webp" alt="" width="900" height="881" loading="lazy">
+      <h2 id="get-heading">Get more money home.</h2>
+      <div class="badges">
+          <a class="appstore" href="https://apps.apple.com/us/app/remitbridge/id6828251107"><img src="/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a>
+          <a class="play" href="https://play.google.com/store/apps/details?id=org.remitbridgelabs.app"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+    </div>
+  </section>
+</main>
+<!--FOOTER-->
+<script>
+// The film loads from YouTube only when asked for. Without script, the same link opens it there.
+(function () {
+  var play = document.querySelector('[data-film]');
+  play.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + play.dataset.film + '?autoplay=1&rel=0&playsinline=1';
+    f.title = 'The RemitBridge Story';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    play.replaceWith(f); f.focus();
+  });
+})();
+</script>
+<script src="/motion.js"></script>
+</body>
+</html>

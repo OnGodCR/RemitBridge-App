@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The full lab | RemitBridge</title>
+<meta name="description" content="RemitBridge Labs is the student-led research lab behind the RemitBridge app. Its research lives at remitbridgelabs.org.">
+<meta name="theme-color" content="#ffffff">
+<!--HEAD-->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preload" href="/fonts/PlusJakartaSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script>
+// Movement only where it's wanted, and only if motion.js arrives to finish what this starts.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('motion');
+  setTimeout(function () { if (!window.remitMotion) document.documentElement.classList.remove('motion'); }, 4000);
+}
+</script>
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/motion.css">
+</head>
+<body class="landing">
+<header><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>RemitBridge</a><nav><a href="/about">About</a><a href="/lab">Full lab</a><a href="/support">Support</a><a class="cta" href="/#get">Get the app</a></nav></div></header>
+
+<main>
+  <section class="hero" aria-labelledby="lab">
+    <div class="wrap">
+      <h1 id="lab"><span style="--i:0">The</span> <span style="--i:1">full</span> <span style="--i:2">lab.</span></h1>
+      <p class="lead">The app is one part of RemitBridge Labs. The research has its own site.</p>
+      <p class="act"><a class="button" href="https://www.remitbridgelabs.org">Visit remitbridgelabs.org</a></p>
+      <a class="window" href="https://www.remitbridgelabs.org" aria-hidden="true" tabindex="-1"><img src="/screens/lab.webp" alt="" width="1600" height="1000"></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="inside">
+    <div class="wrap">
+      <h2 id="inside">Go straight in</h2>
+      <ul class="rooms">
+        <li><a href="https://www.remitbridgelabs.org/blog"><b>Blog</b><span>Where the money goes, and why.</span></a></li>
+        <li><a href="https://www.remitbridgelabs.org/truecost"><b>TrueCost</b><span>What a transfer costs, route by route.</span></a></li>
+        <li><a href="https://www.remitbridgelabs.org/glossary"><b>Glossary</b><span>Every term, in plain words.</span></a></li>
+        <li><a href="https://www.remitbridgelabs.org/fellowships"><b>Fellowships</b><span>How students join.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="get" id="get" aria-labelledby="get-heading">
+    <div class="wrap">
+      <img class="remmy3d" src="/screens/remmy-proud.webp" alt="" width="900" height="881" loading="lazy">
+      <h2 id="get-heading">Get more money home.</h2>
+      <div class="badges">
+          <a class="appstore" href="https://apps.apple.com/us/app/remitbridge/id6828251107"><img src="/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a>
+          <a class="play" href="https://play.google.com/store/apps/details?id=org.remitbridgelabs.app"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+    </div>
+  </section>
+</main>
+<!--FOOTER-->
+<script src="/motion.js"></script>
+</body>
+</html>
