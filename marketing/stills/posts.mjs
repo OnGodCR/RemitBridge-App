@@ -14,4 +14,12 @@ export const POSTS = {
     { photo: film('src/calculator.jpg'), at: '50% 45%', zoom: 1.35, words: ['FEES COME', '*OUT OF THIS*'] },
     { end: true, words: ['SEE WHAT', '*ARRIVES*'] },
   ],
+  '2026-12-26-3': [
+    { photo: 'photos/wallet.jpg', at: '48% 50%', zoom: 1.0, words: ['SENT $200.', "*WHERE'D $10 GO?*"], source: 'World Bank, August 2025' },
+    { photo: 'photos/coins-hands.jpg', at: '50% 100%', zoom: 1.25, words: ['$6 WAS', '*THE FEE*'] },
+    { photo: 'photos/rate-board.jpg', at: '75% 55%', zoom: 1.25, words: ['$3.95 WAS', '*THE RATE*'] },
+    { photo: 'photos/column.jpg', at: '50% 40%', zoom: 1.0, words: ['A BANK TOOK', '*ONLY $8.24*'] },
+    { photo: 'photos/fruit.jpg', at: '50% 40%', zoom: 1.0, words: ['SAME $6 FEE.', '*34 MORE PESOS*'] },
+    { end: true, words: ['SEE WHAT', '*ARRIVES*'] },
+  ],
 };

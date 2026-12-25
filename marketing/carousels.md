@@ -1,11 +1,11 @@
 # RemitBridge carousels for the first month
 
-These are the 30 carousels from December 26 to January 24. None of them is made yet. Tell me which ones to change or drop, and I make the rest.
+These are the 30 carousels from December 26 to January 24. The first one is made, as the example. Tell me which ones to change or drop, and I make the rest.
 
 _Every slide is one close photo and a few huge words, like the $905 billion one. A slash means the next slide. The last slide is always "See what arrives" with the app. The caption explains the rest._
 
 1) Saturday, December 26: Where a $200 transfer goes
-   _SENT $200 / SAME $6 FEE / $8.24 HERE / $9.95 THERE / THE RATE DID THAT_
+   _SENT $200. WHERE'D $10 GO? / $6 WAS THE FEE / $3.95 WAS THE RATE / A BANK TOOK ONLY $8.24 / SAME $6 FEE. 34 MORE PESOS_
    Source: World Bank, August 2025, US to Mexico.
 
 2) Sunday, December 27: Four costs in every transfer

@@ -7,7 +7,7 @@ The eight finished paper videos have their captions in `../dashboard/posts.json`
 2026-12-25-3: What a remittance is, and why $905 billion of it went home in 2024. Swipe for the short version. The full post is on remitbridgelabs.org #remittance #immigrantfamily #migrantworkers
 2026-12-26-1: If you won something, they pay you. Send this to whoever in your family answers every text. #scamalert #moneytips #immigrantparents
 2026-12-26-2: 2 companies, the same $6 fee, and one still cost more. I did not guess the right one. Which would you have picked, the bank or the shop? #sendingmoney #mexico #exchangerate
-2026-12-26-3: Where a $200 transfer to Mexico really goes, one step at a time. Real World Bank numbers from August 2025. #sendingmoney #mexico #remittance
+2026-12-26-3: Same $200, same $6 fee, 2 places, and one of them cost $9.95 and the other one was $8.24, because of the exchange rate. The cheaper one was the bank, which I didn't expect. These are real World Bank numbers from August 2025, for sending from the US to Mexico. Which one would you have picked? #sendingmoney #mexico #remittance
 2026-12-26-4: Everybody asks what the catch is so here is the whole answer. It's free on the App Store and Google Play. #appdev #studentdeveloper #sendingmoney
 2026-12-27-1: She's asking a lot more than that. What does yours say instead? #immigrantparents #brownparents #familyabroad
 2026-12-27-2: There are at least 4 costs in a transfer and the ad tells you about 1. Which one surprised you? #sendingmoney #moneytips #exchangerate
