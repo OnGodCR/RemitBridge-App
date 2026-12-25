@@ -155,6 +155,7 @@ function docs() {
 function draw(keep) {
   const [, page = 'posted', id] = location.hash.split('/'), here = page === 'post' ? by[id] && homeOf(by[id]) : TABS[page] ? page : 'posted', y = scrollY;
   $('#tabs').innerHTML = Object.entries(TABS).map(([k, t]) => `<a href="#/${k}"${k === here ? ' aria-current="page"' : ''}>${t.name}${t.has.length ? ` <b>${D.posts.filter((p) => t.has.includes(p.state)).length}</b>` : ''}</a>`).join('');
+  const tabs = $('#tabs'), t = $('[aria-current]', tabs).getBoundingClientRect(); if (t.left < 20 || t.right > innerWidth - 20) tabs.scrollLeft += t.left - (innerWidth - t.width) / 2;  // a phone can't fit them all
   main.innerHTML = page === 'post' ? onePost(decodeURIComponent(id || '')) : here === 'analytics' ? analytics(id === 'tiktok-failed', id) : here === 'docs' ? docs() : list(here);
   document.title = (page === 'post' ? by[id]?.title || 'Post' : TABS[here].name) + ' | RemitBridge posts'; scrollTo(0, keep ? y : page === 'post' ? 0 : spots[location.hash] || 0); was = location.hash;
   const box = here === 'analytics' && !keep && D.platforms.includes(id) && $(`form[data-platform="${id}"]`); if (box) { box.scrollIntoView({ block: 'center' }); $('input', box).focus({ preventScroll: true }); }  // #/analytics/instagram goes straight to its key
