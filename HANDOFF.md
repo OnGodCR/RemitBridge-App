@@ -5,6 +5,15 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-24 (see the sections just below; the older status after them is kept for history)
 
+## 2026-12-24: samples of the new post types, and the dashboard on hold
+
+Angad asked for samples before the January posts are made. Sent the same day, none posted: a silent true or false short (story 101), an app
+screen short on Yearly cost (story 102), the swipe-through for blog post 1, a word card and a question post (all story 201). They are in
+`marketing/dilemmas/work/samples` and `work/p1b` on his Mac, not in git. How to make more: "Silent shorts and picture posts" in
+`marketing/dilemmas/ADDING-A-STORY.md`. Price checks can't be sampled early, since their prices must be checked that week.
+The dashboard is not started: he asked for free tools to be looked at first. Findings: `marketing/analytics-tools.md`. Next: his notes on the
+samples, and which tool.
+
 ## 2026-12-23: RemitBridge's Google Docs moved to the RemitBridge Drive
 
 Eleven docs that were in Angad's personal Google account now belong to remitbridgelabs@gmail.com, in its My Drive: the

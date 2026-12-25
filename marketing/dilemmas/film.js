@@ -35,5 +35,5 @@ export async function makeFilm(out, n, mod) {
       const c = cam || {}; K.position.set(c.x || 0, c.y || 0, 30 / (c.zoom || 1)); K.rotation.set(0, 0, c.rz || 0); K.setViewOffset(W, H, halton(i + 1, 5) - 0.5, halton(i + 1, 7) - 0.5, W, H); K.updateProjectionMatrix(); K.updateMatrixWorld();
       R.setRenderTarget(rt); R.clear(); R.render(S, K); add.material.uniforms.w.value = 1 / n; R.setRenderTarget(acc); R.autoClear = false; add.render(R); R.autoClear = true; }
     fU.f.value = f % 97; fU.fl.value = 1 + 0.034 * (rnd(f * 1.7) - 0.5) + 0.02 * (rnd(Math.floor(f / 17)) - 0.5); fU.wb.value = 0.012 * (rnd(f * 2.3) - 0.5); fU.dim.value = cam?.dim || 0; const lean = rnd(f * 7.7) > 0.93; fU.hs.value.set(rnd(f * 3.1) > 0.5 ? 1.05 : -0.05, 0.1 + 0.5 * rnd(f * 4.3), lean ? 0.13 + 0.1 * rnd(f) : 0); R.setRenderTarget(null); fin.render(R); pen.drawImage(canvas, 0, 0); pasteWords(pen, story, T); }
-  return { render, duration: DURATION, sfx: story.sfx };
+  return { render, duration: DURATION, sfx: story.sfx, cue: mod?.cue || null };
 }

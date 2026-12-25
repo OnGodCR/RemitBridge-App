@@ -39,7 +39,7 @@ const suitcase = () => { const g = group(rect(2.3, 2.9, C.gold, { r: 0.25, th: 0
 const envelopeOf = (s) => { const g = X.envelope(4.2, 2.6); g.add(at(tag(s, 0.7, C.gold, 7), 0, -0.35, 0.2, -0.04)); return g; };
 
 export function makeStory(n, font, mod) {
-  const cue = CUES[n], words = cue.words, idx = new Map(words.map((q) => [q[3], q])), w = (i) => { let k = i; while (!idx.has(k)) k--; return idx.get(k)[0]; }, e = (i) => { let k = i; while (!idx.has(k)) k--; return idx.get(k)[1]; };
+  const cue = mod?.cue || CUES[n], words = cue.words, idx = new Map(words.map((q) => [q[3], q])), w = (i) => { let k = i; while (!idx.has(k)) k--; return idx.get(k)[0]; }, e = (i) => { let k = i; while (!idx.has(k)) k--; return idx.get(k)[1]; };
   const root = new THREE.Group(), shots = [], sfx = [], END = cue.dur, L = (s, size, c, o = {}) => letters(font, s, size, c, { th: 0.1, ...o });
   const talk = (a, b) => (t) => t >= w(a) - 0.04 && t <= e(b) + 0.04 && words.some((q) => q[3] >= a && q[3] <= b && t >= q[0] - 0.05 && t <= q[1] + 0.03);
   const ding = (t, name, g = 1) => { sfx.push([t, name, g]); return t; };

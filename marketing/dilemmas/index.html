@@ -11,5 +11,5 @@ body { margin: 0; background: #000; display: grid; place-items: center; height: 
 <script type="module">
 import { makeFilm } from './film.js'; import { EVENTS } from '../story-video/paper.js'; window.EVENTS = EVENTS;
 const cv = document.getElementById('c'), n = Number(new URLSearchParams(location.search).get('story') || 1);
-window.ready = (async () => makeFilm(cv, n, n > 3 ? await import(`./story${n}.js`) : null))().then((film) => { window.DURATION = film.duration; window.SFX = film.sfx; window.grab = (t, q) => { film.render(t, q); return cv.toDataURL('image/jpeg', 0.95).split(',')[1]; }; });
+window.ready = (async () => makeFilm(cv, n, n > 3 ? await import(`./story${n}.js`) : null))().then((film) => { window.DURATION = film.duration; window.SFX = film.sfx; window.CUE = film.cue; window.grab = (t, q) => { film.render(t, q); return cv.toDataURL('image/jpeg', 0.95).split(',')[1]; }; });
 </script></body></html>

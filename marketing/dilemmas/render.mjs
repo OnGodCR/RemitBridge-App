@@ -27,7 +27,7 @@ else {
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.error(m.type(), m.text().slice(0, 600)); });
   await page.goto(url + '?render&story=' + (process.env.STORY || 1)); await page.evaluate(() => window.ready);
   const grab = async (t, q = Number(process.env.Q || 40)) => Buffer.from(await page.evaluate(([x, y]) => window.grab(x, y), [t, q]), 'base64');
-  if (mode === 'events') await writeFile(out, JSON.stringify(await page.evaluate(() => ({ moves: window.EVENTS, sfx: window.SFX, duration: window.DURATION }))));
+  if (mode === 'events') await writeFile(out, JSON.stringify(await page.evaluate(() => ({ moves: window.EVENTS, sfx: window.SFX, duration: window.DURATION, cue: window.CUE }))));
   else if (mode === 'stills') { const [q, ...ts] = rest.map(Number); for (const t of ts) { const s = Date.now(); await writeFile(`${out}/${t.toFixed(2).padStart(5, '0')}.jpg`, await grab(t, q)); if (process.env.TIME) console.log(t, Date.now() - s, 'ms'); } }
   else { const from = Number(rest[1] ?? 0), to = Number(rest[2] ?? (await page.evaluate(() => window.DURATION))), a = Math.round(from * FPS), b = Math.round(to * FPS);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', ...(rest[0] === '-' ? [] : ['-ss', String(from), '-t', String(to - from), '-i', rest[0]]), '-r', '24', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] }), done = once(ff, 'close');

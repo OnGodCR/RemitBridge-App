@@ -2,7 +2,7 @@
 # the tune is new: a low pulse that starts almost empty, builds, stops dead at the turn, then ticks.
 #   uv run --no-project --python 3.12 --with numpy --with scipy python music.py 1      (after render.mjs events work/ev1.json)
 import json, sys, wave, re
-n = int(sys.argv[1]); src = open('../story-video/soundtrack.py').read(); ev = json.load(open(f'work/ev{n}.json')); cue = json.load(open('work/cues.json'))[str(n)]
+n = int(sys.argv[1]); src = open('../story-video/soundtrack.py').read(); ev = json.load(open(f'work/ev{n}.json')); cue = ev.get('cue') or json.load(open('work/cues.json'))[str(n)]  # a silent short keeps its own times
 DURATION = cue['dur']; head = src[:src.index("V = ['G'")].replace('DUR = 119.0', f'DUR = {DURATION}').replace('BEAT = 60/108', 'BEAT = 60/100').replace('default_rng(7)', f'default_rng({n+20})')
 exec(head); a = src.index('def slide(d, area'); exec(src[a:src.index('lc = lt = ls = -1')]); exec(re.search(r"^ir = .*?^rev = .*?$", src, re.S | re.M).group(0))
 CH.update({'Am': (45, [57, 60, 64, 69]), 'F': (41, [57, 60, 65, 69]), 'Dm': (38, [57, 62, 65, 69]), 'E': (40, [56, 59, 64, 68]), 'C': (36, [55, 60, 64, 67]), 'G': (43, [55, 59, 62, 67])})
@@ -50,10 +50,11 @@ NAMED = {'whoosh': lambda: slide(.32, 40, True)*1.2, 'thump': lambda: tap(22)*1.
 for t, name, g in ev['sfx']:
     if name in NAMED and 0 <= t < DURATION: put(fx, NAMED[name](), max(0, t-.02), .42*g)
 mus += .28*rev(mus); fx += .12*rev(fx)
-w = wave.open(f'work/voice{n}.wav'); v = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).mean(1)/32768.; assert w.getframerate() == SR
+quietone = not cue['words']; v = np.zeros(SR)
+if not quietone: w = wave.open(f'work/voice{n}.wav'); v = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).mean(1)/32768.; assert w.getframerate() == SR
 v = sosfilt(butter(2, 75, 'high', fs=SR, output='sos'), v); vo = np.zeros(len(mus)); vo[:len(v)] = v[:len(vo)]
 env = np.sqrt(np.maximum(0, sosfilt(butter(1, 3.2, 'low', fs=SR, output='sos'), vo**2))); duck = 1-.62*np.clip(env/.045, 0, 1); duck = lpf(np.r_[duck[int(.12*SR):], np.ones(int(.12*SR))], 3, 1)
-rms = lambda x: np.sqrt((x[np.abs(x) > 1e-3]**2).mean()); mus *= .05/rms(mus); fx *= .72*np.abs(vo).max()/np.abs(fx).max()
+rms = lambda x: np.sqrt((x[np.abs(x) > 1e-3]**2).mean()); mus *= .05/rms(mus)*(2.6 if quietone else 1); fx *= .72*(.5 if quietone else np.abs(vo).max())/np.abs(fx).max()
 mix = mus*duck[:, None]+fx*(.4+.6*duck)[:, None]+vo[:, None]; mix = mix[:N]; mix[-int(.5*SR):] *= np.linspace(1, 0, int(.5*SR))[:, None]
 mix = np.tanh(mix*1.4/np.abs(mix).max())/np.tanh(1.4)*.95
 with wave.open(f'work/mix{n}.wav', 'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((mix*32767).astype(np.int16).tobytes())

@@ -72,6 +72,15 @@ About five to ten lines, run in the middle of `music.py`, which has the instrume
 when a word starts. `music.py` sets the level from the whole track, so turning the talking parts down turns the countdown up:
 lower the countdown as well (`mus[int(count*SR):] *= .5`), and check that it isn't louder than the voice was. Start light, build, stop dead at the turn, tick through the countdown with `countdown('Am')`.
 
+## Silent shorts and picture posts
+
+A story with no voice exports its own times beside `tell`: `export const cue = { words: [], count, end, dur }` (story101.js, story102.js).
+It needs no `work/cues.json` entry and no voice file, and `music.py` turns the music up. `ending(k, t0)` from `short.js` is its last three
+seconds, with the store badges, so it doesn't take the voiced videos' outro. Then `./still.sh N events` and `./full.sh N out.mp4` as usual.
+
+Picture posts are a story with one picture a second (story201.js). `./pictures.sh N <folder> <how many>` cuts each to 1080x1350, so keep
+everything between y -5.2 and 5.2, less for things close to the camera. Put titles at z -0.45 or their shadow lands on the next line.
+
 ## Looking at it
 
 `./still.sh N work/sN 10 2.4 17` makes pictures at those seconds (quality 10 is enough). `./still.sh N events` makes the music and prints any error in
