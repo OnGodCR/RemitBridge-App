@@ -2890,3 +2890,9 @@ videos already made belong here. 2) Him explaining a blog post or a money idea i
 4) Misc: a long video each week, clips from it, or something else. This settles the voice question from the samples, which were hard to follow
 without one. Claude's defaults, his to change: the long video goes up on Mondays and is filmed the Saturday before, its five parts are Tuesday to
 Saturday, and blog post 25 is skipped because it is off the website.
+
+**D242. The dashboard is on Vercel, and nothing is posted without Angad's OK** (Angad, 2026-12-24: "deploy this on Vercel"; "every single post is
+approved by me before it actually gets posted"). It lives at remitbridge-posts.vercel.app behind his Vercel sign-in, which replaces D240's "runs on
+his Mac only"; numbers, keys and small video copies sit in a private Vercel store. An OK covers one version of a post, so a new cut, caption or date
+asks again (Claude's default, the strict reading of his words). Posts that aren't made have a blank picture and their own Ideas tab: he asked
+whether everything "scheduled" existed, and 246 of 254 didn't. The look follows cluely.com, at his request, in the app website's green.

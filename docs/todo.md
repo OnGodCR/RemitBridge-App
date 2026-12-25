@@ -12,6 +12,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
 - [ ] **Watch one paper video to the end**, with the sound on: the last 8 seconds are the new RemitBridge outro, and Claude can't hear it.
+- [ ] **Approve the 8 finished videos** (first one goes up 2027-01-01): remitbridge-posts.vercel.app, under "Needs you". Nothing goes up without your OK.
 - [ ] **Film 15 short videos** (due 2026-12-26): scripts are in the dashboard, under "Needs you". Put the recordings in your Drive.
 - [ ] **Film 16 short videos** (due 2026-12-27): blog posts 13 to 29.
 - [ ] **Film 11 short videos** (due 2026-12-28).
@@ -35,6 +36,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 ## Making January to March (D241, 2026-12-24)
 
 - [x] Claude: the dashboard, with a page for every post, 2026-12-24 (D240)
+- [x] Claude: the dashboard on Vercel, private, with an OK needed on every post, 2026-12-24 (D242)
 - [x] Claude: all 93 short scripts for Angad, 2026-12-24
 - [x] Claude: scripts for January's four long videos, 2026-12-24
 - [x] Claude: words for all 82 new AI videos, 2026-12-24

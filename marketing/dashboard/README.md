@@ -2,33 +2,46 @@
 
 Every post from January to March 2027, plus what is already up: its picture, caption, script, links and numbers.
 
-**Open it:** double-click `open.command`, or run this from the repo. It opens at http://127.0.0.1:8090 and only this Mac can see it.
+**Open it:** https://remitbridge-posts.vercel.app, on any computer or phone. It is private: Vercel asks Angad to sign in with his own Vercel
+account first. `open.command` opens the same address.
 
-```bash
-python3 marketing/dashboard/dashboard.py
-```
-
-- **Posted:** what is up, with a link and the numbers for each platform.
-- **Scheduled:** what isn't up yet, by week, and how far along it is.
-- **Needs you:** what Angad has to film, by filming day. Each post lists what is needed and has a script to copy into a teleprompter.
+- **Posted:** what is up, with the numbers for each platform and a link to it there.
+- **Scheduled:** finished posts, waiting for Angad's OK or approved.
+- **Needs you:** what to approve, then what to film, by filming day, each with a script for a teleprompter.
+- **Ideas:** planned, not made. These have a blank picture on purpose: no stand-ins (Angad, 2026-12-24).
 - **Analytics:** every platform together, and where to connect them.
+
+**Nothing goes up without Angad's OK on that post.** His OK covers the version he saw. If the video, caption, title or date changes, it asks again.
 
 ## For Claude
 
-- `../calendar/plan.py` makes `../calendar/calendar.json`, the plan. What Angad says is in
-  `../calendar/scripts.md` and `long.md`, what the AI voice says is in `voice.md`, and captions are in `captions.md`. Change those, never the JSON.
-  Then run `python3 plan.py <website repo>/src/data/posts.js` there.
-- `posts.json` is what happened: links, captions, how far along. `dashboard.py posted <id> <platform> <link>` after a post goes up, and
-  `dashboard.py stage <id> filmed|ready|skipped|none`. Run `dashboard.py` with a wrong word to see every command.
-- `data/` stays on this Mac: `numbers.json`, `media/<id>.mp4` for the player, `thumbs/<id>.jpg` for the picture. A post with no thumbnail
-  shows a stand-in from `covers/` with its title on it. `thumbs/blog-<number>.jpg` are the website's own pictures.
-- Tests: `python3 -m unittest marketing/dashboard/test_dashboard.py`. They use fake platforms and a throwaway folder.
+- **Before posting anything:** bring his marks down (`live`, below), then run `dashboard.py ok <id>`. If it fails, don't post. After posting, run
+  `dashboard.py posted <id> <platform> <link>`, which refuses a post he hasn't approved.
+- **When a post is finished or changed:** put the video at `data/media/<id>.mp4` and a picture at `data/thumbs/<id>.jpg`, run
+  `dashboard.py made <id>`, commit, push, then `live`. It then asks for his OK.
+- **`dashboard.py live '<share link>'`** sends new videos, pictures and numbers up and brings his approvals, change requests and "I filmed it"
+  down. The link comes from the Vercel connector (`get_access_to_vercel_url`), lasts about a day, and lets anyone holding it in: never show it or save it.
+- **The plan:** `../calendar/plan.py` makes `calendar.json` here. What Angad says is in `../calendar/scripts.md` and `long.md`, what the AI voice
+  says is in `voice.md`, and captions are in `captions.md`. Change those, never the JSON, then run
+  `python3 plan.py <website repo>/src/data/posts.js` in that folder.
+- `posts.json` is what happened: links, and when a post was made. Run `dashboard.py` with a wrong word to see every command.
+- **To work on it:** `python3 marketing/dashboard/dashboard.py` runs a copy at http://127.0.0.1:8090 with its own marks in `data/`, which stays out
+  of git. Approvals there don't reach the live one.
+- Tests: `python3 -m unittest test_dashboard` in this folder. They use fake platforms, fake storage and a throwaway folder.
+- The look follows cluely.com and the app website (`site/landing.css`): white with a soft green wash, pale panels, no outlines, few words.
+
+## Where it runs
+
+Vercel project `remitbridge-posts` (free plan), built from this folder on each push to `main` that touches it. `api/index.py` runs the same server as
+on the Mac. Vercel Authentication covers every address of the project. Marks, numbers, platform keys, pictures and 720p copies of the videos sit in
+a private Blob store, reached through `blob.py`; the full-quality videos stay in Drive. Videos are stored in 4 MB pieces because Vercel limits
+what one request can carry.
 
 ## The numbers
 
-`pull.py` asks each platform for them through its own free, official API, twice a day while the dashboard is open, or with the Refresh button. It
-can only read. Angad connects each platform once, under Analytics, where the steps are. Keys go into the Mac's Keychain under "RemitBridge
-dashboard", and never into a file or the chat.
+`pull.py` asks each platform through its own free, official API, once a day, when the page is opened with numbers over 12 hours old, or with the
+Refresh button. It can only read. Angad connects each platform once, under Analytics, where the steps are. Keys go into the private store (on a
+local copy, the Mac's Keychain), and never into git or the chat.
 
 - **YouTube:** an API key. Views, likes, comments, subscribers.
 - **Instagram:** a token from the RemitBridge Meta app. No review is needed for our own account. It lasts 60 days and renews itself.
@@ -36,4 +49,5 @@ dashboard", and never into a file or the chat.
 - **TikTok:** a sandbox app, which needs no review. Not confirmed: TikTok's pages don't say outright that a sandbox can read video numbers. If
   it can't, the numbers come from TikTok Studio by hand, with `dashboard.py read tiktok`.
 
-Not tried with real keys yet (2026-12-24). The four addresses answer, and refuse a wrong key as they should.
+Not tried with real keys yet (2026-12-24). The four addresses answer, and refuse a wrong key as they should. Also not confirmed: whether Vercel's
+own daily timer gets past the sign-in. Opening the page refreshes old numbers either way.
