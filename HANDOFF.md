@@ -22,8 +22,9 @@ Angad's new plan (D241): each day an AI video with a voice, him explaining somet
 double-click `marketing/dashboard/open.command`. How it works: `marketing/dashboard/README.md`.
 He asked for the dashboard and post pages first, then scripts, and no thumbnails yet.
 Done: Posted, Scheduled, Needs you and Analytics, a page for every post, his 93 short scripts, and the part that gets numbers from the platforms.
-Left, in this order: scripts for the long videos (the first is filmed January 2) and the AI videos, captions, then thumbnails. Stand-in
-pictures show until then. **No platform is connected yet**: he makes the keys, with the steps under Analytics.
+Then the words: `voice.md` (all 82 new AI videos), `long.md` (January's four long videos, whose five parts are also the clips) and `captions.md`
+(January), all in `marketing/calendar`. Left: long scripts and captions for February and March, making the posts, and thumbnails when he says go.
+Stand-in pictures show until then. **No platform is connected yet**: he makes the keys, with the steps under Analytics.
 Instagram's numbers haven't been read at all. For him to decide: where the AI voice comes from, since the free allowance doesn't cover 82 videos at once.
 The Google Docs for the calendar and for recording session 1 are out of date; the dashboard replaced them.
 

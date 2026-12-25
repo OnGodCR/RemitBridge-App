@@ -36,9 +36,10 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 - [x] Claude: the dashboard, with a page for every post, 2026-12-24 (D240)
 - [x] Claude: all 93 short scripts for Angad, 2026-12-24
-- [ ] Claude: scripts for January's four long videos (due 2026-12-30)
-- [ ] Claude: voice scripts for the AI videos (due 2026-12-28)
-- [ ] Claude: captions for January's posts (due 2026-12-30)
+- [x] Claude: scripts for January's four long videos, 2026-12-24
+- [x] Claude: words for all 82 new AI videos, 2026-12-24
+- [x] Claude: captions for January's posts, 2026-12-24
+- [ ] Claude: captions for February and March (due 2027-01-24)
 - [ ] Claude: thumbnails, once Angad says go
 - [ ] Claude: the 28 blog carousels (due 2026-12-30)
 - [ ] Claude: January's AI videos, once the voice is settled (due 2026-12-31)

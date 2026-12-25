@@ -34,7 +34,7 @@ const button = (act, label, more = '', cls = '') => `<button class="btn ${cls}" 
 // ---- the three lists of posts ----
 function list(tab) {
   const all = D.posts.filter((p) => TABS[tab].has.includes(p.state)), months = [...new Set(all.map((p) => p.date.slice(0, 7)))], q = find.q.trim().toLowerCase(); if (!months.includes(find.month)) find.month = 'all'; if (!all.some((p) => p.slot === find.slot)) find.slot = 'all';
-  const shown = all.filter((p) => (find.slot === 'all' || p.slot === find.slot) && (find.month === 'all' || p.date.startsWith(find.month)) && (!q || [p.title, p.series, p.about, p.caption, p.script].join(' ').toLowerCase().includes(q)));
+  const shown = all.filter((p) => (find.slot === 'all' || p.slot === find.slot) && (find.month === 'all' || p.date.startsWith(find.month)) && (!q || [p.title, p.series, p.about, p.caption, p.script, p.voice, p.part].join(' ').toLowerCase().includes(q)));
   const bar = `<div class="filters"><div class="pick" role="group" aria-label="Kind of post">${Object.entries({ all: 'All', ...SLOTS }).filter(([k]) => k === 'all' || all.some((p) => p.slot === k)).map(([k, v]) => `<button data-slot="${k}" aria-pressed="${find.slot === k}">${v}</button>`).join('')}</div>
     ${months.length > 1 ? `<select id="month" aria-label="Month"><option value="all">Every month</option>${months.map((m) => `<option value="${m}"${find.month === m ? ' selected' : ''}>${fmt(m + '-01', { month: 'long', year: 'numeric' })}</option>`).join('')}</select>` : ''}
     <input type="search" id="q" placeholder="Search posts" aria-label="Search posts" value="${esc(find.q)}"></div>`;
@@ -77,6 +77,7 @@ function onePost(id) {
     <div class="about"><header><div class="meta"><span>${full(p.date)}</span><span>${SLOTS[p.slot]}</span>${SLOTS[p.slot] === kind(p) ? '' : `<span>${esc(kind(p))}</span>`}</div><h1>${esc(p.title)}</h1>${state(p)}</header>
     ${needs(p)}
     ${p.script ? `<section><div class="head"><h2>Your script</h2>${button('copy', 'Copy for the teleprompter', 'data-what="script"')}</div><div class="script">${esc(p.script)}</div></section>` : ''}
+    ${p.part ? `<section><h2>What you say in this clip</h2><div class="script">${esc(p.part)}</div></section>` : ''}
     ${p.voice ? `<section><div class="head"><h2>What the voice says</h2>${button('copy', 'Copy', 'data-what="voice"')}</div><div class="script">${esc(p.voice)}</div></section>` : ''}
     <section><div class="head"><h2>Caption</h2>${p.caption ? button('copy', 'Copy', 'data-what="caption"') : ''}</div>${p.caption ? `<p class="caption">${esc(p.caption)}</p>` : '<p class="soft">Not written yet. Claude writes it with the post.</p>'}</section>
     <section><h2>${p.state === 'posted' ? "Where it's up" : 'Where it goes'}</h2><div class="scroll"><table class="links"><thead><tr><th>Platform</th><th class="n">Views</th><th class="n">Likes</th><th class="n">Comments</th><th>Read</th></tr></thead><tbody>${rows}</tbody>${p.state === 'posted' ? `<tfoot><tr><td>Together</td><td class="n">${total('views')}</td><td class="n">${total('likes')}</td><td class="n">${total('comments')}</td><td></td></tr></tfoot>` : ''}</table></div>${p.slot === 'carousel' ? '<p class="soft" style="margin-top:.75rem">YouTube Shorts takes no pictures, and TikTok only takes them from a phone.</p>' : ''}</section>

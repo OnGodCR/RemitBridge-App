@@ -15,7 +15,9 @@ python3 marketing/dashboard/dashboard.py
 
 ## For Claude
 
-- `../calendar/plan.py` makes `../calendar/calendar.json`, the plan. Scripts come from `../calendar/scripts.md`. Change those two, never the JSON.
+- `../calendar/plan.py` makes `../calendar/calendar.json`, the plan. What Angad says is in
+  `../calendar/scripts.md` and `long.md`, what the AI voice says is in `voice.md`, and captions are in `captions.md`. Change those, never the JSON.
+  Then run `python3 plan.py <website repo>/src/data/posts.js` there.
 - `posts.json` is what happened: links, captions, how far along. `dashboard.py posted <id> <platform> <link>` after a post goes up, and
   `dashboard.py stage <id> filmed|ready|skipped|none`. Run `dashboard.py` with a wrong word to see every command.
 - `data/` stays on this Mac: `numbers.json`, `media/<id>.mp4` for the player, `thumbs/<id>.jpg` for the picture. A post with no thumbnail

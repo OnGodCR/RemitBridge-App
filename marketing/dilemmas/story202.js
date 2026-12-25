@@ -12,9 +12,9 @@ export function tell(k) {
   // 0 what would you do?
   slide((s) => { back(s, CREAM, 'block', '#8a5a2c'); s.who('you', 0, -2.8, 1.0, 0.2, [[0, { ...SHRUG, mouth: 'flat', tiltB: -1, lift: 0.6, wide: 0.4, ly: 0.4 }]]); letter(s, 'A', -3.3, -4.2, C.green, 2.2); letter(s, 'B', 3.3, -4.2, C.goldDk, 2.2); });
   // 1 word of the week
-  slide((s) => { back(s, C.mint, 'rays'); s.still(X.paperPage(5), 0, -2.4, 0, 0.05, 1.15); s.still(page(4, false), 0, -2.5, 0.3, -0.03); s.still(tag('noun', 0.62, C.gold, 5), 1.5, -4.4, 1.0, 0.05); });
+  slide((s) => { back(s, C.mint, 'stripe'); s.still(X.paperPage(5), 0, -2.4, 0, 0.05, 1.15); s.still(page(4, false), 0, -2.5, 0.3, -0.03); s.still(tag('noun', 0.62, C.gold, 5), 1.5, -4.4, 1.0, 0.05); });
   // 2 guess
-  slide((s) => { back(s, C.green, 'rays'); const a = X.phone(5.6, { seed: 3, screen: C.mint }), b = X.phone(5.6, { seed: 7, screen: C.pale }); s.still(a, -1.75, -2.7, 0.2, 0.07); s.still(b, 1.75, -2.7, 0.3, -0.07); s.still(L('?', 2.3, C.green, { seed: 3 }), -1.75, -3.5, 0.75, 0.07); s.still(L('?', 2.3, C.goldDk, { seed: 9 }), 1.75, -3.5, 0.85, -0.07); });
+  slide((s) => { back(s, C.green, 'stripe'); const a = X.phone(5.6, { seed: 3, screen: C.mint }), b = X.phone(5.6, { seed: 7, screen: C.pale }); s.still(a, -1.75, -2.7, 0.2, 0.07); s.still(b, 1.75, -2.7, 0.3, -0.07); s.still(L('?', 2.3, C.green, { seed: 3 }), -1.75, -3.5, 0.75, 0.07); s.still(L('?', 2.3, C.goldDk, { seed: 9 }), 1.75, -3.5, 0.85, -0.07); });
   // 3 true or false
   slide((s) => { back(s, '#7fb5a4', 'stripe'); s.still(rect(3.9, 4.3, C.green, { th: 0.1, seed: 3, r: 0.12 }), -2.1, -2.7, 0.1, 0.03); s.still(rect(3.9, 4.3, RED, { th: 0.1, seed: 8, r: 0.12 }), 2.1, -2.8, 0.2, -0.03); s.still(poly([[-1.2, 0.1], [-0.75, 0.5], [-0.25, -0.1], [0.95, 1.25], [1.35, 0.85], [-0.25, -0.95]], C.snow, { th: 0.12, seed: 4 }), -2.15, -2.8, 0.4, 0.03); const bar = (r) => at(rect(0.55, 2.7, C.snow, { th: 0.1, seed: 6 }), 0, 0, 0, r); s.still(group(bar(0.785), bar(-0.785)), 2.1, -2.8, 0.45, -0.03); });
   // 4 spot the scam
@@ -26,7 +26,7 @@ export function tell(k) {
   // 7 how to
   slide((s) => { back(s, '#7fb5a4', 'stripe', C.night); [[-2.7, 0.08, '1', C.green], [0, -0.02, '2', C.goldDk], [2.7, -0.07, '3', C.deep]].forEach(([x, r, q, c], i) => { s.still(rect(2.5, 3.5, C.snow, { th: 0.07, seed: 50 + i, r: 0.1 }), x, -2.6 - 0.2 * (i % 2), 1.9 + 0.1 * i, r); s.still(L(q, 2.1, c, { seed: 5 + i }), x, -3.4 - 0.2 * (i % 2), 2.2 + 0.1 * i, r); }); });
   // 8 checklist
-  slide((s) => { back(s, C.green, 'rays'); s.still(rect(5.1, 6.0, '#8a5a2c', { th: 0.14, seed: 4, r: 0.16 }), 0, -3.0, 0.1, 0.02); s.still(page(5, true), 0, -3.0, 0.4, 0.02); s.still(rect(1.9, 0.6, C.gold, { th: 0.16, seed: 6, r: 0.12 }), 0, -0.1, 0.6, 0.02); });
+  slide((s) => { back(s, C.green, 'stripe'); s.still(rect(5.1, 6.0, '#8a5a2c', { th: 0.14, seed: 4, r: 0.16 }), 0, -3.0, 0.1, 0.02); s.still(page(5, true), 0, -3.0, 0.4, 0.02); s.still(rect(1.9, 0.6, C.gold, { th: 0.16, seed: 6, r: 0.12 }), 0, -0.1, 0.6, 0.02); });
   // 9 countries
   slide((s) => { back(s, CREAM, 'rays', '#8a5a2c'); s.still(X.house(), -1.6, -1.95, 0.6, 0.02, 0.92); s.still(suitcase(), 2.2, -3.0, 2.2, -0.05, 0.98); });
   // 10 one number
@@ -38,7 +38,7 @@ export function tell(k) {
   slide((s) => { back(s, C.gold, 'rays', '#8a5a2c'); clap(s, 0, -3.1, 2.0, 1.12); });
   slide((s) => { back(s, C.mint, 'rays', C.deep); [-2.75, 0, 2.75].forEach((x, i) => { s.still(rect(2.35, 4.1, C.night, { th: 0.1, seed: 60 + i, r: 0.16 }), x, -2.85 + 0.15 * (i % 2), 1.9, [0.06, 0, -0.06][i]); s.still(poly([[-0.45, -0.6], [0.65, 0], [-0.45, 0.6]], i === 1 ? C.gold : C.snow, { th: 0.08, seed: 70 + i }), x, -2.8 + 0.15 * (i % 2), 2.2, [0.06, 0, -0.06][i], 1.1); }); });
   // 14 Remmy, 15 the app
-  slide((s) => { back(s, C.green, 'rays'); remmy(s, 0, -2.9, 1.0, 2.1); });
+  slide((s) => { back(s, C.green, 'stripe'); remmy(s, 0, -2.9, 1.0, 2.1); });
   slide((s) => { back(s, C.mint, 'stripe'); const ph = X.phone(7.4, { seed: 3, screen: C.snow }); ph.add(at(rect(2.7, 0.85, C.green, { r: 0.12, th: 0.03 }), 0, 2.4, 0.22), ...[0, 1, 2, 3].map((i) => at(rect(2.7, 0.72, i ? '#e4ede8' : C.gold, { r: 0.12, th: 0.03, seed: 80 + i }), 0, 1.3 - i * 0.95, 0.22))); s.still(ph, 0, -3.5, 0.2, -0.04); });
   shot(16, 18, (s) => s.still(wall(C.mint), 0, 0, 0));
   return { pickAt: 99, badge: '', note: null };

@@ -110,7 +110,13 @@ def scripts(path):
             m = re.search(r'(?m)^Facts: (.+)$', body); say = re.sub(r'(?m)^Facts: .+$', '', body).strip()
             assert head[3:] not in out, head; out[head[3:]] = {'say': say, 'facts': m[1] if m else '', 'section': section}
     return out
-SAY = scripts(HERE / 'scripts.md')
+SAY, VOICE = scripts(HERE / 'scripts.md'), scripts(HERE / 'voice.md')
+def longs(path):
+    """The long videos: {title: {part: {say, facts}}}, in order."""
+    return {b.partition('\n')[0]: {p.partition('\n')[0]: {'say': re.sub(r'(?m)^Facts: .+$', '', p.partition('\n')[2]).strip(), 'facts': ' '.join(re.findall(r'(?m)^Facts: (.+)$', p))}
+            for p in re.split(r'(?m)^### ', b)[1:]} for b in re.split(r'(?m)^## ', path.read_text())[1:]}
+FILM = longs(HERE / 'long.md')
+CAPTIONS = dict(re.findall(r'(?m)^(\d{4}-\d\d-\d\d-\d): (.+)$', (HERE / 'captions.md').read_text()))
 EARLY = [t for t, s in SAY.items() if s['section'].startswith('Extra')]
 IDEAS = [t for t, s in SAY.items() if s['section'].startswith('Money ideas')]
 # 4. Misc. A long video every Monday, and its five parts as clips from Tuesday to Saturday. Sundays are something else.
@@ -241,21 +247,23 @@ def build():
         w = d.weekday(); post = next(blog, None)
         series, title = {0: lambda: ('What would you do?', nx('story', STORY)), 4: lambda: ('What would you do?', nx('story', STORY)), 1: lambda: ('Word of the week', nx('word', WORD)), 2: lambda: ('Guess', nx('guess', GUESS)),
                          3: lambda: ('True or false', nx('tf', TF)), 5: lambda: ('Spot the scam', nx('scam', SCAM)), 6: lambda: ('Things parents say', nx('parent', PARENT))}[w]()
-        rows = [dict(slot='ai', series=series, title=title, about=SERIES[series])]
+        rows = [dict(slot='ai', series=series, title=title, about=SERIES[series], **({'voice': VOICE[title]['say'], 'facts': VOICE[title]['facts']} if title in VOICE else {}))]
         if post:
             i, t, about = post; rows += [dict(slot='camera', series='Blog post', about=about, blog=i, read=address(t), **camera(t, f'Blog post {i}', d)), dict(slot='carousel', series='Blog post', title=t, about=about, blog=i, read=address(t))]
         else:
             t = next(ideas); series, src = STILL[w]
             rows += [dict(slot='camera', series='Money idea', about='You explain one idea in plain words.', **camera(t, t, d)), dict(slot='carousel', series=series, title=src[s[w]], about=SERIES[series])]; s[w] += 1
         if w == 0:
-            week += 1; t, parts = LONG[week]; rows.append(dict(slot='misc', series='Long video', title=t, about='This week\'s long video, about four minutes. Its five parts are: ' + '; '.join(parts) + '.', parts=parts, film=max(date(2027, 1, 2), d - timedelta(2)).isoformat()))
+            week += 1; t, parts = LONG[week]; said = FILM.get(t, {}); assert not said or list(said) == parts, (t, parts, list(said))
+            rows.append(dict(slot='misc', series='Long video', title=t, **({'script': '\n\n'.join(f'[Part {k + 1}: {p}]\n\n{x["say"]}' for k, (p, x) in enumerate(said.items())), 'facts': ' '.join(x['facts'] for x in said.values() if x['facts'])} if said else {}), about='This week\'s long video, about four minutes. Its five parts are: ' + '; '.join(parts) + '.', parts=parts, film=max(date(2027, 1, 2), d - timedelta(2)).isoformat()))
         elif w == 6 and d > date(2027, 1, 3): series, t = next(other); rows.append(dict(slot='misc', series=series, title=t, about=SERIES[series]))
         elif week < 0: t = next(early); rows.append(dict(slot='misc', series='You on camera', about='An extra one for the first three days, before the long videos start.', **camera(t, t, d)))
-        else: monday = d - timedelta(w); rows.append(dict(slot='misc', series='Clip', title=LONG[week][1][w - 1], about=f'Part {w} of "{LONG[week][0]}", cut to stand on its own.', of=f'{monday}-4'))
-        days.append((d, [dict(id=f'{d}-{k + 1}', date=d.isoformat(), **r) for k, r in enumerate(rows)])); d += timedelta(1)
+        else: monday = d - timedelta(w); x = FILM.get(LONG[week][0], {}).get(LONG[week][1][w - 1], {}); rows.append(dict(slot='misc', series='Clip', title=LONG[week][1][w - 1], **({'part': x['say'], 'facts': x['facts']} if x else {}), about=f'Part {w} of "{LONG[week][0]}", cut to stand on its own.', of=f'{monday}-4'))
+        days.append((d, [dict(id=f'{d}-{k + 1}', date=d.isoformat(), **r, **({'caption': CAPTIONS.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in CAPTIONS else {})) for k, r in enumerate(rows)])); d += timedelta(1)
     for k, src in dict(story=STORY, word=WORD, guess=GUESS, tf=TF, scam=SCAM, parent=PARENT).items(): assert n[k] == len(src), (k, n[k], len(src))
     for w in range(7): assert s[w] == len(STILL[w][1]), (w, s[w], len(STILL[w][1]))
     assert len(days) == 90 and week + 1 == len(LONG) and all(len(p) == 5 for _, p in LONG) and next(ideas, None) is None and next(other, None) is None and next(blog, None) is None
+    assert not CAPTIONS, CAPTIONS  # a caption for a day that isn't there
     return days
 
 SLOTS = {'ai': 'AI video', 'camera': 'You explain', 'carousel': 'Carousel', 'misc': 'Misc'}

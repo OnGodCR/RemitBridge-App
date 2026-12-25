@@ -274,8 +274,8 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       his voiceover for the first-person one.
 - [ ] **Four posts a day from January 1 (D241, 2026-12-24):** an AI video with a voice, Angad explaining something, a carousel, and misc
       (a weekly long video, its clips, or something else). 360 posts. Claude makes and posts them. Posts with his face get angad.buildz as a
-      collaborator; on TikTok only before posting (D234). **The dashboard is built (D240):** `marketing/dashboard/README.md`. Left: scripts for the
-      long and AI videos, captions, then thumbnails (not until he says); Angad's filming (93 short scripts are ready); connecting the four
+      collaborator; on TikTok only before posting (D234). **The dashboard is built (D240):** `marketing/dashboard/README.md`. Every script for
+      January and all AI videos is written, with January's captions. Left: February and March's long scripts and captions; thumbnails (not until he says); Angad's filming (93 short scripts are ready); connecting the four
       platforms, which needs keys he makes; where the AI voice comes from.
 - [ ] **Version 1.1.0 and the store listings (D213-D217, 2026-12-23):** the pictures were redrawn like Duolingo's listing (D217), approved by Angad. **Google Play's new listing is live (approved 2026-12-23, D218).** The App Store's text and pictures (English, Spanish, Vietnamese, Hindi) are entered as 1.1.0; the rating box and five languages are in the code; builds started. The tax-help flyer is in
       `marketing/flyer/`. Left: a try on a phone, then his yes to submit 1.1.0.

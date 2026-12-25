@@ -45,7 +45,7 @@ class Dashboard(unittest.TestCase):
 
     def test_calendar(self):
         posts = d.build('2027-01-01')['posts']; plan = [p for p in posts if p['id'] != 'a']; self.assertEqual(len(plan), 360)
-        self.assertTrue(all(p.get('script') for p in plan if p['slot'] == 'camera')); by = {p['id']: p for p in plan}
+        self.assertTrue(all(p.get('script') for p in plan if p['slot'] == 'camera')); made = json.loads((HERE / 'posts.json').read_text()); self.assertEqual([p['title'] for p in plan if p['slot'] == 'ai' and not p.get('voice') and p['id'] not in made], []); by = {p['id']: p for p in plan}
         self.assertEqual({by[p['of']]['series'] for p in plan if 'of' in p}, {'Long video'}); self.assertEqual(sum(p['late'] for p in d.build('2027-01-03')['posts']), 8)
 
     def test_stages(self):
