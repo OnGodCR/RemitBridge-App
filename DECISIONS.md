@@ -2967,8 +2967,8 @@ himself, and each script marks the lines only he can confirm.
 **D256. Carousels can report on stablecoins and fintech news, and none gets made before he approves an example** (Angad, 2026-12-25). Every number needs its source and
 date on the slide or in the caption, from the company, regulator or paper itself.
 
-**D257. The Android app is shrunk, and goes to Google Play as 1.1.1 without a phone test first** (Angad, 2026-12-25: "Start on it", then "tests can be skipped, just
-upload it"). Google warns it may show the app less from February 2027 if the code isn't shrunk. `expo-build-properties` in `mobile/app.json` turns on R8 and resource
+**D257. The Android app is shrunk, and goes to Google Play as 1.1.1 once Angad has tried it on a phone** (Angad, 2026-12-25: "Start on it"; first "tests can be skipped, just
+upload it", then "dont upload yet ill do the test"). Google warns it may show the app less from February 2027 if the code isn't shrunk. `expo-build-properties` in `mobile/app.json` turns on R8 and resource
 shrinking, with keep rules for the classes that native code looks up by name. The first test build took the app code from 54.7 to 20.7 MB, and comparing it with the
 unshrunk one showed two gaps: Expo's error classes and the GIF decoder. Both have rules now. A new native library needs the same comparison, because a missing rule only
 shows up as a crash on a release build.
