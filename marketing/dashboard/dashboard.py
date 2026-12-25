@@ -187,12 +187,12 @@ def thin(readings, now=None):
     return sorted(out.values(), key=lambda r: datetime.fromisoformat(r['at']))
 
 
-def pull_all(hours=0):
+def pull_all(hours=0, only=None):
     """Ask each connected platform for its numbers. With hours, skip one that was read more recently than that. Returns {platform: message}."""
     said = {}; numbers = kept('numbers', list)
     for platform, on in pull.connected().items():
         last = next((r for r in reversed(numbers) if r['platform'] == platform), None)
-        if not on or (hours and last and (datetime.now().astimezone() - datetime.fromisoformat(last['at'])).total_seconds() < hours * 3600): continue
+        if not on or (only and platform != only) or (hours and last and (datetime.now().astimezone() - datetime.fromisoformat(last['at'])).total_seconds() < hours * 3600): continue
         links = {i: p['links'][platform] for i, p in load(POSTS, {}).items() if platform in p.get('links', {})}
         try: notes = read(platform, pull.PULL[platform](links)); said[platform] = ' '.join(notes) or 'ok'
         except (pull.Failed, Wrong) as e: said[platform] = str(e)
@@ -255,7 +255,7 @@ class Page(BaseHTTPRequestHandler):
             if path == '/data': return self.answer(build())
             if path.rstrip('/') == '/tiktok/callback':
                 q = {k: v[0] for k, v in parse_qs(url.query).items()}
-                try: pull.tiktok_back(q, HOME); where = '/#/analytics'
+                try: pull.tiktok_back(q, HOME); pull_all(only='tiktok'); where = '/#/analytics'
                 except pull.Failed as e: print('TikTok:', e, flush=True); where = '/#/analytics/tiktok-failed'
                 return self.give(b'', status=302, extra=[('Location', where)])
             if path == '/cron': return self.answer(pull_all(hours=12))
@@ -284,7 +284,7 @@ class Page(BaseHTTPRequestHandler):
             body = json.loads(raw or b'{}')
             if url.path == '/mark': mark(body['id'], body['what'], body.get('v'), body.get('text', '')); return self.answer(build())
             if url.path == '/pull': said = pull_all(int(body.get('hours', 0))); return self.answer({'said': said, 'data': build()})
-            if url.path == '/connect': go = pull.connect(body['platform'], body['keys'], HOME); return self.answer({'go': go, 'data': build()})
+            if url.path == '/connect': go = pull.connect(body['platform'], body['keys'], HOME); go or pull_all(only=body['platform']); return self.answer({'go': go, 'data': build()})
             if url.path == '/disconnect': pull.forget(body['platform']); return self.answer({'data': build()})
             if url.path == '/sync':  # from "dashboard.py live": the files it just sent, and readings done by hand
                 if body['files']: keep('files', dict, lambda f: [f.setdefault(k, {}).update(body['files'].get(k, {})) for k in ('media', 'thumbs')])

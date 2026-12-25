@@ -22,7 +22,9 @@ YouTube: the Data API is on in the Google Cloud project, and the key form is fil
 insights permissions, and `remitbridgelabs` was invited as an Instagram tester; the invitation has to be accepted from that account, then the token is
 made under "API setup with Instagram login". Facebook: the app has `pages_show_list`, `pages_read_engagement` and `read_insights`, and the Graph API
 Explorer is set to ask for only those. TikTok: needs a developer account, which he has to sign up for. The Meta app is the live WhatsApp one; its
-WhatsApp use case wasn't touched. Carousels: `marketing/stills` (D243), with January 1 drawn as the sample. Voice credits: D244.
+WhatsApp use case wasn't touched. Later the same day: YouTube is connected
+and its 9 videos read; `remitbridgelabs` accepted the invitation and is listed on the Meta page, so Instagram only needs its token made and pasted.
+The Explorer lost its Facebook permissions when the app restarted. Carousels: `marketing/stills` (D243), with January 1 drawn as the sample. Voice credits: D244.
 
 ## 2026-12-24: the posts dashboard, and four posts a day
 

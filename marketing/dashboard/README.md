@@ -49,5 +49,6 @@ local copy, the Mac's Keychain), and never into git or the chat.
 - **TikTok:** a sandbox app, which needs no review. Not confirmed: TikTok's pages don't say outright that a sandbox can read video numbers. If
   it can't, the numbers come from TikTok Studio by hand, with `dashboard.py read tiktok`.
 
-Not tried with real keys yet (2026-12-24). The four addresses answer, and refuse a wrong key as they should. Also not confirmed: whether Vercel's
+YouTube works with its real key (2026-12-25: all 9 videos read). Instagram, Facebook and TikTok haven't been tried with real keys yet. A platform is
+read the moment it connects, and `#/analytics/instagram` (or any platform's name) opens straight to the box for its key. Also not confirmed: whether Vercel's
 own daily timer gets past the sign-in. Opening the page refreshes old numbers either way.
