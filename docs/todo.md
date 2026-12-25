@@ -24,7 +24,6 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Try version 1.1.0 on your phone**: open expo.dev/accounts/ongodcr/projects/remitbridge/builds/56d079e3-8af2-4264-aca3-fccc8b046fa9 in Samsung Internet and install it. Check a price, a scan and Remmy.
 - [ ] **Ask people who already use the app for a rating**: one at a time, never for anything in return. The message is in "Emails and posts to send".
 - [ ] **Do YouTube's one-time verification**: it makes links in descriptions clickable. The phone part is done, so custom thumbnails already work.
-- [ ] **Say yes to clips 1, 3, 4 and 5 on YouTube Shorts**: Claude posts them. Clip 2 ("Zero fees") is up since 2026-12-24.
 - [ ] **Message one Facebook group admin**: start with Indians in Seattle. The drafts are in "Facebook group posts".
 - [ ] **Reply to comments**: a few minutes whenever a video goes up.
 

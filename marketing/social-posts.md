@@ -99,9 +99,9 @@ Contact: hello@remitbridgelabs.org
 - YouTube Shorts title: How I built RemitBridge, a free money transfer comparison app #Shorts
 - YouTube Shorts description: How I built RemitBridge: React Native, Supabase, Python and a lot of checking. Then the lines above.
 
-### Clips 1 to 5: two a day on TikTok from December 24 (on YouTube, clip 2 is up; the rest wait for Angad's yes)
+### Clips 1 to 5: two a day on TikTok from December 24 (on YouTube, clip 2 is up and the rest are scheduled, Pacific time)
 
-**1. One paycheck, three households** (32 s)
+**1. One paycheck, three households** (32 s; YouTube Dec 25, 12 PM: https://youtube.com/shorts/XqeVW7BTUZA)
 
 - Text over the video: Remittances: one paycheck, three households
 - TikTok caption: 1 paycheck, 3 households, 3 countries. When the money is already split that many ways, losing even a little of it on a transfer matters. #immigrantfamily #familyabroad #remittance
@@ -115,21 +115,21 @@ Contact: hello@remitbridgelabs.org
 - YouTube Shorts title: "Zero fees" can still cost you #Shorts
 - YouTube Shorts description: "Zero fees" can still cost you. Check the exchange rate. Then the lines above.
 
-**3. Scan an old receipt** (22 s)
+**3. Scan an old receipt** (22 s; YouTube Dec 24, 6 PM: https://youtube.com/shorts/oHWBl4sVesk)
 
 - Text over the video: what your old transfer really cost
 - TikTok caption: If you still have a receipt from the last time you sent money home, scan it. It shows you what the fee took and what the exchange rate took. Your name and account number get covered on your phone first #sendingmoney #moneytips #immigrantfamily
 - YouTube Shorts title: Scan an old transfer receipt, see what it really cost #Shorts
 - YouTube Shorts description: Scan an old transfer receipt and see what it really cost. Then the lines above.
 
-**4. Meet Remmy** (18 s)
+**4. Meet Remmy** (18 s; YouTube Dec 25, 6 PM: https://youtube.com/shorts/Pfxp_aV1bCg)
 
 - Text over the video: meet remmy
 - TikTok caption: This is Remmy. You can ask him something like "how much would $500 to India be" and he answers from prices we already checked. He is an AI though, so he can still get things wrong #appdev #ai #sendingmoney
 - YouTube Shorts title: Meet Remmy, the assistant inside RemitBridge #Shorts
 - YouTube Shorts description: Meet Remmy, the assistant inside RemitBridge. Then the lines above.
 
-**5. The WhatsApp bot** (17 s)
+**5. The WhatsApp bot** (17 s; YouTube Dec 26, 12 PM: https://youtube.com/shorts/uuFgTae2fvI)
 
 - Text over the video: sending money home? text this bot first
 - TikTok caption: You don't even need to download anything for this one. Text the bot "500 to India" on WhatsApp and it tells you what each company would give your family. It works in English and Hindi #whatsapp #india #nri #sendingmoney
