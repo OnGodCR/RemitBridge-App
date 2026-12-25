@@ -2,20 +2,20 @@
 
 Based on the [customer research report](customer-research.md) and D231. Angad reads the Google Doc copy (Drive file 1w7-JtuMDNouj4iHNKyvLfUevwetFPaSbkFo-dUffVnE).
 
-Runs January 1 to March 31, 2027 (D241). Every post, its script and its numbers are in the [dashboard](dashboard/README.md). The same list to read is the [posting calendar](posting-calendar.md).
+Runs December 25, 2026 to March 24, 2027 (D241, D253). Every post, its script and its numbers are in the [dashboard](dashboard/README.md). The same list to read is the [posting calendar](posting-calendar.md).
 
 Four posts a day on TikTok, Instagram, YouTube and Facebook. That is 360 posts.
 
-Indian senders come first, until January 21. After that Indian, Filipino and Mexican families take turns.
+Indian senders come first, until January 14. After that Indian, Filipino and Mexican families take turns.
 
 ## 1. What goes up each day
 
-The same posts go on every platform, a few hours apart.
+The same posts go on every platform. The AI video goes up at 8 am in Seattle, the carousel at noon, you at 4 pm and the last one at 7 pm. The studies on the best times disagree with each other, so these get checked against our own numbers after two weeks (`dashboard.py insights`).
 
 - An AI video, in cut paper with an AI voice. Mondays and Fridays are "What would you do?". The other days are a word, a guess, true or false, a scam, or something parents say.
 - You explaining something in plain words, 25 to 45 seconds. In January it is the blog post of the day. After that it is one money idea.
 - A carousel. In January it is about the same blog post. After that it is a how-to, a checklist, a country, a number or a comparison.
-- One more. Mondays are your long video for the week, about four minutes. Tuesday to Saturday are clips cut from it. Sundays are something else, like Remmy or a look at the app.
+- One more. Mondays are your long video for the week, about five minutes. Tuesday to Saturday are clips cut from it. Sundays are something else, like Remmy or a look at the app.
 
 ## 2. Getting people to the app
 
@@ -31,17 +31,17 @@ Every video now ends the same way.
 
 India first, and all 28 blog posts.
 
-- January 1 to 21: India. First transfers of the year, the hidden cost, family and festivals.
-- January 22 to 31: the Philippines and Mexico come in.
-- January 1 to 28: one blog post a day, in order, as your video and as the carousel.
-- January 1 to 3: three extra ones from you, before the long videos start on January 4.
+- December 25 to January 14: India. First transfers of the year, the hidden cost, family and festivals.
+- January 15 to 31: the Philippines and Mexico come in.
+- December 25 to January 21: one blog post a day, in order, as your video and as the carousel. It is a daily series, "day one of making international banking easy".
+- December 25 to 27: the paper film about the lab, then two extra ones from you, before the long videos start on December 28.
 
 ## 4. February
 
 All three groups evenly.
 
 - February 5 and 6: Tết.
-- February 12 to 14: love and money.
+- February 8: Valentine's Day, love and money.
 - Nine of the blog posts come back as carousels, into March.
 
 ## 5. March
@@ -49,24 +49,25 @@ All three groups evenly.
 Holidays are when families send.
 
 - March 1 to 10: Eid, which falls around March 9 or 10.
-- March 15 to 23: Holi, around March 22 or 23.
-- March 22 to 28: Easter, on March 28.
-- March 29 to 31: the best of the three months, made again.
+- March 19: Holi, which is March 22.
+- March 12 to 23: Easter, on March 28.
+- The last days: the best of the three months, made again.
 
 ## 6. What Claude makes
 
 - 82 new AI videos, to go with the eight we have. The free voice allows about 25 a month at these lengths, so either they get made a month at a time, or we use a free voice that runs on your Mac. That one is yours to pick.
-- 90 carousels.
+- 90 carousels. Some of them report on stablecoins and what's new in fintech, each with its source and date (D256). None gets made before you approve the example.
 - 62 clips from your long videos, the same week you film each one.
 - 12 Sunday videos.
 - Every edit of your recordings, with captions and the outro.
 
 ## 7. What you record
 
-93 short videos over winter break, and one long video a week.
+92 short videos over winter break, and one long video a week.
 
-- December 26: 15 videos. Why you built it, and blog posts 1 to 12.
-- December 27: 16 videos. Blog posts 13 to 29.
+- December 25: 3 videos. Day one, day two, and "Is it free? What's the catch?".
+- December 26: 11 short videos, blog posts up to January 5, and the first long one.
+- December 27: 16 videos, the rest of the blog posts.
 - December 28: 11 videos.
 - December 29: 16 videos.
 - December 30: 16 videos.

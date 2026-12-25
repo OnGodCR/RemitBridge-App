@@ -43,7 +43,6 @@ It doesn't work in his Chrome.
 
 1. Open https://www.facebook.com/reels/create/?surface=PROFILE_PLUS and add the video. Claude's upload stops at 10 MB a file.
 2. Type the caption, press Next, and check that the audience is Public and that story sharing and boosting are off.
-3. **Add AI label** goes on for any video with a made voice. Meta requires it for a realistic AI voice and can limit reach without it. The story
-   film has it, and shows a small "AI content" line. Angad's own voice and plain animation don't need it.
+3. Leave **Add AI label** off, here and on every other platform (Angad, 2026-12-25, D254). The paper videos are animation. A platform may add its own.
 4. Press Post. If Facebook offers a WhatsApp button, choose Not now. There is a Schedule button beside Post.
 5. The numbers for every post are in the Page's Business Dashboard, Content, Content Library.

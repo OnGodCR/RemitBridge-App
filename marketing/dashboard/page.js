@@ -3,12 +3,12 @@ const $ = (s, el = document) => el.querySelector(s), main = $('#main');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const NAMES = { tiktok: 'TikTok', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook' }, SLOTS = { ai: 'AI video', camera: 'You explain', carousel: 'Carousel', misc: 'Misc' };
 const STATES = { posted: 'Posted', review: 'Needs your OK', changes: 'Claude is changing it', approved: 'Approved', editing: 'Claude is editing it', idea: 'Not made yet', waiting: 'Waits for the long video', needs: 'Needs you to film it', skipped: 'Skipped' };
-const TABS = { home: { name: 'Home', has: [] }, posted: { name: 'Posted', has: ['posted'] }, scheduled: { name: 'Scheduled', has: ['review', 'changes', 'approved', 'needs', 'editing', 'idea', 'waiting', 'skipped'] }, needs: { name: 'Needs you', has: ['review', 'needs'] }, analytics: { name: 'Analytics', has: [] }, docs: { name: 'Docs', has: [] } };
+const TABS = { home: { name: 'Home', has: [] }, posted: { name: 'Posted', has: ['posted'] }, scheduled: { name: 'Scheduled', has: ['review', 'changes', 'approved', 'needs', 'editing', 'idea', 'waiting', 'skipped'] }, needs: { name: 'Needs you', has: ['review', 'needs'] }, long: { name: 'Long videos', has: [] }, analytics: { name: 'Analytics', has: [] }, docs: { name: 'Docs', has: [] } };
 const homeOf = (p) => ({ posted: 'posted', review: 'needs', needs: 'needs' })[p.state] || 'scheduled';
 // What a color means everywhere: red waits on Angad, yellow is ready for its time, green is up, and plain is still Claude's to make
 const MARKS = { ask: ['Needs you', ['review', 'needs']], ready: ['Ready to go up', ['approved']], done: ['Posted', ['posted']], none: ["Claude's making it", ['idea', 'editing', 'waiting', 'changes', 'skipped']] };
 const KINDS = { ai: 'AI.', camera: 'You.', carousel: 'Carousel.', misc: 'Misc.' };  // short enough for a square on the calendar
-const markOf = (p) => Object.keys(MARKS).find((k) => MARKS[k][1].includes(p.state));
+const markOf = (p) => p.state === 'needs' && !p.script ? 'none' : Object.keys(MARKS).find((k) => MARKS[k][1].includes(p.state));
 const SIGNS = { ask: '<path d="M8 3.6v5.2"/><path d="M8 12.2v.01"/>', ready: '<circle cx="8" cy="8" r="5.6"/><path d="M8 5v3.2l2 1.3"/>', done: '<path d="M3.4 8.4l3 3 6.2-6.6"/>', none: '<circle cx="8" cy="8" r="5.6" stroke-dasharray="2.2 2.4"/>' };
 const sign = (p) => `<svg class="sign" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SIGNS[markOf(p)]}</svg>`;
 const DRAWN = { ai: '<rect x="3" y="4.5" width="18" height="15" rx="4"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor"/>', camera: '<circle cx="12" cy="8.4" r="3.9"/><path d="M4.6 20c.8-4 3.7-6 7.4-6s6.6 2 7.4 6"/>', carousel: '<rect x="3" y="6" width="11.5" height="14" rx="3"/><path d="M9 3.5h8.5a3 3 0 0 1 3 3V16"/>', misc: '<path d="M12 4v16M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11"/>' };
@@ -152,7 +152,7 @@ function needs(p) {
     <form class="note" hidden><label for="note">What should change?</label><textarea id="note" name="text" rows="3" maxlength="2000" required>${p.state === 'changes' ? esc(p.note) : ''}</textarea><button class="btn main">Send it to Claude</button></form></section>`;
   if (p.state === 'approved') return `<section class="ask"><h2>You approved this</h2><p>It goes up ${full(p.date)}. If the video or the caption changes before then, it asks you again.</p>${button('mark', 'Take back my OK', 'data-what="undo"')}</section>`;
   if (p.state !== 'needs') return '';
-  const steps = p.parts ? [p.script ? `Film the whole script below, about ${long(seconds(p.script))}. Stop for a second between parts.` : `Wait for the script. Claude writes it before ${full(p.film)}, and it shows up right here.`, 'Film it sideways this time, in 4K if your phone has it, and sit in the middle of the picture. The clips get cut out of the middle.', 'Face a window, and put the phone somewhere it won\'t move.']
+  const steps = p.parts ? [p.script ? `Film the whole script below, about ${long(seconds(p.script))}. Stop for a second between parts.` : p.date > '2027-03-01' ? 'Wait for the script. This one is about how the three months went, so it gets written near the end.' : `Wait for the script. Claude writes it before ${full(p.film)}, and it shows up right here.`, 'Film it sideways this time, in 4K if your phone has it, and sit in the middle of the picture. The clips get cut out of the middle.', 'Face a window, and put the phone somewhere it won\'t move.']
     : [`Film yourself saying the script below. It takes about ${long(seconds(p.script))}.`, ...TAKE];
   return `<section class="ask"><h2>What I need from you, by ${full(p.film)}</h2><ol>${steps.map((s) => `<li>${esc(s)}</li>`).join('')}<li>Put the video in your Google Drive and name it <code>${esc(p.id)}</code></li></ol>${button('mark', 'I filmed it', 'data-what="filmed"' + (p.script ? '' : ' disabled'), 'main')}</section>`;
 }
@@ -179,13 +179,13 @@ function results(p) {
   <section><h2>Next to your other posts</h2><div>${bars(near.map((x) => ({ name: x.title, n: views(x), href: `#/post/${x.id}`, on: x === p })))}</div></section>
   <section><h2>Views over time</h2>${time || '<p class="soft">There is one reading so far. This becomes a line after the next one.</p>'}</section>`;
 }
-const tabOf = (p) => TABS[from]?.has.includes(p.state) || from === 'home' && homePosts().includes(p) ? from : homeOf(p);  // the list you came from, when the post is in it
+const tabOf = (p) => TABS[from]?.has.includes(p.state) || from === 'home' && homePosts().includes(p) || from === 'long' && p.parts ? from : homeOf(p);  // the list you came from, when the post is in it
 function onePost(id) {
   const p = by[id]; if (!p) return `<div class="empty"><h2>That post isn't here</h2><p class="soft">It may have moved to another day.</p><a class="btn" href="#/scheduled">See the calendar</a></div>`;
-  const tab = tabOf(p), near = tab === 'home' ? homePosts() : D.posts.filter((x) => TABS[tab].has.includes(x.state)); if (tab === 'posted') near.reverse(); const k = near.indexOf(p), before = near[k - 1], after = near[k + 1], done = p.state === 'posted', real = done || p.made;
+  const tab = tabOf(p), near = tab === 'home' ? homePosts() : tab === 'long' ? longOnes() : D.posts.filter((x) => TABS[tab].has.includes(x.state)); if (tab === 'posted') near.reverse(); const k = near.indexOf(p), before = near[k - 1], after = near[k + 1], done = p.state === 'posted', real = done || p.made;
   const wide = p.video && (p.wide || ['demo', 'story', 'trailer'].includes(p.id)), parent = by[p.of], clips = D.posts.filter((x) => x.of === p.id), twin = p.blog && D.posts.filter((x) => x.blog === p.blog && x.id !== p.id);
   const other = [parent && ['The long video it comes from', parent], ...clips.map((c) => ['Clip', c]), ...(twin || []).map((t) => [SLOTS[t.slot] + ' about the same post', t])].filter(Boolean);
-  return `<a class="back" href="#/${tab}">Back to ${tab === 'scheduled' ? 'the calendar' : TABS[tab].name}</a><article class="one${wide ? ' flat' : ''}">
+  return `<a class="back" href="#/${tab}">Back to ${tab === 'scheduled' ? 'the calendar' : tab === 'long' ? 'the long videos' : TABS[tab].name}</a><article class="one${wide ? ' flat' : ''}">
     <div class="media">${p.video ? `<video controls playsinline preload="metadata"${p.picture ? ` poster="${esc(p.picture)}"` : ''} src="${esc(p.video)}"></video>` : p.slides?.length > 1 ? `<div class="slides" tabindex="0" role="group" aria-label="${p.slides.length} slides, scroll sideways">${p.slides.map((s, i) => `<img src="${esc(s)}" alt="Slide ${i + 1}"${i > 1 ? ' loading="lazy"' : ''}>`).join('')}</div><p class="soft">${p.slides.length} slides. Scroll sideways to see them all.</p>` : picture(p, false)}${real ? '' : '<p class="soft">No picture yet, because this post isn\'t made yet.</p>'}</div>
     <div class="about"><header><h1>${esc(p.title)}</h1><p>${full(p.date)}${done || !p.time ? '' : ` at ${clock(mins(p))}`}. ${SLOTS[p.slot]}${SLOTS[p.slot] === kind(p) ? '' : `, ${esc(kind(p).toLowerCase())}`}${/[?!.]$/.test(kind(p)) ? '' : '.'}</p></header>
     ${done ? results(p) : steps(p) + needs(p)}
@@ -239,6 +239,15 @@ function timing() {  // worked out by insights() in dashboard.py, so the page an
     ${each.length ? `<details><summary>When each post went up</summary><div class="scroll"><table><thead><tr><th scope="col">Post</th>${D.platforms.map((x) => `<th scope="col">${NAMES[x]}</th>`).join('')}</tr></thead><tbody>${each.map((i) => `<tr><th scope="row"><a href="#/post/${esc(i)}">${esc(by[i].title)}</a></th>${D.platforms.map((x) => { const a = air.find((r) => r.id === i && r.platform === x); return `<td>${a ? `${moment(a.up * 1000)}<br><span class="soft">${a.views == null ? 'Views not shown' : many(a.views, 'view')}</span>` : '<span class="soft">Not here</span>'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></details>` : ''}</section>`;
 }
 
+// ---- the long videos, one a week ----
+const longOnes = () => D.posts.filter((p) => p.parts);
+function longs() {
+  const all = longOnes(), ready = all.filter((p) => p.script).length, up = (p) => D.posts.filter((x) => x.of === p.id && x.state === 'posted').length;
+  return `<div class="hero tight"><h1>Long videos</h1><p>${many(all.length, 'video')}, one each Monday, about five minutes long. ${ready === all.length ? 'Every script is' : `${ready} scripts are`} ready.</p></div>
+  <div class="longs">${all.map((p) => `<article class="long is-${markOf(p)}"><header><p>${full(p.date)}</p><h2><a href="#/post/${esc(p.id)}">${esc(p.title)}</a></h2><b>${sign(p)}${p.state === 'needs' ? (p.script ? `Film it by ${short(p.film)}` : 'No script yet') : STATES[p.state]}</b></header>
+    <div><ol>${p.parts.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p class="soft">Each part goes up again as a clip, Tuesday to Saturday.${up(p) ? ` ${many(up(p), 'clip')} up.` : ''}</p><a class="btn" href="#/post/${esc(p.id)}">${p.script ? 'Read the script' : 'Open it'}</a></div></article>`).join('')}</div>`;
+}
+
 // ---- the Google Docs ----
 function docs() {
   return `<div class="hero"><h1>Docs</h1><p>Every Google Doc Claude has written for RemitBridge. They're private, so open them signed in to your Google account.</p></div>${[...new Set(D.docs.map((d) => d.group))].map((g) => `<section class="docs"><h2>${esc(g)}</h2>${D.docs.filter((d) => d.group === g).map((d) => `<a href="https://docs.google.com/document/d/${esc(d.id)}/edit" target="_blank" rel="noopener"><div><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p></div><span>${fmt(d.date, { month: 'short', day: 'numeric' })}</span></a>`).join('')}</section>`).join('')}`;
@@ -250,7 +259,7 @@ function draw(keep) {
   const d = page === 'day' ? id : rest; if (page === 'day') shown.view = 'day'; else if (page === 'scheduled' && VIEWS[id]) shown.view = id; if (/^\d{4}-\d\d-\d\d$/.test(d)) shown.date = d; shown.date ||= D.today; main.classList.toggle('wide', here === 'scheduled' && page !== 'post');
   $('#tabs').innerHTML = Object.entries(TABS).map(([k, t]) => `<a href="#/${k}"${k === here ? ' aria-current="page"' : ''}>${t.name}${t.has.length ? ` <b>${D.posts.filter((p) => t.has.includes(p.state)).length}</b>` : ''}</a>`).join('');
   const tabs = $('#tabs'), t = $('[aria-current]', tabs).getBoundingClientRect(); if (t.left < 20 || t.right > innerWidth - 20) tabs.scrollLeft += t.left - (innerWidth - t.width) / 2;  // a phone can't fit them all
-  main.innerHTML = page === 'post' ? onePost(decodeURIComponent(id || '')) : here === 'analytics' ? analytics(id === 'tiktok-failed', id) : here === 'docs' ? docs() : here === 'home' ? home() : list(here);
+  main.innerHTML = page === 'post' ? onePost(decodeURIComponent(id || '')) : here === 'analytics' ? analytics(id === 'tiktok-failed', id) : here === 'long' ? longs() : here === 'docs' ? docs() : here === 'home' ? home() : list(here);
   document.title = (page === 'post' ? by[id]?.title || 'Post' : TABS[here].name) + ' | RemitBridge posts'; scrollTo(0, keep ? y : page === 'post' ? 0 : spots[location.hash] || 0); was = location.hash;
   const box = here === 'analytics' && !keep && D.platforms.includes(id) && $(`form[data-platform="${id}"]`); if (box) { box.scrollIntoView({ block: 'center' }); $('input', box).focus({ preventScroll: true }); }  // #/analytics/instagram goes straight to its key
 }

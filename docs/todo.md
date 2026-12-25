@@ -12,14 +12,16 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
 - [ ] **Watch one paper video to the end**, with the sound on: the last 8 seconds are the new RemitBridge outro, and Claude can't hear it.
-- [ ] **Approve the 8 finished videos** (first one goes up 2027-01-01): remitbridge-posts.vercel.app, under "Needs you". Nothing goes up without your OK.
-- [ ] **Film 15 short videos** (due 2026-12-26): scripts are in the dashboard, under "Needs you". Put the recordings in your Drive.
-- [ ] **Film 16 short videos** (due 2026-12-27): blog posts 13 to 29.
+- [ ] **Approve the 7 finished videos** (the first went up 2026-12-25): remitbridge-posts.vercel.app, under "Needs you". Nothing goes up without your OK.
+- [ ] **Film 3 short videos** (due 2026-12-25): day one, day two and "Is it free? What's the catch?". Scripts are in the dashboard, under "Needs you". Put the recordings in your Drive.
+- [ ] **Film 11 short videos and the first long one** (due 2026-12-26): the long one sideways, about five minutes.
+- [ ] **Film 16 short videos** (due 2026-12-27): the rest of the blog posts.
 - [ ] **Film 11 short videos** (due 2026-12-28).
 - [ ] **Film 16 short videos** (due 2026-12-29).
 - [ ] **Film 16 short videos** (due 2026-12-30).
 - [ ] **Film 19 short videos** (due 2026-12-31).
-- [ ] **Film the first long video** (due 2027-01-02): sideways, about four minutes. After that, one every Saturday.
+- [ ] **Film the second long video** (due 2027-01-02): sideways, about five minutes. After that, one every Saturday.
+- [ ] **Say yes or no to the example carousel**: no more get made until you do.
 - [x] **Connect the platforms to the dashboard**: all four are connected and reading (2026-12-25).
 - [ ] **Give Facebook a new key by March 25** (due 2027-03-18): Facebook stops sharing the numbers after 90 days. The dashboard says so in the last week, and the steps are on its Analytics page.
 - [ ] **Say yes or no to applying for ElevenLabs' free year for nonprofits.** January is covered without it.
@@ -51,11 +53,13 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] Claude: rewrite January's openings to the hook guide, 2026-12-25 (D251)
 - [ ] Claude: captions for February and March (due 2027-01-24)
 - [ ] Claude: thumbnails, once Angad says go
-- [ ] Claude: the 28 blog carousels (due 2026-12-30)
+- [x] Claude: the plan starts December 25, with a calendar, posting times and timing insights, 2026-12-25 (D252, D253)
+- [ ] Claude: the six carousels for the rest of December, then the others, once Angad approves the example (D256)
 - [ ] Claude: pick a trending song cleared for businesses for each of the first week's carousels (D245) (due 2026-12-31)
-- [ ] Claude: January's AI videos, once the voice is settled (due 2026-12-31)
+- [ ] Claude: the AI videos that aren't made yet, starting with December 26, 27, 29, 30 and 31 (due 2026-12-26)
 - [ ] Claude: cut the first recordings, with captions and the outro (due 2026-12-30)
-- [ ] Claude: scripts for February and March's long videos (due 2027-01-23)
+- [x] Claude: scripts for the long videos to March 15, 2026-12-25 (D255)
+- [ ] Claude: the last long script, "What three months of this taught me", from what really happened (due 2027-03-18)
 - [ ] Claude: February and March's AI videos and carousels (due 2027-01-24)
 
 ## Wise's estimates of other providers (D211, 2026-12-23)

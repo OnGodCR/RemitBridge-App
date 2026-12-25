@@ -5,6 +5,14 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-25 (see the sections just below; the older status after them is kept for history)
 
+## 2026-12-25: posting started, a week early (D252 to D256)
+
+The plan runs December 25 to March 24. `calendar/plan.py` holds the dates, the times and who films what when; post ids are the date plus 1 (AI), 2 (Angad),
+3 (carousel) or 4 (misc), so moving the plan renames them everywhere, including pictures and videos in `dashboard/data`. The dashboard has a month, week and day calendar, a Long videos
+page, and "When you post" in Analytics. **TikTok can't be scheduled from the computer** without letting it keep the videos on its servers, which Angad hasn't been asked to
+accept, so somebody presses Post at the time. Instagram is the same; YouTube and Facebook schedule fine. The lab's story film is `film/story` in the website repo.
+No more carousels until he approves the example. The AI videos for December 26, 27, 29, 30 and 31 aren't made.
+
 ## 2026-12-24: the app website redone, with About and Full lab (D236 to D238)
 
 `site/index.html`, `about.html` and `lab.html` share `landing.css` (layout), `motion.css` (what each step of a demo looks like) and

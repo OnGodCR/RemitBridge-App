@@ -12,6 +12,7 @@ account first. `open.command` opens the same address.
   approved and waiting for its time, green is up, and gray is still Claude's to make. Each color has its own small sign too. A post that isn't
   made shows its blog post's own picture, or a plain drawing of what kind of post it is: never a pretend thumbnail.
 - **Needs you:** what to approve, by the day it goes up, then what to film, by filming day, each with a script for a teleprompter.
+- **Long videos:** the 13 weekly ones, with their five parts and scripts.
 - **Analytics:** every platform together, when each post went up on each one, which times, days and kinds do best, and where to connect them.
 - **Docs:** every Google Doc Claude has written for Angad, with a link to each (`docs.json`).
 

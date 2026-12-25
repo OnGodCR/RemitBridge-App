@@ -2944,3 +2944,25 @@ say that only we can post there.
 short scripts, the 20 parts of the long videos, and 18 AI videos. Five AI videos already opened on a strong line and stay as they were, and so do the
 eight finished ones, which are already voiced. Each script now has an `Opens:` line saying which of the guide's five ways it starts, so we can compare them
 after two weeks. It is never read out, and `plan.py` leaves it off the dashboard.
+
+**D252. The 28 blog videos are one daily series** (Angad, 2026-12-25: "do something like 'this is day one of my monthly series of explaining international
+banking in an easy way for those interested in fintech' / wordsmith it a little"). Each opens with "Day two of making international banking easy, for anybody
+who's into fintech", then the hook.
+
+**D253. Posting starts December 25, with set times and a calendar he can read at a glance** (Angad, 2026-12-25). His words: "the goal for today is to have
+everything ready for december's posting", "copy google calendar's design", and red for what needs him, yellow for what's ready, green for what's posted. Claude's default,
+because he started posting that day: the whole plan moved up a week, so it ends March 24, and the holiday posts swapped places to stay on their dates. The order each
+day is his: AI video, carousel, him, then misc. The times (8 am, noon, 4 pm and 7 pm in Seattle) are Claude's, because he asked for the best ones: the published studies disagree, so they are
+a start. Analytics now compares times, weekdays and kinds using our own posts, and `dashboard.py insights` prints it for Claude, which is his "kind of like an MCP".
+It names no winner before five posts share a time. "Why I built RemitBridge" lost its place to the lab's story film and is a spare in `scripts.md`.
+
+**D254. No AI label on our posts** (Angad, 2026-12-25: "dont label content as AI its not realistic its an animation styled thing so just keep it without the label for
+now, insta or other platforms can add it if they feel necessary"). This replaces the AI label part of D235 for new posts. The platforms' rules are about realistic pictures and sound,
+and the made voice is the part that could count, so one of them may add a label itself.
+
+**D255. The long videos have their own page, with scripts to March 15** (Angad, 2026-12-25: "add the long-form content topics onto the dashboard too"). Claude wrote the
+eight that were missing. The thirteenth looks back on the three months, so it waits until they have happened. "How I built RemitBridge" uses only what is in this repo or what he has said
+himself, and each script marks the lines only he can confirm.
+
+**D256. Carousels can report on stablecoins and fintech news, and none gets made before he approves an example** (Angad, 2026-12-25). Every number needs its source and
+date on the slide or in the caption, from the company, regulator or paper itself.
