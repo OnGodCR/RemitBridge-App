@@ -5,7 +5,7 @@ Upright A or B stories about family and money, 47 to 58 seconds each, made of cu
 
 | Story | Length | Choice |
 |---|---|---|
-| 1. Dad says stop sending | 53 s | Keep sending it, or tell him you know |
+| 1. Dad says stop sending | 53 s | Keep sending it, or call him back |
 | 2. Zero fees or five dollars | 57 s | Zero fees, or a $5 fee. This one has an answer |
 | 3. The wedding money | 47 s | Send the money, or keep it and show up |
 
