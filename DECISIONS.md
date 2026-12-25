@@ -2939,3 +2939,8 @@ Claude's defaults: a post whose day passed stays at the top of Home, and before 
 + play store"). Sent without a try on a real phone. Claude's defaults: Apple releases it as soon as it is approved, to everyone at once; the store
 notes talk about "our videos" and leave out the name RemitTok, because it is close to TikTok's trademark; the reviewer notes do name it, and
 say that only we can post there.
+
+**D251. January's scripts open the way the hook guide says** (Angad, 2026-12-25: "Fix January's openings"). Only the first line or two of each changed: his 34
+short scripts, the 20 parts of the long videos, and 18 AI videos. Five AI videos already opened on a strong line and stay as they were, and so do the
+eight finished ones, which are already voiced. Each script now has an `Opens:` line saying which of the guide's five ways it starts, so we can compare them
+after two weeks. It is never read out, and `plan.py` leaves it off the dashboard.

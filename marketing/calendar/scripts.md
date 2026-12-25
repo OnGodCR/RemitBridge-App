@@ -1,134 +1,168 @@
 # What Angad says on camera
 
 One script per video, for a teleprompter. `plan.py` puts each one in the dashboard, matched by its title, so keep the headings as they are.
-`Facts:` lines say where a number comes from and are never read out. Made-up example numbers are always called made up in the script.
+`Facts:` lines say where a number comes from, and `Opens:` lines say which of the five ways in `../hooks.md` a script starts. Neither is ever read out. Made-up example numbers are always called made up in the script.
 
 Say it the way you'd tell a friend. If it comes out different, keep yours.
 
 # Extra videos for January 1 to 3
 
 ## Why I built RemitBridge
-I'm Angad, I'm in high school, and my grandparents live in India. My family sends them money sometimes, and one summer I was visiting them and I started wondering how much of it really gets there. So I went looking, and it was way harder to find out than it should be. Every app tells you the fee, and nobody really tells you what the exchange rate is taking. So I made the thing I was looking for. You put in the country and the amount, and it shows what would arrive.
+What do my grandparents actually get? They live in India, and my family sends them money sometimes, and one summer I was visiting them and I started wondering how much of it really gets there. I'm Angad, by the way, I'm in high school. So I went looking, and it was way harder to find out than it should be. Every app tells you the fee, and nobody really tells you what the exchange rate is taking. So I made the thing I was looking for. You put in the country and the amount, and it shows what would arrive.
+Opens: a question
 
 ## Is it free? What's the catch?
-So people ask me what the catch is, and I get it, because usually there is one. But yeah, it's free. There's no ads in it, no company pays me to be at the top, and I don't get anything if you pick one over another. You also can't send money through it, so I never touch your money, which honestly is better for everybody. It just shows you what would arrive with each one, and then you go use whoever you want.
+My app's free, so what's the catch? People ask me that, and I get it, because usually there is one. But yeah, it's free. There's no ads in it, no company pays me to be at the top, and I don't get anything if you pick one over another. You also can't send money through it, so I never touch your money, which honestly is better for everybody. It just shows you what would arrive with each one, and then you go use whoever you want.
+Opens: a question
 
 ## Who do you send money to?
-I want to ask you something, and you can just put it in the comments. Who do you send money to? Like is it your mom, your grandparents, a cousin who's in school? For my family it's my grandparents in India. And I feel like people never really talk about it, it's just this thing that happens every month in the background. So yeah, who is it for you, and what country?
+Who do you send money to? I'm really asking, so you can just put it in the comments. Like is it your mom, your grandparents, a cousin who's in school? For my family it's my grandparents in India. And I feel like people never really talk about it, it's just this thing that happens every month in the background. So yeah, who is it for you, and what country?
+Opens: a question
 
 # Blog posts, January 1 to 28
 
 ## Blog post 1
-So a remittance is just the word for when somebody working in one country sends money home to another. And I used to think that sounded like a small thing. But in 2024 migrant workers sent home 905 billion dollars. And most of that is rent, it's food, it's school fees. So when a company takes six percent instead of three, that's coming out of somebody's groceries. The first post on my blog is about that, and it's a good one to start with.
+Your paycheck is somebody's groceries back home. And there's a word for that, it's called a remittance, and it's just when somebody working in one country sends money home to another. And I used to think that sounded like a small thing. But in 2024 migrant workers sent home 905 billion dollars. And most of that is rent, it's food, it's school fees. So when a company takes six percent instead of three, that's coming out of somebody's groceries. The first post on my blog is about that, and it's a good one to start with.
+Opens: a problem
 Facts: $905 billion in 2024, World Bank, in blog post 1.
 
 ## Blog post 2
-I followed two hundred dollars from the US to Mexico, using real World Bank numbers from August 2025. Both places charged a six dollar fee. Same fee. But one of them really cost about eight dollars and the other one was almost ten, because of the exchange rate. And the part that got me is that the cheaper one was the bank, and it was faster too. I would've guessed the opposite. The whole breakdown is on the blog.
+Same fee, and one still cost more. So I followed two hundred dollars from the US to Mexico, using real World Bank numbers from August 2025, and both places charged six dollars. But one of them really cost about eight dollars and the other one was almost ten, because of the exchange rate. And the part that got me is that the cheaper one was the bank, and it was faster too. I would've guessed the opposite. The whole breakdown is on the blog.
+Opens: something that doesn't add up
 Facts: $6 fee, $8.24 and $9.95, World Bank Remittance Prices Worldwide, August 2025, in blog post 2.
 
 ## Blog post 3
-There's at least four different costs in a transfer, and the ad usually tells you about one. There's the flat fee, that's the one you see. There can be a percentage on top. There's the exchange rate, which they don't really call a cost. And then sometimes there's a charge on the other end when your family goes to pick it up. So the number in the ad is real, it's just not finished. I wrote out all four, with examples.
+The ad told you about one cost. And there's at least four different ones in a transfer, so, yeah, that's kind of the problem. There's the flat fee, that's the one you see. There can be a percentage on top. There's the exchange rate, which they don't really call a cost. And then sometimes there's a charge on the other end when your family goes to pick it up. So the number in the ad is real, it's just not finished. I wrote out all four, with examples.
+Opens: something that doesn't add up
 
 ## Blog post 4
-Same two hundred dollars, and depending on where it's going it can cost you one and a half percent or sixteen percent. UAE to India was about one and a half in the World Bank data. South Africa to Botswana averaged over sixteen. And a big reason is just competition. If ten companies want your business, the price drops. If there's only two, it doesn't. So sometimes you didn't pick badly at all, there's just nobody fighting over your route.
-Facts: 1.5% and 16.45%, World Bank data, in blog post 4.
+You paid over thirty dollars. Your friend paid three. And you both sent two hundred, it was just going to different places, so for one of you it's one and a half percent, and for the other one it's sixteen. UAE to India was about one and a half in the World Bank data. South Africa to Botswana averaged over sixteen. And a big reason is just competition. If ten companies want your business, the price drops. If there's only two, it doesn't. So sometimes you didn't pick badly at all, there's just nobody fighting over your route.
+Opens: something that doesn't add up
+Facts: 1.5% and 16.45%, World Bank data, in blog post 4. On $200 that is $3 and about $33.
 
 ## Blog post 5
-One study looked at people sending from the US to Mexico, and the average person sent around sixteen times a year. And you'd think, why not just send it twice and save on fees? But real life doesn't work that way. Rent is due every month. Groceries are every week. And if one transfer goes wrong, you'd rather lose sleep over two hundred dollars than two thousand. So the fee is built for people who send big and rarely, and families do the opposite, for really good reasons.
+Why pay a fee sixteen times? One study looked at people sending from the US to Mexico, and that's around how many times a year the average person sent. And you'd think, why not just send it twice and save on fees? But real life doesn't work that way. Rent is due every month. Groceries are every week. And if one transfer goes wrong, you'd rather lose sleep over two hundred dollars than two thousand. So the fee is built for people who send big and rarely, and families do the opposite, for really good reasons.
+Opens: a question
 Facts: about 16 transfers a year, Inter-American Dialogue, in blog posts 5 and 19.
 
 ## Blog post 6
-When something goes wrong back home, like a hospital bill or a bad harvest, a lot of families don't call an insurance company. They call the person who lives abroad. And in 2008 and 2009, when the whole economy was falling apart, the money sent home only dropped by about five percent. People were losing their own jobs and they still sent it. I think about that one a lot. It's on the blog, and it also talks about when this doesn't work.
+The roof's leaking, so they call you. Or it's a hospital bill, or a bad harvest. And when something goes wrong back home like that, a lot of families don't call an insurance company. They call the person who lives abroad. And in 2008 and 2009, when the whole economy was falling apart, the money sent home only dropped by about five percent. People were losing their own jobs and they still sent it. I think about that one a lot. It's on the blog, and it also talks about when this doesn't work.
+Opens: a problem
 Facts: about 5%, 2008 to 2009, in blog post 6.
 
 ## Blog post 7
-Everybody thinks SWIFT is what moves money between countries, and I did too. But it's basically a messaging app for banks. It says, hey, please pay this person. No money goes through it at all. The money moves separately, through banks that hold accounts with each other. So when your bank says it's sent, that can just mean the message is sent. Which explains so much, honestly.
+Your wire is basically a text message. Like, everybody thinks SWIFT is what moves money between countries, and I did too. But it's basically a messaging app for banks. It says, hey, please pay this person. No money goes through it at all. The money moves separately, through banks that hold accounts with each other. So when your bank says it's sent, that can just mean the message is sent. Which explains so much, honestly.
+Opens: something that doesn't add up
 
 ## Blog post 8
-If you send money from a bank in London to a bank in Vietnam, it can go through five different banks. Five. London, then Frankfurt, then Singapore, then one inside Vietnam, and then finally your family's bank. That's an example of a route it could take. And each one checks it, and each one can take a little piece. And you don't see any of that on your screen, you just see a wire fee. I drew the whole thing out on the blog.
+One fee, and five banks touched it. Five. And that can really happen, like if you send money from a bank in London to a bank in Vietnam. It goes London, then Frankfurt, then Singapore, then one inside Vietnam, and then finally your family's bank. That's an example of a route it could take. And each one checks it, and each one can take a little piece. And you don't see any of that on your screen, you just see a wire fee. I drew the whole thing out on the blog.
+Opens: something that doesn't add up
 
 ## Blog post 9
-Okay so your app says sent, and your mom says there's nothing there. And you're both right. Because there's kind of three steps. First the banks agree on what's supposed to happen, that's called clearing. Then the money really moves, that's settlement. And then there's a point where nobody can take it back, and that's finality. The app usually says sent at the very first one. So if it says sent, that's more like, okay, we've started.
+Your mom says the money isn't there. And your app says sent. And you're both right, which is the annoying part. Because there's kind of three steps. First the banks agree on what's supposed to happen, that's called clearing. Then the money really moves, that's settlement. And then there's a point where nobody can take it back, and that's finality. The app usually says sent at the very first one. So if it says sent, that's more like, okay, we've started.
+Opens: a problem
 
 ## Blog post 10
-Why does it take three days to send money, when a text takes one second? So it's a bunch of small waits stacked up. Your bank has a cutoff, usually somewhere between two and five in the afternoon. Miss it by a minute and you're on tomorrow. Miss it on a Friday, and that can turn into around seventy-two hours, because most banks don't process anything on the weekend. And then the other country has its own hours, and its own holidays. So nobody's really sitting on your money, it's just waiting in a lot of lines.
+Why does your money take three days? Because a text takes one second, and it's going to the same person. So it's a bunch of small waits stacked up. Your bank has a cutoff, usually somewhere between two and five in the afternoon. Miss it by a minute and you're on tomorrow. Miss it on a Friday, and that can turn into around seventy-two hours, because most banks don't process anything on the weekend. And then the other country has its own hours, and its own holidays. So nobody's really sitting on your money, it's just waiting in a lot of lines.
+Opens: a question
 Facts: 2 to 5 pm cutoffs and about 72 hours, in blog post 10.
 
 ## Blog post 11
-Every country kind of has its own form for sending money. Like imagine filling out a form, and then somebody at the next bank types it into a different form, and then the next one does it again. And if your address doesn't fit in their box, it just gets cut off. That's really what happens, and then somebody has to stop and check it by hand. There's a newer format that's supposed to fix this, it's called ISO 20022, which is a terrible name. But the idea is just that everybody fills out the same form.
+Your transfer's stuck because of an address. And I mean, that really happens, because every country kind of has its own form for sending money. Like imagine filling out a form, and then somebody at the next bank types it into a different form, and then the next one does it again. And if your address doesn't fit in their box, it just gets cut off. That's really what happens, and then somebody has to stop and check it by hand. There's a newer format that's supposed to fix this, it's called ISO 20022, which is a terrible name. But the idea is just that everybody fills out the same form.
+Opens: a problem
 
 ## Blog post 12
-So when I started this I thought, why don't we just build something new and skip the banks? And then I looked into it, and yeah, no. Because somebody still has to check who's sending the money. Somebody still has to turn it into rupees or pesos. And your grandma still wants it in the account she already has. So even the new stuff that works, it works because it plugs into the old stuff. Building the bridge is the boring part, and it's also kind of the whole job.
+Why can't we just skip the banks? That's what I thought when I started this, like, let's just build something new. And then I looked into it, and yeah, no. Because somebody still has to check who's sending the money. Somebody still has to turn it into rupees or pesos. And your grandma still wants it in the account she already has. So even the new stuff that works, it works because it plugs into the old stuff. Building the bridge is the boring part, and it's also kind of the whole job.
+Opens: a question
 
 ## Blog post 13
-Can Bitcoin handle everybody sending money home? So I did the math, and Bitcoin can do about seven transactions every second. For the entire world. And if it only carried ten percent of the money families send, you'd need around fourteen. So it's about half of what you'd need, and that's before anybody buys a coffee with it. And when it gets busy, the fee goes up for everyone. In December 2017 the average fee went from about a dollar to over fifty. On two hundred dollars, that's rough.
+Bitcoin does about seven payments a second. For the entire world. So I wanted to know, can it handle everybody sending money home? And I did the math. And if it only carried ten percent of the money families send, you'd need around fourteen. So it's about half of what you'd need, and that's before anybody buys a coffee with it. And when it gets busy, the fee goes up for everyone. In December 2017 the average fee went from about a dollar to over fifty. On two hundred dollars, that's rough.
+Opens: something that doesn't add up
 Facts: about 7 a second, about 14 needed at a 10% share, $1 to over $50 in December 2017, in blog post 13.
 
 ## Blog post 14
-There's this idea in crypto called sharding, and it's just splitting one big line into a bunch of smaller lines. Like opening more checkouts at the store. And it does work, if everybody can stay in their own line. But when you send money home there's you, there's whoever changes the dollars into pesos, and there's your family. That's three people, and they're probably in three different lines. So now the lines have to talk to each other, and that's the slow part. Adding more lines makes that happen more, which I did not expect.
+What if opening more checkouts didn't help? Like at the store. So there's this idea in crypto called sharding, and it's kind of the same thing, it's just splitting one big line into a bunch of smaller lines. And it does work, if everybody can stay in their own line. But when you send money home there's you, there's whoever changes the dollars into pesos, and there's your family. That's three people, and they're probably in three different lines. So now the lines have to talk to each other, and that's the slow part. Adding more lines makes that happen more, which I did not expect.
+Opens: a question
 
 ## Blog post 15
-A sidechain is like a smaller, faster road next to the highway. And it's fast because fewer people are checking the cars. Which sounds great, until you hear about Ronin. Ronin had nine computers in charge of approving things. In 2022 attackers got control of five of them, and they took about six hundred and twenty-five million dollars. So the thing that made it quick is the same thing that made it easy to rob. That's what the post is about, basically, who's watching the road.
+How do you lose 625 million dollars? Well, it kind of starts with a shortcut. So a sidechain is like a smaller, faster road next to the highway. And it's fast because fewer people are checking the cars. Which sounds great, until you hear about Ronin. Ronin had nine computers in charge of approving things. In 2022 attackers got control of five of them, and they took about six hundred and twenty-five million dollars. So the thing that made it quick is the same thing that made it easy to rob. That's what the post is about, basically, who's watching the road.
+Opens: a question
 Facts: 9 validators, 5 taken, about $625 million, March 2022, in blog post 15.
 
 ## Blog post 16
-Imagine you and your friend put a thousand dollars in a box, and you just keep track of whose is whose. You can pay each other instantly, because the money's already in there. That's called a payment channel, and it's really fast. But with family, the money only goes one way. You send, and you send, and you send, and nobody's sending it back. So your side of the box runs out, and somebody has to pay to fill it up again. One study tried sending a hundred dollars that way, and only seventeen percent went through.
+You can pay instantly, until you can't. And okay, that sounds weird, so let me explain it. Imagine you and your friend put a thousand dollars in a box, and you just keep track of whose is whose. You can pay each other instantly, because the money's already in there. That's called a payment channel, and it's really fast. But with family, the money only goes one way. You send, and you send, and you send, and nobody's sending it back. So your side of the box runs out, and somebody has to pay to fill it up again. One study tried sending a hundred dollars that way, and only seventeen percent went through.
+Opens: something that doesn't add up
 Facts: 17% at $100, in blog post 16. The study stopped at $100.
 
 ## Blog post 17
-You know how a car ad gives you the top speed, and you're never going to drive that? Crypto does this too. One of these networks showed around two thousand five hundred transactions a second, and that number's real. But all the computers were in one data center in Singapore, with no traffic. And then somebody puts that next to a number from a real network on a busy day, and it's like, wow, look how much faster. So whenever you see a speed, just ask where they measured it.
+You're never going to drive that fast. But you know how a car ad gives you the top speed anyway? Crypto does this too. One of these networks showed around two thousand five hundred transactions a second, and that number's real. But all the computers were in one data center in Singapore, with no traffic. And then somebody puts that next to a number from a real network on a busy day, and it's like, wow, look how much faster. So whenever you see a speed, just ask where they measured it.
+Opens: something that doesn't add up
 Facts: Zilliqa's 2017 test, 2,488 a second, one Amazon data center, in blog post 17.
 
 ## Blog post 18
-So people in crypto say you get three things, fast, safe, and nobody's in charge, and you can only pick two. And I was thinking about it, and a family waiting on two hundred dollars doesn't care about that triangle. They care if it's cheap. If it shows up when you said. If they can turn it into cash. If somebody picks up the phone when it goes wrong. So I made my own list, and it has seven things on it. And then I checked four kinds of blockchains against it, and none of them wins.
+Your mom's waiting on two hundred dollars. And people in crypto are arguing about a triangle. Like, they say you get three things, fast, safe, and nobody's in charge, and you can only pick two. And I was thinking about it, and a family waiting on two hundred dollars doesn't care about that triangle. They care if it's cheap. If it shows up when you said. If they can turn it into cash. If somebody picks up the phone when it goes wrong. So I made my own list, and it has seven things on it. And then I checked four kinds of blockchains against it, and none of them wins.
+Opens: a problem
 
 ## Blog post 19
-Everybody in this field uses two hundred dollars as the example, me included. But on the US to Mexico route, the real average is four hundred and eighty-eight. And that changes the math, because if each transfer is bigger, there's fewer of them. So people say you need a hundred and forty-three transactions every second to handle this. And when I worked it out with real numbers, and with a realistic share of the market, it's more like fourteen to thirty-three. It's a way smaller problem than people make it sound.
+We've all been using the wrong number. Everybody in this field uses two hundred dollars as the example, me included. But on the US to Mexico route, the real average is four hundred and eighty-eight. And that changes the math, because if each transfer is bigger, there's fewer of them. So people say you need a hundred and forty-three transactions every second to handle this. And when I worked it out with real numbers, and with a realistic share of the market, it's more like fourteen to thirty-three. It's a way smaller problem than people make it sound.
+Opens: something that doesn't add up
 Facts: $488 in 2023, Inter-American Dialogue; 143, and 14 to 33 a second, in blog post 19.
 
 ## Blog post 20
-Okay, a hundred people send money. Ninety-nine of them get it in two minutes. One of them waits three days. So what's the average? It's about forty-five minutes. And nobody waited forty-five minutes. Like that person doesn't exist. But that's the number they'd put on the website. So when you see average delivery time, ask what happens to the slow ones, because if you're the one person waiting three days, that average doesn't help you at all.
+You're the one still waiting three days. Okay, so picture a hundred people sending money. Ninety-nine of them get it in two minutes, and then there's you. So what's the average? It's about forty-five minutes. And nobody waited forty-five minutes. Like that person doesn't exist. But that's the number they'd put on the website. So when you see average delivery time, ask what happens to the slow ones, because if you're the one person waiting three days, that average doesn't help you at all.
+Opens: a problem
 Facts: worked example, in blog post 20.
 
 ## Blog post 21
-People say crypto makes this almost free, so I added it up, line by line. You pay to turn your dollars into the coin. You pay a network fee, and that one can jump around a lot. Then on the other side you pay to turn the coin into rupees or pesos, and one company says that part usually costs half a percent to three percent. And then your family still has to go to the same counter to get cash. So sometimes it's cheaper, sometimes it's really not. The transfer in the middle was never the expensive part.
+Somebody told you crypto makes it free. And people do say that, that it's almost free, so I added it up, line by line. You pay to turn your dollars into the coin. You pay a network fee, and that one can jump around a lot. Then on the other side you pay to turn the coin into rupees or pesos, and one company says that part usually costs half a percent to three percent. And then your family still has to go to the same counter to get cash. So sometimes it's cheaper, sometimes it's really not. The transfer in the middle was never the expensive part.
+Opens: a problem
 Facts: 0.5% to 3% to leave a stablecoin, Slash, in blog post 21.
 
 ## Blog post 22
-When a money system breaks, there's really two ways it can go. One is your money's late. That's annoying, but it's still yours. The other one is your money's gone. And I feel like people mix those up. If your bank's computer goes down, you wait. But if somebody breaks into the bridge between two blockchains, there might be nothing left to wait for. So when somebody tells me how fast a new system is, the first thing I ask now is, okay, and when it breaks, which kind is it?
+Is your money late, or just gone? Because when a money system breaks, there's really two ways it can go. One is your money's late. That's annoying, but it's still yours. The other one is your money's gone. And I feel like people mix those up. If your bank's computer goes down, you wait. But if somebody breaks into the bridge between two blockchains, there might be nothing left to wait for. So when somebody tells me how fast a new system is, the first thing I ask now is, okay, and when it breaks, which kind is it?
+Opens: a question
 
 ## Blog post 23
-You know when a money app asks for your ID, and your address, and it feels like a lot? There's a reason. Companies have to check for stolen money, and I think that part's fair. But the people who send the most money home are also the people who might not have a bill with their name on it. So the rule that stops a criminal also stops somebody's aunt. South Africa tried something, they let banks skip the proof of address for small amounts. And I like that, check the big ones hard and go easy on the small ones.
+The app said no to your aunt. And she didn't do anything wrong, she just doesn't have the right piece of paper. So you know when a money app asks for your ID, and your address, and it feels like a lot? There's a reason. Companies have to check for stolen money, and I think that part's fair. But the people who send the most money home are also the people who might not have a bill with their name on it. So the rule that stops a criminal also stops somebody's aunt. South Africa tried something, they let banks skip the proof of address for small amounts. And I like that, check the big ones hard and go easy on the small ones.
+Opens: a problem
 Facts: South Africa's exemption, under 5,000 rand a day, in blog post 23.
 
 ## Blog post 24
-If you wanted to send money on a blockchain and have it really work for a family, the blockchain is like one piece out of five. You need the bank at the start. You need somebody to check who you are. You need somebody to swap the money on both ends. You need a place your family can pick it up. And then you need software so all of those can talk to each other. So I followed two hundred dollars through all five. And honestly, most of the work is the stuff nobody puts in the ad.
+Your mom can't spend a blockchain. So if you wanted to send money on one and have it really work for a family, the blockchain is like one piece out of five. You need the bank at the start. You need somebody to check who you are. You need somebody to swap the money on both ends. You need a place your family can pick it up. And then you need software so all of those can talk to each other. So I followed two hundred dollars through all five. And honestly, most of the work is the stuff nobody puts in the ad.
+Opens: something that doesn't add up
 
 ## Blog post 26
-To test a payment system you need a lot of transfers to run through it. And I'm not going to use real people's, because that's really private. There was a study with credit card records, over a million people with the names taken off, and four purchases was enough to pick out ninety percent of them. Four. So I make up the traffic instead. Fake people, fake amounts, but it has to act like real families do, so it gets busy before holidays, and people send three hundred and twenty dollars, never a perfect two hundred. Making fake stuff realistic is weirdly hard.
+Four purchases can give you away. And I'll get to that, because it's kind of scary. So to test a payment system you need a lot of transfers to run through it. And I'm not going to use real people's, because that's really private. There was a study with credit card records, over a million people with the names taken off, and four purchases was enough to pick out ninety percent of them. Four. So I make up the traffic instead. Fake people, fake amounts, but it has to act like real families do, so it gets busy before holidays, and people send three hundred and twenty dollars, never a perfect two hundred. Making fake stuff realistic is weirdly hard.
+Opens: a problem
 Facts: 1.1 million people, 4 purchases, 90%, a 2015 study, in blog post 26.
 
 ## Blog post 27
-Does a faster payment use less energy? I thought yes, obviously. But it's kind of like a bus. A bus burns almost the same fuel with two people on it as it does with forty. So if you only look at energy per person, the full bus looks amazing, and it's the same bus. Payment networks are like that. The computers are running if you send money or not. So a really good number might just mean it was a busy day. Always ask how full the bus was.
+The bus is empty and still running. And I know, what does that have to do with money? But I wanted to know if a faster payment uses less energy, and I thought yes, obviously. And it's kind of like that bus. A bus burns almost the same fuel with two people on it as it does with forty. So if you only look at energy per person, the full bus looks amazing, and it's the same bus. Payment networks are like that. The computers are running if you send money or not. So a really good number might just mean it was a busy day. Always ask how full the bus was.
+Opens: something that doesn't add up
 
 ## Blog post 28
-So the cheap way to send money is usually on your phone. At the start of 2025, sending two hundred dollars digitally cost a bit under five percent on average, and doing it another way, like cash at a counter, was over seven. But a lot of people can't just switch. There's around three billion people who have mobile internet where they live, and they're still not online. The phone costs too much, or the app isn't in their language, or it makes you type a code in sixty seconds. So when we say, just use the app, we're leaving a lot of people out.
+Your grandma can't use the cheap way. Because, I mean, the cheap way to send money is usually on your phone. At the start of 2025, sending two hundred dollars digitally cost a bit under five percent on average, and doing it another way, like cash at a counter, was over seven. But a lot of people can't just switch. There's around three billion people who have mobile internet where they live, and they're still not online. The phone costs too much, or the app isn't in their language, or it makes you type a code in sixty seconds. So when we say, just use the app, we're leaving a lot of people out.
+Opens: a problem
 Facts: 4.85% and 7.16%, World Bank, early 2025; 3.1 billion covered but offline, in blog post 28.
 
 ## Blog post 29
-Three things that should make you stop before you send money. One, the rate is better than the one on Google. Nobody's going to lose money on you for fun. Two, they need it in crypto, and it can't be anything else. And three, they need it right now, before you can call anybody. That third one's the big one. If you're in the US and you already paid, you usually have thirty minutes to cancel, as long as nobody's picked it up. So check fast, but don't let somebody rush you.
+Don't send that money yet. There's three things that should make you stop first. One, the rate is better than the one on Google. Nobody's going to lose money on you for fun. Two, they need it in crypto, and it can't be anything else. And three, they need it right now, before you can call anybody. That third one's the big one. If you're in the US and you already paid, you usually have thirty minutes to cancel, as long as nobody's picked it up. So check fast, but don't let somebody rush you.
+Opens: a plain instruction
 Facts: 30 minutes, US Remittance Transfer Rule, in blog post 29.
 
 # Money ideas in plain words, January 29 to March 31
 
 ## Ignore everything except the amount that arrives
-When you open one of these apps there's like six numbers on the screen. There's a fee, there's a rate, there's a different rate for new people, there's something crossed out. You can ignore basically all of it. Find the one that says how much they'll receive. That's the only number your family is ever going to see. If it's higher, it's better. The fee and the rate are both already in there.
+Ignore almost everything on this screen. Because when you open one of these apps, there's like six numbers on there. There's a fee, there's a rate, there's a different rate for new people, there's something crossed out. You can ignore basically all of it. Find the one that says how much they'll receive. That's the only number your family is ever going to see. If it's higher, it's better. The fee and the rate are both already in there.
+Opens: a plain instruction
 
 ## How to check the real exchange rate in ten seconds
-Before you send anything, do this. Open Google and type one dollar in rupees, or pesos, or whatever yours is. That's called the mid-market rate, and it's basically the real one. Now go look at the rate in your app. It's going to be a little lower, and that's normal, they have to make money somehow. But if it's a lot lower, that's a fee, they just didn't call it that. Ten seconds, and now you know something they'd rather not bring up.
+Your app's rate isn't the real one. And you can check that yourself, before you send anything. Open Google and type one dollar in rupees, or pesos, or whatever yours is. That's called the mid-market rate, and it's basically the real one. Now go look at the rate in your app. It's going to be a little lower, and that's normal, they have to make money somehow. But if it's a lot lower, that's a fee, they just didn't call it that. Ten seconds, and now you know something they'd rather not bring up.
+Opens: something that doesn't add up
 
 ## Zero fees doesn't mean it's free
-Zero fees doesn't mean it's free, and I'll show you with made up numbers. Say you're sending five hundred dollars. App one charges you nothing, but gives you 93 rupees for every dollar. App two charges five dollars, but gives you 95. So app one is 46,500 rupees. App two is 47,025. The one with the fee wins. And I know that feels backwards, but the fee was never the whole price. The rate is the other half of it.
+Zero fees, and your mom got less. And I'll show you how that happens, with made up numbers. Say you're sending five hundred dollars. App one charges you nothing, but gives you 93 rupees for every dollar. App two charges five dollars, but gives you 95. So app one is 46,500 rupees. App two is 47,025. The one with the fee wins. And I know that feels backwards, but the fee was never the whole price. The rate is the other half of it.
+Opens: something that doesn't add up
 Facts: made-up rates. (500 x 93 = 46,500; 495 x 95 = 47,025.)
 
 ## What a markup is

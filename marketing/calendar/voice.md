@@ -1,13 +1,13 @@
 # What the AI voice says
 
 One script per AI video. `plan.py` matches each by its title, so keep the headings as they are. How they should sound is at the top of
-`../dilemmas/scripts.md`. `Facts:` lines are never read out. A rate or fee in a script is made up unless a Facts line gives its source, and the video says so on screen.
+`../dilemmas/scripts.md`. `Facts:` and `Opens:` lines are never read out. A rate or fee in a script is made up unless a Facts line gives its source, and the video says so on screen.
 The eight finished "What would you do?" videos have their words in `../dilemmas/scripts.md`.
 
 # What would you do?
 
 ## The cousin's loan: lend it, or say you can't
-So your cousin calls, and you can already tell. Because it starts with, "How's the family? How's work?" And then there's this pause.
+Your cousin needs eight hundred dollars. And you could tell as soon as he called, because it starts with, "How's the family? How's work?" And then there's this pause.
 
 And then it's, "So, um, could you lend me eight hundred dollars? Just until March." And okay, you like this cousin. But the last time somebody in the family said March, they did not say which March.
 
@@ -16,6 +16,7 @@ So, A. You lend it. You write it down, you both agree on a date, and you try rea
 Or B. You say you can't right now. Which is kind of true! But he's going to tell his mom, and his mom is going to tell your mom.
 
 So what do you do? A, or B?
+Opens: a problem
 
 ## One transfer, two needs: the medicine or the school fees
 Okay, this one's hard. You've got two hundred dollars to send this month, and that's it, that's everything you've got.
@@ -204,32 +205,36 @@ So which one? A, or B?
 # Word of the week
 
 ## Remittance
-Okay, so the word is remittance. And it sounds like something from a tax form, but you probably already know what it is.
+You've probably sent one of these. And it's got a name that sounds like something from a tax form. It's called a remittance.
 
 It's when somebody moves to another country for work, and they send some of the money back home. To their mom, their kids, whoever. That's it. That's a remittance.
 
 So if you've ever done that, well, now you know what the news is talking about.
+Opens: something that doesn't add up
 
 ## Mid-market rate
-So the word is mid-market rate. And, okay, picture two people. One's buying dollars and one's selling them, and they each want a different price. The mid-market rate is right in the middle.
+Which rate is the real one? Because you look it up, and then your app says something else. So the word you want is mid-market rate. And, okay, picture two people. One's buying dollars and one's selling them, and they each want a different price. The mid-market rate is right in the middle.
 
 It's the one you see when you search it. And it's kind of the real one.
 
 So when an app gives you a rate, that's the one you hold it up against.
+Opens: a question
 
 ## Exchange-rate markup
-So the word is markup. You know how a store buys a shirt for ten dollars and sells it for fifteen? Okay, same thing, but it's money.
+Your mom got less than you thought. And there's a word for where it went. It's markup. You know how a store buys a shirt for ten dollars and sells it for fifteen? Okay, same thing, but it's money.
 
 The company gets one rate, and they give you one that's a little worse. And they keep the bit in the middle. That's the exchange-rate markup.
 
 And nobody calls it a fee. So, you know, you've got to look for it.
+Opens: a problem
 
 ## Amount received
-Okay, so if you only learn one of these, learn this one. Amount received.
+Six numbers, and your mom sees one. So if you only learn one of these words, learn this one. Amount received.
 
 It's how much your family actually gets, in their money, after everything's been taken out. The fee, the rate, all of it. It's already in there.
 
 So when you're comparing two apps, skip the rest. Just look at that number, and pick the bigger one.
+Opens: something that doesn't add up
 
 ## Total cost
 So the word is total cost. And, um, it's exactly what it sounds like, but people mix it up with the fee.
@@ -294,35 +299,39 @@ Facts: SWIFT carries the instruction, in blog post 7.
 # Guess
 
 ## $0 fee or $3.99 fee?
-Okay, you're sending two hundred dollars. App A has no fee, and the rate's ninety. App B charges you three ninety-nine, and the rate's ninety-three. Which one gets more money there? You've got three seconds.
+One of these gets your mom less. Okay, you're sending two hundred dollars. App A has no fee, and the rate's ninety. App B charges you three ninety-nine, and the rate's ninety-three. Which one gets more money there? You've got three seconds.
 
 It's B! By more than two hundred rupees. Because that better rate, it's working on the whole amount.
 
 And I made those numbers up, but this happens. So check what arrives.
+Opens: a problem
 Facts: made-up rates. (200 x 90 = 18,000; 196.01 x 93 = 18,229.)
 
 ## A $5 fee on $50: how much is that, really?
-So you send fifty dollars, and the fee's five dollars. Quick, what percent is that? Three seconds.
+It's only a five dollar fee, right? And you're sending fifty dollars. Quick, what percent is that? Three seconds.
 
 It's ten percent! And, like, five dollars sounds like nothing. But if a store told you there was a ten percent charge, you'd put the thing back.
 
 So on a small transfer, look at the fee twice.
+Opens: a question
 Facts: 5 / 50 = 10%.
 
 ## Which took more, the fee or the rate?
-Okay, you send three hundred dollars. The fee's three bucks. The real rate's twenty, and they gave you nineteen forty. So which one took more from you, the fee, or the rate? Go.
+Your money got smaller twice. Okay, so you send three hundred dollars. The fee's three bucks. The real rate's twenty, and they gave you nineteen forty. So which one took more from you, the fee, or the rate? Go.
 
 It's the rate! It took almost nine dollars. And the fee was the one they told you about.
 
 These are made-up numbers, but do it with your last receipt. It's kind of fun. And also kind of not.
+Opens: something that doesn't add up
 Facts: made-up rates. (0.60 / 20 = 3%; 297 x 3% = $8.91.)
 
 ## Sent Friday night. When does it land?
-So it's Friday, it's nine at night, and you send a bank wire home. When does it get there? Tonight, Saturday, or Monday? Three seconds.
+Your mom needs this money by Sunday. And it's Friday, it's nine at night, and you just sent a bank wire. When does it get there? Tonight, Saturday, or Monday? Three seconds.
 
 A lot of the time, it's Monday. Or even later. Because the banks close, and your money just sits there, all weekend.
 
 So if it's a bank wire and somebody needs it by Sunday, send it on Thursday.
+Opens: a problem
 Facts: 2 to 5 pm cutoffs and about 72 hours over a weekend, in blog post 10.
 
 ## One $600 transfer, or six of $100?
@@ -400,32 +409,36 @@ Facts: $8.24 and $9.95 on $200, World Bank Remittance Prices Worldwide, August 2
 # True or false
 
 ## Zero fees means it's free
-True or false? If it says zero fees, it's free.
+If there's no fee, it's free. True or false?
 
 False! I know, it's annoying. They can still make money on the exchange rate. They give you one that's a little lower, and they keep the rest, and it never shows up as a fee.
 
 So when you see a big zero, just go, okay, and what's the rate?
+Opens: something that doesn't add up
 
 ## Every company uses the same rate
-True or false? On the same day, every company gives you the same exchange rate.
+Every company gives you the same rate. True or false? If it's all on the same day, I mean.
 
 False! I thought so too, honestly. I figured there was, like, one rate, and everybody used it. But each company picks its own. And some of them are a lot nicer than others.
 
 So look at two of them before you send. It takes a minute.
+Opens: a question
 
 ## "Sent" means they can spend it
-True or false? If your phone says "sent," your mom can go and spend it.
+It says "sent," so it's there. True or false? Like, your mom can go and spend it.
 
 False. "Sent" just means it left you. It could still be sitting at a bank somewhere, waiting for Monday.
 
 The word you want is "delivered." So wait for that one before you tell her to go to the store.
+Opens: a message on a phone
 
 ## A flat fee hurts a small transfer more
-True or false? The same five dollar fee is worse when you're sending less.
+The same fee can hurt you more. True or false? Like, five dollars is worse when you're sending less.
 
 True! If you send five hundred, it's one percent. If you send fifty, it's ten. And it's the same five dollars.
 
 And the people sending fifty are usually the ones who can't send five hundred. So, yeah. That one kind of bugs me.
+Opens: something that doesn't add up
 Facts: 5 is 1% of 500 and 10% of 50.
 
 ## SWIFT is what moves the money
@@ -491,25 +504,28 @@ So ask them. "How much did you actually get?" It's a good question.
 # Spot the scam
 
 ## The prize you have to pay for
-So you get a message. You won! It's ten thousand dollars! You just need to send two hundred first, for the taxes.
+You won ten thousand dollars! That's what the message says, anyway. You just need to send two hundred first, for the taxes.
 
 Okay, where's the scam? It's the two hundred. If you won something, they pay you. You don't pay them.
 
 And, um, you also didn't enter anything. So there's that.
+Opens: a message on a phone
 
 ## "You have ten minutes"
-"Your account's going to be closed in ten minutes. Send the money here to keep it safe."
+"You have ten minutes. Your account's about to be closed. Send the money here to keep it safe."
 
 Okay, spot it. It's the ten minutes. They want you to hurry, because if you stop and think, you'll call your bank.
 
 So stop. And call your bank, with the number that's on the back of your card. A real problem's still going to be there in an hour.
+Opens: a message on a phone
 
 ## The new friend who needs money
-So you met somebody online, and they're so nice. You talk every day, for weeks. You've never met, and the camera's always broken. And then one day they go, "I hate to ask, but..."
+They text you good morning every day. You met online, and they're so nice, and you've been talking for weeks. You've never met, and the camera's always broken. And then one day they go, "I hate to ask, but..."
 
 And that's the one. It's the asking. They spent weeks being your friend, so that you'd say yes right now.
 
 If you've never met them, don't send it. And tell somebody you trust. It happens to really smart people.
+Opens: something that doesn't add up
 
 ## The wrong number text
 "Hey, is this Jenny? Are we still on for golf?" And you're like, no, sorry, wrong number. And they go, "Oh my gosh, I'm so sorry! You're so kind, though."
@@ -517,13 +533,15 @@ If you've never met them, don't send it. And tell somebody you trust. It happens
 And that's how it starts. It was never a wrong number. They text thousands of people, and they wait for somebody nice to answer.
 
 And in a few weeks it's going to be about investing. So don't answer it. You can still be nice to everybody else.
+Opens: a message on a phone
 
 ## The support number that isn't support
-So your transfer's stuck, and you search for the company's phone number. And you call the first one, and he's super helpful. And then he goes, "Just read me the code we sent you."
+"Just read me the code, okay?" And he's been super helpful. Your transfer's stuck, so you searched for the company's phone number, and you called the first one, and now he just needs the code they sent you.
 
 And that's it, that's the scam. That code is how somebody gets into your account. Real support never needs it.
 
 So get the number from inside the app. And that code, that's just for you.
+Opens: a message on a phone
 
 ## "Pay with gift cards"
 "You owe us money. Go to the store, buy five hundred dollars in gift cards, and read me the numbers."
@@ -590,6 +608,7 @@ And I know it's hard, because you've already paid so much. But what you've paid 
 She means, are you okay? Are you sad? Is it cold there? Did that person ever text you back? And she's not going to ask any of that. She's going to ask if you ate.
 
 So just say yes. And then tell her what it was. She wants to know what it was.
+Opens: a question
 
 ## Is the rate good today?
 "Is the rate good today?" And he already knows. He looked it up this morning. He's got it on a piece of paper.
@@ -597,13 +616,15 @@ So just say yes. And then tell her what it was. She wants to know what it was.
 What he's saying is, "I know you're about to send something. And I want you to get a good deal, because I know how hard you work for it."
 
 He's just never, ever going to say that part. So go, "Yeah, Dad, it's pretty good."
+Opens: a question
 
 ## We don't need anything
-"We don't need anything." Okay, so there's levels to this one.
+"We don't need anything." And you can see the fridge behind her, and it's empty. Okay, so there's levels to this one.
 
 If she says it fast, maybe it's true. If there's a little pause first, something's broken. And if she says it, and then goes, "Your father's back is a bit better," then his back is really bad.
 
 So ask somebody else. Ask your cousin. Your cousin will tell you everything.
+Opens: something that doesn't add up
 
 ## Your cousin bought a house
 "Your cousin bought a house." And that's it, that's the whole call. She just wanted you to know.
@@ -611,6 +632,7 @@ So ask somebody else. Ask your cousin. Your cousin will tell you everything.
 And you're sitting in your apartment, with your one chair, like, "Wow, that's great, Mom."
 
 But then she tells your cousin's mom that you live in America. She's told her about forty times. So, you know. It goes both ways.
+Opens: something that doesn't add up
 
 ## How much did that cost you?
 "How much did that cost you?" And you say, "It was free, Dad." And he goes, "Nothing's free. How much?"
@@ -618,6 +640,7 @@ But then she tells your cousin's mom that you live in America. She's told her ab
 And honestly? He's right. He's been right this whole time. There's the fee, and then there's the rate, and he's going to want both of them.
 
 This man never needed an app. He's the app.
+Opens: a question
 
 ## I saved the money you sent
 "I saved the money you sent." And you're like, Mom. No. That was for you! That was for the shoes.

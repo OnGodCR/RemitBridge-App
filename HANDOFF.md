@@ -54,8 +54,8 @@ Carousels: `marketing/stills` (D243), with January 1 drawn as the sample. Voice 
 ## 2026-12-25: the hook guide, the calendar and one Drive folder (D248)
 
 - **Hooks:** `marketing/hooks.md`, also a [Google Doc](https://docs.google.com/document/d/1ifW3mACzS-PZ1oQrWtLMrFB-vDsXTT5OjhbRDCk7Wdk/edit). Read it before writing a script, caption or carousel. The short version: open on a
-  feeling or a person, never on "fees". Not checked: which sounds and voices work. Many January scripts open slowly by its rules; rewriting the
-  openings is offered, not done.
+  feeling or a person, never on "fees". Not checked: which sounds and voices work. January's scripts open by its rules since 2026-12-25
+  (D251). February and March's short scripts and AI videos still have their old openings.
 - **Calendar:** the dashboard's Scheduled tab shows all 360 posts by month. Ideas is gone.
 - **Drive:** everything is in "RemitBridge" in Angad's personal Drive (the old "RemitBridge Final Videos" folder, same link), and the RemitBridge
   account can edit it: 01 Plans and research, 02 Scripts, captions and blog posts, 03 Emails and posts to send, 04 Videos (with his raw footage),

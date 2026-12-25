@@ -107,13 +107,13 @@ def scripts(path):
         head, _, body = block.partition('\n')
         if head.startswith('# '): section = head[2:]
         elif head.startswith('## '):
-            m = re.search(r'(?m)^Facts: (.+)$', body); say = re.sub(r'(?m)^Facts: .+$', '', body).strip()
+            m = re.search(r'(?m)^Facts: (.+)$', body); say = re.sub(r'(?m)^(?:Facts|Opens): .+$', '', body).strip()
             assert head[3:] not in out, head; out[head[3:]] = {'say': say, 'facts': m[1] if m else '', 'section': section}
     return out
 SAY, VOICE = scripts(HERE / 'scripts.md'), scripts(HERE / 'voice.md')
 def longs(path):
     """The long videos: {title: {part: {say, facts}}}, in order."""
-    return {b.partition('\n')[0]: {p.partition('\n')[0]: {'say': re.sub(r'(?m)^Facts: .+$', '', p.partition('\n')[2]).strip(), 'facts': ' '.join(re.findall(r'(?m)^Facts: (.+)$', p))}
+    return {b.partition('\n')[0]: {p.partition('\n')[0]: {'say': re.sub(r'(?m)^(?:Facts|Opens): .+$', '', p.partition('\n')[2]).strip(), 'facts': ' '.join(re.findall(r'(?m)^Facts: (.+)$', p))}
             for p in re.split(r'(?m)^### ', b)[1:]} for b in re.split(r'(?m)^## ', path.read_text())[1:]}
 FILM = longs(HERE / 'long.md')
 CAPTIONS = dict(re.findall(r'(?m)^(\d{4}-\d\d-\d\d-\d): (.+)$', (HERE / 'captions.md').read_text()))
