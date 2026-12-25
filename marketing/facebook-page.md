@@ -4,6 +4,11 @@ A Page, made from Angad's own Facebook account, so nothing on his personal profi
 Meta business portfolio behind the WhatsApp bot hangs on it. The pictures and videos are in `~/Downloads/RemitBridge/Facebook page`,
 numbered in posting order. The cover is a crop of the YouTube banner (`intro-video/RemitBridge-facebook-cover.jpg`).
 
+**Keep it apart from his own account** (Angad, 2026-12-24: yes to making the Page from it "as long as people cant trace me back to my
+account"). Don't list him as a team member, invite his friends, share the Page to his profile, or comment as him. Guides say the
+Page transparency box shows visitors only the country of the people who run a Page; Facebook's own help page didn't load far enough to confirm it. So
+look at the new Page signed out, transparency box included, **before the first video goes up**.
+
 - **Name:** RemitBridge Labs
 - **Username:** remitbridgelabs
 - **Category:** App page
