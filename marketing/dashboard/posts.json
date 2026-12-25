@@ -1,0 +1,101 @@
+{
+ "trailer": {
+  "date": "2026-12-23",
+  "kind": "Trailer",
+  "title": "See what really arrives",
+  "links": {
+   "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722688658351967501",
+   "youtube": "https://www.youtube.com/watch?v=mrIK1KUyOSg",
+   "instagram": "https://www.instagram.com/reel/DhSM3ILhPhr/",
+   "facebook": "https://www.facebook.com/reel/1052067200723622"
+  }
+ },
+ "demo": {
+  "date": "2026-12-23",
+  "kind": "Demo",
+  "title": "The full RemitBridge demo",
+  "links": {
+   "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722689592243064095",
+   "youtube": "https://www.youtube.com/watch?v=W_eArDmC6X0",
+   "instagram": "https://www.instagram.com/reel/DhW1sddOUxg/",
+   "facebook": "https://www.facebook.com/reel/1743034970902698"
+  }
+ },
+ "clip-6": {
+  "date": "2026-12-23",
+  "kind": "Clip",
+  "title": "How I built it",
+  "links": {
+   "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722689973098482958",
+   "youtube": "https://www.youtube.com/shorts/1hRSGXAz234",
+   "instagram": "https://www.instagram.com/reel/DhWzECPsriZ/",
+   "facebook": "https://www.facebook.com/reel/2155278115193614"
+  }
+ },
+ "story": {
+  "date": "2026-12-24",
+  "kind": "Story film",
+  "title": "The RemitBridge Story",
+  "links": {
+   "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722964752053357837",
+   "youtube": "https://www.youtube.com/watch?v=TI3fdtz-HRk",
+   "instagram": "https://www.instagram.com/reel/DhWXxm-yRqq/",
+   "facebook": "https://www.facebook.com/reel/1174177775587843"
+  }
+ },
+ "clip-4": {
+  "date": "2026-12-24",
+  "kind": "Clip",
+  "title": "This is Remmy",
+  "links": {
+   "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722969997466717453",
+   "youtube": "https://www.youtube.com/shorts/Pfxp_aV1bCg",
+   "instagram": "https://www.instagram.com/reel/DhWz47mMilD/",
+   "facebook": "https://www.facebook.com/reel/1030966079558213"
+  }
+ },
+ "clip-2": {
+  "date": "2026-12-24",
+  "kind": "Clip",
+  "title": "Zero fees still cost you",
+  "links": {
+   "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723041659633634573",
+   "youtube": "https://www.youtube.com/shorts/qghADpNmEX0",
+   "instagram": "https://www.instagram.com/reel/DhWzdImBfFe/",
+   "facebook": "https://www.facebook.com/reel/2254944601899311"
+  }
+ },
+ "clip-3": {
+  "date": "2026-12-24",
+  "kind": "Clip",
+  "title": "Scan an old receipt",
+  "links": {
+   "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723041911631727886",
+   "youtube": "https://www.youtube.com/shorts/oHWBl4sVesk",
+   "instagram": "https://www.instagram.com/reel/DhWztGuSBAc/",
+   "facebook": "https://www.facebook.com/reel/1768128504910218"
+  }
+ },
+ "clip-1": {
+  "date": "2026-12-24",
+  "kind": "Clip",
+  "title": "One paycheck, three households",
+  "links": {
+   "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723042125524372750",
+   "youtube": "https://www.youtube.com/shorts/XqeVW7BTUZA",
+   "instagram": "https://www.instagram.com/reel/DhW0Mf0MxOE/",
+   "facebook": "https://www.facebook.com/reel/2927409514310745"
+  }
+ },
+ "clip-5": {
+  "date": "2026-12-24",
+  "kind": "Clip",
+  "title": "The WhatsApp bot",
+  "links": {
+   "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723042589913517326",
+   "youtube": "https://www.youtube.com/shorts/uuFgTae2fvI",
+   "instagram": "https://www.instagram.com/reel/DhW0DDvgXR2/",
+   "facebook": "https://www.facebook.com/reel/1490844829836629"
+  }
+ }
+}

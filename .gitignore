@@ -53,3 +53,6 @@ benchmark/receipts/*.heic
 # Working files from price rounds and store submissions (screenshots, zips, scratch
 # scripts): large, and never meant for the repo
 outputs/
+
+# The posts dashboard: numbers read from the platforms stay on this Mac
+marketing/dashboard/data/
