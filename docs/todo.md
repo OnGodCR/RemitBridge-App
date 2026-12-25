@@ -11,10 +11,11 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 Only what Angad does himself. The "my marketing" mod shows this section and nothing else, so keep every other marketing job out of it.
 
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
-- [ ] **Watch the three paper "what would you do?" videos** and say which ones to post. Nothing is posted yet.
+- [ ] **Okay the next five "what would you do?" ideas**, or swap any of them. Claude makes them after that.
+- [ ] **Say when the first three paper videos go up**: Claude suggests one a day on TikTok. They're in Drive, not posted.
 - [ ] **TikTok account check** on your phone: profile, menu, TikTok Studio, Account check. Tell Claude if anything isn't green.
 - [ ] **Open Facebook in Safari** on the profile you want cleared, so Claude can read what's on it before anything is removed.
-- [ ] **Open Instagram's automations in Safari** for the REMIT reply: business.facebook.com/latest/inbox/automated_responses, choose RemitBridge, then Create automation.
+- [ ] **Take Safari out of full screen** with Instagram's automations open, for the REMIT reply (Claude sees a blank picture in full screen): business.facebook.com/latest/inbox/automated_responses, choose RemitBridge, then Create automation.
 - [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.
 - [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza goes through its web form.
 - [ ] **Send the 10 pilot emails** (due 2027-01-04): read them first and skip any you don't want.

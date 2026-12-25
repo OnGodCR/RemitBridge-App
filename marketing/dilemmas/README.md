@@ -1,7 +1,8 @@
 # "What would you do?" videos
 
 Upright A or B stories about family and money, 47 to 58 seconds each, made of cut paper like the story film
-(`../story-video`). The scripts, and how they should sound, are in `scripts.md`. Not posted yet: Angad watches them first.
+(`../story-video`). The scripts, and how they should sound, are in `scripts.md`. Angad likes all three (2026-12-24) and they are in
+his "RemitBridge Final Videos" Drive folder. Not posted yet.
 
 | Story | Length | Choice |
 |---|---|---|

@@ -2813,3 +2813,12 @@ four minutes; he had already posted clip 4 and the story film. No promotional la
 which is free and needs no code. He wants Meta's pages opened in Safari, which Claude can look at but not click, so he does the
 clicking. If the automation isn't offered there, the Meta developer app does it through private replies. No video or caption says
 "comment REMIT" until it works.
+
+**D228. TikTok's promotional label goes on, as a test** (Angad, 2026-12-24: "try adding the promotion lable to tiktok and lets see
+what happens"). This replaces "no promotional label" in D226. All nine posts have "Your brand" ticked and show "Promotional
+content"; new posts get it too. TikTok Studio on the web locks a labeled post ("can only be edited on the TikTok app"), and on
+2026-12-23 the label could not be changed after posting, so taking it off may mean posting again. Compare the views in a few days.
+
+**D229. The paper A or B videos are the start of a regular series** (Angad, 2026-12-24: "I like all 3 videos created... this is the
+start to our content farm"). The first three are in the "RemitBridge Final Videos" Drive folder. Five more come next, made with
+subagents, after he has seen what Claude needs from him.

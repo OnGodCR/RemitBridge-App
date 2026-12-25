@@ -155,7 +155,10 @@ folder is a 9.3 MB copy (1080p, H.265), uploaded through the Drive website. The 
 the demo are on TikTok (Angad, from his phone, 2026-12-23), and since 2026-12-24 so are all six clips and the story film (D226).
 TikTok had shown them to almost nobody by then; what was checked and what to change is at the end of `marketing/social-posts.md`.
 
-**A or B videos (2026-12-24, D225):** three cut paper stories in `marketing/dilemmas`, rendered and with Angad to watch. Not posted.
+**A or B videos (2026-12-24, D225):** three cut paper stories in `marketing/dilemmas`. Angad likes all three, and they are in his
+"RemitBridge Final Videos" Drive folder, not posted. He wants five more made with subagents (D229), and first a list of what
+Claude needs from him: his okay on the ideas. ElevenLabs had 5,460 free credits left, about one take each for five scripts.
+All nine TikTok posts carry the promotional label since that evening, as a test (D228).
 The REMIT reply on Instagram (D227) and a clean start on Facebook both wait for him to open the pages in Safari. His personal
 Facebook account must not be deleted: the Meta business portfolio behind the WhatsApp bot hangs on it.
 

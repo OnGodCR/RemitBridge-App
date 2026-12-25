@@ -16,6 +16,8 @@ from his phone, and on 2026-12-24 asked Claude to post the clips that were left 
 promote your own business must have the setting on, and that it may remove or restrict posts without
 it. It also says the label doesn't affect how many people see a post.
 
+On 2026-12-24 he asked to try the label after all, so all nine posts now have "Your brand" ticked and show "Promotional content" (D228). New posts get it too. Views at that moment: story film 8, How I built it 5, demo 4, trailer 2, WhatsApp 1, the rest 0.
+
 No emojis in the text over the clips or in the captions (Angad, 2026-12-23). Captions sound like Angad talking, in the first person, with 3 or 4 plain hashtags (he asked for more human ones the same day; TikTok reportedly caps a post at 5). YouTube makes links in descriptions clickable, and takes custom thumbnails, only
 after Angad does its one-time verification, so both thumbnails are frames YouTube offered.
 
