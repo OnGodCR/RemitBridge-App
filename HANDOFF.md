@@ -15,17 +15,17 @@ goes stale when that page changes. Checked in Chrome from 320 to 1280, with redu
 First screens are sized from the window (`--sh` and `--pw` in `landing.css`, D239); check 1280x720 after changing anything above the fold.
 The next app version carries the new privacy date, so signed-in people will be asked to accept again.
 
-## 2026-12-24: the posts dashboard, half built
+## 2026-12-24: the posts dashboard, and four posts a day
 
-Angad chose our own dashboard over a free tool. Done: `marketing/dashboard/dashboard.py` (what is planned, up or late, and saving numbers),
-`posts.json` (the nine posts and their links), and the first readings from TikTok, YouTube and Facebook in `data/numbers.json`, not in git.
-**Not done: the page itself** (`marketing/dashboard/index.html`), so opening the dashboard doesn't work yet. Plan for it: progress by month, a
-90-day grid, today's posts, numbers per platform, small charts over time in one green, a searchable table, app colors, light and dark. Then a
-`.claude/launch.json` entry, a look at it, and how to run it in the README.
-Instagram's numbers weren't read: his account's own daily time limit was up, and Claude left it alone. Read them another day.
-Blog post 25 is off the website, but the calendar still has it on January 25, and `calendar/plan.py` stops with an error until that is settled.
-His notes on the samples: clean but hard to follow, and an AI voice would look like everyone else's. His idea: one long video a week, cut into
-clips for the third daily slot. Claude suggested that, plus his own voice on the paper shorts. Not decided.
+Angad's new plan (D241): each day an AI video with a voice, him explaining something, a carousel, and a misc post. 360 posts, in
+`marketing/calendar/calendar.json`, made by `plan.py`. The dashboard is built (D240): run `python3 marketing/dashboard/dashboard.py`, or
+double-click `marketing/dashboard/open.command`. How it works: `marketing/dashboard/README.md`.
+He asked for the dashboard and post pages first, then scripts, and no thumbnails yet.
+Done: Posted, Scheduled, Needs you and Analytics, a page for every post, his 93 short scripts, and the part that gets numbers from the platforms.
+Left, in this order: scripts for the long videos (the first is filmed January 2) and the AI videos, captions, then thumbnails. Stand-in
+pictures show until then. **No platform is connected yet**: he makes the keys, with the steps under Analytics.
+Instagram's numbers haven't been read at all. For him to decide: where the AI voice comes from, since the free allowance doesn't cover 82 videos at once.
+The Google Docs for the calendar and for recording session 1 are out of date; the dashboard replaced them.
 
 ## 2026-12-24: samples of the new post types, and the dashboard on hold
 

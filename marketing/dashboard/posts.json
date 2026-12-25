@@ -1,101 +1,185 @@
 {
  "trailer": {
   "date": "2026-12-23",
-  "kind": "Trailer",
   "title": "See what really arrives",
   "links": {
    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722688658351967501",
    "youtube": "https://www.youtube.com/watch?v=mrIK1KUyOSg",
    "instagram": "https://www.instagram.com/reel/DhSM3ILhPhr/",
    "facebook": "https://www.facebook.com/reel/1052067200723622"
-  }
+  },
+  "caption": "Sending $200 home costs about $12.72 on average (World Bank, Q3 2025). The fee is easy to see, but the part they take from the exchange rate usually isn't. So I built an app that shows you both before you send. It's free: https://app.remitbridgelabs.org #sendingmoney #immigrantfamily #exchangerate #remittance",
+  "slot": "ai",
+  "series": "Trailer",
+  "about": "The app in 50 seconds, animated. It starts with what sending $200 costs on average, then shows the app and Remmy.",
+  "facts": "$12.72 on $200 is 6.36%, the world average. World Bank, Remittance Prices Worldwide, Q3 2025."
  },
  "demo": {
   "date": "2026-12-23",
-  "kind": "Demo",
   "title": "The full RemitBridge demo",
   "links": {
    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722689592243064095",
    "youtube": "https://www.youtube.com/watch?v=W_eArDmC6X0",
    "instagram": "https://www.instagram.com/reel/DhW1sddOUxg/",
    "facebook": "https://www.facebook.com/reel/1743034970902698"
-  }
+  },
+  "caption": "This is a full demo of the app I built. \"Zero fee\" transfers can still cost your family money, so it shows you how much before you send. It's free: https://app.remitbridgelabs.org #sendingmoney #immigrantfamily #appdev #remittance",
+  "slot": "misc",
+  "series": "Demo",
+  "about": "The full three minute demo. What a remittance is, how a zero fee can hide a cost, then the app, receipts, Remmy, the WhatsApp bot and how it was built.",
+  "face": true
  },
  "clip-6": {
   "date": "2026-12-23",
-  "kind": "Clip",
   "title": "How I built it",
   "links": {
    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722689973098482958",
    "youtube": "https://www.youtube.com/shorts/1hRSGXAz234",
    "instagram": "https://www.instagram.com/reel/DhWzECPsriZ/",
    "facebook": "https://www.facebook.com/reel/2155278115193614"
-  }
+  },
+  "caption": "How I built my app. It's React Native, Supabase and Python, and then a LOT of double checking, because 1 wrong price would make the whole thing pointless. If you want to know how any part of it works, ask me in the comments #coding #studentdeveloper #reactnative #appdev",
+  "slot": "misc",
+  "series": "Clip",
+  "about": "Cut from the demo. What RemitBridge is built with, and why every price gets checked before it shows up.",
+  "face": true
  },
  "story": {
   "date": "2026-12-24",
-  "kind": "Story film",
   "title": "The RemitBridge Story",
   "links": {
    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722964752053357837",
    "youtube": "https://www.youtube.com/watch?v=TI3fdtz-HRk",
    "instagram": "https://www.instagram.com/reel/DhWXxm-yRqq/",
    "facebook": "https://www.facebook.com/reel/1174177775587843"
-  }
+  },
+  "caption": "The RemitBridge Story. The app is free: https://app.remitbridgelabs.org #immigrant #remittance #familyabroad",
+  "slot": "ai",
+  "series": "Story film",
+  "about": "The two minute paper film about where RemitBridge came from: a letter, two grandparents, and money that goes missing on the way.",
+  "face": true
  },
  "clip-4": {
   "date": "2026-12-24",
-  "kind": "Clip",
   "title": "This is Remmy",
   "links": {
    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722969997466717453",
    "youtube": "https://www.youtube.com/shorts/Pfxp_aV1bCg",
    "instagram": "https://www.instagram.com/reel/DhWz47mMilD/",
    "facebook": "https://www.facebook.com/reel/1030966079558213"
-  }
+  },
+  "caption": "This is Remmy. You can ask him something like \"how much would $500 to India be\" and he answers from prices we already checked. He is an AI though, so he can still get things wrong. https://app.remitbridgelabs.org #appdev #ai #sendingmoney",
+  "slot": "misc",
+  "series": "Clip",
+  "about": "Cut from the demo. Remmy answers a question inside the app.",
+  "face": true
  },
  "clip-2": {
   "date": "2026-12-24",
-  "kind": "Clip",
   "title": "Zero fees still cost you",
   "links": {
    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723041659633634573",
    "youtube": "https://www.youtube.com/shorts/qghADpNmEX0",
    "instagram": "https://www.instagram.com/reel/DhWzdImBfFe/",
    "facebook": "https://www.facebook.com/reel/2254944601899311"
-  }
+  },
+  "caption": "Next time an app says zero fees, look up the real exchange rate and then look at the one they gave you. That gap is money your family doesn't get. https://app.remitbridgelabs.org #sendingmoney #exchangerate #moneytips #remittance",
+  "slot": "misc",
+  "series": "Clip",
+  "about": "Cut from the demo. Why a zero fee transfer can still cost your family money.",
+  "face": true
  },
  "clip-3": {
   "date": "2026-12-24",
-  "kind": "Clip",
   "title": "Scan an old receipt",
   "links": {
    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723041911631727886",
    "youtube": "https://www.youtube.com/shorts/oHWBl4sVesk",
    "instagram": "https://www.instagram.com/reel/DhWztGuSBAc/",
    "facebook": "https://www.facebook.com/reel/1768128504910218"
-  }
+  },
+  "caption": "If you still have a receipt from the last time you sent money home, scan it. It shows you what the fee took and what the exchange rate took. Your name and account number get covered on your phone first. https://app.remitbridgelabs.org #sendingmoney #moneytips #immigrantfamily",
+  "slot": "misc",
+  "series": "Clip",
+  "about": "Cut from the demo. Scanning an old receipt to see what it really cost.",
+  "face": true
  },
  "clip-1": {
   "date": "2026-12-24",
-  "kind": "Clip",
   "title": "One paycheck, three households",
   "links": {
    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723042125524372750",
    "youtube": "https://www.youtube.com/shorts/XqeVW7BTUZA",
    "instagram": "https://www.instagram.com/reel/DhW0Mf0MxOE/",
    "facebook": "https://www.facebook.com/reel/2927409514310745"
-  }
+  },
+  "caption": "1 paycheck, 3 households, 3 countries. When the money is already split that many ways, losing even a little of it on a transfer matters. https://app.remitbridgelabs.org #immigrantfamily #familyabroad #remittance",
+  "slot": "misc",
+  "series": "Clip",
+  "about": "Cut from the demo. One income that has to reach three homes.",
+  "face": true
  },
  "clip-5": {
   "date": "2026-12-24",
-  "kind": "Clip",
   "title": "The WhatsApp bot",
   "links": {
    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723042589913517326",
    "youtube": "https://www.youtube.com/shorts/uuFgTae2fvI",
    "instagram": "https://www.instagram.com/reel/DhW0DDvgXR2/",
    "facebook": "https://www.facebook.com/reel/1490844829836629"
-  }
+  },
+  "caption": "You don't even need to download anything for this one. Text the bot \"500 to India\" on WhatsApp and it tells you what each company would give your family. It works in English and Hindi #whatsapp #india #nri #sendingmoney",
+  "slot": "misc",
+  "series": "Clip",
+  "about": "Cut from the demo. Asking the WhatsApp bot what $500 to India would be.",
+  "face": true
+ },
+ "2027-01-01-1": {
+  "title": "Zero fees or five dollars",
+  "stage": "ready",
+  "caption": "Don't scroll before the countdown is done, just guess. A or B? The rates are made up for the example but this really happens RemitBridge, on the App Store and Google Play #sendingmoney #moneytips #india #nri",
+  "voice": "Okay, quick one. Let's say you're sending five hundred dollars to your mom in India, and you've got two apps open.\n\nThe first one says zero fees. Which, I mean, sounds great. And the second one wants five dollars.\n\nSo obviously you're about to go with the free one, right? Because why would you pay five dollars for no reason?\n\nBut hold on, look at the little number under it. That's the exchange rate. So the free one gives her ninety-three rupees for every dollar, and the other one gives her ninety-five. And I know, two rupees, that sounds like nothing.\n\nSo which one gets your mom more money? A, zero fees? Or B, five dollars? You've got three seconds.\n\nOkay... it's B. Even after you pay the five dollars, she ends up with five hundred and twenty-five more rupees.\n\nSo yeah, the free one wasn't really free. It was just, kind of, hiding in the rate."
+ },
+ "2027-01-04-1": {
+  "title": "Dad says stop sending",
+  "stage": "ready",
+  "caption": "I keep going back and forth on this one. A or B? And be honest, would you actually tell your dad? RemitBridge, on the App Store and Google Play #desifamily #sendingmoney #immigrantfamily #wouldyourather",
+  "voice": "Okay so, every month, you send three hundred dollars home to your parents. And you've been doing it for, like, six years now.\n\nThen one night your dad calls, and he goes, \"Stop sending us money. We're fine. Really.\"\n\nAnd honestly? You're kind of relieved. Because, I mean, that three hundred was starting to hurt.\n\nBut then, like ten minutes later, your sister texts you. And she says, \"He's lying. He stopped buying his medicine last week.\"\n\nSo... now what?\n\nA. You keep sending it, and you just don't say anything. But he asked you to stop, and he's going to know that you didn't listen.\n\nOr B. You call him back, and you tell him you know. But then he finds out your sister told you, and she's the one who has to live with him.\n\nSo which one is it? A, or B?"
+ },
+ "2027-01-08-1": {
+  "title": "They think you're rich",
+  "stage": "ready",
+  "caption": "One picture next to a car and now everybody has a business idea. A or B? RemitBridge, on the App Store and Google Play #immigrantlife #desifamily #wouldyourather #relatable",
+  "voice": "So everybody back home thinks you're rich. Because you live in America, right? And you posted, like, one picture next to a nice car. It wasn't even your car.\n\nSo now your phone's going off. Your cousin needs a laptop. Your uncle's got a business idea. And somebody you've never met is, um, also your cousin.\n\nAnd meanwhile you're eating instant noodles, because the rent went up again.\n\nSo, A. You tell them the truth. You're broke. But your mom's been so proud of you, and now she's going to worry about you every single night.\n\nOr B. You keep it up. You send a little to everybody, you smile on the video calls, and you just hope nobody asks to see the apartment.\n\nSo which one is it? A, or B?"
+ },
+ "2027-01-11-1": {
+  "title": "Send now or wait",
+  "stage": "ready",
+  "caption": "Everybody has that one friend who swears the rate is going back up. A or B? RemitBridge, on the App Store and Google Play #sendingmoney #exchangerate #immigrantfamily #wouldyourather",
+  "voice": "Okay so your mom texts you on a Tuesday. The water heater's dead, and the guy needs the money by Friday.\n\nSo you open the app, and you're about to hit send. But then you look at the rate, and... it's bad. Like, it was way better last week.\n\nAnd your friend goes, \"Just wait, man. It's gonna go back up.\" And, I mean, he's said that before.\n\nSo, A. You send it right now. She gets her hot water, and you just, kind of, live with the bad rate.\n\nOr B. You wait. And maybe it goes up on Thursday, and she gets a little extra. Or maybe it drops, and now it's Friday, and she's heating up water on the stove.\n\nAnd nobody knows which way it's gonna go. Nobody. Not your friend, and honestly, not the app either.\n\nSo what do you do? A, or B?"
+ },
+ "2027-01-15-1": {
+  "title": "The first-time deal",
+  "stage": "ready",
+  "caption": "Guess before the three seconds are up. A or B? Example rates, but always check what happens after the first transfer RemitBridge, on the App Store and Google Play #sendingmoney #moneytips #india #nri",
+  "voice": "Okay, quick one. You send five hundred dollars to your mom in India, every month, and you've got two apps.\n\nThe first one's got this crazy deal. Ninety-seven rupees for every dollar. And the second one gives you, um, ninety-four. Every time. That's it, that's the whole pitch.\n\nSo obviously you go with the first one, right?\n\nBut hold on, read the tiny words at the bottom. \"First transfer only.\" After that, it drops to ninety-one.\n\nSo after a whole year, which one got your mom more money? A, the big deal? Or B, the boring one? You've got three seconds.\n\nOkay... it's B. Over the year, she ends up with fifteen thousand more rupees.\n\nSo yeah, the deal was real. It just, kind of, only happened once."
+ },
+ "2027-01-18-1": {
+  "title": "The wedding money",
+  "stage": "ready",
+  "caption": "She already said yes for you. So now what, A or B? RemitBridge, on the App Store and Google Play #desifamily #indianwedding #wouldyourather #immigrantfamily",
+  "voice": "So your mom calls, and she's so happy, because your cousin's getting married.\n\nAnd then she goes, \"Oh, and I told your uncle you'd help pay for it.\"\n\nAnd you're like, okay... how much?\n\n\"Two thousand dollars.\"\n\nAnd, um, she already told him yes. So now he's telling everybody.\n\nAnd here's the thing. You actually do have two thousand dollars. But it's the money you saved up to fly home. For the wedding.\n\nSo, A. You send it. They get this huge, beautiful wedding, and you get to watch it... on a video call.\n\nOr B. You keep it, and you show up. But now your mom has to call your uncle back and tell him you said no.\n\nWhat would you do? A, or B?"
+ },
+ "2027-01-22-1": {
+  "title": "Your brother's new bike",
+  "stage": "ready",
+  "caption": "The roof is still leaking by the way. A or B? RemitBridge, on the App Store and Google Play #siblings #desifamily #wouldyourather #immigrantfamily",
+  "voice": "So your parents' roof is leaking. Like, there's a bucket in the living room. So you send your brother eight hundred dollars, because he said he'd handle it.\n\nAnd a few weeks go by, and you're like, hey, how's the roof? And he goes, \"Yeah, yeah, it's almost done.\"\n\nAnd then you're just scrolling, right? And there he is. On a brand new motorcycle.\n\nAnd your mom liked the picture. She thinks he's been, um, saving up.\n\nSo, A. You tell your parents. But your dad's been telling the whole street how responsible he is.\n\nOr B. You cover for him. He swears he'll pay you back. But it's still raining, and now you're paying for that roof... twice.\n\nSo what would you do? A, or B?"
+ },
+ "2027-01-25-1": {
+  "title": "Carry the cash",
+  "stage": "ready",
+  "caption": "He's a good guy, he really is. But would you give him the envelope? A or B? RemitBridge, on the App Store and Google Play #travel #wouldyourather #immigrantfamily #sendingmoney",
+  "voice": "Okay, so you need to get a thousand dollars to your grandma, and you're kind of sick of paying to send it.\n\nAnd then your friend goes, \"Wait, I'm flying home on Saturday. Just give me the cash, I'll hand it to her myself.\" For free.\n\nAnd he's a good guy! He really is. But, I mean... this is also the guy who lost his passport. Twice.\n\nSo, A. You give him the envelope. It costs you nothing. But if that bag goes missing, that's it. There's no tracking number. There's no, like, customer service.\n\nOr B. You pay to send it, and you get a receipt. But it costs you some money, and now you have to tell your friend that you don't, you know, trust him.\n\nSo which one? A, or B?"
  }
 }

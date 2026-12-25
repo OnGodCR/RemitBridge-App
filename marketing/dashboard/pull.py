@@ -1,0 +1,152 @@
+"""Gets the numbers straight from TikTok, YouTube, Instagram and Facebook, through their own free APIs. Read only: nothing here can post.
+
+The keys live in this Mac's Keychain, under "RemitBridge dashboard", and never in a file. Checked against the platforms' own pages on
+2026-12-24. What each one allows, and how to get its key, is in README.md."""
+import hashlib, json, re, secrets, subprocess, time
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+SERVICE, CHANNEL, PAGE = 'RemitBridge dashboard', 'UC1X4PqWoOw5WNRM4CamW90g', 'RemitBridge Labs'
+IG, FB, TT = 'https://graph.instagram.com', 'https://graph.facebook.com/v27.0', 'https://open.tiktokapis.com/v2'
+ASKS = {'youtube': ['key'], 'instagram': ['token'], 'facebook': ['token'], 'tiktok': ['key', 'secret']}
+WAITING = {}  # a TikTok sign-in that has started but not come back
+
+
+class Failed(Exception):
+    """A platform said no. The message is fit to show, and never has a key in it."""
+
+
+# ---- the Keychain ----
+def recall(platform):
+    r = subprocess.run(['security', 'find-generic-password', '-s', SERVICE, '-a', platform, '-w'], capture_output=True, text=True)
+    return json.loads(bytes.fromhex(r.stdout.strip())) if r.returncode == 0 else None
+
+
+def remember(platform, value):
+    # As hex, so nothing needs escaping, and through stdin, so it never shows in the list of running programs.
+    r = subprocess.run(['security', '-i'], input=f'add-generic-password -U -s "{SERVICE}" -a {platform} -w {json.dumps(value).encode().hex()}\n', capture_output=True, text=True)
+    if r.returncode or recall(platform) != value: raise Failed("The Mac's Keychain didn't save the key. Unlock it and try again.")
+
+
+def forget(platform):
+    if platform in ASKS: subprocess.run(['security', 'delete-generic-password', '-s', SERVICE, '-a', platform], capture_output=True)
+
+
+def connected():
+    ok = lambda v: bool(v) and (v.get('refresh') if 'secret' in v else True)
+    return {p: bool(ok(recall(p))) for p in ('tiktok', 'youtube', 'instagram', 'facebook')}
+
+
+# ---- talking to a platform ----
+def ask(name, url, params=None, headers=None, form=None, body=None):
+    if params: url += '?' + urlencode(params)
+    data = urlencode(form).encode() if form else json.dumps(body).encode() if body is not None else None
+    req = Request(url, data=data, headers={'User-Agent': 'RemitBridge dashboard', **({'Content-Type': 'application/json'} if body is not None else {}), **(headers or {})})
+    try:
+        with urlopen(req, timeout=30) as r: out = json.load(r)
+    except HTTPError as e:
+        try: err = json.load(e).get('error', {})
+        except ValueError: err = {}
+        why = (err.get('message') if isinstance(err, dict) else str(err)) or ''
+        raise Failed(f'{name} said no ({e.code}). {re.sub(r"[A-Za-z0-9_-]{25,}", "[hidden]", why)[:200]}'.strip()) from None
+    except (URLError, TimeoutError, ValueError): raise Failed(f"{name} didn't answer. Check the internet and try again.") from None
+    if name == 'TikTok' and (out.get('error') if isinstance(out.get('error'), str) else out.get('error', {}).get('code', 'ok') != 'ok'): raise Failed(f"TikTok said no. {out.get('error_description') or out['error']}"[:250])
+    return out
+
+
+def need(platform):
+    return recall(platform) or (_ for _ in ()).throw(Failed(f'{platform} is not connected yet.'))
+
+
+def numbers(**kw): return {k: int(v) for k, v in kw.items() if v is not None}
+
+
+def youtube(links, key=None):
+    h = {'X-Goog-Api-Key': key or need('youtube')['key']}; ids = {re.search(r'(?:v=|shorts/|youtu\.be/)([\w-]{11})', l)[1]: i for i, l in links.items()}; posts = {}; every = list(ids)
+    for a in range(0, len(every), 50):
+        for v in ask('YouTube', 'https://www.googleapis.com/youtube/v3/videos', {'part': 'statistics', 'id': ','.join(every[a:a + 50])}, h).get('items', []):
+            s = v['statistics']; posts[ids[v['id']]] = numbers(views=s.get('viewCount'), likes=s.get('likeCount'), comments=s.get('commentCount'))
+    ch = ask('YouTube', 'https://www.googleapis.com/youtube/v3/channels', {'part': 'statistics', 'id': CHANNEL}, h).get('items', [])
+    return {**({'followers': int(ch[0]['statistics']['subscriberCount'])} if ch and 'subscriberCount' in ch[0]['statistics'] else {}), 'posts': posts}
+
+
+def instagram(links, token=None):
+    if not token:
+        have = need('instagram'); token = have['token']
+        if time.time() - have['since'] > 7 * 86400:  # a key lasts 60 days, and each renewal starts them again
+            token = ask('Instagram', f'{IG}/refresh_access_token', {'grant_type': 'ig_refresh_token', 'access_token': token})['access_token']; remember('instagram', {'token': token, 'since': time.time()})
+    ids = {re.search(r'/(?:reel|p)/([\w-]+)', l)[1]: i for i, l in links.items()}; posts = {}; after = {}
+    me = ask('Instagram', f'{IG}/v27.0/me', {'fields': 'followers_count', 'access_token': token})
+    while True:
+        page = ask('Instagram', f'{IG}/v27.0/me/media', {'fields': 'id,shortcode,like_count,comments_count', 'limit': 100, 'access_token': token, **after})
+        for m in page.get('data', []):
+            if m.get('shortcode') not in ids: continue
+            n = numbers(likes=m.get('like_count'), comments=m.get('comments_count'))
+            try: got = {x['name']: x['values'][0]['value'] for x in ask('Instagram', f"{IG}/v27.0/{m['id']}/insights", {'metric': 'views,reach,saved,shares', 'access_token': token})['data']}; n |= numbers(views=got.get('views'), reach=got.get('reach'), saves=got.get('saved'), shares=got.get('shares'))
+            except Failed: pass  # some posts have no insights: keep the likes, leave the views blank
+            posts[ids[m['shortcode']]] = n
+        cursor = page.get('paging', {}).get('cursors', {}).get('after')
+        if not cursor or 'next' not in page['paging'] or len(posts) == len(ids): break
+        after = {'after': cursor}
+    return {'followers': int(me['followers_count']), 'posts': posts}
+
+
+def facebook(links, token=None):
+    token = token or need('facebook')['token']; posts = {}; wrong = None
+    me = ask('Facebook', f'{FB}/me', {'fields': 'followers_count', 'access_token': token})
+    for i, l in links.items():
+        vid = re.search(r'/reel/(\d+)', l)
+        if not vid: continue
+        try:
+            v = ask('Facebook', f'{FB}/{vid[1]}', {'fields': 'likes.summary(true).limit(0),comments.summary(true).limit(0)', 'access_token': token})
+            plays = {x['name']: x['values'][0]['value'] for x in ask('Facebook', f'{FB}/{vid[1]}/video_insights', {'metric': 'fb_reels_total_plays', 'access_token': token}).get('data', [])}
+            posts[i] = numbers(views=plays.get('fb_reels_total_plays'), likes=v.get('likes', {}).get('summary', {}).get('total_count'), comments=v.get('comments', {}).get('summary', {}).get('total_count'))
+        except Failed as e: wrong = e
+    if wrong and not posts: raise wrong
+    return {'followers': int(me['followers_count']), 'posts': posts}
+
+
+def tiktok(links, token=None):
+    if not token:
+        have = need('tiktok')
+        got = ask('TikTok', f'{TT}/oauth/token/', form={'client_key': have['key'], 'client_secret': have['secret'], 'grant_type': 'refresh_token', 'refresh_token': have['refresh']})
+        remember('tiktok', {**have, 'refresh': got['refresh_token']}); token = got['access_token']  # each refresh hands back a new one
+    h = {'Authorization': f'Bearer {token}'}; ids = {re.search(r'/(?:video|photo)/(\d+)', l)[1]: i for i, l in links.items()}; posts = {}; cursor = None
+    me = ask('TikTok', f'{TT}/user/info/', {'fields': 'follower_count'}, h)['data']['user']
+    while True:
+        d = ask('TikTok', f'{TT}/video/list/', {'fields': 'id,view_count,like_count,comment_count,share_count'}, h, body={'max_count': 20, **({'cursor': cursor} if cursor else {})})['data']
+        for v in d.get('videos', []):
+            if str(v['id']) in ids: posts[ids[str(v['id'])]] = numbers(views=v.get('view_count'), likes=v.get('like_count'), comments=v.get('comment_count'), shares=v.get('share_count'))
+        if not d.get('has_more') or len(posts) == len(ids): break
+        cursor = d['cursor']
+    return {'followers': int(me['follower_count']), 'posts': posts}
+
+
+PULL = {'tiktok': tiktok, 'youtube': youtube, 'instagram': instagram, 'facebook': facebook}
+
+
+# ---- connecting ----
+def connect(platform, keys, port):
+    """Try the key once, and keep it only if it works. TikTok has a sign-in page of its own: this returns where to go."""
+    if platform not in ASKS: raise Failed('Pick one of the four platforms.')
+    k = {n: str(keys.get(n, '')).strip() for n in ASKS[platform]}
+    if not all(re.fullmatch(r'[\w.|~+/=-]{8,600}', v) for v in k.values()): raise Failed("That doesn't look like a whole key. Copy it again and paste all of it.")
+    if platform == 'youtube': youtube({}, k['key']); remember(platform, k)
+    elif platform == 'instagram': instagram({}, k['token']); remember(platform, {**k, 'since': time.time()})
+    elif platform == 'facebook':  # a personal token: swap it for the Page's own, which doesn't run out
+        pages = ask('Facebook', f'{FB}/me/accounts', {'fields': 'name,access_token', 'access_token': k['token']}).get('data', [])
+        page = next((p for p in pages if p['name'] == PAGE), None)
+        if not page: raise Failed(f"This key can't see the {PAGE} Page. Pick that Page when Facebook asks which ones to share.")
+        facebook({}, page['access_token']); remember(platform, {'token': page['access_token']})
+    else:
+        verifier, state = secrets.token_urlsafe(48), secrets.token_urlsafe(24); WAITING.clear(); WAITING[state] = {**k, 'verifier': verifier}
+        return 'https://www.tiktok.com/v2/auth/authorize/?' + urlencode({'client_key': k['key'], 'scope': 'user.info.basic,user.info.stats,video.list', 'response_type': 'code', 'redirect_uri': f'http://127.0.0.1:{port}/tiktok/callback/',
+            'state': state, 'code_challenge': hashlib.sha256(verifier.encode()).hexdigest(), 'code_challenge_method': 'S256'})  # TikTok wants hex here, unlike everyone else
+
+
+def tiktok_back(q, port):
+    w = WAITING.pop(q.get('state', ''), None)
+    if not w or 'code' not in q: raise Failed('TikTok sent you back without a yes. Try connecting again.')
+    got = ask('TikTok', f'{TT}/oauth/token/', form={'client_key': w['key'], 'client_secret': w['secret'], 'code': q['code'], 'grant_type': 'authorization_code', 'redirect_uri': f'http://127.0.0.1:{port}/tiktok/callback/', 'code_verifier': w['verifier']})
+    remember('tiktok', {'key': w['key'], 'secret': w['secret'], 'refresh': got['refresh_token']})

@@ -51,7 +51,7 @@ supabase/            Migrations, row-level security, Edge Functions (delete-acco
                      notify-route-launch, whatsapp, scan-receipt, send-newsletter,
                      newsletter-unsubscribe)
 .github/workflows/   CI, scheduled scrapes, manual price checks, health checks, the WhatsApp photo worker
-marketing/           the intro film (intro-video), the vertical clips (cac-clips), the store pictures (store-pictures), the paper stories (dilemmas), the posting calendar (calendar), and the marketing plan and drafts
+marketing/           the intro film (intro-video), the vertical clips (cac-clips), the store pictures (store-pictures), the paper stories (dilemmas), the posting calendar (calendar), the posts dashboard (dashboard, with its own README), and the marketing plan and drafts
 site/                app.remitbridgelabs.org: privacy policy, terms, contact and support, partner links,
                      the newsletter's unsubscribe page
                      (Vercel, root "site"; build.mjs fills in site.config.json, the operator's details)

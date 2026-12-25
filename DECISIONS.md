@@ -2878,3 +2878,15 @@ computers the home page puts the words beside the app, sized from the window's h
 edge and he found that "a little too much", so it is one phone with room round it. Full lab opens the same way, and About's film is sized so too. The big $12.72 is now a line under a still: About tells the story in three stills from the film, chosen without the family's photos
 (D220). Contact links Privacy, Terms and Licenses at the top and folds its questions, except how to delete an account, which the
 stores send people to find. Privacy, Terms and Licenses take the landing page's soft light in place of the green band he picked on 2026-10-09.
+
+**D240. Our own dashboard for the posts, fed by the platforms' own APIs** (Angad, 2026-12-24: "Build our own", after looking at free tools). Every
+post is a card with a picture, title and caption, and opens a page with its links, its numbers from each platform and what it is about. Four
+pages: Posted, Scheduled, Needs you (everything he has to do, with a script for his teleprompter) and Analytics. It runs on his Mac only.
+Numbers come from official read-only APIs instead of Claude reading screens, which "burns through a lot of usage". Keys sit in the Mac's
+Keychain. Metricool's free plan was the other choice; it forgets after 30 days and doesn't know the calendar.
+
+**D241. Four posts a day** (Angad, 2026-12-24; replaces D231's mix). 1) An AI video with an AI voice: would-you-rathers, true or false and so on; the paper
+videos already made belong here. 2) Him explaining a blog post or a money idea in plain words. 3) A carousel on a blog post or a money idea.
+4) Misc: a long video each week, clips from it, or something else. This settles the voice question from the samples, which were hard to follow
+without one. Claude's defaults, his to change: the long video goes up on Mondays and is filmed the Saturday before, its five parts are Tuesday to
+Saturday, and blog post 25 is skipped because it is off the website.

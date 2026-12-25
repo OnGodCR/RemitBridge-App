@@ -2,9 +2,9 @@
 
 Based on the [customer research report](customer-research.md) and D231. Angad reads the Google Doc copy (Drive file 1w7-JtuMDNouj4iHNKyvLfUevwetFPaSbkFo-dUffVnE).
 
-Runs January 1 to March 31, 2027. What goes up each day is in the [posting calendar](posting-calendar.md), and what you say is in the [recording scripts](calendar/scripts-1.md).
+Runs January 1 to March 31, 2027 (D241). Every post, its script and its numbers are in the [dashboard](dashboard/README.md). The same list to read is the [posting calendar](posting-calendar.md).
 
-Three videos and one picture post a day on TikTok, Instagram and YouTube. For the first 29 days there is also one post for each blog post. That is 389 posts.
+Four posts a day on TikTok, Instagram, YouTube and Facebook. That is 360 posts.
 
 Indian senders come first, until January 21. After that Indian, Filipino and Mexican families take turns.
 
@@ -12,11 +12,10 @@ Indian senders come first, until January 21. After that Indian, Filipino and Mex
 
 The same posts go on every platform, a few hours apart.
 
-- A paper video. Mondays and Fridays are the long "What would you do?" ones. The other days are short, 10 to 20 seconds, with words and music and no voice.
-- You talking to the camera, 25 to 45 seconds.
-- A third video: an app screen, Remmy, a quiz, a cut from the story film, a stock video edit, or a price check.
-- A picture post. In January it is the blog post of the day. After that it is a carousel, a checklist, a word card or a question.
-- January only: you explaining the blog post of the day, and where to read it.
+- An AI video, in cut paper with an AI voice. Mondays and Fridays are "What would you do?". The other days are a word, a guess, true or false, a scam, or something parents say.
+- You explaining something in plain words, 25 to 45 seconds. In January it is the blog post of the day. After that it is one money idea.
+- A carousel. In January it is about the same blog post. After that it is a how-to, a checklist, a country, a number or a comparison.
+- One more. Mondays are your long video for the week, about four minutes. Tuesday to Saturday are clips cut from it. Sundays are something else, like Remmy or a look at the app.
 
 ## 2. Getting people to the app
 
@@ -30,11 +29,12 @@ Every video now ends the same way.
 
 ## 3. January
 
-India first, and all 29 blog posts.
+India first, and all 28 blog posts.
 
 - January 1 to 21: India. First transfers of the year, the hidden cost, family and festivals.
 - January 22 to 31: the Philippines and Mexico come in.
-- January 1 to 29: one blog post a day, in order, as a video and as a picture post.
+- January 1 to 28: one blog post a day, in order, as your video and as the carousel.
+- January 1 to 3: three extra ones from you, before the long videos start on January 4.
 
 ## 4. February
 
@@ -53,31 +53,28 @@ Holidays are when families send.
 - March 22 to 28: Easter, on March 28.
 - March 29 to 31: the best of the three months, made again.
 
-## 6. What Claude makes over winter break
+## 6. What Claude makes
 
-December 26 to January 3. If your break ends on another day, tell Claude and the dates move.
-
-- 18 new "What would you do?" videos, to go with the eight we have. The free voice allows about 14 a month, so the last few may wait for February's allowance.
-- 64 short paper videos with no voice, so they use none of that allowance.
-- 77 third videos, from the app, the films we have and free stock video.
-- 29 blog picture posts and 52 other picture posts.
+- 82 new AI videos, to go with the eight we have. The free voice allows about 25 a month at these lengths, so either they get made a month at a time, or we use a free voice that runs on your Mac. That one is yours to pick.
+- 90 carousels.
+- 62 clips from your long videos, the same week you film each one.
+- 12 Sunday videos.
 - Every edit of your recordings, with captions and the outro.
-- What can't be made early: 13 price videos and 9 price cards. Prices have to be checked that same week.
 
-## 7. What you record over winter break
+## 7. What you record
 
-119 short videos: 90 daily ones and 29 blog ones. Eight sessions of about 15, roughly 45 minutes each.
+93 short videos over winter break, and one long video a week.
 
-- Session 1, December 26: January 1 to 7, and blog posts 1 to 8. The scripts are ready.
-- Session 2, December 27: January 8 to 14, and blog posts 9 to 16.
-- Session 3, December 28: January 15 to 21, and blog posts 17 to 24.
-- Session 4, December 29: January 22 to 31, and blog posts 25 to 29.
-- Session 5, December 30: February 1 to 15.
-- Session 6, December 31: February 16 to March 2.
-- Session 7, January 2: March 3 to 17.
-- Session 8, January 3: March 18 to 31.
-- Change your shirt between sessions, so it doesn't look like one day.
-- Put the recordings in your Drive when each session is done. Your Mac is almost full, and Drive has room.
+- December 26: 15 videos. Why you built it, and blog posts 1 to 12.
+- December 27: 16 videos. Blog posts 13 to 29.
+- December 28: 11 videos.
+- December 29: 16 videos.
+- December 30: 16 videos.
+- December 31: 19 videos.
+- From January 2: one long video each Saturday, for the Monday after. Film it sideways, so the clips can be cut out of the middle.
+- The dashboard's "Needs you" page has every script, ready for a teleprompter.
+- Change your shirt between days, so it doesn't look like one day.
+- Put the recordings in your Drive. Your Mac is almost full, and Drive has room.
 
 ## 8. How it gets posted
 
@@ -108,5 +105,5 @@ None of this needs a video.
 Sundays, ten minutes.
 
 - January 17 is the first real look: views, how long people watched, and downloads.
-- Keep the kind that does best. Drop the kind that does worst, even if that means fewer than three a day.
+- Keep the kind that does best. Drop the kind that does worst, even if that means fewer than four a day.
 - January 31 and February 28: the same, and the next month's calendar changes to match.

@@ -1,7 +1,7 @@
 # Tools for seeing how the posts do
 
-Looked up 2026-12-24, before building our own dashboard. The need: every post on TikTok, Instagram, YouTube and Facebook, its numbers, and
-progress from January to March. Nothing has been signed up for or tried yet.
+Looked up 2026-12-24, before building our own dashboard, which is now in `dashboard/`. The need: every post on TikTok, Instagram, YouTube and Facebook, its numbers, and
+progress from January to March. None of these was signed up for.
 
 **Metricool, free plan.** The closest fit. One brand, 30 days of history, no export. Its pricing page says it covers a brand's networks
 except LinkedIn and X, and lists its Claude connector (MCP) under Free. Its app listing says analytics cover posts "no matter where
@@ -24,8 +24,8 @@ a server needs or whether posts made elsewhere count.
 
 None of them knows our posting calendar, and the free ones forget after 30 days.
 
-**Claude's pick:** Metricool free for the numbers. Claude saves them each week, with a small page that shows the calendar's 389 posts, what is
-up and what is late. If YouTube turns out to be paid, YouTube's own page fills the gap.
+**Angad's pick (2026-12-24, D240):** our own dashboard. It gets the numbers from each platform's own API, for free, with no computer use. How
+that works, and what each platform gives, is in `dashboard/README.md`.
 
 Sources: help.metricool.com (free and paid plans), metricool.com/pricing, buffer.com/pricing.md, support.buffer.com, docs.postiz.com,
 github.com/gitroomhq/postiz-app, github.com/trypostit/trypost, postory.io/blog/open-source-social-media-schedulers

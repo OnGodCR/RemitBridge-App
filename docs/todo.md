@@ -12,14 +12,14 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
 - [ ] **Watch one paper video to the end**, with the sound on: the last 8 seconds are the new RemitBridge outro, and Claude can't hear it.
-- [ ] **Recording session 1** (due 2026-12-26): 15 short videos, about 45 minutes. Scripts are in the Doc "RemitBridge recording scripts, session 1". Put the recordings in your Drive.
-- [ ] **Recording session 2** (due 2026-12-27): January 8 to 14, and blog posts 9 to 16.
-- [ ] **Recording session 3** (due 2026-12-28): January 15 to 21, and blog posts 17 to 24.
-- [ ] **Recording session 4** (due 2026-12-29): January 22 to 31, and blog posts 25 to 29.
-- [ ] **Recording session 5** (due 2026-12-30): February 1 to 15.
-- [ ] **Recording session 6** (due 2026-12-31): February 16 to March 2.
-- [ ] **Recording session 7** (due 2027-01-02): March 3 to 17.
-- [ ] **Recording session 8** (due 2027-01-03): March 18 to 31.
+- [ ] **Film 15 short videos** (due 2026-12-26): scripts are in the dashboard, under "Needs you". Put the recordings in your Drive.
+- [ ] **Film 16 short videos** (due 2026-12-27): blog posts 13 to 29.
+- [ ] **Film 11 short videos** (due 2026-12-28).
+- [ ] **Film 16 short videos** (due 2026-12-29).
+- [ ] **Film 16 short videos** (due 2026-12-30).
+- [ ] **Film 19 short videos** (due 2026-12-31).
+- [ ] **Film the first long video** (due 2027-01-02): sideways, about four minutes. After that, one every Saturday.
+- [ ] **Connect the four platforms to the dashboard**: the steps are at the bottom of its Analytics page. YouTube takes about 3 minutes, so start there.
 - [ ] **TikTok account check** on your phone: profile, menu, TikTok Studio, Account check. Tell Claude if anything isn't green.
 - [ ] **Take Safari out of full screen** with Instagram's automations open, for the REMIT reply (Claude sees a blank picture in full screen): business.facebook.com/latest/inbox/automated_responses, choose RemitBridge, then Create automation.
 - [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.
@@ -32,16 +32,19 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Message one Facebook group admin**: start with Indians in Seattle. The drafts are in "Facebook group posts".
 - [ ] **Reply to comments**: a few minutes whenever a video goes up.
 
-## Making January to March (D231, 2026-12-24)
+## Making January to March (D241, 2026-12-24)
 
-- [ ] Claude: write recording scripts for session 2 (due 2026-12-26)
-- [ ] Claude: write recording scripts for sessions 3 and 4 (due 2026-12-27)
-- [ ] Claude: write recording scripts for sessions 5 to 8 (due 2026-12-29)
-- [ ] Claude: the 29 blog picture posts (due 2026-12-30)
-- [ ] Claude: January's silent paper shorts and third videos (due 2026-12-31)
-- [ ] Claude: cut session 1, with captions and the outro (due 2026-12-30)
-- [ ] Claude: 18 new "What would you do?" stories, as the voice allowance permits (due 2027-01-03)
-- [ ] Claude: February and March's shorts, third videos and picture posts (due 2027-01-03)
+- [x] Claude: the dashboard, with a page for every post, 2026-12-24 (D240)
+- [x] Claude: all 93 short scripts for Angad, 2026-12-24
+- [ ] Claude: scripts for January's four long videos (due 2026-12-30)
+- [ ] Claude: voice scripts for the AI videos (due 2026-12-28)
+- [ ] Claude: captions for January's posts (due 2026-12-30)
+- [ ] Claude: thumbnails, once Angad says go
+- [ ] Claude: the 28 blog carousels (due 2026-12-30)
+- [ ] Claude: January's AI videos, once the voice is settled (due 2026-12-31)
+- [ ] Claude: cut the first recordings, with captions and the outro (due 2026-12-30)
+- [ ] Claude: scripts for February and March's long videos (due 2027-01-23)
+- [ ] Claude: February and March's AI videos and carousels (due 2027-01-24)
 
 ## Wise's estimates of other providers (D211, 2026-12-23)
 
