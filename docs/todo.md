@@ -10,12 +10,11 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 
 Only what Angad does himself. The "my marketing" mod shows this section and nothing else, so keep every other marketing job out of it.
 
-- [ ] **Post the story film on TikTok** from your phone. It's on Instagram and YouTube since 2026-12-24.
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
-- [ ] **Post clips 2 and 3 on TikTok** (due 2026-12-24): "Zero fees still cost you" and "Scan an old receipt". Both are in Google Drive, captions in "Captions to copy".
-- [ ] **Post clips 1 and 4 on TikTok** (due 2026-12-25): "One paycheck, three households" and "Meet Remmy".
-- [ ] **Post clip 5 on TikTok** (due 2026-12-26): the WhatsApp bot.
-- [ ] **Pick what to post after Saturday** (due 2026-12-26): the ready clips run out then. Tell Claude how many new ones to make.
+- [ ] **Watch the three paper "what would you do?" videos** and say which ones to post. Nothing is posted yet.
+- [ ] **TikTok account check** on your phone: profile, menu, TikTok Studio, Account check. Tell Claude if anything isn't green.
+- [ ] **Open Facebook in Safari** on the profile you want cleared, so Claude can read what's on it before anything is removed.
+- [ ] **Open Instagram's automations in Safari** for the REMIT reply: business.facebook.com/latest/inbox/automated_responses, choose RemitBridge, then Create automation.
 - [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.
 - [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza goes through its web form.
 - [ ] **Send the 10 pilot emails** (due 2027-01-04): read them first and skip any you don't want.
@@ -48,6 +47,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 - [x] **YouTube, TikTok and Instagram profiles** set up, and the trailer posted on Instagram.
 - [x] **Trailer** posted on YouTube, 2026-12-23.
+- [x] **All six clips and the story film on TikTok**, 2026-12-24 (clips 1, 2, 3 and 5 by Claude, the rest by Angad).
 - [x] **Trailer, clip 6 and the RemitBridge demo on TikTok**: posted by Angad from his phone, 2026-12-23.
 - [x] **Customer research** done, and Angad chose the order (D206), 2026-12-23. The report is `marketing/customer-research.md`.
 - [x] **Talk to 10 people who send money**: dropped, Angad wants no in-person interviews for now (D206). The January 12 video asks in the comments instead.

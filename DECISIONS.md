@@ -2799,3 +2799,17 @@ fine"). RemitBridge is free and sells nothing, so no paid month. If the film is 
 other videos with his face still stay off Instagram. Claude sets posts up and stops before Share or Publish, and Angad does TikTok.
 No mention of ElevenLabs in the title or description ("i said this already"). The YouTube thumbnail has no faces ("dont include our
 faces"); after a "$0 fee?" version he picked the film's last page with Remmy on it, titled "the story of RemitBridge" (`marketing/story-video/thumb.js`).
+
+**D225. A or B stories, made by hand, told like a person** (Angad, 2026-12-24). After @d1lemm0 on Instagram: a short family money
+story, two choices that both hurt, a 3-2-1, and "A or B" in the comments. He wants scripts that explain and talk like a human, with
+fillers and more punctuation, because AI scripts are "too concise". They keep the cut paper stop motion look: "i dont want you to go
+for the generic AI style that all these videos have". First three in `marketing/dilemmas`. He watches them before anything is posted.
+
+**D226. Claude posts the clips on TikTok** (Angad, 2026-12-24: "just go ahead and post everything on tiktok all the clips"). This
+replaces two a day (D207) and "Angad does TikTok" (D224) for the existing clips. Clips 1, 2, 3 and 5 went up that evening, within
+four minutes; he had already posted clip 4 and the story film. No promotional label, as before.
+
+**D227. Comment REMIT, get the app link** (Angad, 2026-12-24), for Instagram. First choice is Meta Business Suite's own automation,
+which is free and needs no code. He wants Meta's pages opened in Safari, which Claude can look at but not click, so he does the
+clicking. If the automation isn't offered there, the Meta developer app does it through private replies. No video or caption says
+"comment REMIT" until it works.

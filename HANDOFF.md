@@ -152,8 +152,12 @@ contacts for four frames, so only the cleaned copies in `~/Downloads/RemitBridge
 posted. Clip 5 had the contacts too and is fixed; `marketing/cac-clips/comp.py` does it now if it's rendered again.
 Claude's Chrome upload stops at 10 MB a file and the Drive connector at about 7 MB, so the RemitBridge demo in his Drive
 folder is a 9.3 MB copy (1080p, H.265), uploaded through the Drive website. The trailer, clip 6 and
-the demo are on TikTok (Angad, from his phone, 2026-12-23). From December 24 he posts two clips a day (D207): 2 and 3,
-then 1 and 4, then 5; all five are in the same Drive folder. After December 26 there is nothing ready to post.
+the demo are on TikTok (Angad, from his phone, 2026-12-23), and since 2026-12-24 so are all six clips and the story film (D226).
+TikTok had shown them to almost nobody by then; what was checked and what to change is at the end of `marketing/social-posts.md`.
+
+**A or B videos (2026-12-24, D225):** three cut paper stories in `marketing/dilemmas`, rendered and with Angad to watch. Not posted.
+The REMIT reply on Instagram (D227) and a clean start on Facebook both wait for him to open the pages in Safari. His personal
+Facebook account must not be deleted: the Meta business portfolio behind the WhatsApp bot hangs on it.
 
 **Customer research (2026-12-23):** `marketing/customer-research.md` (Google Doc
 1uT6ZJgiwgjxOb076TUPJ-RY-kAbRWC5lVy38IsLWWXI): who sends money, with profiles, sources and kinds of video. Angad's
@@ -163,8 +167,8 @@ answer (D206): a big push on Indian senders first, then all three groups evenly,
 February 6. Angad reads the Google Doc copy (Drive file 1w7-JtuMDNouj4iHNKyvLfUevwetFPaSbkFo-dUffVnE), so change both.
 Every Google Doc for him is a plain numbered list like his Carnegie Changemakers doc; he called the first version, full
 of tables, an eyesore. `marketing/marketing-plan.md` is the longer list of ideas, and `marketing/group-posts.md` has
-drafts for Facebook groups. Nothing in either has been posted or sent. Angad posts to TikTok himself from his phone,
-out of his Google Drive folder "RemitBridge Final Videos". He wants Facebook in Safari, which Claude can only read, not
+drafts for Facebook groups. Nothing in either has been posted or sent. Videos for his phone are in
+his Google Drive folder "RemitBridge Final Videos". He wants Facebook in Safari, which Claude can only read, not
 click.
 
 ## 2026-12-16: December rates, without screenshots and with October's fees (D198, D199)
