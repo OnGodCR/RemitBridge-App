@@ -109,6 +109,12 @@ class Dashboard(unittest.TestCase):
         self.assertNotIn('likes', r['youtube']['posts']['a']); self.assertEqual(d.pull_all(hours=12), {}); self.assertRaises(pull.Failed, pull.tiktok_back, {'state': 'made-up', 'code': 'c'}, 'http://h')
         KEYS['instagram']['since'] = 0; d.pull_all(); self.assertEqual(KEYS['instagram']['token'], 'renewed-token')
 
+    def test_facebook_says_what_its_key_lacks(self):
+        def lacking(granted): return lambda name, url, *a, **k: {'data': []} if url.endswith('/me/accounts') else {'data': [{'permission': p, 'status': 'granted'} for p in granted]}
+        with mock.patch.object(pull, 'ask', lacking(['whatsapp_business_messaging', 'pages_show_list'])): self.assertRaisesRegex(pull.Failed, 'missing pages_read_engagement, read_insights', pull.connect, 'facebook', {'token': 'fbtoken12345'}, 'http://h')
+        with mock.patch.object(pull, 'ask', lacking(['pages_show_list', 'pages_read_engagement', 'read_insights'])): self.assertRaisesRegex(pull.Failed, 'Pick that Page', pull.connect, 'facebook', {'token': 'fbtoken12345'}, 'http://h')
+        self.assertNotIn('facebook', KEYS)
+
     def test_one_platform_failing_leaves_the_rest(self):
         KEYS.update(youtube={'key': 'k'}, facebook={'token': 't'})
         def broken(name, *a, **k):

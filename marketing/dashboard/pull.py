@@ -136,7 +136,11 @@ def connect(platform, keys, home):
     elif platform == 'facebook':  # a personal token: swap it for the Page's own, which doesn't run out
         pages = ask('Facebook', f'{FB}/me/accounts', {'fields': 'name,access_token', 'access_token': k['token']}).get('data', [])
         page = next((p for p in pages if p['name'] == PAGE), None)
-        if not page: raise Failed(f"This key can't see the {PAGE} Page. Pick that Page when Facebook asks which ones to share.")
+        if not page:
+            has = {p['permission'] for p in ask('Facebook', f'{FB}/me/permissions', {'access_token': k['token']}).get('data', []) if p.get('status') == 'granted'}
+            missing = [p for p in ('pages_show_list', 'pages_read_engagement', 'read_insights') if p not in has]
+            if missing: raise Failed(f"This key is missing {', '.join(missing)}. Add that in the Graph API Explorer, then press Generate Access Token again.")
+            raise Failed(f"This key can't see the {PAGE} Page. Pick that Page when Facebook asks which ones to share.")
         facebook({}, page['access_token']); remember(platform, {'token': page['access_token']})
     else:
         verifier, state = secrets.token_urlsafe(48), secrets.token_urlsafe(24); remember('tiktok-waiting', {**k, 'verifier': verifier, 'state': state})

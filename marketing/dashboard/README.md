@@ -47,9 +47,10 @@ local copy, the Mac's Keychain), and never into git or the chat.
 - **YouTube:** an API key. Views, likes, comments, subscribers.
 - **Instagram:** a token from the RemitBridge Meta app. No review is needed for our own account. It lasts 60 days and renews itself.
 - **Facebook:** a Page token. It has no end date when it comes from an extended one.
-- **TikTok:** a sandbox app, which needs no review. Not confirmed: TikTok's pages don't say outright that a sandbox can read video numbers. If
-  it can't, the numbers come from TikTok Studio by hand, with `dashboard.py read tiktok`.
+  The Graph API Explorer goes back to its old permissions every time it reloads, so check that the three Page ones are listed right before
+  pressing Generate Access Token.
+- **TikTok:** a sandbox app, which needs no review. It does return video numbers.
 
-YouTube and Instagram work with their real keys (2026-12-25: all 9 posts read on each). Facebook and TikTok haven't been tried with real keys yet. A platform is
+YouTube, Instagram and TikTok work with their real keys (2026-12-25: all 9 posts read on each). Facebook hasn't worked with a real key yet. A platform is
 read the moment it connects, and `#/analytics/instagram` (or any platform's name) opens straight to the box for its key. Also not confirmed: whether Vercel's
 own daily timer gets past the sign-in. Opening the page refreshes old numbers either way.
