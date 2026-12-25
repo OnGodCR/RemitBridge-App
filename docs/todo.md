@@ -21,7 +21,6 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Recording session 7** (due 2027-01-02): March 3 to 17.
 - [ ] **Recording session 8** (due 2027-01-03): March 18 to 31.
 - [ ] **TikTok account check** on your phone: profile, menu, TikTok Studio, Account check. Tell Claude if anything isn't green.
-- [ ] **Get Claude into Facebook**: sign in at facebook.com in Chrome, where Claude can click. Safari is look-only for Claude, so there you would do the clicking. Everything the Page needs is ready in Downloads, RemitBridge, "Facebook page".
 - [ ] **Take Safari out of full screen** with Instagram's automations open, for the REMIT reply (Claude sees a blank picture in full screen): business.facebook.com/latest/inbox/automated_responses, choose RemitBridge, then Create automation.
 - [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.
 - [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza goes through its web form.

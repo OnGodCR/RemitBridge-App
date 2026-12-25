@@ -5,6 +5,7 @@
 | YouTube | youtube.com/@RemitBridgeLabs | Banner, description, four links and contact email live. Trailer: https://youtu.be/mrIK1KUyOSg. Clip 6 as a Short: https://youtube.com/shorts/1hRSGXAz234. Added 2026-12-24: the story film, https://youtu.be/TI3fdtz-HRk, and clip 2 as a Short, https://youtube.com/shorts/qghADpNmEX0 |
 | TikTok | tiktok.com/@remitbridgelabs | Name and bio live. The trailer, clip 6 and the RemitBridge demo were posted by Angad from his phone, 2026-12-23. All six clips and the story film are up since 2026-12-24 (D226) |
 | Instagram | instagram.com/remitbridgelabs | Logo, bio and links live. All nine videos are up since 2026-12-24, and angad.buildz is a collaborator on the eight with Angad's face |
+| Facebook | facebook.com/profile.php?id=61597634147468 | Page live with all nine videos since 2026-12-24. Links, captions and how to post are in `facebook-page.md` |
 
 ## Collaborators: angad.buildz on every post with his face (D234)
 
@@ -12,6 +13,7 @@
 - **YouTube:** done on all eight, accepted 2026-12-24. The channel is @Angad.buildz. A posted video can still get one: Studio, the video,
   Show more, Collaboration, Invite a collaborator, Create link, Save. The link is the same for every video, and opening it as
   @Angad.buildz lists all the open requests. Switch the channel on youtube.com first, then open Studio, then the link.
+- **Facebook:** no tag. Tagging his profile would tie the Page to his own account, which he doesn't want (D235).
 - **TikTok: only while posting.** None of the nine has one, and Angad is fine with that (2026-12-24). TikTok's help describes "Invite collaborators" only
   before a post goes up, and videos with the "Your brand" label can't be edited on the web at all. So **from now on, invite angad.buildz before
   pressing Post.** TikTok doesn't give everyone the button. Its developer pages say an app can only start a collab for an account

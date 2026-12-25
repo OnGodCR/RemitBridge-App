@@ -2848,3 +2848,9 @@ instagram", "for every single post that has my face in it, add angadbuildz accou
 YouTube). This ends "nothing with my face on Instagram". All nine videos are now public on TikTok, YouTube and Instagram. The eight with his face
 carry the collaborator on Instagram and YouTube. TikTok only offers it while posting, so he chose to leave the old ones and add it to
 future posts. How to do it on each platform is in `marketing/social-posts.md`.
+
+**D235. A RemitBridge Labs Facebook Page, made from Angad's account and kept apart from it** (Angad, 2026-12-24: "i approve of creating the
+page from my own account as long as people cant trace me back to my account"). It has the same nine videos as the other platforms. Signed
+out, nothing on it shows his name or profile. So Facebook posts never tag him, unlike the other three (D234). The story film carries
+Facebook's AI label, which is Claude's choice: Meta requires it for a realistic made voice. It doesn't name the voice tool. His "Don't label
+them" (D218) was about the Google Play pictures.
