@@ -11,8 +11,8 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 Only what Angad does himself. The "my marketing" mod shows this section and nothing else, so keep every other marketing job out of it.
 
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
-- [ ] **Okay the next five "what would you do?" ideas**, or swap any of them. Claude makes them after that.
-- [ ] **Say when the first three paper videos go up**: Claude suggests one a day on TikTok. They're in Drive, not posted.
+- [ ] **Watch the five new "what would you do?" videos** (4 to 8), with the sound on: Claude can't hear them. They're in Drive.
+- [ ] **Say when the paper videos go up**: there are eight now. Claude suggests one a day on TikTok, starting with "Zero fees or five dollars".
 - [ ] **TikTok account check** on your phone: profile, menu, TikTok Studio, Account check. Tell Claude if anything isn't green.
 - [ ] **Open Facebook in Safari** on the profile you want cleared, so Claude can read what's on it before anything is removed.
 - [ ] **Take Safari out of full screen** with Instagram's automations open, for the REMIT reply (Claude sees a blank picture in full screen): business.facebook.com/latest/inbox/automated_responses, choose RemitBridge, then Create automation.

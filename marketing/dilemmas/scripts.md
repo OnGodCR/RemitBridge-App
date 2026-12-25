@@ -70,7 +70,91 @@ Or B. You keep it, and you show up. But now your mom has to call your uncle back
 
 What would you do? A, or B?
 
+## 4. Send now or wait
+
+Okay so your mom texts you on a Tuesday. The water heater's dead, and the guy needs the money by Friday.
+
+So you open the app, and you're about to hit send. But then you look at the rate, and... it's bad. Like, it was way better last week.
+
+And your friend goes, "Just wait, man. It's gonna go back up." And, I mean, he's said that before.
+
+So, A. You send it right now. She gets her hot water, and you just, kind of, live with the bad rate.
+
+Or B. You wait. And maybe it goes up on Thursday, and she gets a little extra. Or maybe it drops, and now it's Friday, and she's heating up water on the stove.
+
+And nobody knows which way it's gonna go. Nobody. Not your friend, and honestly, not the app either.
+
+So what do you do? A, or B?
+
+## 5. Your brother's new bike
+
+So your parents' roof is leaking. Like, there's a bucket in the living room. So you send your brother eight hundred dollars, because he said he'd handle it.
+
+And a few weeks go by, and you're like, hey, how's the roof? And he goes, "Yeah, yeah, it's almost done."
+
+And then you're just scrolling, right? And there he is. On a brand new motorcycle.
+
+And your mom liked the picture. She thinks he's been, um, saving up.
+
+So, A. You tell your parents. But your dad's been telling the whole street how responsible he is.
+
+Or B. You cover for him. He swears he'll pay you back. But it's still raining, and now you're paying for that roof... twice.
+
+So what would you do? A, or B?
+
+## 6. Carry the cash
+
+Okay, so you need to get a thousand dollars to your grandma, and you're kind of sick of paying to send it.
+
+And then your friend goes, "Wait, I'm flying home on Saturday. Just give me the cash, I'll hand it to her myself." For free.
+
+And he's a good guy! He really is. But, I mean... this is also the guy who lost his passport. Twice.
+
+So, A. You give him the envelope. It costs you nothing. But if that bag goes missing, that's it. There's no tracking number. There's no, like, customer service.
+
+Or B. You pay to send it, and you get a receipt. But it costs you some money, and now you have to tell your friend that you don't, you know, trust him.
+
+So which one? A, or B?
+
+## 7. They think you're rich
+
+So everybody back home thinks you're rich. Because you live in America, right? And you posted, like, one picture next to a nice car. It wasn't even your car.
+
+So now your phone's going off. Your cousin needs a laptop. Your uncle's got a business idea. And somebody you've never met is, um, also your cousin.
+
+And meanwhile you're eating instant noodles, because the rent went up again.
+
+So, A. You tell them the truth. You're broke. But your mom's been so proud of you, and now she's going to worry about you every single night.
+
+Or B. You keep it up. You send a little to everybody, you smile on the video calls, and you just hope nobody asks to see the apartment.
+
+So which one is it? A, or B?
+
+## 8. The first-time deal
+
+Okay, quick one. You send five hundred dollars to your mom in India, every month, and you've got two apps.
+
+The first one's got this crazy deal. Ninety-seven rupees for every dollar. And the second one gives you, um, ninety-four. Every time. That's it, that's the whole pitch.
+
+So obviously you go with the first one, right?
+
+But hold on, read the tiny words at the bottom. "First transfer only." After that, it drops to ninety-one.
+
+So after a whole year, which one got your mom more money? A, the big deal? Or B, the boring one? You've got three seconds.
+
+Okay... it's B. Over the year, she ends up with fifteen thousand more rupees.
+
+So yeah, the deal was real. It just, kind of, only happened once.
+
 ## The numbers in number 2
 
 An example, and the video says so on screen ("example rates"). 500 x 93 = 46,500 rupees. (500 - 5) x 95 = 47,025 rupees. The
 difference is 525. The fee comes off first, the same as the app's own formula. No provider is named.
+
+## The numbers in number 8
+
+Also an example, and it says so on screen. The deal: 500 x 97 for the first month and 500 x 91 for the other eleven, which is
+549,000 rupees. The boring one: 500 x 94 for twelve months, which is 564,000 rupees. The difference is 15,000. Neither app
+charges a fee in this one.
+
+Numbers 4 to 7 have no right answer. The only money amounts in them are the ones in the story ($800 and $1,000).

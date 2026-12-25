@@ -2822,3 +2822,8 @@ content"; new posts get it too. TikTok Studio on the web locks a labeled post ("
 **D229. The paper A or B videos are the start of a regular series** (Angad, 2026-12-24: "I like all 3 videos created... this is the
 start to our content farm"). The first three are in the "RemitBridge Final Videos" Drive folder. Five more come next, made with
 subagents, after he has seen what Claude needs from him.
+
+**D230. The next five A or B videos** (Angad, 2026-12-24: "Make these five... Nothing gets posted"). Send now or wait, Your brother's
+new bike, Carry the cash, They think you're rich, and The first-time deal. Claude wrote the scripts and recorded the narrator; five
+subagents each made one story in its own two files. Only the last has a right answer, and its rates are labeled as examples.
+They wait for his yes before anything goes up.

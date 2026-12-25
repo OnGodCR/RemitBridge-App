@@ -4,8 +4,9 @@
 import json, subprocess, wave, numpy as np
 SR = 48000; LEAD = .12; COUNT = 3.0
 # story: take, first word, last word before the countdown, last word of all, seconds on the last page
-S = {1: (2, 0, 141, 141, 2.9), 2: (1, 142, 256, 289, 2.6), 3: (2, 290, 412, 412, 2.9)}
-FIX = {'300': '$300', '10': 'ten', 'India.': 'India,'}
+S = {1: (2, 0, 141, 141, 2.9), 2: (1, 142, 256, 289, 2.6), 3: (2, 290, 412, 412, 2.9),
+     4: (4, 0, 147, 147, 2.9), 5: (4, 148, 271, 271, 2.9), 6: (4, 272, 404, 404, 2.9), 7: (4, 405, 535, 535, 2.9), 8: (4, 536, 633, 660, 2.6)}
+FIX = {'300': '$300', '10': 'ten', 'India.': 'India,', '$97': '97', 'OK,': 'Okay,', 'OK.': 'Okay...', 'posted,': 'posted', 'deal,': 'deal.'}
 out = {}
 for n, (k, a, c, z, tail) in S.items():
     x = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f'work/take{k}.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).copy()
@@ -13,7 +14,10 @@ for n, (k, a, c, z, tail) in S.items():
     def quiet(i):  # the softest spot between word i and the next one
         lo = int((W[i][1]-.05)*SR); hi = int((W[i+1][0]+.12)*SR) if i+1 < len(W) else len(x); q = int(.03*SR)
         e = [np.square(x[j:j+q]).sum() for j in range(lo, max(lo+1, hi-q), q//2)]; return (lo+int(np.argmin(e))*(q//2)+q//2)/SR if i+1 < len(W) else len(x)/SR
-    first = quiet(a-1) if a else 0; t0 = first; e1 = quiet(c); L = lambda t, s: round(t-t0+LEAD+s, 2)
+    first = quiet(a-1) if a else 0
+    if n > 3:  # start right on the first word: nobody waits through a second of silence
+        loud = np.sqrt(np.convolve(x[int(first*SR):int((W[a+1][1]+.3)*SR)]**2, np.ones(480)/480, 'same')); first = max(0, first+int(np.argmax(loud > .12*loud.max()))/SR-.05)
+    t0 = first; e1 = quiet(c); L = lambda t, s: round(t-t0+LEAD+s, 2)
     piece = lambda p, q: (lambda y: (y.__setitem__(slice(0, 240), y[:240]*np.linspace(0, 1, 240)), y.__setitem__(slice(-480, None), y[-480:]*np.linspace(1, 0, 480)), y)[2])(x[int(p*SR):int(q*SR)].copy())
     count = L(W[c][1], 0)+.35; shift = 0
     y = [np.zeros(int(LEAD*SR), np.float32), piece(t0, e1)]
@@ -22,7 +26,7 @@ for n, (k, a, c, z, tail) in S.items():
     for i in range(a, z+1):
         s = shift if i > c else 0; w = FIX.get(W[i][2], W[i][2])
         if w.startswith(',000'): words[-1][1] = L(W[i][1], s); words[-1][2] += w; continue
-        words.append([L(W[i][0], s), L(W[i][1], s), w, i])
+        words.append([max(0, L(W[i][0], s)), L(W[i][1], s), w, i])
     end = (words[-1][1]+.3) if z > c else count+COUNT; dur = round(end+tail, 2)
     v = np.concatenate(y); v = np.r_[v, np.zeros(max(0, int(dur*SR)-len(v)), np.float32)][:int(dur*SR)]; v *= .8/np.abs(v).max()
     with wave.open(f'work/voice{n}.wav', 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((v*32767).astype(np.int16).tobytes())

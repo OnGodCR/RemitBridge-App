@@ -8,14 +8,14 @@ import { shine } from '../intro-video/kit.js';
 import { makeStory } from './stories.js';
 import { pasteWords } from './captions.js';
 const W = 1080, H = 1920;
-export async function makeFilm(out, n) {
+export async function makeFilm(out, n, mod) {
   const canvas = document.createElement('canvas'), pen = out.getContext('2d'); canvas.width = W; canvas.height = H;
   const R = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); R.setPixelRatio(1); R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.NoToneMapping;
   // What the metal reflects: a bright window up and to the left, a dim room.
   const room = new THREE.Scene(); room.background = new THREE.Color('#3a4640'); [[-9, 9, 14, 13, 9, '#fff4e2', 5], [10, -3, 12, 5, 12, '#cfe9df', 1.6], [0, 0, 20, 7, 7, '#ffffff', 0.9], [3, -14, 6, 20, 5, '#1c2a25', 1]].forEach(([x, y, z, w, h, c, k]) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); q.position.set(x, y, z); q.lookAt(0, 0, 0); room.add(q); });
   const pm = new THREE.PMREMGenerator(R); env.map = pm.fromScene(room, 0.02).texture; shine.env = env.map;
   const [ttf] = await Promise.all([new TTFLoader().loadAsync('../../site/fonts/PlusJakartaSans_800ExtraBold.ttf'), document.fonts.load('800 40px PJ'), document.fonts.load('600 40px PJ')]);
-  const story = makeStory(n, new FontLoader().parse(ttf)), DURATION = story.duration, S = new THREE.Scene(); S.add(story.root); S.background = new THREE.Color('#dcebe4');
+  const story = makeStory(n, new FontLoader().parse(ttf), mod), DURATION = story.duration, S = new THREE.Scene(); S.add(story.root); S.background = new THREE.Color('#dcebe4');
   const lamp = new THREE.DirectionalLight('#fff3e0', 1), sky = new THREE.DirectionalLight('#eef6f3', 1); [lamp, sky].forEach((l, i) => { l.castShadow = true; l.shadow.mapSize.set(i ? 2048 : 4096, i ? 2048 : 4096); const c = l.shadow.camera; c.left = -8; c.right = 8; c.top = 10; c.bottom = -10; c.near = 1; c.far = 60; l.shadow.bias = -0.0006; l.shadow.normalBias = 0.012; l.shadow.radius = 1; S.add(l, l.target); });
   const K = new THREE.PerspectiveCamera(2 * Math.atan(8 / 30) * 180 / Math.PI, W / H, 1, 80);
   const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 0 }), acc = new THREE.WebGLRenderTarget(W, H, { type: THREE.FloatType, depthBuffer: false }), vs = 'varying vec2 u; void main(){ u=uv; gl_Position=vec4(position.xy,0.,1.); }';

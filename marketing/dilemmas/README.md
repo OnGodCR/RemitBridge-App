@@ -1,33 +1,44 @@
 # "What would you do?" videos
 
 Upright A or B stories about family and money, 47 to 58 seconds each, made of cut paper like the story film
-(`../story-video`). The scripts, and how they should sound, are in `scripts.md`. Angad likes all three (2026-12-24) and they are in
-his "RemitBridge Final Videos" Drive folder. Not posted yet.
+(`../story-video`). The scripts, and how they should sound, are in `scripts.md`. Angad likes the first three (2026-12-24).
+Stories 4 to 8 were made the same evening. All eight are in his "RemitBridge Final Videos" Drive folder. None are posted yet.
 
 | Story | Length | Choice |
 |---|---|---|
 | 1. Dad says stop sending | 53 s | Keep sending it, or call him back |
 | 2. Zero fees or five dollars | 57 s | Zero fees, or a $5 fee. This one has an answer |
 | 3. The wedding money | 47 s | Send the money, or keep it and show up |
+| 4. Send now or wait | 55 s | Send it today at a bad rate, or hold off |
+| 5. Your brother's new bike | 48 s | Tell your parents, or cover it up |
+| 6. Carry the cash | 48 s | Hand a friend the $1,000, or pay to send it |
+| 7. They think you're rich | 49 s | Tell them, or keep it up |
+| 8. The first-time deal | 53 s | The big first-time rate, or the boring one. This one has an answer |
 
 The rates in story 2 are examples, and it says so on screen: $500 at 93 rupees is 46,500; $495 at 95 is 47,025.
+Story 8's are too: $500 a month for a year at 97 once and 91 after is 549,000; at 94 every time it is 564,000.
 
 ## Making them
 
 Needs Google Chrome, ffmpeg and `npm install` in `../intro-video` (three.js). Everything made goes in `work/`, which stays out of git.
 
-1. Two takes of the narrator go in `work/take1.mp3` and `work/take2.mp3`; `words.py` finds when each word is said.
+1. The narrator's takes go in `work/take1.mp3`, `work/take2.mp3` and `work/take4.mp3` (stories 4 to 8); `words.py` finds when each word is said.
 2. `voice.py` picks the better take of each story and writes the voice and `cues.js`.
 3. `STORY=1 node render.mjs events work/ev1.json`, then
    `uv run --no-project --python 3.12 --with numpy --with scipy python music.py 1`.
 4. `STORY=1 Q=32 node render.mjs video work/silent1.mp4 -`, then `./finish.sh 1 work/story1.mp4`
+
+For stories 4 and up, `./still.sh 4 events` does step 3 and `./full.sh 4 work/story4.mp4` does step 4. Both wait their turn, so no
+more than two stories draw at once. To add a story, read `ADDING-A-STORY.md`.
 
 `finish.sh 1 out.mp4` joins the picture and the sound, and `patch.sh 1 134 end` redraws only one shot (between two word numbers).
 `STORY=1 node render.mjs stills <folder> 10 2.4 17` makes still pictures at those seconds, and `sheet.sh` puts a folder of them on one page.
 
 | File | What it holds |
 |---|---|
-| `stories.js` | Every shot of the three stories |
+| `stories.js` | The rooms, the props, and every shot of stories 1 to 3 |
+| `story4.js` to `story8.js` | One story each |
+| `music4.py` to `music8.py` | The tune for each of those |
 | `puppets.js` | The paper people and their faces |
 | `captions.js` | The paper strips with the words, and the badge |
 | `film.js` | The camera and the light |

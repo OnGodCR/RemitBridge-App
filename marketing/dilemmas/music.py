@@ -33,6 +33,7 @@ if n == 3:
     band(.05, word(303), ['C', 'F'], pick=1, tune=.7, bs=.9, dr=.8, mar=.9); band(word(303), word(318)-.1, ['Dm', 'Am'], pick=.5, bs=.5); pulse(word(318), word(324)-.35, ['E'], .8, True); boom(word(324), 1.25); chord(word(324), 'Am', 1.)
     band(word(326)+.1, word(337), ['C', 'G', 'F'], pick=.9, mar=1, bs=.9, dr=.8); band(word(337)+.05, word(360)-.15, ['Am', 'F', 'C', 'G'], pno=.95, half=True); band(word(347), word(360)-.15, ['F', 'C'], pick=.35)
     boom(word(360), .8); build(word(360), word(382)-.3, A4); boom(word(382)-.05, .8); build(word(382), word(406)-.15, A4); chord(word(406), 'Dm', .8); countdown('Am')
+if n > 3: exec(open(f'music{n}.py').read())  # stories 4 and up keep their tune next to their pictures
 # ---- the table: every move makes its own small sound, and the big beats get a named one ----
 lc = lt = ls = -1
 for e in sorted(ev['moves'], key=lambda e: e['b'] if e['drop'] else e['a']):

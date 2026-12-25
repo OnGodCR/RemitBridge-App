@@ -143,6 +143,19 @@ Contact: hello@remitbridgelabs.org
 - YouTube Shorts title: Compare the cost of sending money, on WhatsApp #Shorts
 - YouTube Shorts description: Don't want another app? Ask on WhatsApp, in English or Hindi. Then the lines above.
 
+## The "What would you do?" videos (drafts, none posted)
+
+Captions for the paper stories in `marketing/dilemmas`. One a day, "Your brand" ticked. Claude suggests starting with number 2.
+
+1. **Dad says stop sending:** I keep going back and forth on this one. A or B? And be honest, would you actually tell your dad? #desifamily #sendingmoney #immigrantfamily #wouldyourather
+2. **Zero fees or five dollars:** Don't scroll before the countdown is done, just guess. A or B? The rates are made up for the example but this really happens #sendingmoney #moneytips #india #nri
+3. **The wedding money:** She already said yes for you. So now what, A or B? #desifamily #indianwedding #wouldyourather #immigrantfamily
+4. **Send now or wait:** Everybody has that one friend who swears the rate is going back up. A or B? #sendingmoney #exchangerate #immigrantfamily #wouldyourather
+5. **Your brother's new bike:** The roof is still leaking by the way. A or B? #siblings #desifamily #wouldyourather #immigrantfamily
+6. **Carry the cash:** He's a good guy, he really is. But would you give him the envelope? A or B? #travel #wouldyourather #immigrantfamily #sendingmoney
+7. **They think you're rich:** One picture next to a car and now everybody has a business idea. A or B? #immigrantlife #desifamily #wouldyourather #relatable
+8. **The first-time deal:** Guess before the three seconds are up. A or B? Example rates, but always check what happens after the first transfer #sendingmoney #moneytips #india #nri
+
 ## Why TikTok shows so few views (checked 2026-12-24)
 
 - The account was two days old, with 1 follower. TikTok Studio, which counted through December 23, showed 100% of views from the

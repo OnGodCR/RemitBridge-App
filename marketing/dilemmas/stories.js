@@ -1,4 +1,5 @@
-// The three stories, shot by shot. w(i) is when word i of the narrator's take starts (cues.js).
+// The rooms, the props and the helpers every story uses, and stories 1 to 3 shot by shot. Stories 4 and up are in
+// story4.js and so on: each exports `tell(k)`, where k holds everything below. w(i) is when word i is said (cues.js).
 import { THREE, C, TAU, FPS, p, mix, rnd, ease, cut, rect, disc, oval, poly, letters, print, group, at, act, coin, clamp } from '../story-video/paper.js';
 import * as X from '../story-video/things.js';
 import { makeRemmy } from '../intro-video/props.js';
@@ -12,7 +13,12 @@ const T = X.T, WHO = {
   mom: { skin: '#b07a52', style: 'bun', top: C.green, drape: C.pale, bindi: true, earrings: true, seed: 4 },
   uncle: { skin: '#9c6a45', hair: '#6d7773', style: 'uncle', top: C.snow, vest: C.goldDk, stache: '#3b4541', seed: 5 },
   bride: { skin: '#bd8860', style: 'long', top: '#a83c2e', drape: C.gold, bindi: true, earrings: true, seed: 6 },
-  groom: { skin: '#a8734c', style: 'short', top: '#f0e4c4', collar: C.goldDk, seed: 7 } };
+  groom: { skin: '#a8734c', style: 'short', top: '#f0e4c4', collar: C.goldDk, seed: 7 },
+  brother: { skin: '#ad7a50', style: 'short', top: C.goldDk, collar: '#7d4f1c', seed: 8 },
+  friend: { skin: '#c39469', hair: '#4a3427', style: 'short', top: '#a83c2e', collar: '#7c2a20', stache: '#4a3427', seed: 9 },
+  grandma: { skin: '#a8734c', hair: '#cfd3cd', style: 'bun', top: '#8c5a7a', drape: '#efe3c6', bindi: true, earrings: true, glasses: true, seed: 10 },
+  cousin: { skin: '#bd8860', style: 'long', top: C.mid, seed: 12, earrings: true },
+  stranger: { skin: '#b9835a', hair: '#5b4636', style: 'braid', top: C.gold, seed: 13 } };
 const turban = () => { const g = new THREE.Group(); [[1.24, 0.5, 0.9, 0], [1.2, 0.48, 1.2, 0.14], [1.08, 0.46, 1.5, -0.12], [0.82, 0.4, 1.78, 0.1], [0.45, 0.26, 2.02, 0]].forEach(([a, b, y, r], i) => g.add(at(oval(a, b, i % 2 ? C.goldDk : C.gold, { th: 0.06, seed: 70 + i }), 0, y, 0.16 + i * 0.03, r))); g.add(at(pin(0.16), 0, 1.2, 0.3)); return g; };
 
 // ---- rooms ----
@@ -32,7 +38,7 @@ const face = (h, kind, { row = true } = {}) => { const w = h * 0.462, a = kind =
 const suitcase = () => { const g = group(rect(2.3, 2.9, C.gold, { r: 0.25, th: 0.2, seed: 8 }), at(rect(0.16, 2.9, C.goldDk, { th: 0.03, seed: 9 }), -0.6, 0, 0.2), at(rect(0.16, 2.9, C.goldDk, { th: 0.03, seed: 10 }), 0.6, 0, 0.2), at(rect(0.9, 0.5, C.deep, { r: 0.15, th: 0.06, seed: 11 }), 0, 1.65, -0.02), at(tag('home', 0.4, C.snow, 3), 0, 0, 0.25, 0.15)); return g; };
 const envelopeOf = (s) => { const g = X.envelope(4.2, 2.6); g.add(at(tag(s, 0.7, C.gold, 7), 0, -0.35, 0.2, -0.04)); return g; };
 
-export function makeStory(n, font) {
+export function makeStory(n, font, mod) {
   const cue = CUES[n], words = cue.words, idx = new Map(words.map((q) => [q[3], q])), w = (i) => { let k = i; while (!idx.has(k)) k--; return idx.get(k)[0]; }, e = (i) => { let k = i; while (!idx.has(k)) k--; return idx.get(k)[1]; };
   const root = new THREE.Group(), shots = [], sfx = [], END = cue.dur, L = (s, size, c, o = {}) => letters(font, s, size, c, { th: 0.1, ...o });
   const talk = (a, b) => (t) => t >= w(a) - 0.04 && t <= e(b) + 0.04 && words.some((q) => q[3] >= a && q[3] <= b && t >= q[0] - 0.05 && t <= q[1] + 0.03);
@@ -60,7 +66,9 @@ export function makeStory(n, font) {
   });
   const brand = (t0) => shot(t0, END + 1, (s) => { s.still(wall(C.mint, 'rays'), 0, 0, -0.6); s.pop(X.mark(0.075, C.green), t0 + 0.05, { x: 0, y: 2.7, z: 0 }); const nm = L('RemitBridge', 0.95, C.green, { seed: 7 }); s.pop(nm, t0 + 0.2, { x: 0, y: -0.1, z: 0 }); s.pop(tag('see what really arrives', 0.52, C.gold, 4), t0 + 0.42, { x: 0, y: -1.7, z: 0.02, rz: -0.02 }); ding(t0 + 0.05, 'bell', 0.6);
     const rm = makeRemmy(); X.clay(rm); s.put(rm, (m, t) => { const f = Math.floor(t * FPS) / FPS, k = p(f, t0 + 0.6, t0 + 0.85); m.visible = k > 0; m.position.set(0, mix(-9, -4.3, ease.out(k)) + 0.08 * Math.sin(f * 5), 0.9); m.scale.setScalar(1.35); m.rotation.set(-0.1, 0.12 * Math.sin(f * 2), 0.05 * Math.sin(f * 3)); m.userData.pose({ lx: 0, ly: 0.4, wink: f > t0 + 1.4 && f < t0 + 1.8 ? 1 : 0, shades: -1, sx: 1, sy: 1 }); }); });
-  let note = null;
+  let note = null, badge = 'WHAT WOULD YOU DO?', pickAt = 0; const quiet = [[cue.count - 0.25, cue.count + 3]];
+  // What a story in its own file gets to work with. It returns { pickAt, badge, note, quiet } (all but pickAt optional).
+  if (mod) { const got = mod.tell({ THREE, C, TAU, FPS, p, mix, rnd, ease, cut, rect, disc, oval, poly, letters, print, group, at, act, coin, clamp, X, T, makeRemmy, person, perform, pin, WHO, wall, table, windowPane, toran, frame, lamp, bubble, tag, phoneBack, phoneBig, face, suitcase, envelopeOf, turban, cue, words, w, e, root, END, L, talk, ding, shot, inHand, US, INDIA, EAR, CHEST, SHRUG, big, pick, brand }) || {}; note = got.note || null; badge = got.badge || badge; pickAt = got.pickAt; quiet.push(...(got.quiet || [])); }
 
   if (n === 1) {
     // Every month, three hundred dollars.
@@ -130,6 +138,7 @@ export function makeStory(n, font) {
   shots.sort((a, b) => a.t0 - b.t0);
   // The camera is on a stand. It only jumps, the way it does when someone walks over and moves it.
   const camAt = (s, t) => { const st = { x: 0, y: 0, zoom: 1.02, ...s.cam }; if (s.zoomAt && t >= s.zoomAt[0]) Object.assign(st, s.zoomAt[1]); const f = Math.floor(t * FPS), b = Math.floor(f / 31); return { x: st.x + (rnd(f * 1.7) - 0.5) * 0.007 + (rnd(b * 3.1) - 0.5) * 0.03, y: st.y + (rnd(f * 2.9) - 0.5) * 0.007 + (rnd(b * 4.7) - 0.5) * 0.03, zoom: st.zoom, rz: (rnd(b * 5.3) - 0.5) * 0.006 }; };
-  return { root, duration: END, sfx, note, badge: ['', 'WHAT WOULD YOU DO?', 'WHICH ONE SENDS MORE?', 'WHAT WOULD YOU DO?'][n], pickAt: n === 2 ? w(239) : n === 1 ? w(134) : w(406), end: cue.end, count: cue.count, groups: strips(words), quiet: [[cue.count - 0.25, cue.count + 3], ...(n === 3 ? [[w(324) - 0.06, w(326)]] : []), ...(n === 2 ? [[cue.end, 99]] : [])],
+  if (n <= 3) pickAt = w([0, 134, 239, 406][n]); if (n === 2) { badge = 'WHICH ONE SENDS MORE?'; quiet.push([cue.end, 99]); } if (n === 3) quiet.push([w(324) - 0.06, w(326)]);
+  return { root, duration: END, sfx, note, badge, pickAt, end: cue.end, count: cue.count, groups: strips(words), quiet,
     update(t) { let cur = shots[0]; shots.forEach((s) => { if (t >= s.t0 - 1e-6) cur = s; }); shots.forEach((s) => { s.box.visible = s === cur; }); cur.u.forEach((f) => f(t)); return camAt(cur, t); } };
 }
