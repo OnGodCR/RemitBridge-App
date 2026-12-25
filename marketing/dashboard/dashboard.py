@@ -23,6 +23,7 @@ from datetime import datetime
 from http.cookiejar import CookieJar
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from statistics import mean, median
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, unquote, urlencode, urlsplit
 from urllib.request import HTTPCookieProcessor, Request, build_opener
@@ -39,7 +40,7 @@ LIVE, PART = bool(blob.KEY), 4_000_000  # Vercel lets nothing bigger than 4.5 MB
 HOSTS = {os.environ.get(k) for k in ('VERCEL_PROJECT_PRODUCTION_URL', 'VERCEL_URL', 'VERCEL_BRANCH_URL')} - {None, ''} if LIVE else {f'127.0.0.1:{PORT}', f'localhost:{PORT}'}
 HOME = f"https://{os.environ.get('VERCEL_PROJECT_PRODUCTION_URL', '')}" if LIVE else f'http://127.0.0.1:{PORT}'
 PLATFORMS = {'tiktok': 'tiktok.com', 'youtube': 'youtube.com', 'instagram': 'instagram.com', 'facebook': 'facebook.com'}
-METRICS = ('views', 'likes', 'comments', 'shares', 'saves', 'reach', 'viewers', 'watch_seconds')
+METRICS = ('views', 'likes', 'comments', 'shares', 'saves', 'reach', 'viewers', 'watch_seconds', 'up')
 PACIFIC = ZoneInfo('America/Los_Angeles')
 
 
@@ -98,6 +99,8 @@ def build(today=None):
     for i in {**planned, **done}:
         p = {**planned.get(i, {}), **done.get(i, {}), 'id': i}; p['links'] = p.get('links', {}); p['need'] = targets(p); p['v'] = version(p)
         real = bool(p['links'] or p.get('made')); p['video'] = have['media'].get(i) if real else None; p['picture'] = have['thumbs'].get(i) if real else None; out[i] = p  # no picture until there is a post
+        if p['picture'] and p['slot'] == 'carousel': p['slides'] = [p['picture'], *(have['thumbs'][s] for n in range(2, 21) if (s := f'{i}_{n}') in have['thumbs'])]
+        if not real and p.get('blog'): p['cover'] = have['thumbs'].get(f"blog-{p['blog']}")  # the blog post's own picture, for the calendar
     for i, p in out.items():
         m = marks.get(i, {}); long = out.get(p.get('of')); ok, note = m.get('ok', {}), m.get('note', {})
         if m.get('skipped'): p['state'] = 'skipped'
@@ -112,12 +115,47 @@ def build(today=None):
         else: p['state'] = 'idea'
         p['late'] = p['state'] not in ('posted', 'skipped') and p['date'] < today
         p['face'] = p.get('face', 'film' in p or 'of' in p)
-    return {'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'platforms': list(PLATFORMS), 'connected': on, 'docs': load(HERE / 'docs.json', [])}
+    return {'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'insights': insights(out, numbers), 'platforms': list(PLATFORMS), 'connected': on, 'docs': load(HERE / 'docs.json', [])}
+
+
+PARTS = [(5, 'Early morning', '5 to 8 am'), (8, 'Morning', '8 to 11 am'), (11, 'Midday', '11 am to 2 pm'), (14, 'Afternoon', '2 to 5 pm'), (17, 'Evening', '5 to 9 pm'), (21, 'Late night', '9 pm to 5 am')]
+ENOUGH = 5  # posts at one time before it says anything about that time
+
+
+def insights(posts, readings, now=None):
+    """What the numbers say about when to post. Each platform is measured against its own middle post, because 60 views is slow on Instagram and huge on TikTok."""
+    now = now or datetime.now().timestamp(); last = {r['platform']: r['posts'] for r in readings}
+    air = [{'id': i, 'platform': x, 'up': m['up'], 'views': m.get('views')} for i, p in posts.items() for x in p.get('links', {}) if (m := last.get(x, {}).get(i)) and 'up' in m]
+    old = [a for a in air if now - a['up'] >= 86400 and a['views'] is not None]; usual = {x: median([a['views'] for a in old if a['platform'] == x]) for x in {a['platform'] for a in old}}
+    names = {'ai': 'AI videos', 'camera': 'You explaining', 'carousel': 'Carousels', 'misc': 'Misc'}
+    def part(a): h = datetime.fromtimestamp(a['up'], PACIFIC).hour; return next(n for s, n, _ in reversed(PARTS) if h >= s) if h >= 5 else 'Late night'
+    looks = {'time': (part, [n for _, n, _ in PARTS]), 'day': (lambda a: f"{datetime.fromtimestamp(a['up'], PACIFIC):%A}", 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split()), 'kind': (lambda a: names[posts[a['id']]['slot']], list(names.values()))}
+    by, said = {}, []
+    for k, (of, order) in looks.items():
+        groups = {}
+        for a in old: groups.setdefault(of(a), []).append(a)
+        by[k] = [{'name': n, 'posts': len({a['id'] for a in groups[n]}), 'usual': round(100 * mean(a['views'] / max(usual[a['platform']], 1) for a in groups[n]))} for n in order if n in groups]
+        known = [g for g in by[k] if g['posts'] >= ENOUGH]
+        if len(known) > 1:
+            top, low = max(known, key=lambda g: g['usual']), min(known, key=lambda g: g['usual'])
+            if top['usual'] >= 1.3 * max(low['usual'], 1):
+                what = {'time': 'Posts from the ' + top['name'].lower() if top['name'] != 'Midday' else 'Midday posts', 'day': f"{top['name']} posts", 'kind': top['name']}[k]
+                said.append(f"{what} do best so far: {top['usual']}% of usual, from {top['posts']} posts. {low['name']} is the slowest, at {low['usual']}%.")
+    if not said: said = [f"Too early to say. It takes {ENOUGH} posts at two different times before this picks a winner, and {len({a['id'] for a in old})} have been up for a day so far."]
+    return {'usual': usual, 'by': by, 'findings': said, 'airings': sorted(air, key=lambda a: a['up'])}
+
+
+def tell():
+    """The same thing in words, for Claude: `python3 dashboard.py insights`."""
+    d = build(); I = d['insights']; title = {p['id']: p['title'] for p in d['posts']}; print('\n'.join(I['findings']))
+    print('\nThe middle post on each platform:', ', '.join(f'{x} {v:g} views' for x, v in I['usual'].items()) or 'nothing yet')
+    for k, rows in I['by'].items(): print(f'\nBy {k}, where 100 is usual:'); [print(f"  {g['name']}: {g['usual']} ({g['posts']} posts)") for g in rows]
+    print('\nWhen each one went up, in Seattle:'); [print(f"  {datetime.fromtimestamp(a['up'], PACIFIC):%a %b %-d, %-I:%M %p}  {a['platform']:<9} {a['views'] if a['views'] is not None else '-':>6}  {title[a['id']]}") for a in I['airings']]
 
 
 def find(i):
     p = next((p for p in build()['posts'] if p['id'] == i), None)
-    if not p: raise Wrong(f'No post has the id {i!r}. Ids look like 2027-01-01-1: the day, then its place in the day.')
+    if not p: raise Wrong(f'No post has the id {i!r}. Ids look like 2026-12-25-1: the day, then its place in the day.')
     return p
 
 
@@ -319,10 +357,10 @@ def live(link):
             with web.open(Request(path if path.startswith('https:') else home + path, data=data, headers={'X-Dashboard': '1', 'Content-Type': kind, 'User-Agent': 'RemitBridge dashboard'}), timeout=60) as r: return r.read()
         except HTTPError as e: raise Wrong(f'The live dashboard said no ({e.code}). {e.read().decode(errors="replace")[:200]}') from None
     go(link); sync = lambda sent: json.loads(go('/sync', json.dumps({'files': sent, 'numbers': kept('numbers', list)}).encode())); there = sync({})['files']; sent = {'media': {}, 'thumbs': {}}
-    real = {i for i, p in load(POSTS, {}).items() if p.get('links') or p.get('made')}
+    real = {i for i, p in load(POSTS, {}).items() if p.get('links') or p.get('made')} | {f"blog-{p['blog']}" for p in load(CALENDAR, []) if p.get('blog')}  # the blog's own pictures too, for the calendar
     for f in sorted([*(DATA / 'thumbs').glob('*.jpg'), *(DATA / 'media').glob('*.mp4')]):
         k, v = f.parent.name, int(f.stat().st_mtime)
-        if f.stem not in real or there.get(k, {}).get(f.stem, {}).get('v') == v: continue
+        if f.stem.partition('_')[0] not in real or there.get(k, {}).get(f.stem, {}).get('v') == v: continue
         raw = (small(f) if k == 'media' else f).read_bytes(); sent[k][f.stem] = {'v': v, 'size': len(raw)}
         if k == 'thumbs': go('/upload?' + urlencode({'name': f'thumbs/{f.stem}'}), raw, 'image/jpeg')
         else:
@@ -355,6 +393,7 @@ if __name__ == '__main__':
         elif a[0] == 'ok' and len(a) == 2: print('Yes. Angad approved', allowed(a[1])['title'])
         elif a[0] == 'made' and len(a) == 2: change(a[1], lambda e: e.__setitem__('made', datetime.now().astimezone().isoformat(timespec='seconds'))); print(f'{a[1]} now waits for his OK')
         elif a[0] == 'posted' and len(a) in (4, 5): posted(*a[1:]); print(f'{a[1]} is up on {a[2]}')
+        elif a == ['insights']: tell()
         elif a == ['pull']: print('\n'.join(f'{k}: {v}' for k, v in pull_all().items()) or 'Nothing is connected on this Mac.')
         elif a[0] == 'read' and len(a) == 2: print('\n'.join(read(a[1], json.load(sys.stdin))) or 'Saved')
         else: raise SystemExit(__doc__)

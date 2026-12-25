@@ -1,6 +1,6 @@
 # The posts dashboard
 
-Every post from January to March 2027, plus what is already up: its picture, caption, script, links and numbers.
+Every post from December 25, 2026 to March 24, 2027, plus what is already up: its picture, caption, script, links and numbers.
 
 **Open it:** https://remitbridge-posts.vercel.app, on any computer or phone. It is private: Vercel asks Angad to sign in with his own Vercel
 account first. `open.command` opens the same address.
@@ -8,10 +8,11 @@ account first. `open.command` opens the same address.
 - **Home:** what goes up today and the next two days, with an Approve button on each post that's ready, and what to film. A post whose day passed
   stays at the top. Until posting starts, it shows the first posting day too (Angad, 2026-12-25).
 - **Posted:** what is up, by day, with the numbers for each platform and a link to it there.
-- **Scheduled:** the calendar: every post by month, four a day, with a mark for where each one stands (Angad, 2026-12-25). Posts that aren't made
-  yet are here too, with a blank picture on purpose: no stand-ins. Press a day's number to see only that day.
+- **Scheduled:** a calendar with a month, a week and a day view, laid out like Google Calendar (Angad, 2026-12-25). Red needs him, yellow is
+  approved and waiting for its time, green is up, and gray is still Claude's to make. Each color has its own small sign too. A post that isn't
+  made shows its blog post's own picture, or a plain drawing of what kind of post it is: never a pretend thumbnail.
 - **Needs you:** what to approve, by the day it goes up, then what to film, by filming day, each with a script for a teleprompter.
-- **Analytics:** every platform together, and where to connect them.
+- **Analytics:** every platform together, when each post went up on each one, which times, days and kinds do best, and where to connect them.
 - **Docs:** every Google Doc Claude has written for Angad, with a link to each (`docs.json`).
 
 **Nothing goes up without Angad's OK on that post.** His OK covers the version he saw. If the video, caption, title or date changes, it asks again.
@@ -19,9 +20,13 @@ account first. `open.command` opens the same address.
 ## For Claude
 
 - **Before posting anything:** bring his marks down (`live`, below), then run `dashboard.py ok <id>`. If it fails, don't post. After posting, run
-  `dashboard.py posted <id> <platform> <link>`, which refuses a post he hasn't approved.
+  `dashboard.py posted <id> <platform> <link>`, which refuses a post he hasn't approved. If he said
+  yes to that exact post in the chat instead of pressing the button, add `himself` at the end.
   Then run `feed.py`, which puts the video in RemitTok, in the app and on the website (D246). `feed.py learn <id>` shows it in Learn too.
-- **When a post is finished or changed:** put the video at `data/media/<id>.mp4` and a picture at `data/thumbs/<id>.jpg`, run
+- **What the numbers say:** `dashboard.py insights` prints the usual views on each platform, how each time of day, weekday and kind of post does
+  next to that, and when every post went up. Run `live` first, so the numbers are today's. It names a winner only once five posts share a time.
+- **When a post is finished or changed:** put the video at `data/media/<id>.mp4` and a picture at `data/thumbs/<id>.jpg` (for a carousel,
+  `slides.py <id>` does every slide), run
   `dashboard.py made <id>`, commit, push, then `live`. It then asks for his OK.
 - **`dashboard.py live '<share link>'`** sends new videos, pictures and numbers up and brings his approvals, change requests and "I filmed it"
   down. The link comes from the Vercel connector (`get_access_to_vercel_url`), lasts about a day, and lets anyone holding it in: never show it or save it.

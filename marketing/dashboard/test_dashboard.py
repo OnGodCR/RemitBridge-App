@@ -48,9 +48,27 @@ class Dashboard(unittest.TestCase):
     def tearDownClass(cls): cls.server.shutdown(); cls.server.server_close()
 
     def test_calendar(self):
-        posts = d.build('2027-01-01')['posts']; plan = [p for p in posts if p['id'] != 'a']; self.assertEqual(len(plan), 360)
+        posts = d.build('2026-12-25')['posts']; plan = [p for p in posts if p['id'] != 'a']; self.assertEqual(len(plan), 360)
         self.assertTrue(all(p.get('script') for p in plan if p['slot'] == 'camera')); made = json.loads((HERE / 'posts.json').read_text()); self.assertEqual([p['title'] for p in plan if p['slot'] == 'ai' and not p.get('voice') and p['id'] not in made], []); by = {p['id']: p for p in plan}
-        self.assertEqual({by[p['of']]['series'] for p in plan if 'of' in p}, {'Long video'}); self.assertEqual(sum(p['late'] for p in d.build('2027-01-03')['posts']), 8)
+        self.assertEqual({by[p['of']]['series'] for p in plan if 'of' in p}, {'Long video'}); self.assertEqual(sum(p['late'] for p in d.build('2026-12-27')['posts']), 8)
+
+    def test_dated_posts_land_on_their_day(self):
+        on = {p['title']: p['date'] for p in d.build('2026-12-25')['posts'] if p['slot'] in ('ai', 'camera')}
+        for title, day in {'Vietnam: Tết is tomorrow': '2027-02-05', 'Eid is days away: send early': '2027-03-05', 'India: Holi is on Monday': '2027-03-19', 'Mexico: before Easter weekend': '2027-03-23', "Valentine's Day: flowers here, or money home": '2027-02-08'}.items(): self.assertEqual(on[title], day)
+
+    def test_insights(self):
+        now = 1800000000; day = 86400; base = now - 20 * day; posts, tt, ig = {}, {}, {}  # 20 posts, half at 6 pm and half at 9 am in Seattle; the evening ones get twice as many views on both platforms
+        from datetime import datetime as D
+        for n in range(20):
+            at = int(D(2027, 1, 1 + n // 2, 18 if n % 2 else 9, tzinfo=d.PACIFIC).timestamp()); posts[str(n)] = {'slot': 'ai', 'links': {'tiktok': 'x', 'instagram': 'x'}}; tt[str(n)] = {'views': 10 if n % 2 else 5, 'up': at}; ig[str(n)] = {'views': 200 if n % 2 else 100, 'up': at}
+        read = [{'platform': 'tiktok', 'posts': tt}, {'platform': 'instagram', 'posts': ig}]
+        got = d.insights(posts, read, now); self.assertEqual(got['usual'], {'tiktok': 7.5, 'instagram': 150}); self.assertEqual({g['name']: g['usual'] for g in got['by']['time']}, {'Morning': 67, 'Evening': 133}); self.assertIn('evening do best', got['findings'][0]); self.assertEqual(len(got['airings']), 40)
+        few = d.insights({k: posts[k] for k in '01'}, read, now); self.assertIn('Too early to say', few['findings'][0])
+        self.assertEqual(d.insights(posts, read, tt['0']['up'] + 3600)['by']['time'], [])  # an hour up is too short to judge
+        self.assertEqual(d.insights({}, [])['airings'], [])
+
+    def test_times_come_from_the_platforms(self):
+        self.assertEqual({pull.when('2026-12-26T00:00:03Z'), pull.when('2026-12-26T00:00:03+0000')}, {1798243203.0}); self.assertIsNone(pull.when(None))
 
     def test_docs(self):
         docs = json.loads(self.call('GET', '/data')[1])['docs']; self.assertEqual(len({x['id'] for x in docs}), len(docs)); self.assertGreaterEqual(len(docs), 10)

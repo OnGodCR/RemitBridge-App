@@ -3,6 +3,7 @@
 On this Mac the keys live in the Keychain, under "RemitBridge dashboard". On the live site they live in its private storage. Never in git. Checked against the platforms' own pages on
 2026-12-24. What each one allows, and how to get its key, is in README.md."""
 import hashlib, json, re, secrets, subprocess, time
+from datetime import datetime
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -58,14 +59,19 @@ def need(platform):
     return recall(platform) or (_ for _ in ()).throw(Failed(f'{platform} is not connected yet.'))
 
 
+def when(text):
+    """Seconds since 1970, from the time a platform gives."""
+    return datetime.strptime(text, '%Y-%m-%dT%H:%M:%S%z').timestamp() if text else None
+
+
 def numbers(**kw): return {k: int(v) for k, v in kw.items() if v is not None}
 
 
 def youtube(links, key=None):
     h = {'X-Goog-Api-Key': key or need('youtube')['key']}; ids = {re.search(r'(?:v=|shorts/|youtu\.be/)([\w-]{11})', l)[1]: i for i, l in links.items()}; posts = {}; every = list(ids)
     for a in range(0, len(every), 50):
-        for v in ask('YouTube', 'https://www.googleapis.com/youtube/v3/videos', {'part': 'statistics', 'id': ','.join(every[a:a + 50])}, h).get('items', []):
-            s = v['statistics']; posts[ids[v['id']]] = numbers(views=s.get('viewCount'), likes=s.get('likeCount'), comments=s.get('commentCount'))
+        for v in ask('YouTube', 'https://www.googleapis.com/youtube/v3/videos', {'part': 'statistics,snippet', 'id': ','.join(every[a:a + 50])}, h).get('items', []):
+            s = v['statistics']; posts[ids[v['id']]] = numbers(views=s.get('viewCount'), likes=s.get('likeCount'), comments=s.get('commentCount'), up=when(v.get('snippet', {}).get('publishedAt')))
     ch = ask('YouTube', 'https://www.googleapis.com/youtube/v3/channels', {'part': 'statistics', 'id': CHANNEL}, h).get('items', [])
     return {**({'followers': int(ch[0]['statistics']['subscriberCount'])} if ch and 'subscriberCount' in ch[0]['statistics'] else {}), 'posts': posts}
 
@@ -78,10 +84,10 @@ def instagram(links, token=None):
     ids = {re.search(r'/(?:reel|p)/([\w-]+)', l)[1]: i for i, l in links.items()}; posts = {}; after = {}
     me = ask('Instagram', f'{IG}/v27.0/me', {'fields': 'followers_count', 'access_token': token})
     while True:
-        page = ask('Instagram', f'{IG}/v27.0/me/media', {'fields': 'id,shortcode,like_count,comments_count', 'limit': 100, 'access_token': token, **after})
+        page = ask('Instagram', f'{IG}/v27.0/me/media', {'fields': 'id,shortcode,timestamp,like_count,comments_count', 'limit': 100, 'access_token': token, **after})
         for m in page.get('data', []):
             if m.get('shortcode') not in ids: continue
-            n = numbers(likes=m.get('like_count'), comments=m.get('comments_count'))
+            n = numbers(likes=m.get('like_count'), comments=m.get('comments_count'), up=when(m.get('timestamp')))
             try: got = {x['name']: x['values'][0]['value'] for x in ask('Instagram', f"{IG}/v27.0/{m['id']}/insights", {'metric': 'views,reach,saved,shares', 'access_token': token})['data']}; n |= numbers(views=got.get('views'), reach=got.get('reach'), saves=got.get('saved'), shares=got.get('shares'))
             except Failed: pass  # some posts have no insights: keep the likes, leave the views blank
             posts[ids[m['shortcode']]] = n
@@ -98,9 +104,9 @@ def facebook(links, token=None):
         vid = re.search(r'/reel/(\d+)', l)
         if not vid: continue
         try:
-            v = ask('Facebook', f'{FB}/{vid[1]}', {'fields': 'likes.summary(true).limit(0),comments.summary(true).limit(0)', 'access_token': token})
+            v = ask('Facebook', f'{FB}/{vid[1]}', {'fields': 'created_time,likes.summary(true).limit(0),comments.summary(true).limit(0)', 'access_token': token})
             plays = {x['name']: x['values'][0]['value'] for x in ask('Facebook', f'{FB}/{vid[1]}/video_insights', {'metric': 'fb_reels_total_plays', 'access_token': token}).get('data', [])}
-            posts[i] = numbers(views=plays.get('fb_reels_total_plays'), likes=v.get('likes', {}).get('summary', {}).get('total_count'), comments=v.get('comments', {}).get('summary', {}).get('total_count'))
+            posts[i] = numbers(views=plays.get('fb_reels_total_plays'), likes=v.get('likes', {}).get('summary', {}).get('total_count'), comments=v.get('comments', {}).get('summary', {}).get('total_count'), up=when(v.get('created_time')))
         except Failed as e: wrong = e
     if wrong and not posts: raise wrong
     return {'followers': int(me['followers_count']), 'posts': posts}
@@ -122,9 +128,9 @@ def tiktok(links, token=None):
     h = {'Authorization': f'Bearer {token}'}; ids = {re.search(r'/(?:video|photo)/(\d+)', l)[1]: i for i, l in links.items()}; posts = {}; cursor = None
     me = ask('TikTok', f'{TT}/user/info/', {'fields': 'follower_count'}, h)['data']['user']
     while True:
-        d = ask('TikTok', f'{TT}/video/list/', {'fields': 'id,view_count,like_count,comment_count,share_count'}, h, body={'max_count': 20, **({'cursor': cursor} if cursor else {})})['data']
+        d = ask('TikTok', f'{TT}/video/list/', {'fields': 'id,create_time,view_count,like_count,comment_count,share_count'}, h, body={'max_count': 20, **({'cursor': cursor} if cursor else {})})['data']
         for v in d.get('videos', []):
-            if str(v['id']) in ids: posts[ids[str(v['id'])]] = numbers(views=v.get('view_count'), likes=v.get('like_count'), comments=v.get('comment_count'), shares=v.get('share_count'))
+            if str(v['id']) in ids: posts[ids[str(v['id'])]] = numbers(views=v.get('view_count'), likes=v.get('like_count'), comments=v.get('comment_count'), shares=v.get('share_count'), up=v.get('create_time'))
         if not d.get('has_more') or len(posts) == len(ids): break
         cursor = d['cursor']
     return {'followers': int(me['follower_count']), 'posts': posts}

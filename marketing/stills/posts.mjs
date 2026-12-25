@@ -5,7 +5,7 @@
  */
 const film = (n) => `../story-video/photos/${n}`;
 export const POSTS = {
-  '2027-01-01-3': [
+  '2026-12-25-3': [
     { photo: film('src/india-full.jpg'), at: '46% 100%', zoom: 1.0, words: ['$905 BILLION', '*SENT HOME*'], source: 'World Bank, 2024' },
     { photo: film('src/key.jpg'), at: '50% 30%', zoom: 1.25, words: ['RENT'] },
     { photo: film('src/chai.jpg'), at: '52% 42%', zoom: 1.5, words: ['FOOD'] },

@@ -5,11 +5,7 @@ One script per video, for a teleprompter. `plan.py` puts each one in the dashboa
 
 Say it the way you'd tell a friend. If it comes out different, keep yours.
 
-# Extra videos for January 1 to 3
-
-## Why I built RemitBridge
-What do my grandparents actually get? They live in India, and my family sends them money sometimes, and one summer I was visiting them and I started wondering how much of it really gets there. I'm Angad, by the way, I'm in high school. So I went looking, and it was way harder to find out than it should be. Every app tells you the fee, and nobody really tells you what the exchange rate is taking. So I made the thing I was looking for. You put in the country and the amount, and it shows what would arrive.
-Opens: a question
+# Extra videos for December 26 and 27
 
 ## Is it free? What's the catch?
 My app's free, so what's the catch? People ask me that, and I get it, because usually there is one. But yeah, it's free. There's no ads in it, no company pays me to be at the top, and I don't get anything if you pick one over another. You also can't send money through it, so I never touch your money, which honestly is better for everybody. It just shows you what would arrive with each one, and then you go use whoever you want.
@@ -19,7 +15,7 @@ Opens: a question
 Who do you send money to? I'm really asking, so you can just put it in the comments. Like is it your mom, your grandparents, a cousin who's in school? For my family it's my grandparents in India. And I feel like people never really talk about it, it's just this thing that happens every month in the background. So yeah, who is it for you, and what country?
 Opens: a question
 
-# Blog posts, January 1 to 28
+# Blog posts, December 25 to January 21
 
 ## Blog post 1
 This is day one of a whole month of making international banking easy, for anybody who's into fintech. Your paycheck is somebody's groceries back home. And there's a word for that, it's called a remittance, and it's just when somebody working in one country sends money home to another. And I used to think that sounded like a small thing. But in 2024 migrant workers sent home 905 billion dollars. And most of that is rent, it's food, it's school fees. So when a company takes six percent instead of three, that's coming out of somebody's groceries. The first post on my blog is about that, and it's a good one to start with.
@@ -150,7 +146,7 @@ This is day twenty-eight, the last day of making international banking easy, for
 Opens: the day, then a plain instruction
 Facts: 30 minutes, US Remittance Transfer Rule, in blog post 29.
 
-# Money ideas in plain words, January 29 to March 31
+# Money ideas in plain words, January 22 to March 24
 
 ## Ignore everything except the amount that arrives
 Ignore almost everything on this screen. Because when you open one of these apps, there's like six numbers on there. There's a fee, there's a rate, there's a different rate for new people, there's something crossed out. You can ignore basically all of it. Find the one that says how much they'll receive. That's the only number your family is ever going to see. If it's higher, it's better. The fee and the rate are both already in there.
@@ -177,9 +173,9 @@ Go find the last receipt you got from sending money. Start at the top, that's wh
 ## Bank deposit or cash pickup
 So when you send money you usually get asked, bank deposit or cash pickup. And cash sounds easier, right? But think about the other side. Somebody has to get there, bring an ID, maybe wait in a line, and go home with cash on them. A deposit just shows up. Sometimes cash also costs more, so check both. But if your grandma doesn't use a bank, or there's one down the street that she likes, then cash is the right answer. It really depends on who's getting it.
 
-## Vietnam: Tết is tomorrow
-Tết is tomorrow, so if you're sending money to Vietnam today, a couple of things. A lot of banks close for the holiday, and it's more than one day. So if you send it to a bank account now, it might just sit there until they open. If they need it for tomorrow, check if there's a cash pickup that's open, or a wallet on their phone. And look at the arrival date on the screen before you pay. And if you missed it, it's okay. Call them. They'd rather hear from you anyway.
-Facts: Tết 2027 is February 6.
+## Mexico: how to read the peso rate
+If you send money to Mexico, the rate's usually a number somewhere in the teens or twenties, and it looks tiny. Like, 17.10 or 17.40, who cares, right? But on four hundred dollars that little gap is a hundred and twenty pesos. That's lunch. So with pesos, look at the decimals. The first two numbers are going to be the same everywhere. It's the part after the dot where they make their money. And those are made up numbers, so go check today's.
+Facts: made-up rates (400 x 0.30 = 120 pesos).
 
 ## Small and often, or big and rare?
 If your app takes a flat fee, like four dollars every time, then sending a hundred dollars four times costs you sixteen. Sending four hundred once costs you four. So one big one is cheaper. But then your family has to make it last all month, and if something goes wrong, it goes wrong with all of it. So I'd say, if you can, find a company with a small percentage and no flat fee. Then it doesn't matter how often you send, and you can do what works for your family.
@@ -202,9 +198,9 @@ Facts: US Remittance Transfer Rule, 12 CFR 1005.34, in blog post 29.
 ## What a flat fee does to a small transfer
 A five dollar fee sounds the same no matter what, right? But if you send five hundred dollars, five dollars is one percent. If you send fifty, it's ten percent. Same fee, and one person just paid ten times more for the same thing. And the people sending fifty dollars are usually the ones who really feel it. So if you send small amounts, a flat fee is the first thing to look at. Sometimes it's better to send a bit more, a bit less often. Or find somebody who charges a percent.
 
-## Mexico: how to read the peso rate
-If you send money to Mexico, the rate's usually a number somewhere in the teens or twenties, and it looks tiny. Like, 17.10 or 17.40, who cares, right? But on four hundred dollars that little gap is a hundred and twenty pesos. That's lunch. So with pesos, look at the decimals. The first two numbers are going to be the same everywhere. It's the part after the dot where they make their money. And those are made up numbers, so go check today's.
-Facts: made-up rates (400 x 0.30 = 120 pesos).
+## Vietnam: Tết is tomorrow
+Tết is tomorrow, so if you're sending money to Vietnam today, a couple of things. A lot of banks close for the holiday, and it's more than one day. So if you send it to a bank account now, it might just sit there until they open. If they need it for tomorrow, check if there's a cash pickup that's open, or a wallet on their phone. And look at the arrival date on the screen before you pay. And if you missed it, it's okay. Call them. They'd rather hear from you anyway.
+Facts: Tết 2027 is February 6.
 
 ## Does your partner know what you send?
 So here's one, and it's not really about math. Does your partner know how much money you send home? Because a lot of people don't say anything, and it kind of comes out later, and then it's a whole thing. And it's usually not about the amount. It's that nobody said it. So maybe just pick a number together, like, this is what goes to my parents every month. And then it's just a bill, like the phone bill, and nobody has to explain anything.
@@ -271,9 +267,9 @@ So your friend's flying home, and he says, just give me the cash, it's free. And
 ## Look at the pickup side too
 Everybody checks what they pay on this side. Almost nobody checks the other side. Because sometimes their bank takes a fee for getting money from another country. Sometimes the ATM takes one. Sometimes the place with the cash is an hour away, so there's a bus ticket. And you don't see any of that on your screen. So after your next one, just ask, did anybody take anything out of it on your end? And if they did, try a different way next time.
 
-## Eid is days away: send early
-Eid's coming up in a few days, and if you're sending money for it, I'd do it now. A lot more people send money around this time. And banks close for the holiday, and it's different days in different countries, because it depends on the moon. So if you wait until the night before, and something needs checking, it's stuck until everybody's back. Send it early, tell them it's coming, and then you can just enjoy the day. And Eid Mubarak, in advance.
-Facts: Eid al-Fitr 2027 falls around March 9 or 10.
+## The Philippines: when a flat fee hurts
+A lot of people send small amounts to the Philippines, like fifty dollars for a birthday. And if the fee's three dollars, that's six percent, before you even look at the rate. So if you've got a birthday, and school stuff, and groceries, all in the same two weeks, put them together and send it once. Tell them what each part is for. Then you paid three dollars one time. And if you really need to send small ones, look for an app where the fee is a percent.
+Facts: made-up fees (3 / 50 = 6%).
 
 ## How to help a parent set up an app
 If your parents still go to the counter to send money, you can help them switch, but don't do it for them. That's the mistake. If you do it, they'll call you every month. So sit next to them, and let them hold the phone. Do one small one together, like ten dollars. Then call whoever's getting it and make sure it came. And write the steps on paper, like real paper, on the fridge. The second time, just watch. By the third time they don't need you, and that's kind of nice and kind of sad.
@@ -295,9 +291,9 @@ Your app says sent, with the green check and everything. And your brother says t
 Somebody on Facebook says they'll give you a hundred rupees for every dollar, and Google says it's 95. So why would they do that? They'd lose money on every person. They wouldn't. They're going to take your money and disappear. A real company is always a little bit worse than Google, because that's how they get paid. So here's the rule. A little lower than Google, normal. Way lower, find somebody else. Higher than Google, from somebody you don't know, close it.
 Facts: made-up rates.
 
-## The Philippines: when a flat fee hurts
-A lot of people send small amounts to the Philippines, like fifty dollars for a birthday. And if the fee's three dollars, that's six percent, before you even look at the rate. So if you've got a birthday, and school stuff, and groceries, all in the same two weeks, put them together and send it once. Tell them what each part is for. Then you paid three dollars one time. And if you really need to send small ones, look for an app where the fee is a percent.
-Facts: made-up fees (3 / 50 = 6%).
+## Eid is days away: send early
+Eid's coming up in a few days, and if you're sending money for it, I'd do it now. A lot more people send money around this time. And banks close for the holiday, and it's different days in different countries, because it depends on the moon. So if you wait until the night before, and something needs checking, it's stuck until everybody's back. Send it early, tell them it's coming, and then you can just enjoy the day. And Eid Mubarak, in advance.
+Facts: Eid al-Fitr 2027 falls around March 9 or 10.
 
 ## Why the same $200 buys less this year
 You send the same two hundred dollars, and your mom says it doesn't go as far as it used to. And she's right, and nobody stole anything. Prices went up over there. That's inflation. Sometimes the exchange rate moves too and it kind of makes up for it, and sometimes it doesn't. So once a year, just ask what the normal groceries cost now. It's an easier question than, do you need more money. Because you know what they're going to say to that one.
@@ -319,9 +315,8 @@ Some apps say guaranteed rate, and there's usually a little timer next to it. Wh
 A lot of people just use their bank, because it's the bank, it's got a building. And for some transfers that's fine, I even found one where the bank was the cheaper one. But banks also know most people don't check. So don't guess, in either direction. Look at your bank's number, look at one app's number, and go by what arrives. It takes two minutes. And if your bank wins, great, now you know, and you never have to wonder about it.
 Facts: the US to Mexico example in blog post 2.
 
-## India: Holi is on Monday
-Holi's on Monday, so if you're sending something home for it, today's a good day. Because it's Friday, and banks slow down over the weekend, and then Monday's a holiday in a lot of places in India. So if it goes to a bank account, look at the arrival date before you pay. If it says Tuesday, that's why. And if you only want to send a little something for sweets, watch the flat fee, because on a small amount it's a big piece. Happy Holi, and don't wear anything you like.
-Facts: Holi 2027 is March 22. The day this goes up is Friday, March 19.
+## Three questions for any money app
+Before you use a new money app, ask it three things. One, how much will arrive, and can I see that before I make an account? If not, that's kind of weird. Two, how do you make money? They all do somehow, and a good one just tells you. And three, if something goes wrong, is there a phone number? Go look for it now, before you need it. If it can answer all three you're probably okay. And you should ask me those too, honestly.
 
 ## The one person who does it for everybody
 In every family there's one person who handles the money. They know the app, they've got everybody's account numbers, and all the uncles call them. If that's you, I respect it, and also, please write it down. Like, which app, whose account, how much, and what day. Because if you lose your phone, or you're on a plane, nobody else knows how to do it. It takes ten minutes. Give it to one other person you trust. And maybe let them do it once, for practice.
@@ -342,9 +337,9 @@ Facts: made-up amounts.
 ## What a business day is
 It says one to three business days, so you count, okay, Friday, Saturday, Sunday, it's there on Monday. No. Saturday and Sunday don't count. So if you send it Friday afternoon, day one might be Monday, and day three is Wednesday. And it has to be a business day in both countries. So their holiday counts too. When you see business days, just add the weekend yourself, and look at the actual date if they give you one. And if they don't give you one, that tells you something.
 
-## Mexico: before Easter weekend
-It's Good Friday, and if you were going to send money to Mexico for the weekend, check something first. Banks in Mexico close for this one, so a bank deposit might not show up until next week. If they need it now, look at cash pickup, at a store that's open on the weekend. A lot of them are. And call first and ask if it's open, because holiday hours are different. And if it's not urgent, just send it, and tell them it's coming Monday or Tuesday.
-Facts: Easter 2027 is March 28, so Good Friday is March 26.
+## India: Holi is on Monday
+Holi's on Monday, so if you're sending something home for it, today's a good day. Because it's Friday, and banks slow down over the weekend, and then Monday's a holiday in a lot of places in India. So if it goes to a bank account, look at the arrival date before you pay. If it says Tuesday, that's why. And if you only want to send a little something for sweets, watch the flat fee, because on a small amount it's a big piece. Happy Holi, and don't wear anything you like.
+Facts: Holi 2027 is March 22. The day this goes up is Friday, March 19.
 
 ## When you need to send it right now
 It's two in the morning, somebody's in the hospital, and they need money. So first, call them. Like really call, and hear their voice, because this is the exact story scammers use. If it's real, then don't worry about the rate tonight. Pick the one that's quickest, usually a debit card to cash pickup or to their phone. It'll cost a bit more, and that's okay. That's what it's for. And then next week, when everybody's fine, set up a cheaper one, so it's ready.
@@ -355,8 +350,17 @@ Why do they charge more to send it fast? So when your money gets there in one mi
 ## Check two companies before you send
 If you only remember one thing from all of these, check two companies before you send. You don't need five, you don't need a spreadsheet. The one you always use, and one other one. Same amount, and look at what arrives. If yours is better, great, you're done. If it isn't, you just made some money for your family in one minute. And do it again every couple of months, because they change their prices, and nobody's going to send you an email about it.
 
-## Three questions for any money app
-Before you use a new money app, ask it three things. One, how much will arrive, and can I see that before I make an account? If not, that's kind of weird. Two, how do you make money? They all do somehow, and a good one just tells you. And three, if something goes wrong, is there a phone number? Go look for it now, before you need it. If it can answer all three you're probably okay. And you should ask me those too, honestly.
+## Mexico: before Easter weekend
+Good Friday's in three days, so if you're going to send money to Mexico for the weekend, do it today. Banks in Mexico close for this one, so if you wait, a bank deposit might not show up until next week. If they need it on the weekend itself, look at cash pickup, at a store that's open on the weekend. A lot of them are. And call first and ask if it's open, because holiday hours are different. And if it's not urgent, then honestly any day's fine, just tell them which one.
+Facts: Easter 2027 is March 28, so Good Friday is March 26. The day this goes up is Tuesday, March 23.
 
 ## Everything I've said, in 45 seconds
 Okay, three months of videos, really quick. The fee isn't the whole price. The rate is the other half. So look at how much arrives, and skip everything else. Don't send on a Friday. Pay from your bank if you can wait. Watch the first-time deal. If the rate's too good, it's a scam. You've got thirty minutes to cancel. Keep the receipt. Check two companies. And call your mom, that part's free. That's it, that's the whole thing. Thanks for watching all of these.
+
+# Spare
+
+Not on the calendar. The story film took this one's place on December 25, and it tells the same story.
+
+## Why I built RemitBridge
+What do my grandparents actually get? They live in India, and my family sends them money sometimes, and one summer I was visiting them and I started wondering how much of it really gets there. I'm Angad, by the way, I'm in high school. So I went looking, and it was way harder to find out than it should be. Every app tells you the fee, and nobody really tells you what the exchange rate is taking. So I made the thing I was looking for. You put in the country and the amount, and it shows what would arrive.
+Opens: a question

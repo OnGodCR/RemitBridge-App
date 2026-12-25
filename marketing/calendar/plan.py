@@ -1,4 +1,4 @@
-"""The January to March 2027 calendar, in one place: four posts a day (D241). `python3 plan.py <website>/src/data/posts.js`
+"""The December 25 to March 24 calendar, in one place: four posts a day (D241). `python3 plan.py <website>/src/data/posts.js`
 writes ../posting-calendar.md to read, and ../dashboard/calendar.json for the dashboard. The website's file is only read. What Angad says is in scripts.md.
 A post's id is its day and its place in that day, and the dashboard keeps links and numbers by id, so never reorder a day that has passed."""
 import json, re, sys
@@ -21,9 +21,9 @@ Carry the cash
 The cousin's loan: lend it, or say you can't
 One transfer, two needs: the medicine or the school fees
 Grandma wants cash: send it her way, or teach her the bank way
-Valentine's Day: flowers here, or money home
-Dad's roof: pay for it now, or save up together
 Do you tell your partner how much you send?
+Dad's roof: pay for it now, or save up together
+Valentine's Day: flowers here, or money home
 You got a raise: send more, or don't mention it
 The uncle who "knows a guy": trust him, or pay the fee
 Your sister's tuition: all at once, or a little every month
@@ -124,8 +124,8 @@ LONG = [(t.split(' | ')[0], t.split(' | ')[1:]) for t in L("""What it really cos
 I followed $200 from the US to Mexico | Two companies, same fee, different price | Who touches the money on the way | Why it takes days | What "sent" really means | What I'd do differently
 Every way to send money home, compared | A bank wire | An app and your bank account | Cash at a counter | A friend with an envelope | Crypto
 How to read any transfer screen | Start at the bottom | The crossed-out price | The rate line | The arrival date | The small print
-Sending money for a holiday | Why it's slower | Why some prices go up | When to send | Cash, bank or phone | What to do if it's late
 Every transfer scam I could find | The rate that's too good | The person in a hurry | The fake support number | "It has to be crypto" | What to do if you already paid
+Sending money for a holiday | Why it's slower | Why some prices go up | When to send | Cash, bank or phone | What to do if it's late
 How I built RemitBridge | The summer it started | Where the prices come from | The bug that took forever | Teaching Remmy not to make things up | What's next
 Does crypto make it cheaper? | What a stablecoin is | Getting in | Getting out | What can go wrong | Who it works for
 Sending a big amount | Limits | The rate matters more | The questions they ask you | A small one first | One big one, or a few
@@ -145,7 +145,7 @@ In the app: Check if something is a scam
 Ask Remmy: Talk to me in Hindi
 Behind the paper: Paper Remmy, take one
 In the app: One lesson in Learn""")]
-# 3. The carousel. With January's blog posts it is about the same post as the video. From January 29 it is one of these, by weekday.
+# 3. The carousel. With January's blog posts it is about the same post as the video. From January 22 it is one of these, by weekday.
 STILL = {0: ('Carousel: how to', L("""Read a transfer receipt in five slides
 Check a rate in three steps
 What to have ready before you send
@@ -182,14 +182,14 @@ Before you send to someone new
 Before a holiday weekend
 Before you switch companies""")),
 4: ('Country carousel', L("""India: five things to check
-Vietnam: sending for Tết
 The Philippines: five things to check
+Vietnam: sending for Tết
 Mexico: five things to check
 India: words on your receipt
-Sending for Eid, from anywhere
 The Philippines: words on your receipt
-India: sending for Holi
-Mexico: sending before Easter""")),
+Sending for Eid, from anywhere
+Mexico: sending before Easter
+India: sending for Holi""")),
 5: ('One number', L("""$905 billion: what families sent home in 2024
 6.36%: what sending $200 costs on average
 4.85% or 7.16%: phone or counter
@@ -213,6 +213,7 @@ India. The hidden cost
 India. Family and festivals
 The Philippines comes in, India carries on
 Mexico comes in, then all three
+All three. Every scam we know
 Tết, and all three
 All three, and love and money
 All three. Mostly the ones people saved in January
@@ -220,18 +221,21 @@ All three. Big transfers
 All three. Eid
 All three. Easter and Holi get closer
 Holi, and all three
-Easter, and all three
-What worked, one more time""")
+Easter, and what worked, one more time""")
 
 # When Angad films, and what. A post belongs to the first session whose last day is on or after it. Long videos are filmed the Saturday before.
-SESSIONS = [(date(2027, 1, 12), date(2026, 12, 26)), (date(2027, 1, 28), date(2026, 12, 27)), (date(2027, 2, 8), date(2026, 12, 28)), (date(2027, 2, 24), date(2026, 12, 29)),
-            (date(2027, 3, 12), date(2026, 12, 30)), (date(2027, 3, 31), date(2026, 12, 31))]
+SESSIONS = [(date(2026, 12, 26), date(2026, 12, 25)), (date(2027, 1, 5), date(2026, 12, 26)), (date(2027, 1, 21), date(2026, 12, 27)), (date(2027, 2, 1), date(2026, 12, 28)),
+            (date(2027, 2, 17), date(2026, 12, 29)), (date(2027, 3, 5), date(2026, 12, 30)), (date(2027, 3, 24), date(2026, 12, 31))]
 SERIES = {'What would you do?': 'A short A or B story about family and money, told by the AI voice, with a countdown.', 'Word of the week': 'One money word, explained with paper cut-outs.',
           'Guess': 'You get three seconds to guess, then the answer.', 'True or false': 'One thing people believe about sending money. True, or false?', 'Spot the scam': 'One scam, and the thing that gives it away.',
           'Things parents say': 'A line every kid of immigrants has heard, and what it really means.', 'Carousel: how to': 'One job, one step per slide.', 'Word card': 'One word on one card, with a plain meaning.',
           'Blog carousel': 'The main points of a blog post, for people who missed it in January.', 'Checklist': 'A list to save and check before you send.', 'Country carousel': 'What to look at when you send to one country.',
           'One number': 'One number, what it means, and where it comes from.', 'Side by side': 'Two choices next to each other, and when each one wins.', 'Ask Remmy': 'Remmy answers one question, recorded from the app.',
           'In the app': 'One thing the app does, recorded from the real screens.', 'Behind the paper': 'How the paper videos get made.'}
+
+# When each one goes up, in Seattle. AI video, carousel, Angad, then misc (his order, D253). The first day started late.
+TIMES = {'ai': '08:00', 'carousel': '12:00', 'camera': '16:00', 'misc': '19:00'}
+FIRST = {'ai': '16:00', 'carousel': '18:00', 'camera': '19:30', 'misc': '21:00'}
 
 def address(title):
     """The post's page on the website, named the same way as its src/lib/slug.js does it."""
@@ -242,7 +246,7 @@ def build():
     def nx(k, src): n[k] += 1; return src[n[k] - 1]
     def film(d): return next(f for last, f in SESSIONS if d <= last).isoformat()
     def camera(title, key, d, **more): return dict(title=title, script=SAY[key]['say'], facts=SAY[key]['facts'], film=film(d), **more)
-    d, end = date(2027, 1, 1), date(2027, 3, 31)
+    d, end = date(2026, 12, 25), date(2027, 3, 24)
     while d <= end:
         w = d.weekday(); post = next(blog, None)
         series, title = {0: lambda: ('What would you do?', nx('story', STORY)), 4: lambda: ('What would you do?', nx('story', STORY)), 1: lambda: ('Word of the week', nx('word', WORD)), 2: lambda: ('Guess', nx('guess', GUESS)),
@@ -255,11 +259,12 @@ def build():
             rows += [dict(slot='camera', series='Money idea', about='You explain one idea in plain words.', **camera(t, t, d)), dict(slot='carousel', series=series, title=src[s[w]], about=SERIES[series])]; s[w] += 1
         if w == 0:
             week += 1; t, parts = LONG[week]; said = FILM.get(t, {}); assert not said or list(said) == parts, (t, parts, list(said))
-            rows.append(dict(slot='misc', series='Long video', title=t, **({'script': '\n\n'.join(f'[Part {k + 1}: {p}]\n\n{x["say"]}' for k, (p, x) in enumerate(said.items())), 'facts': ' '.join(x['facts'] for x in said.values() if x['facts'])} if said else {}), about='This week\'s long video, about four minutes. Its five parts are: ' + '; '.join(parts) + '.', parts=parts, film=max(date(2027, 1, 2), d - timedelta(2)).isoformat()))
-        elif w == 6 and d > date(2027, 1, 3): series, t = next(other); rows.append(dict(slot='misc', series=series, title=t, about=SERIES[series]))
-        elif week < 0: t = next(early); rows.append(dict(slot='misc', series='You on camera', about='An extra one for the first three days, before the long videos start.', **camera(t, t, d)))
+            rows.append(dict(slot='misc', series='Long video', title=t, **({'script': '\n\n'.join(f'[Part {k + 1}: {p}]\n\n{x["say"]}' for k, (p, x) in enumerate(said.items())), 'facts': ' '.join(x['facts'] for x in said.values() if x['facts'])} if said else {}), about='This week\'s long video, about four minutes. Its five parts are: ' + '; '.join(parts) + '.', parts=parts, film=max(date(2026, 12, 26), d - timedelta(2)).isoformat()))
+        elif w == 6 and d > date(2026, 12, 27): series, t = next(other); rows.append(dict(slot='misc', series=series, title=t, about=SERIES[series]))
+        elif not days: rows.append(dict(slot='misc', series='Story film', title='The story of RemitBridge Labs', about='The paper film about how you started RemitBridge, and then the lab. Two and a half minutes.'))
+        elif week < 0: t = next(early); rows.append(dict(slot='misc', series='You on camera', about='An extra one for the first weekend, before the long videos start.', **camera(t, t, d)))
         else: monday = d - timedelta(w); x = FILM.get(LONG[week][0], {}).get(LONG[week][1][w - 1], {}); rows.append(dict(slot='misc', series='Clip', title=LONG[week][1][w - 1], **({'part': x['say'], 'facts': x['facts']} if x else {}), about=f'Part {w} of "{LONG[week][0]}", cut to stand on its own.', of=f'{monday}-4'))
-        days.append((d, [dict(id=f'{d}-{k + 1}', date=d.isoformat(), **r, **({'caption': CAPTIONS.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in CAPTIONS else {})) for k, r in enumerate(rows)])); d += timedelta(1)
+        days.append((d, [dict(id=f'{d}-{k + 1}', date=d.isoformat(), time=(TIMES if days else FIRST)[r['slot']], **r, **({'caption': CAPTIONS.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in CAPTIONS else {})) for k, r in enumerate(rows)])); d += timedelta(1)
     for k, src in dict(story=STORY, word=WORD, guess=GUESS, tf=TF, scam=SCAM, parent=PARENT).items(): assert n[k] == len(src), (k, n[k], len(src))
     for w in range(7): assert s[w] == len(STILL[w][1]), (w, s[w], len(STILL[w][1]))
     assert len(days) == 90 and week + 1 == len(LONG) and all(len(p) == 5 for _, p in LONG) and next(ideas, None) is None and next(other, None) is None and next(blog, None) is None
@@ -267,7 +272,7 @@ def build():
     return days
 
 SLOTS = {'ai': 'AI video', 'camera': 'You explain', 'carousel': 'Carousel', 'misc': 'Misc'}
-INTRO = ["January 1 to March 31, 2027. Four posts a day: an AI video, a video of Angad explaining something, a carousel, and one more.",
+INTRO = ["December 25, 2026 to March 24, 2027. Four posts a day: an AI video, a video of Angad explaining something, a carousel, and one more.",
  "The dashboard shows the same posts with their scripts, links and numbers: `python3 marketing/dashboard/dashboard.py`.",
  "Dates can move. If something is doing well, or a comment deserves an answer, it takes that day's place."]
 if __name__ == '__main__':
