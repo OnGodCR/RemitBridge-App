@@ -159,7 +159,9 @@ made with five subagents the same evening, and he likes them all ("overall video
 folder (phone-size copies) and in `~/Downloads/RemitBridge/What would you do` (full quality). None are posted; they start January 1 (D231). How to add one:
 `marketing/dilemmas/ADDING-A-STORY.md`. ElevenLabs has about 1,730 free credits left, two more scripts.
 All nine TikTok posts carry the promotional label since that evening, as a test (D228).
-The REMIT reply on Instagram (D227) and a clean start on Facebook both wait for him to open the pages in Safari. His personal
+The REMIT reply on Instagram (D227) waits for him to open the page in Safari. Facebook is next, before the samples and the dashboard
+(Angad, 2026-12-24): a new Page with the nine videos. Pictures, page text and captions are ready (`marketing/facebook-page.md`); it needs a
+sign-in in a browser Claude can click in. His personal
 Facebook account must not be deleted: the Meta business portfolio behind the WhatsApp bot hangs on it.
 
 **Customer research (2026-12-23):** `marketing/customer-research.md` (Google Doc

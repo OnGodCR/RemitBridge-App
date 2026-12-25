@@ -21,7 +21,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Recording session 7** (due 2027-01-02): March 3 to 17.
 - [ ] **Recording session 8** (due 2027-01-03): March 18 to 31.
 - [ ] **TikTok account check** on your phone: profile, menu, TikTok Studio, Account check. Tell Claude if anything isn't green.
-- [ ] **Open Facebook in Safari** on the profile you want cleared, so Claude can read what's on it before anything is removed.
+- [ ] **Get Claude into Facebook**: sign in at facebook.com in Chrome, where Claude can click. Safari is look-only for Claude, so there you would do the clicking. Everything the Page needs is ready in Downloads, RemitBridge, "Facebook page".
 - [ ] **Take Safari out of full screen** with Instagram's automations open, for the REMIT reply (Claude sees a blank picture in full screen): business.facebook.com/latest/inbox/automated_responses, choose RemitBridge, then Create automation.
 - [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.
 - [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza goes through its web form.
@@ -29,7 +29,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Say yes to sending version 1.1.0 to both stores**: after you've tried it on your phone. The new Google Play page is already live.
 - [ ] **Try version 1.1.0 on your phone**: open expo.dev/accounts/ongodcr/projects/remitbridge/builds/56d079e3-8af2-4264-aca3-fccc8b046fa9 in Samsung Internet and install it. Check a price, a scan and Remmy.
 - [ ] **Ask people who already use the app for a rating**: one at a time, never for anything in return. The message is in "Emails and posts to send".
-- [ ] **Do YouTube's one-time verification**: it makes links in descriptions clickable. The phone part is done, so custom thumbnails already work.
+- [x] **Do YouTube's one-time verification**: it makes links in descriptions clickable. The phone part is done, so custom thumbnails already work. Done 2026-12-24.
 - [ ] **Message one Facebook group admin**: start with Indians in Seattle. The drafts are in "Facebook group posts".
 - [ ] **Reply to comments**: a few minutes whenever a video goes up.
 
