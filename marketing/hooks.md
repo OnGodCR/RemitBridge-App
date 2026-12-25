@@ -58,6 +58,7 @@ Every view count below was read that day and has moved since. A hit has some luc
    e) A scam: read the message out loud like it was sent to you. [This one](https://www.tiktok.com/@john.finds.stuff/video/7721481697765641485) does exactly that, just a face and a small mic, and got 602,000 views.
    f) Start talking the moment the video starts, close to the camera, with the line written above your head for the first three seconds.
    g) Building an app is not a hook by itself. Most "I built an app in high school" videos I found had under 300 likes. An app you built for your grandparents is different: [an 18-year-old who made one for his grandma](https://www.tiktok.com/@celunaapp) gets around 4,400 views on a normal video and up to 79,000, with about 1,600 followers.
+   h) January's 28 blog videos all open with the same line first, because Angad wants them to feel like one series: "Day two of making international banking easy, for anybody who's into fintech." Then the hook, right away. On screen it says "DAY 2" and the hook, so somebody who doesn't know the series still has a reason to stay.
 
 8) Hooks for carousels and still posts
    a) The first slide is the hook. One to six huge words over one close photo, the way we already do it. "SENT. NOT THERE." or "YOUR MOM GOT LESS."
