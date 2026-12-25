@@ -51,7 +51,10 @@ Carousels: `marketing/stills` (D243), with January 1 drawn as the sample. Voice 
   account can edit it: 01 Plans and research, 02 Scripts, captions and blog posts, 03 Emails and posts to send, 04 Videos (with his raw footage),
   05 Pictures and carousels, 06 Older versions, and RemitBridge Labs (the company papers, still owned by the RemitBridge account). The full-quality trailer and demo are only on his Mac, too big for Claude to upload.
 - **He wants the outro changed on all eight AI videos:** the brown at the end doesn't match our colors (his notes on 2027-01-04-1 and 2027-01-08-1).
-  Not started. After redoing them, run `dashboard.py made` for each, so he's asked again.
+  **2026-12-25: redrawn in `story99.js` in our greens, and sent to him on story 1 only.** The other seven wait for his yes. Then: `./join.sh 2 3 4 5 6 7 8`,
+  `dashboard.py made` for all eight so he's asked again, `live`, and the Drive copies. `work/story99.mp4` is already the new one (the old one is in
+  `work/outro-1`), and this Mac's dashboard copy of story 1 is the new video; the live dashboard still plays the old ones.
+- **Home tab (D249):** the dashboard opens on today and the next two days, with Approve buttons. Posted and Needs you go day by day.
 
 ## 2026-12-24: the posts dashboard, and four posts a day
 

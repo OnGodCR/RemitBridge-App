@@ -5,10 +5,12 @@ Every post from January to March 2027, plus what is already up: its picture, cap
 **Open it:** https://remitbridge-posts.vercel.app, on any computer or phone. It is private: Vercel asks Angad to sign in with his own Vercel
 account first. `open.command` opens the same address.
 
-- **Posted:** what is up, with the numbers for each platform and a link to it there.
+- **Home:** what goes up today and the next two days, with an Approve button on each post that's ready, and what to film. A post whose day passed
+  stays at the top. Until posting starts, it shows the first posting day too (Angad, 2026-12-25).
+- **Posted:** what is up, by day, with the numbers for each platform and a link to it there.
 - **Scheduled:** the calendar: every post by month, four a day, with a mark for where each one stands (Angad, 2026-12-25). Posts that aren't made
-  yet are here too, with a blank picture on purpose: no stand-ins.
-- **Needs you:** what to approve, then what to film, by filming day, each with a script for a teleprompter.
+  yet are here too, with a blank picture on purpose: no stand-ins. Press a day's number to see only that day.
+- **Needs you:** what to approve, by the day it goes up, then what to film, by filming day, each with a script for a teleprompter.
 - **Analytics:** every platform together, and where to connect them.
 - **Docs:** every Google Doc Claude has written for Angad, with a link to each (`docs.json`).
 

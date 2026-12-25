@@ -2929,3 +2929,8 @@ Scheduled tab is now a month calendar with every planned post on it, made or not
 of the 360 sat under Needs you and Ideas. Four a day for 90 days is 360; he guessed 450 to 500, and Claude left it at four a day instead of padding it.
 All RemitBridge files now live in the "RemitBridge" folder of his personal Google Drive, which has far more room, and remitbridgelabs@gmail.com
 can edit all of it. This replaces keeping new docs in the RemitBridge account's Drive.
+
+**D249. The dashboard opens on Home, and its lists go day by day** (Angad, 2026-12-25: "I want one 'Home' tab where it tells me everything that is going
+to be posted on that day and the next 2 days so I can make sure and approve that stuff before you schedule it"). Home shows today, tomorrow and the day
+after, each post with its own Approve button. Posted and Needs you group by day instead of by month or week, and each day on the calendar opens a page of its own.
+Claude's defaults: a post whose day passed stays at the top of Home, and before the first posting day Home shows that day too, so it is never empty.
