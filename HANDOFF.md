@@ -11,7 +11,7 @@ The plan runs December 25 to March 24. `calendar/plan.py` holds the dates, the t
 3 (carousel) or 4 (misc), so moving the plan renames them everywhere, including pictures and videos in `dashboard/data`. The dashboard has a month, week and day calendar, a Long videos
 page, and "When you post" in Analytics. **TikTok can't be scheduled from the computer** without letting it keep the videos on its servers, which Angad hasn't been asked to
 accept, so somebody presses Post at the time. Instagram is the same; YouTube and Facebook schedule fine. The lab's story film is `film/story` in the website repo.
-No more carousels until he approves the example. The AI videos for December 26, 27, 29, 30 and 31 aren't made.
+No more carousels until he approves the example, which is December 26's in the new informational style (D258). The $905 billion one for December 25 was held back: it's in the old photo style, so it needs redrawing. The AI videos for December 26, 27, 29, 30 and 31 aren't made.
 
 ## 2026-12-24: the app website redone, with About and Full lab (D236 to D238)
 
@@ -64,7 +64,7 @@ developers.tiktok.com (owner: Individual, under the RemitBridge Gmail), with a s
 posts), so all four platforms read on their own. Its key has no end date, but its access to the numbers ends 2027-03-25; the dashboard warns a week before. Before that, two tokens came back with only the WhatsApp permissions: the Meta app uses Facebook Login for
 Business, which gives Page permissions only through a login configuration. "RemitBridge posts" (1677500560512166) fixed it.
 The dashboard also has a Docs page: every Google Doc Claude has written for Angad (D247).
-Carousels: `marketing/stills` (D243), with January 1 drawn as the sample. Voice credits: D244.
+Carousels: `marketing/stills`, in two styles (D258): paper pictures with real sentences, and big photos for fintech news only. Voice credits: D244.
 
 ## 2026-12-25: the hook guide, the calendar and one Drive folder (D248)
 

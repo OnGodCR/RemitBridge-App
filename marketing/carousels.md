@@ -1,11 +1,11 @@
 # RemitBridge carousels for the first month
 
-These are the 30 carousels from December 26 to January 24. The first one is made, as the example. Tell me which ones to change or drop, and I make the rest.
+These are the 30 carousels from December 26 to January 24. The first one is made, as the example of the new style. Tell me which ones to change or drop, and I make the rest.
 
 _Every slide is one close photo and a few huge words, like the $905 billion one. A slash means the next slide. The last slide is always "See what arrives" with the app. The caption explains the rest._
 
 1) Saturday, December 26: Where a $200 transfer goes
-   _SENT $200. WHERE'D $10 GO? / $6 WAS THE FEE / $3.95 WAS THE RATE / A BANK TOOK ONLY $8.24 / SAME $6 FEE. 34 MORE PESOS_
+   _The fee says $6. It really costs $9.95. / First, there's the $6 fee / Then, there's the exchange rate / So 74 pesos never get there / Now try a second place / Save this for next time_
    Source: World Bank, August 2025, US to Mexico.
 
 2) Sunday, December 27: Four costs in every transfer
@@ -126,6 +126,6 @@ _Every slide is one close photo and a few huge words, like the $905 billion one.
 
 What changes if you say yes:
 
-1) Ten of these are about fintech and stablecoins. Eight take over days when the carousel was about a harder blog post, like sharding. Your video still covers that blog post the same day, so every post on the blog still gets one.
+1) Ten of these are about fintech and stablecoins. Those ten keep the big photos and few words, and the other 20 get rewritten in the new style, with full sentences and paper pictures. Eight take over days when the carousel was about a harder blog post, like sharding. Your video still covers that blog post the same day, so every post on the blog still gets one.
 
 2) "$905 billion" on January 23 was a repeat of December 25, so the tax one takes it. "Flat fee or percent" becomes a spare.

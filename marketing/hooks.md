@@ -61,10 +61,11 @@ Every view count below was read that day and has moved since. A hit has some luc
    h) January's 28 blog videos all open with the same line first, because Angad wants them to feel like one series: "Day two of making international banking easy, for anybody who's into fintech." Then the hook, right away. On screen it says "DAY 2" and the hook, so somebody who doesn't know the series still has a reason to stay.
 
 8) Hooks for carousels and still posts
-   a) The first slide is the hook. One to six huge words over one close photo, the way we already do it. "SENT. NOT THERE." or "YOUR MOM GOT LESS."
+   a) The first slide is the hook. For news it's one to six huge words over one close photo. For the rest it's one short line that doesn't add up, like "The fee says $6. It really costs $9.95."
    b) The second slide has to work alone as well, in case that's the one somebody sees.
-   c) The money carousels with the most likes in my search were useful lists, with a number on the first slide. For ours: "5 things to check before you send".
-   d) The best posts from that 18-year-old's app were also practical lists, the kind you save for later.
+   c) News about USDC, stablecoins and fintech gets the big photo and a few huge words. Every other carousel explains: one point a slide, real sentences, and a paper picture that shows it.
+   d) The money carousels with the most likes in my search were useful lists, with a number on the first slide. For ours: "5 things to check before you send".
+   e) The best posts from that 18-year-old's app were also practical lists, the kind you save for later.
 
 9) Hooks for the long video, its clips and the app
    a) Long video: the first 20 seconds say what you'll find out and show the most surprising bit. YouTube marks a video as doing well at the start if at least half the people are still there after 30 seconds.

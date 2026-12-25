@@ -2972,3 +2972,10 @@ upload it", then "dont upload yet ill do the test"). Google warns it may show th
 shrinking, with keep rules for the classes that native code looks up by name. The first test build took the app code from 54.7 to 20.7 MB, and comparing it with the
 unshrunk one showed two gaps: Expo's error classes and the GIF decoder. Both have rules now. A new native library needs the same comparison, because a missing rule only
 shows up as a crash on a release build.
+
+**D258. Two carousel styles: big photos for news, paper pictures with real sentences for everything else** (Angad, 2026-12-25: "that style should only be used for the
+breaking news style content about USDC, etc", and for the rest "try finding informational carousals on instagram and make an example before creating more"). Changes D243.
+What the informational ones do, from Wealthsimple's TLDR posts and The Financial Diet: a plain background, one point a slide, a short heading and one or two full sentences,
+a drawing that does the explaining, and a dense last slide worth saving (The Financial Diet's one-page list had 4,908 likes). Ours use the videos' cut paper people and
+props, so a carousel looks like it came from the same place. The $905 billion carousel was held back on December 25, because it was in the photo style. No others get made
+until he approves the new example.
