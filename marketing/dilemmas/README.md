@@ -1,6 +1,6 @@
 # "What would you do?" videos
 
-Upright A or B stories about family and money, 47 to 58 seconds each, made of cut paper like the story film
+Upright A or B stories about family and money, 53 to 63 seconds each with the outro, made of cut paper like the story film
 (`../story-video`). The scripts, and how they should sound, are in `scripts.md`. Angad likes the first three (2026-12-24).
 Stories 4 to 8 were made the same evening. All eight are in his "RemitBridge Final Videos" Drive folder. None are posted yet.
 
@@ -30,6 +30,9 @@ Needs Google Chrome, ffmpeg and `npm install` in `../intro-video` (three.js). Ev
 
 For stories 4 and up, `./still.sh 4 events` does step 3 and `./full.sh 4 work/story4.mp4` does step 4. Both wait their turn, so no
 more than two stories draw at once. To add a story, read `ADDING-A-STORY.md`.
+
+`story99.js` is the RemitBridge outro, made like a story (`./still.sh 99 events`, then `./full.sh 99 work/story99.mp4`). `./join.sh 1 2 3`
+puts it on finished stories, in `work/final`. `./outro.sh in.mp4 all out.mp4` puts it on any other upright video. It shows no prices.
 
 `finish.sh 1 out.mp4` joins the picture and the sound, and `patch.sh 1 134 end` redraws only one shot (between two word numbers).
 `STORY=1 node render.mjs stills <folder> 10 2.4 17` makes still pictures at those seconds, and `sheet.sh` puts a folder of them on one page.

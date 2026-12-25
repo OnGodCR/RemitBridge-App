@@ -211,7 +211,7 @@ Question 8 matters most. If most people say $20 and our usual gap is $5, the mes
 2. **Can you talk to 10 people before we post?** Your parents can probably introduce most of them.
 3. **Is six weeks at three videos a week realistic with school?**
 
-The [plan](30-day-plan.md) was rewritten on 2026-12-23 to match his answer.
+The [plan](plan.md) was rewritten on 2026-12-23 to match his answer.
 
 ## How solid this is
 

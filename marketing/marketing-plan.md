@@ -1,6 +1,6 @@
 # Marketing ideas
 
-The background behind [30-day-plan.md](30-day-plan.md), which is the plan to follow.
+The background behind [plan.md](plan.md), which is the plan to follow.
 
 Written 2026-12-23 for Angad. Costs nothing but time. Nothing here has been posted or sent.
 Group posts are in [group-posts.md](group-posts.md); captions already written are in [social-posts.md](social-posts.md).

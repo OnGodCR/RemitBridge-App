@@ -145,7 +145,8 @@ Contact: hello@remitbridgelabs.org
 
 ## The "What would you do?" videos (drafts, none posted)
 
-Captions for the paper stories in `marketing/dilemmas`. One a day, "Your brand" ticked. Claude suggests starting with number 2.
+Captions for the paper stories in `marketing/dilemmas`. Mondays and Fridays from January 1, in the order of `posting-calendar.md`,
+"Your brand" ticked. Each caption ends with "RemitBridge, on the App Store and Google Play" (D231, D232).
 
 1. **Dad says stop sending:** I keep going back and forth on this one. A or B? And be honest, would you actually tell your dad? #desifamily #sendingmoney #immigrantfamily #wouldyourather
 2. **Zero fees or five dollars:** Don't scroll before the countdown is done, just guess. A or B? The rates are made up for the example but this really happens #sendingmoney #moneytips #india #nri

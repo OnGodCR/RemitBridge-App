@@ -156,9 +156,9 @@ the demo are on TikTok (Angad, from his phone, 2026-12-23), and since 2026-12-24
 TikTok had shown them to almost nobody by then; what was checked and what to change is at the end of `marketing/social-posts.md`.
 
 **A or B videos (2026-12-24, D225, D230):** eight cut paper stories in `marketing/dilemmas`. Angad likes the first three; 4 to 8 were
-made with five subagents the same evening and he hasn't watched them yet. All eight are in his "RemitBridge Final Videos" Drive
-folder (phone-size copies) and in `~/Downloads/RemitBridge/What would you do` (full quality). None are posted. How to add one:
-`marketing/dilemmas/ADDING-A-STORY.md`. ElevenLabs has about 1,990 free credits left, two or three more scripts.
+made with five subagents the same evening, and he likes them all ("overall videos are great"). All eight end on the RemitBridge outro (D232: `story99.js`, `join.sh`, `outro.sh`) and are in his "RemitBridge Final Videos" Drive
+folder (phone-size copies) and in `~/Downloads/RemitBridge/What would you do` (full quality). None are posted; they start January 1 (D231). How to add one:
+`marketing/dilemmas/ADDING-A-STORY.md`. ElevenLabs has about 1,730 free credits left, two more scripts.
 All nine TikTok posts carry the promotional label since that evening, as a test (D228).
 The REMIT reply on Instagram (D227) and a clean start on Facebook both wait for him to open the pages in Safari. His personal
 Facebook account must not be deleted: the Meta business portfolio behind the WhatsApp bot hangs on it.
@@ -167,8 +167,13 @@ Facebook account must not be deleted: the Meta business portfolio behind the Wha
 1uT6ZJgiwgjxOb076TUPJ-RY-kAbRWC5lVy38IsLWWXI): who sends money, with profiles, sources and kinds of video. Angad's
 answer (D206): a big push on Indian senders first, then all three groups evenly, and nothing in person.
 
-**Marketing (2026-12-23):** `marketing/30-day-plan.md` is the current plan: two videos a week from December 29 to
-February 6. Angad reads the Google Doc copy (Drive file 1w7-JtuMDNouj4iHNKyvLfUevwetFPaSbkFo-dUffVnE), so change both.
+**Marketing (2026-12-24, D231):** `marketing/plan.md` is the current plan: from January 1 to March 31, three videos and a picture
+post a day on TikTok, Instagram and YouTube, plus one post for each of the 29 blog posts in January. Claude posts. Angad reads the
+Google Doc copy (Drive file 1w7-JtuMDNouj4iHNKyvLfUevwetFPaSbkFo-dUffVnE), so change both. The day by day list is
+`marketing/posting-calendar.md`, made by `marketing/calendar/plan.py` (Google Doc 1EutC6K3902_I0kq_Lw1zD5A9uXklqYesZySx4day8Ks).
+**Next:** he records session 1 (15 videos, scripts in `marketing/calendar/scripts-1.md`, Google Doc
+1_id8dmcE1bZaORQEpfDa35FH-yjnAcb25CtKG77Fhj4). Claude writes sessions 2 to 8 and makes the 18 new stories, 64 silent shorts, 77 third videos
+and 81 picture posts over winter break. None of those exist yet. December 26 to January 3 is a guess at his break.
 Every Google Doc for him is a plain numbered list like his Carnegie Changemakers doc; he called the first version, full
 of tables, an eyesore. `marketing/marketing-plan.md` is the longer list of ideas, and `marketing/group-posts.md` has
 drafts for Facebook groups. Nothing in either has been posted or sent. Videos for his phone are in

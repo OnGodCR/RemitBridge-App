@@ -272,6 +272,10 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       `marketing/story-video/script.md`. Two versions (D219): the narrated one is made (`marketing/story-video/README.md`).
       The handmade version, with real photos, was sent 2026-12-24 (D220, D221), then redone with his five notes (D222). **He called it final the same day.** He put the full file in Drive (RemitBridge Final Videos). The free ElevenLabs voice stays (D223), with no credit in titles or descriptions, and the film may go on Instagram (D224). **On Instagram and YouTube since 2026-12-24.** Left: TikTok (Angad), then
       his voiceover for the first-person one.
+- [ ] **Three videos and a picture post a day from January 1 (D231, D232, 2026-12-24):** Claude makes and posts them on TikTok,
+      Instagram and YouTube, plus a post for each of the 29 blog posts in January. Plan in `marketing/plan.md`, days in
+      `marketing/posting-calendar.md`. All eight paper videos end on the new outro and are in Drive. Left: Angad's eight
+      recording sessions (119 short videos, session 1's scripts are ready), and everything Claude makes over winter break.
 - [ ] **Version 1.1.0 and the store listings (D213-D217, 2026-12-23):** the pictures were redrawn like Duolingo's listing (D217), approved by Angad. **Google Play's new listing is live (approved 2026-12-23, D218).** The App Store's text and pictures (English, Spanish, Vietnamese, Hindi) are entered as 1.1.0; the rating box and five languages are in the code; builds started. The tax-help flyer is in
       `marketing/flyer/`. Left: a try on a phone, then his yes to submit 1.1.0.
 

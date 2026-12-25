@@ -2827,3 +2827,18 @@ subagents, after he has seen what Claude needs from him.
 new bike, Carry the cash, They think you're rich, and The first-time deal. Claude wrote the scripts and recorded the narrator; five
 subagents each made one story in its own two files. Only the last has a right answer, and its rates are labeled as examples.
 They wait for his yes before anything goes up.
+
+**D231. Three videos and a picture post a day, and Claude posts them** (Angad, 2026-12-24: "we can go with 3 posts a day on all
+platforms: tiktok, instagram, youtube, everything. you post it all"). A paper video, him talking to the camera, and a third of any
+kind, with a carousel or a blog post picture. From the new year there is one more post a day for each of the 29 blog posts. This
+replaces the earlier paces (D207, D229) and "nothing gets posted" for the paper videos (D230). It also means his face may be on
+Instagram, which is Claude's reading of "1 video of me actually speaking into the camera" on all platforms. It starts January 1,
+which Claude picked because he gave no date. Plan: `marketing/plan.md`. Day by day: `marketing/posting-calendar.md`.
+
+**D232. Every video ends on the RemitBridge outro** (Angad, 2026-12-24: "we still need to route people to the app. add a little outro
+perhaps, that is just a frame about remitbridge"). A 7.8 second paper page: the app, the name, both store badges, "it's free".
+No price is on it, so it can't go out of date. It is on all eight paper videos, and `outro.sh` puts it on any upright video.
+
+**D233. The daily paper video is short and silent five days a week** (Claude's default, 2026-12-24). The free voice allows 10,000
+characters a month, about 14 stories, and a story every day would need about 60,000 over three months. So Mondays and Fridays get a
+long voiced story, and the other days get 10 to 20 seconds of paper, words and music. No paid plan. He can change this.

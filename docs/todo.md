@@ -11,21 +11,38 @@ Details live in CLAUDE.md's open items and `docs/launch-checklist.md`.
 Only what Angad does himself. The "my marketing" mod shows this section and nothing else, so keep every other marketing job out of it.
 
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
-- [ ] **Watch the five new "what would you do?" videos** (4 to 8), with the sound on: Claude can't hear them. They're in Drive.
-- [ ] **Say when the paper videos go up**: there are eight now. Claude suggests one a day on TikTok, starting with "Zero fees or five dollars".
+- [ ] **Watch one paper video to the end**, with the sound on: the last 8 seconds are the new RemitBridge outro, and Claude can't hear it.
+- [ ] **Recording session 1** (due 2026-12-26): 15 short videos, about 45 minutes. Scripts are in the Doc "RemitBridge recording scripts, session 1". Put the recordings in your Drive.
+- [ ] **Recording session 2** (due 2026-12-27): January 8 to 14, and blog posts 9 to 16.
+- [ ] **Recording session 3** (due 2026-12-28): January 15 to 21, and blog posts 17 to 24.
+- [ ] **Recording session 4** (due 2026-12-29): January 22 to 31, and blog posts 25 to 29.
+- [ ] **Recording session 5** (due 2026-12-30): February 1 to 15.
+- [ ] **Recording session 6** (due 2026-12-31): February 16 to March 2.
+- [ ] **Recording session 7** (due 2027-01-02): March 3 to 17.
+- [ ] **Recording session 8** (due 2027-01-03): March 18 to 31.
 - [ ] **TikTok account check** on your phone: profile, menu, TikTok Studio, Account check. Tell Claude if anything isn't green.
 - [ ] **Open Facebook in Safari** on the profile you want cleared, so Claude can read what's on it before anything is removed.
 - [ ] **Take Safari out of full screen** with Instagram's automations open, for the REMIT reply (Claude sees a blank picture in full screen): business.facebook.com/latest/inbox/automated_responses, choose RemitBridge, then Create automation.
 - [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.
 - [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza goes through its web form.
 - [ ] **Send the 10 pilot emails** (due 2027-01-04): read them first and skip any you don't want.
-- [ ] **Watch the India video and say yes or no** (due 2027-01-01): Claude makes it by December 31, and it goes up January 2.
 - [ ] **Say yes to sending version 1.1.0 to both stores**: after you've tried it on your phone. The new Google Play page is already live.
 - [ ] **Try version 1.1.0 on your phone**: open expo.dev/accounts/ongodcr/projects/remitbridge/builds/56d079e3-8af2-4264-aca3-fccc8b046fa9 in Samsung Internet and install it. Check a price, a scan and Remmy.
 - [ ] **Ask people who already use the app for a rating**: one at a time, never for anything in return. The message is in "Emails and posts to send".
 - [ ] **Do YouTube's one-time verification**: it makes links in descriptions clickable. The phone part is done, so custom thumbnails already work.
 - [ ] **Message one Facebook group admin**: start with Indians in Seattle. The drafts are in "Facebook group posts".
 - [ ] **Reply to comments**: a few minutes whenever a video goes up.
+
+## Making January to March (D231, 2026-12-24)
+
+- [ ] Claude: write recording scripts for session 2 (due 2026-12-26)
+- [ ] Claude: write recording scripts for sessions 3 and 4 (due 2026-12-27)
+- [ ] Claude: write recording scripts for sessions 5 to 8 (due 2026-12-29)
+- [ ] Claude: the 29 blog picture posts (due 2026-12-30)
+- [ ] Claude: January's silent paper shorts and third videos (due 2026-12-31)
+- [ ] Claude: cut session 1, with captions and the outro (due 2026-12-30)
+- [ ] Claude: 18 new "What would you do?" stories, as the voice allowance permits (due 2027-01-03)
+- [ ] Claude: February and March's shorts, third videos and picture posts (due 2027-01-03)
 
 ## Wise's estimates of other providers (D211, 2026-12-23)
 
@@ -52,7 +69,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] **Trailer, clip 6 and the RemitBridge demo on TikTok**: posted by Angad from his phone, 2026-12-23.
 - [x] **Customer research** done, and Angad chose the order (D206), 2026-12-23. The report is `marketing/customer-research.md`.
 - [x] **Talk to 10 people who send money**: dropped, Angad wants no in-person interviews for now (D206). The January 12 video asks in the comments instead.
-- [x] **Marketing plan rewritten** (D206), 2026-12-23: two videos a week, December 29 to February 6, in `marketing/30-day-plan.md` and Google Drive.
+- [x] **Marketing plan rewritten** (D206), 2026-12-23: two videos a week, December 29 to February 6. Replaced on 2026-12-24 by `marketing/plan.md` (D231).
 - [ ] **Video: what $500 becomes in India** (Claude, due 2026-12-31, so Angad can review it for January 2). Needs fresh prices.
 - [ ] **Videos: "It said no fee" and "Mom said the medicine costs more"** (Claude, due 2027-01-04, for January 5 and 9).
 - [ ] **Fresh prices before the first push**: on 2026-12-23 only Wise's were from that day.
