@@ -1,101 +1,162 @@
 #!/usr/bin/env python3
 """The posts dashboard: every post, its script, its links and its numbers. Needs nothing installed.
 
-  python3 marketing/dashboard/dashboard.py                      open it (http://127.0.0.1:8090)
-  python3 marketing/dashboard/dashboard.py posted <id> <platform> <link>       a post went up
-  python3 marketing/dashboard/dashboard.py stage <id> filmed|ready|skipped|none   how far along a post is
-  python3 marketing/dashboard/dashboard.py pull                 get the numbers from every connected platform
-  python3 marketing/dashboard/dashboard.py read <platform> < reading.json      save numbers that were read by hand
+The live one is https://remitbridge-posts.vercel.app, behind Angad's Vercel sign-in, and that is where he approves posts. This same file runs
+it there, and runs a copy here for trying changes.
 
-What is planned comes from ../calendar/calendar.json, and what is made or up from posts.json (both in git). Numbers, videos and
-thumbnails are in data/, which stays on this Mac. A reading is {"followers": 1, "posts": {"<id>": {"views": 4, "likes": 2}}}. Leave a
-number out when the platform doesn't show it: a blank is honest, a made-up 0 isn't."""
-import json, os, re, sys, threading, webbrowser
-from datetime import date, datetime
+  dashboard.py                       a copy on this Mac (http://127.0.0.1:8090)
+  dashboard.py live <share link>     send new videos, pictures and readings up, bring his clicks down, and say what is waiting
+  dashboard.py ok <id>               may this go up? Fails unless he approved it as it is now. Always run it before posting
+  dashboard.py made <id>             a post is finished, or finished again, so ask him to approve it
+  dashboard.py posted <id> <platform> <link> [himself]      a post went up. "himself" when Angad posted it
+  dashboard.py pull                  get the numbers from every platform connected on this Mac
+  dashboard.py read <platform> < reading.json               save numbers that were read by hand
+
+Claude's side is in git: calendar.json is the plan (../calendar/plan.py makes it) and posts.json is what got made and where it's up. Angad's
+side is marks.json: what he filmed, approved or wants changed. That, the numbers, videos and pictures are in data/ here and in private
+storage on the live site. A reading is {"followers": 1, "posts": {"<id>": {"views": 4, "likes": 2}}}. Leave a number out when the platform
+doesn't show it: a blank is honest, a made-up 0 isn't."""
+import hashlib, json, os, re, subprocess, sys, threading, webbrowser
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from http.cookiejar import CookieJar
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.error import HTTPError
+from urllib.parse import parse_qs, unquote, urlencode, urlsplit
+from urllib.request import HTTPCookieProcessor, Request, build_opener
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import pull
+import blob, pull
 
 HERE = Path(__file__).resolve().parent
 DATA = Path(os.environ.get('DASHBOARD_DATA', HERE / 'data'))  # a test points this somewhere else
-CALENDAR, POSTS, NUMBERS = HERE.parent / 'calendar/calendar.json', Path(os.environ.get('DASHBOARD_POSTS', HERE / 'posts.json')), DATA / 'numbers.json'
-FONTS, PORT, LOCK = HERE.parents[1] / 'site/fonts', int(os.environ.get('PORT', 8090)), threading.RLock()
+CALENDAR, POSTS = HERE / 'calendar.json', Path(os.environ.get('DASHBOARD_POSTS', HERE / 'posts.json'))
+FONTS, PORT, LOCK = HERE.parents[1] / 'site/fonts' if len(HERE.parents) > 1 else HERE, int(os.environ.get('PORT', 8090)), threading.RLock()
+LIVE, PART = bool(blob.KEY), 4_000_000  # Vercel lets nothing bigger than 4.5 MB through at once, so videos go in parts
+HOSTS = {os.environ.get(k) for k in ('VERCEL_PROJECT_PRODUCTION_URL', 'VERCEL_URL', 'VERCEL_BRANCH_URL')} - {None, ''} if LIVE else {f'127.0.0.1:{PORT}', f'localhost:{PORT}'}
+HOME = f"https://{os.environ.get('VERCEL_PROJECT_PRODUCTION_URL', '')}" if LIVE else f'http://127.0.0.1:{PORT}'
 PLATFORMS = {'tiktok': 'tiktok.com', 'youtube': 'youtube.com', 'instagram': 'instagram.com', 'facebook': 'facebook.com'}
 METRICS = ('views', 'likes', 'comments', 'shares', 'saves', 'reach', 'viewers', 'watch_seconds')
-STAGES = ('filmed', 'ready', 'skipped')
-COVERS = {'What would you do?': 'wwyd', 'Word of the week': 'word', 'Guess': 'guess', 'True or false': 'truefalse', 'Spot the scam': 'scam', 'Things parents say': 'parents', 'Carousel: how to': 'howto', 'Word card': 'word',
-          'Blog carousel': 'word', 'Checklist': 'checklist', 'Country carousel': 'country', 'One number': 'number', 'Side by side': 'sidebyside', 'Long video': 'long', 'Clip': 'clip', 'Ask Remmy': 'remmy', 'In the app': 'app', 'Behind the paper': 'clip'}
+PACIFIC = ZoneInfo('America/Los_Angeles')
 
 
 class Wrong(Exception):
     """Something the person can fix. The message says how."""
 
 
-def load(path, empty):
-    return json.loads(path.read_text()) if path.exists() else empty
+# ---- where things are kept ----
+def load(path, empty): return json.loads(path.read_text()) if path.exists() else empty
 
 
 def save(path, value):
-    """Write beside the file and swap, so a crash never leaves half a file. The last numbers are kept as .bak."""
-    path.parent.mkdir(parents=True, exist_ok=True); new = path.with_suffix('.new')
-    new.write_text(json.dumps(value, ensure_ascii=False, indent=1) + '\n')
-    if path == NUMBERS and path.exists(): path.with_suffix('.bak').write_text(path.read_text())
-    new.replace(path)
+    """Write beside the file and swap, so a crash never leaves half a file."""
+    path.parent.mkdir(parents=True, exist_ok=True); new = path.with_suffix('.new'); new.write_text(json.dumps(value, ensure_ascii=False, indent=1) + '\n'); new.replace(path)
 
 
+def kept(name, empty):
+    """marks, numbers, files or keys: from the live site's storage there, from data/ here."""
+    if not LIVE: return load(DATA / f'{name}.json', empty())
+    raw, _ = blob.get(f'{name}.json'); return json.loads(raw) if raw else empty()
+
+
+def keep(name, empty, change):
+    if LIVE: return blob.edit(f'{name}.json', empty, change)
+    with LOCK: value = load(DATA / f'{name}.json', empty()); change(value); save(DATA / f'{name}.json', value); return value
+
+
+if LIVE:  # no Keychain there
+    pull.recall = lambda p: kept('keys', dict).get(p)
+    pull.remember = lambda p, v: keep('keys', dict, lambda k: k.__setitem__(p, v)) and None
+    pull.forget = lambda p: keep('keys', dict, lambda k: k.pop(p, None)) and None
+    pull.connected = lambda: (lambda k: {p: bool(k.get(p) and ('secret' not in k[p] or k[p].get('refresh'))) for p in PLATFORMS})(kept('keys', dict))
+
+
+# ---- the posts ----
 def targets(p):
     """Where a post has to be before it counts as up everywhere. YouTube Shorts takes no pictures, and TikTok on a computer takes only videos."""
     return ['instagram', 'facebook'] if p['slot'] == 'carousel' else list(PLATFORMS)
 
 
-def picture(i, p):
-    for name in (i, f"blog-{p.get('blog')}"):
-        f = DATA / f'thumbs/{name}.jpg'
-        if f.exists(): return f'/thumbs/{name}.jpg?{int(f.stat().st_mtime)}', False  # the time, so a new thumbnail shows up at once
-    return f"/covers/{COVERS.get(p['series'], 'explain')}.jpg", True  # True: the page writes the title on it
+def version(p):
+    """Changes when the post does, so an approval only ever covers what he actually looked at."""
+    return hashlib.sha256(json.dumps([p['title'], p.get('caption'), p['date'], p.get('made')]).encode()).hexdigest()[:12]
+
+
+def files():
+    """{'media': {id: address}, 'thumbs': {id: address}}"""
+    if LIVE:
+        f = kept('files', dict); return {'media': {i: f"/media/{i}.mp4?v={x['v']}&size={x['size']}" for i, x in f.get('media', {}).items()}, 'thumbs': {i: f"/thumbs/{i}.jpg?v={x['v']}" for i, x in f.get('thumbs', {}).items()}}
+    return {k: {f.stem: f'/{k}/{f.name}?v={int(f.stat().st_mtime)}' for f in (DATA / k).glob(f'*.{end}')} for k, end in (('media', 'mp4'), ('thumbs', 'jpg'))}
 
 
 def build(today=None):
-    today = today or date.today().isoformat(); done = load(POSTS, {}); planned = {p['id']: p for p in load(CALENDAR, [])}; out = {}
+    with ThreadPoolExecutor(4) as pool: marks, numbers, have, on = [f.result() for f in (pool.submit(kept, 'marks', dict), pool.submit(kept, 'numbers', list), pool.submit(files), pool.submit(lambda: pull.connected()))]
+    today = today or datetime.now(PACIFIC).date().isoformat(); done = load(POSTS, {}); planned = {p['id']: p for p in load(CALENDAR, [])}; out = {}
     for i in {**planned, **done}:
-        p = {**planned.get(i, {}), **done.get(i, {}), 'id': i}; p['links'] = p.get('links', {}); p['need'] = targets(p)
-        p['video'] = (DATA / f'media/{i}.mp4').exists(); p['picture'], p['drawn'] = picture(i, p); out[i] = p
-    for p in out.values():
-        stage = p.pop('stage', None); long = out.get(p.get('of'))
-        if stage == 'skipped': p['state'] = 'skipped'
+        p = {**planned.get(i, {}), **done.get(i, {}), 'id': i}; p['links'] = p.get('links', {}); p['need'] = targets(p); p['v'] = version(p)
+        real = bool(p['links'] or p.get('made')); p['video'] = have['media'].get(i) if real else None; p['picture'] = have['thumbs'].get(i) if real else None; out[i] = p  # no picture until there is a post
+    for i, p in out.items():
+        m = marks.get(i, {}); long = out.get(p.get('of')); ok, note = m.get('ok', {}), m.get('note', {})
+        if m.get('skipped'): p['state'] = 'skipped'
         elif p['links']: p['state'] = 'posted'
-        elif 'film' in p and stage not in ('filmed', 'ready'): p['state'] = 'needs'
-        elif stage == 'ready': p['state'] = 'ready'
-        elif stage == 'filmed': p['state'] = 'editing'
-        elif long and not long['links'] and done.get(long['id'], {}).get('stage') not in ('filmed', 'ready'): p['state'] = 'waiting'
-        else: p['state'] = 'making'
+        elif p.get('made'):
+            p['state'] = 'approved' if ok.get('v') == p['v'] else 'changes' if note.get('v') == p['v'] else 'review'
+            if p['state'] == 'approved': p['ok'] = ok['at']
+            if note: p['note'] = note['text']
+        elif 'film' in p and not m.get('filmed'): p['state'] = 'needs'
+        elif m.get('filmed'): p['state'] = 'editing'
+        elif long and not long['links'] and not long.get('made') and not marks.get(long['id'], {}).get('filmed'): p['state'] = 'waiting'
+        else: p['state'] = 'idea'
         p['late'] = p['state'] not in ('posted', 'skipped') and p['date'] < today
         p['face'] = p.get('face', 'film' in p or 'of' in p)
-    return {'today': today, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': load(NUMBERS, []), 'platforms': list(PLATFORMS), 'connected': pull.connected()}
+    return {'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'platforms': list(PLATFORMS), 'connected': on}
+
+
+def find(i):
+    p = next((p for p in build()['posts'] if p['id'] == i), None)
+    if not p: raise Wrong(f'No post has the id {i!r}. Ids look like 2027-01-01-1: the day, then its place in the day.')
+    return p
+
+
+def mark(i, what, v=None, text=''):
+    """What Angad clicks. An approval has to name the version he was looking at."""
+    p = find(i); at = datetime.now().astimezone().isoformat(timespec='minutes')
+    if what in ('approve', 'change') and p['state'] not in ('review', 'changes', 'approved'): raise Wrong("There is nothing to approve yet. This one isn't made, or it's already up.")
+    if what in ('approve', 'change') and v != p['v']: raise Wrong('This post changed while you were looking. Reload the page and look again.')
+    text = str(text).strip()[:2000]
+    if what == 'change' and not text: raise Wrong('Say what to change first.')
+    def edit(marks):
+        m = marks.setdefault(i, {})
+        if what == 'approve': m['ok'] = {'v': v, 'at': at}; m.pop('note', None)
+        elif what == 'change': m['note'] = {'v': v, 'at': at, 'text': text}; m.pop('ok', None)
+        elif what == 'undo': m.pop('ok', None); m.pop('note', None)
+        elif what == 'filmed': m['filmed'] = at
+        elif what == 'unfilmed': m.pop('filmed', None)
+        else: raise Wrong('The page asked for something this dashboard does not do.')
+        if not m: del marks[i]
+    keep('marks', dict, edit)
 
 
 def change(i, edit):
-    with LOCK:
-        done = load(POSTS, {}); plan = next((p for p in load(CALENDAR, []) if p['id'] == i), None)
-        if not plan and i not in done: raise Wrong(f'No post has the id {i!r}. Ids look like 2027-01-01-1: the day, then its place in the day.')
-        entry = done.setdefault(i, {}); edit(entry)
-        if entry.get('links') and 'title' not in entry: entry['title'] = plan['title']  # keep the words it went up with, even if the calendar changes
-        if not entry: del done[i]
-        save(POSTS, done)
+    """What Claude records, in git."""
+    p = find(i); done = load(POSTS, {}); entry = done.setdefault(i, {}); edit(entry)
+    if entry.get('links'): entry.setdefault('title', p['title'])  # keep the words it went up with, even if the calendar changes
+    save(POSTS, done)
 
 
-def posted(i, platform, link):
+def allowed(i):
+    p = find(i)
+    if p['state'] not in ('approved', 'posted'): raise Wrong(f"Don't post it. {p['title']}: " + {'review': "Angad hasn't approved it yet.", 'changes': f"he asked for a change: {p.get('note')}"}.get(p['state'], "it isn't made yet."))
+    return p
+
+
+def posted(i, platform, link, himself=''):
     if platform not in PLATFORMS: raise Wrong(f'Platforms are {", ".join(PLATFORMS)}.')
     if not re.match(r'https://(www\.)?' + re.escape(PLATFORMS[platform]) + '/', link): raise Wrong(f'That is not a {platform} link.')
+    if himself != 'himself': allowed(i)
     change(i, lambda e: e.setdefault('links', {}).__setitem__(platform, link))
-
-
-def stage(i, name):
-    if name not in (*STAGES, 'none'): raise Wrong(f'Stages are {", ".join(STAGES)}, or none to undo.')
-    change(i, lambda e: e.pop('stage', None) if name == 'none' else e.__setitem__('stage', name))
 
 
 def read(platform, reading, at=None):
@@ -104,27 +165,33 @@ def read(platform, reading, at=None):
     if platform not in PLATFORMS: raise Wrong(f'Platforms are {", ".join(PLATFORMS)}.')
     if not isinstance(reading, dict) or set(reading) - {'followers', 'posts'}: raise Wrong('A reading has "followers" and "posts", nothing else.')
     if 'followers' in reading and not whole(reading['followers']): raise Wrong('Followers must be a whole number.')
-    with LOCK:
-        links = {i: p.get('links', {}) for i, p in load(POSTS, {}).items()}; readings = load(NUMBERS, [])
-        last = next((r for r in reversed(readings) if r['platform'] == platform), {'posts': {}})
-        for i, m in reading.get('posts', {}).items():
-            if platform not in links.get(i, {}): raise Wrong(f"{i} has no {platform} link yet, so it can't have {platform} numbers.")
-            bad = [k for k, v in m.items() if k not in METRICS or not whole(v)]
-            if bad: raise Wrong(f'{i}: check {", ".join(bad)}. Numbers are whole, and one of {", ".join(METRICS)}.')
-            before = last['posts'].get(i, {}).get('views', 0)
-            if m.get('views', before) < before: notes.append(f'{i} went from {before} views to {m["views"]}. Platforms do correct counts, but look again.')
-        missing = [i for i, l in links.items() if platform in l and i not in reading.get('posts', {})]
-        if missing: notes.append(f'{platform} gave no numbers for {", ".join(missing)}.')
-        readings.append({'at': at or datetime.now().astimezone().isoformat(timespec='minutes'), 'platform': platform, 'followers': None, 'posts': {}, **reading})
-        save(NUMBERS, sorted(readings, key=lambda r: datetime.fromisoformat(r['at'])))
-    return notes
+    links = {i: p.get('links', {}) for i, p in load(POSTS, {}).items()}; readings = kept('numbers', list)
+    last = next((r for r in reversed(readings) if r['platform'] == platform), {'posts': {}})
+    for i, m in reading.get('posts', {}).items():
+        if platform not in links.get(i, {}): raise Wrong(f"{i} has no {platform} link yet, so it can't have {platform} numbers.")
+        bad = [k for k, v in m.items() if k not in METRICS or not whole(v)]
+        if bad: raise Wrong(f'{i}: check {", ".join(bad)}. Numbers are whole, and one of {", ".join(METRICS)}.')
+        before = last['posts'].get(i, {}).get('views', 0)
+        if m.get('views', before) < before: notes.append(f'{i} went from {before} views to {m["views"]}. Platforms do correct counts, but look again.')
+    missing = [i for i, l in links.items() if platform in l and i not in reading.get('posts', {})]
+    if missing: notes.append(f'{platform} gave no numbers for {", ".join(missing)}.')
+    new = {'at': at or datetime.now().astimezone().isoformat(timespec='minutes'), 'platform': platform, 'followers': None, 'posts': {}, **reading}
+    keep('numbers', list, lambda old: old.__setitem__(slice(None), thin([*old, new]))); return notes
+
+
+def thin(readings, now=None):
+    """One reading a day for each platform, and one a week once they're over two weeks old, so the page stays quick."""
+    now = now or datetime.now().astimezone(); out = {}
+    for r in sorted(readings, key=lambda r: datetime.fromisoformat(r['at'])):
+        at = datetime.fromisoformat(r['at']); d = at.astimezone(PACIFIC); out[r['platform'], d.date() if (now - at).days < 14 else d.isocalendar()[:2]] = r
+    return sorted(out.values(), key=lambda r: datetime.fromisoformat(r['at']))
 
 
 def pull_all(hours=0):
     """Ask each connected platform for its numbers. With hours, skip one that was read more recently than that. Returns {platform: message}."""
-    said = {}
+    said = {}; numbers = kept('numbers', list)
     for platform, on in pull.connected().items():
-        last = next((r for r in reversed(load(NUMBERS, [])) if r['platform'] == platform), None)
+        last = next((r for r in reversed(numbers) if r['platform'] == platform), None)
         if not on or (hours and last and (datetime.now().astimezone() - datetime.fromisoformat(last['at'])).total_seconds() < hours * 3600): continue
         links = {i: p['links'][platform] for i, p in load(POSTS, {}).items() if platform in p.get('links', {})}
         try: notes = read(platform, pull.PULL[platform](links)); said[platform] = ' '.join(notes) or 'ok'
@@ -145,8 +212,9 @@ class Server(ThreadingHTTPServer):
 
 class Page(BaseHTTPRequestHandler):
     def mine(self):
-        """Only this Mac's own page may talk to the server: a website open in another tab can't fake the Host or the header."""
-        return self.headers.get('Host') in (f'127.0.0.1:{PORT}', f'localhost:{PORT}')
+        """Only the dashboard's own page may talk to the server: a website open in another tab can't fake the Host or the header. On the live
+        site Vercel has already asked who it is."""
+        return self.headers.get('Host') in HOSTS
 
     def give(self, body, kind='application/json', status=200, cache='no-store', extra=()):
         self.send_response(status); self.send_header('Content-Type', kind); self.send_header('Content-Length', str(len(body))); self.send_header('Cache-Control', cache)
@@ -170,6 +238,14 @@ class Page(BaseHTTPRequestHandler):
             f.seek(a); left = b - a + 1
             while left > 0 and (part := f.read(min(left, 1 << 18))): self.wfile.write(part); left -= len(part)
 
+    def part(self, name, q):
+        """The live site's video: the one part the player is asking for. Players ask again for the rest."""
+        size, v = int(q['size']), int(q['v']); m = re.match(r'bytes=(\d*)-(\d*)', self.headers.get('Range', '')); a = int(m[1]) if m and m[1] else max(0, size - int(m[2])) if m and m[2] else 0
+        if a >= size: return self.give(b'', 'video/mp4', 416, extra=[('Content-Range', f'bytes */{size}')])
+        n = a // PART; b = min(int(m[2]) if m and m[1] and m[2] else size - 1, size - 1, (n + 1) * PART - 1); body, _ = blob.get(f'media/{name}/{v}/{n}', f'bytes={a - n * PART}-{b - n * PART}')
+        if not body: return self.give(b'Not here', 'text/plain', 404)
+        self.give(body, 'video/mp4', 206, 'private, max-age=86400', [('Accept-Ranges', 'bytes'), ('Content-Range', f'bytes {a}-{a + len(body) - 1}/{size}')])
+
     def do_GET(self):
         if not self.mine(): return self.give(b'', status=403)
         url = urlsplit(self.path); path = unquote(url.path)
@@ -179,10 +255,14 @@ class Page(BaseHTTPRequestHandler):
             if path == '/data': return self.answer(build())
             if path.rstrip('/') == '/tiktok/callback':
                 q = {k: v[0] for k, v in parse_qs(url.query).items()}
-                try: pull.tiktok_back(q, PORT); where = '/#/analytics'
+                try: pull.tiktok_back(q, HOME); where = '/#/analytics'
                 except pull.Failed as e: print('TikTok:', e, flush=True); where = '/#/analytics/tiktok-failed'
                 return self.give(b'', status=302, extra=[('Location', where)])
-            for start, folder, kind in (('/fonts/', FONTS, 'font/ttf'), ('/covers/', HERE / 'covers', 'image/jpeg'), ('/thumbs/', DATA / 'thumbs', 'image/jpeg'), ('/media/', DATA / 'media', 'video/mp4')):
+            if path == '/cron': return self.answer(pull_all(hours=12))
+            if LIVE and (m := re.fullmatch(r'/media/([\w-]+)\.mp4', path)): return self.part(m[1], {k: x[0] for k, x in parse_qs(url.query).items()})
+            if LIVE and (m := re.fullmatch(r'/thumbs/([\w-]+)\.jpg', path)):
+                body, _ = blob.get(f'thumbs/{m[1]}'); return self.give(body, 'image/jpeg', cache='private, max-age=86400') if body else self.give(b'Not here', 'text/plain', 404)
+            for start, folder, kind in (('/fonts/', FONTS, 'font/ttf'), ('/thumbs/', DATA / 'thumbs', 'image/jpeg'), ('/media/', DATA / 'media', 'video/mp4')):
                 if path.startswith(start) and re.fullmatch(r'[\w-]+\.(ttf|jpg|mp4)', path[len(start):]) and (folder / path[len(start):]).exists():
                     f = folder / path[len(start):]; return self.film(f) if kind == 'video/mp4' else self.give(f.read_bytes(), kind, cache='max-age=86400')
             self.give(b'Not here', 'text/plain', 404)
@@ -194,18 +274,60 @@ class Page(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.mine() or self.headers.get('X-Dashboard') != '1': return self.give(b'', status=403)
         try:
-            size = int(self.headers.get('Content-Length', 0))
-            if size > 20000: raise Wrong('That is too long.')
-            body = json.loads(self.rfile.read(size) or b'{}')
-            if self.path == '/stage': stage(body['id'], body['stage']); return self.answer(build())
-            if self.path == '/pull': said = pull_all(); return self.answer({'said': said, 'data': build()})
-            if self.path == '/connect': go = pull.connect(body['platform'], body['keys'], PORT); return self.answer({'go': go, 'data': build()})
-            if self.path == '/disconnect': pull.forget(body['platform']); return self.answer({'data': build()})
+            size = int(self.headers.get('Content-Length', 0)); url = urlsplit(self.path)
+            if size > (PART if url.path == '/upload' else 2_000_000 if url.path == '/sync' else 20_000): raise Wrong('That is too long.')
+            raw = self.rfile.read(size)
+            if url.path == '/upload' and LIVE:
+                name = parse_qs(url.query).get('name', [''])[0]
+                if not re.fullmatch(r'thumbs/[\w-]+|media/[\w-]+/\d+/\d+', name): raise Wrong('That is not a name for a picture or a video.')
+                blob.put(name, raw, 'image/jpeg' if name[0] == 't' else 'application/octet-stream'); return self.answer({})
+            body = json.loads(raw or b'{}')
+            if url.path == '/mark': mark(body['id'], body['what'], body.get('v'), body.get('text', '')); return self.answer(build())
+            if url.path == '/pull': said = pull_all(int(body.get('hours', 0))); return self.answer({'said': said, 'data': build()})
+            if url.path == '/connect': go = pull.connect(body['platform'], body['keys'], HOME); return self.answer({'go': go, 'data': build()})
+            if url.path == '/disconnect': pull.forget(body['platform']); return self.answer({'data': build()})
+            if url.path == '/sync':  # from "dashboard.py live": the files it just sent, and readings done by hand
+                if body['files']: keep('files', dict, lambda f: [f.setdefault(k, {}).update(body['files'].get(k, {})) for k in ('media', 'thumbs')])
+                have = kept('numbers', list); add = [r for r in body['numbers'] if r not in have]
+                if add: keep('numbers', list, lambda old: old.__setitem__(slice(None), thin([*old, *add])))
+                return self.answer({'marks': kept('marks', dict), 'numbers': kept('numbers', list), 'files': kept('files', dict)})
             self.give(b'', status=404)
         except (Wrong, pull.Failed) as e: self.answer({'error': str(e)}, 400)
         except (ValueError, KeyError, TypeError) as e: self.answer({'error': f'The page sent something odd: {e}'}, 400)
 
     def log_message(self, *a): pass
+
+
+def small(path):
+    """A 720p copy to judge a post by. The full one stays in Google Drive and on this Mac."""
+    out = DATA / f'small/{path.stem}-{int(path.stat().st_mtime)}.mp4'
+    if not out.exists():
+        out.parent.mkdir(parents=True, exist_ok=True); part = out.with_suffix('.part.mp4')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-vf', "scale='if(gt(iw,ih),1280,720)':-2", '-c:v', 'h264_videotoolbox', '-b:v', '1500k', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', part], check=True); part.replace(out)
+    return out
+
+
+def live(link):
+    """The link comes from Vercel's connector (get_access_to_vercel_url) and lasts a day. It stands in for signing in."""
+    web = build_opener(HTTPCookieProcessor(CookieJar())); u = urlsplit(link); home = f'https://{u.netloc}'
+    def go(path, data=None, kind='application/json'):
+        try:
+            with web.open(Request(path if path.startswith('https:') else home + path, data=data, headers={'X-Dashboard': '1', 'Content-Type': kind, 'User-Agent': 'RemitBridge dashboard'}), timeout=60) as r: return r.read()
+        except HTTPError as e: raise Wrong(f'The live dashboard said no ({e.code}). {e.read().decode(errors="replace")[:200]}') from None
+    go(link); sync = lambda sent: json.loads(go('/sync', json.dumps({'files': sent, 'numbers': kept('numbers', list)}).encode())); there = sync({})['files']; sent = {'media': {}, 'thumbs': {}}
+    real = {i for i, p in load(POSTS, {}).items() if p.get('links') or p.get('made')}
+    for f in sorted([*(DATA / 'thumbs').glob('*.jpg'), *(DATA / 'media').glob('*.mp4')]):
+        k, v = f.parent.name, int(f.stat().st_mtime)
+        if f.stem not in real or there.get(k, {}).get(f.stem, {}).get('v') == v: continue
+        raw = (small(f) if k == 'media' else f).read_bytes(); sent[k][f.stem] = {'v': v, 'size': len(raw)}
+        if k == 'thumbs': go('/upload?' + urlencode({'name': f'thumbs/{f.stem}'}), raw, 'image/jpeg')
+        else:
+            for n in range(0, len(raw), PART): go('/upload?' + urlencode({'name': f'media/{f.stem}/{v}/{n // PART}'}), raw[n:n + PART], 'application/octet-stream')
+        print('Sent', k, f.stem, f'{len(raw) / 1e6:.1f} MB', flush=True)
+    got = sync(sent)
+    for name in ('marks', 'numbers'): save(DATA / f'{name}.json', got[name])
+    posts = build()['posts']; say = lambda what, state, more=lambda p: '': print(f'{what}:', ', '.join(f"{p['id']} {p['title']}{more(p)}" for p in posts if p['state'] == state) or 'none')
+    say('Approved', 'approved'); say('Waiting for his OK', 'review'); say('He wants a change', 'changes', lambda p: f" ({p['note']})"); say('He filmed', 'editing')
 
 
 def serve(show=True):
@@ -224,9 +346,11 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     try:
         if not a or a == ['--quiet']: serve(show=not a)
-        elif a[0] == 'posted' and len(a) == 4: posted(*a[1:]); print(f'{a[1]} is up on {a[2]}')
-        elif a[0] == 'stage' and len(a) == 3: stage(*a[1:]); print(f'{a[1]}: {a[2]}')
-        elif a == ['pull']: print('\n'.join(f'{k}: {v}' for k, v in pull_all().items()) or 'Nothing is connected yet. Open the dashboard, Analytics.')
+        elif a[0] == 'live' and len(a) == 2: live(a[1])
+        elif a[0] == 'ok' and len(a) == 2: print('Yes. Angad approved', allowed(a[1])['title'])
+        elif a[0] == 'made' and len(a) == 2: change(a[1], lambda e: e.__setitem__('made', datetime.now().astimezone().isoformat(timespec='seconds'))); print(f'{a[1]} now waits for his OK')
+        elif a[0] == 'posted' and len(a) in (4, 5): posted(*a[1:]); print(f'{a[1]} is up on {a[2]}')
+        elif a == ['pull']: print('\n'.join(f'{k}: {v}' for k, v in pull_all().items()) or 'Nothing is connected on this Mac.')
         elif a[0] == 'read' and len(a) == 2: print('\n'.join(read(a[1], json.load(sys.stdin))) or 'Saved')
         else: raise SystemExit(__doc__)
     except (Wrong, pull.Failed) as e: raise SystemExit(str(e))

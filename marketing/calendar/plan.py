@@ -1,5 +1,5 @@
 """The January to March 2027 calendar, in one place: four posts a day (D241). `python3 plan.py <website>/src/data/posts.js`
-writes ../posting-calendar.md to read, and calendar.json for the dashboard. The website's file is only read. What Angad says is in scripts.md.
+writes ../posting-calendar.md to read, and ../dashboard/calendar.json for the dashboard. The website's file is only read. What Angad says is in scripts.md.
 A post's id is its day and its place in that day, and the dashboard keeps links and numbers by id, so never reorder a day that has passed."""
 import json, re, sys
 from datetime import date, timedelta
@@ -282,5 +282,5 @@ if __name__ == '__main__':
             md.append(f'- **{d:%A}, {d:%B} {d.day}**'); md += [f"  - {SLOTS[r['slot']]}. {r['series']}{' ' + str(r['blog']) if 'blog' in r else ''}: {r['title']}" for r in rows]
         md.append('')
     (HERE.parent / 'posting-calendar.md').write_text('\n'.join(md).rstrip() + '\n')
-    (HERE / 'calendar.json').write_text('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for _, rows in days for r in rows) + '\n]\n')
+    (HERE.parent / 'dashboard/calendar.json').write_text('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for _, rows in days for r in rows) + '\n]\n')
     print(len(days), 'days,', sum(len(r) for _, r in days), 'posts,', sum('film' in r for _, rows in days for r in rows), 'to film')

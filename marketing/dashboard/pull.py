@@ -1,6 +1,6 @@
 """Gets the numbers straight from TikTok, YouTube, Instagram and Facebook, through their own free APIs. Read only: nothing here can post.
 
-The keys live in this Mac's Keychain, under "RemitBridge dashboard", and never in a file. Checked against the platforms' own pages on
+On this Mac the keys live in the Keychain, under "RemitBridge dashboard". On the live site they live in its private storage. Never in git. Checked against the platforms' own pages on
 2026-12-24. What each one allows, and how to get its key, is in README.md."""
 import hashlib, json, re, secrets, subprocess, time
 from urllib.error import HTTPError, URLError
@@ -10,7 +10,6 @@ from urllib.request import Request, urlopen
 SERVICE, CHANNEL, PAGE = 'RemitBridge dashboard', 'UC1X4PqWoOw5WNRM4CamW90g', 'RemitBridge Labs'
 IG, FB, TT = 'https://graph.instagram.com', 'https://graph.facebook.com/v27.0', 'https://open.tiktokapis.com/v2'
 ASKS = {'youtube': ['key'], 'instagram': ['token'], 'facebook': ['token'], 'tiktok': ['key', 'secret']}
-WAITING = {}  # a TikTok sign-in that has started but not come back
 
 
 class Failed(Exception):
@@ -30,7 +29,7 @@ def remember(platform, value):
 
 
 def forget(platform):
-    if platform in ASKS: subprocess.run(['security', 'delete-generic-password', '-s', SERVICE, '-a', platform], capture_output=True)
+    if platform in (*ASKS, 'tiktok-waiting'): subprocess.run(['security', 'delete-generic-password', '-s', SERVICE, '-a', platform], capture_output=True)
 
 
 def connected():
@@ -127,7 +126,7 @@ PULL = {'tiktok': tiktok, 'youtube': youtube, 'instagram': instagram, 'facebook'
 
 
 # ---- connecting ----
-def connect(platform, keys, port):
+def connect(platform, keys, home):
     """Try the key once, and keep it only if it works. TikTok has a sign-in page of its own: this returns where to go."""
     if platform not in ASKS: raise Failed('Pick one of the four platforms.')
     k = {n: str(keys.get(n, '')).strip() for n in ASKS[platform]}
@@ -140,13 +139,13 @@ def connect(platform, keys, port):
         if not page: raise Failed(f"This key can't see the {PAGE} Page. Pick that Page when Facebook asks which ones to share.")
         facebook({}, page['access_token']); remember(platform, {'token': page['access_token']})
     else:
-        verifier, state = secrets.token_urlsafe(48), secrets.token_urlsafe(24); WAITING.clear(); WAITING[state] = {**k, 'verifier': verifier}
-        return 'https://www.tiktok.com/v2/auth/authorize/?' + urlencode({'client_key': k['key'], 'scope': 'user.info.basic,user.info.stats,video.list', 'response_type': 'code', 'redirect_uri': f'http://127.0.0.1:{port}/tiktok/callback/',
+        verifier, state = secrets.token_urlsafe(48), secrets.token_urlsafe(24); remember('tiktok-waiting', {**k, 'verifier': verifier, 'state': state})
+        return 'https://www.tiktok.com/v2/auth/authorize/?' + urlencode({'client_key': k['key'], 'scope': 'user.info.basic,user.info.stats,video.list', 'response_type': 'code', 'redirect_uri': f'{home}/tiktok/callback/',
             'state': state, 'code_challenge': hashlib.sha256(verifier.encode()).hexdigest(), 'code_challenge_method': 'S256'})  # TikTok wants hex here, unlike everyone else
 
 
-def tiktok_back(q, port):
-    w = WAITING.pop(q.get('state', ''), None)
-    if not w or 'code' not in q: raise Failed('TikTok sent you back without a yes. Try connecting again.')
-    got = ask('TikTok', f'{TT}/oauth/token/', form={'client_key': w['key'], 'client_secret': w['secret'], 'code': q['code'], 'grant_type': 'authorization_code', 'redirect_uri': f'http://127.0.0.1:{port}/tiktok/callback/', 'code_verifier': w['verifier']})
+def tiktok_back(q, home):
+    w = recall('tiktok-waiting'); forget('tiktok-waiting')
+    if not w or 'code' not in q or not secrets.compare_digest(w['state'], q.get('state', '')): raise Failed('TikTok sent you back without a yes. Try connecting again.')
+    got = ask('TikTok', f'{TT}/oauth/token/', form={'client_key': w['key'], 'client_secret': w['secret'], 'code': q['code'], 'grant_type': 'authorization_code', 'redirect_uri': f'{home}/tiktok/callback/', 'code_verifier': w['verifier']})
     remember('tiktok', {'key': w['key'], 'secret': w['secret'], 'refresh': got['refresh_token']})

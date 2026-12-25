@@ -6,7 +6,7 @@ from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent; TMP = Path(tempfile.mkdtemp()); (TMP / 'media').mkdir()
 os.environ |= {'DASHBOARD_DATA': str(TMP), 'DASHBOARD_POSTS': str(TMP / 'posts.json'), 'PORT': '8097'}
-sys.path.insert(0, str(HERE)); import dashboard as d, pull
+sys.path.insert(0, str(HERE)); import blob, dashboard as d, pull
 
 UP = {'a': {'title': 'A', 'date': '2026-12-24', 'slot': 'misc', 'series': 'Clip', 'about': 'x', 'links': {'tiktok': 'https://www.tiktok.com/@r/video/111', 'youtube': 'https://youtube.com/shorts/abcdefghijk', 'instagram': 'https://www.instagram.com/reel/IG1/', 'facebook': 'https://www.facebook.com/reel/333'}}}
 KEYS = {}
@@ -32,11 +32,14 @@ def platform(name, url, params=None, headers=None, form=None, body=None):
 
 class Dashboard(unittest.TestCase):
     def setUp(self):
-        d.POSTS.write_text(json.dumps(UP)); d.NUMBERS.unlink(missing_ok=True); KEYS.clear()
+        d.POSTS.write_text(json.dumps(UP)); [(TMP / f'{n}.json').unlink(missing_ok=True) for n in ('marks', 'numbers', 'files')]; KEYS.clear()
         for target, new in (('ask', platform), ('recall', KEYS.get), ('remember', KEYS.__setitem__), ('forget', lambda p: KEYS.pop(p, None))): m = mock.patch.object(pull, target, new); m.start(); self.addCleanup(m.stop)
 
     def call(self, method, path, body=None, headers=None):
         c = http.client.HTTPConnection('127.0.0.1', 8097); c.request(method, path, json.dumps(body) if body is not None else None, {'X-Dashboard': '1', **(headers or {})}); r = c.getresponse(); out = r.read(); c.close(); return r, out
+
+    def raw(self, path, data):
+        c = http.client.HTTPConnection('127.0.0.1', 8097); c.request('POST', path, data, {'X-Dashboard': '1'}); r = c.getresponse(); r.read(); c.close(); return r
 
     @classmethod
     def setUpClass(cls): cls.server = d.Server(('127.0.0.1', 8097), d.Page); threading.Thread(target=cls.server.serve_forever, daemon=True).start()
@@ -48,21 +51,62 @@ class Dashboard(unittest.TestCase):
         self.assertTrue(all(p.get('script') for p in plan if p['slot'] == 'camera')); made = json.loads((HERE / 'posts.json').read_text()); self.assertEqual([p['title'] for p in plan if p['slot'] == 'ai' and not p.get('voice') and p['id'] not in made], []); by = {p['id']: p for p in plan}
         self.assertEqual({by[p['of']]['series'] for p in plan if 'of' in p}, {'Long video'}); self.assertEqual(sum(p['late'] for p in d.build('2027-01-03')['posts']), 8)
 
-    def test_stages(self):
-        i, state = '2027-01-01-2', lambda i: next(p['state'] for p in d.build()['posts'] if p['id'] == i)
-        self.assertEqual(state(i), 'needs'); d.stage(i, 'filmed'); self.assertEqual(state(i), 'editing'); d.stage(i, 'none'); self.assertEqual(state(i), 'needs'); self.assertNotIn(i, json.loads(d.POSTS.read_text()))
-        self.assertEqual(state('2027-01-05-4'), 'waiting'); d.stage('2027-01-04-4', 'filmed'); self.assertEqual(state('2027-01-05-4'), 'making')
-        d.posted(i, 'tiktok', 'https://www.tiktok.com/@r/video/5'); self.assertEqual(state(i), 'posted')
-        for bad in (lambda: d.stage('nope', 'ready'), lambda: d.stage(i, 'done'), lambda: d.posted(i, 'tiktok', 'https://tiktok.com.evil.com/x'), lambda: d.posted(i, 'myspace', 'x')): self.assertRaises(d.Wrong, bad)
+    def state(self, i): return next(p['state'] for p in d.build('2026-12-25')['posts'] if p['id'] == i)
+
+    def test_filming(self):
+        i = '2027-01-01-2'; self.assertEqual(self.state(i), 'needs'); d.mark(i, 'filmed'); self.assertEqual(self.state(i), 'editing'); d.mark(i, 'unfilmed'); self.assertEqual(self.state(i), 'needs'); self.assertEqual(d.kept('marks', dict), {})
+        self.assertEqual(self.state('2027-01-05-4'), 'waiting'); d.mark('2027-01-04-4', 'filmed'); self.assertEqual(self.state('2027-01-05-4'), 'idea')
+
+    def test_nothing_goes_up_without_his_ok(self):
+        i, link = '2027-01-02-1', 'https://www.tiktok.com/@r/video/5'; see = lambda: d.find(i)
+        self.assertEqual(see()['state'], 'idea'); self.assertRaises(d.Wrong, d.mark, i, 'approve', see()['v']); self.assertRaises(d.Wrong, d.posted, i, 'tiktok', link)
+        d.change(i, lambda e: e.__setitem__('made', '1')); self.assertEqual(see()['state'], 'review'); self.assertRaises(d.Wrong, d.allowed, i); self.assertRaises(d.Wrong, d.posted, i, 'tiktok', link)
+        d.mark(i, 'approve', see()['v']); self.assertEqual(see()['state'], 'approved'); d.allowed(i)
+        old = see()['v']; d.change(i, lambda e: e.__setitem__('caption', 'New words')); self.assertEqual(see()['state'], 'review')  # an old yes doesn't cover new words
+        self.assertRaises(d.Wrong, d.mark, i, 'approve', old); self.assertRaises(d.Wrong, d.mark, i, 'change', see()['v'], ' '); d.mark(i, 'change', see()['v'], 'Slower'); self.assertEqual((see()['state'], see()['note']), ('changes', 'Slower')); self.assertRaises(d.Wrong, d.allowed, i)
+        d.change(i, lambda e: e.__setitem__('made', '2')); self.assertEqual((see()['state'], see()['note']), ('review', 'Slower')); d.mark(i, 'approve', see()['v']); d.posted(i, 'tiktok', link); self.assertEqual(see()['state'], 'posted')
+        d.posted('2027-01-02-2', 'tiktok', link, 'himself'); self.assertEqual(self.state('2027-01-02-2'), 'posted')
+        for bad in (lambda: d.mark('nope', 'filmed'), lambda: d.mark(i, 'explode'), lambda: d.posted(i, 'tiktok', 'https://tiktok.com.evil.com/x'), lambda: d.posted(i, 'myspace', 'x')): self.assertRaises(d.Wrong, bad)
+
+    def test_no_picture_until_it_is_made(self):
+        (TMP / 'thumbs').mkdir(exist_ok=True); i = '2027-01-02-1'; (TMP / f'thumbs/{i}.jpg').write_bytes(b'x'); self.assertIsNone(d.find(i)['picture']); d.change(i, lambda e: e.__setitem__('made', '1')); self.assertIn(i, d.find(i)['picture'])
+
+    def test_live_storage(self):
+        box = {}; tag = lambda n: str(hash(box[n]))
+        def get(name, part=''):
+            if name not in box: return None, None
+            m = part and part[6:].split('-'); return (box[name][int(m[0]):int(m[1]) + 1] if m else box[name]), tag(name)
+        def put(name, data, kind='', match=None, new=False):
+            if (new and name in box) or (match and match != tag(name)): raise blob.Changed
+            box[name] = data
+        film = bytes(range(256)) * 40
+        with mock.patch.object(d, 'LIVE', True), mock.patch.object(d, 'PART', 4000), mock.patch.object(blob, 'get', get), mock.patch.object(blob, 'put', put):
+            up = lambda name, raw: self.raw('/upload?name=' + name, raw).status
+            self.assertEqual([up(f'media/a/7/{n}', film[n * 4000:(n + 1) * 4000]) for n in range(3)], [200] * 3); self.assertEqual([up(n, b'x') for n in ('marks.json', 'media/../keys', 'thumbs/a/b')], [400] * 3); self.assertEqual(up('thumbs/a', b'x' * 4001), 400)
+            r, out = self.call('POST', '/sync', {'files': {'media': {'a': {'v': 7, 'size': len(film)}}}, 'numbers': [{'at': '2026-12-24T20:00-08:00', 'platform': 'tiktok', 'followers': 1, 'posts': {'a': {'views': 3}}}]}); self.assertEqual(r.status, 200)
+            self.assertEqual(d.find('a')['video'], f'/media/a.mp4?v=7&size={len(film)}'); at, whole = 0, b''
+            while at < len(film): r, out = self.call('GET', d.find('a')['video'], headers={'Range': f'bytes={at}-'}); self.assertEqual((r.status, r.headers['Content-Range']), (206, f'bytes {at}-{at + len(out) - 1}/{len(film)}')); whole += out; at += len(out)
+            self.assertEqual(whole, film); r, out = self.call('GET', d.find('a')['video'], headers={'Range': 'bytes=3990-4010'}); self.assertEqual(out, film[3990:4000])
+            self.assertEqual(self.call('POST', '/mark', {'id': '2027-01-01-2', 'what': 'filmed'})[0].status, 200); self.assertIn('2027-01-01-2', json.loads(box['marks.json'])); self.assertEqual(len(d.build()['readings']), 1)
+            box['n.json'] = b'[]'; tries = []
+            def busy(name, *a, **k):  # another click lands between the read and the save
+                tries.append(1)
+                if len(tries) == 1: box[name] = b'[1]'
+                return put(name, *a, **k)
+            with mock.patch.object(blob, 'put', busy): self.assertEqual(blob.edit('n.json', list, lambda v: v.append(2)), [1, 2])
+
+    def test_readings_are_thinned(self):
+        now = d.datetime.fromisoformat('2027-03-01T12:00-08:00'); every = [{'at': f'2027-0{m}-{day:02}T0{h}:00-08:00', 'platform': 'tiktok', 'posts': {}} for m, n in ((1, 31), (2, 28)) for day in range(1, n + 1) for h in (1, 9)]
+        kept = d.thin(every, now); self.assertLess(len(kept), 26); self.assertEqual(kept[-1]['at'], '2027-02-28T09:00-08:00'); self.assertEqual(d.thin(kept, now), kept)
 
     def test_pull_every_platform(self):
         self.assertEqual(d.pull_all(), {})
-        pull.connect('youtube', {'key': 'AIzaTestKey'}, 1); pull.connect('instagram', {'token': 'igtoken12345'}, 1); pull.connect('facebook', {'token': 'fbtoken12345'}, 1)
-        go = parse_qs(urlsplit(pull.connect('tiktok', {'key': 'clientkey1', 'secret': 'secret1234'}, 1)).query); pull.tiktok_back({'state': go['state'][0], 'code': 'c'}, 1)
+        pull.connect('youtube', {'key': 'AIzaTestKey'}, 'http://h'); pull.connect('instagram', {'token': 'igtoken12345'}, 'http://h'); pull.connect('facebook', {'token': 'fbtoken12345'}, 'http://h')
+        go = parse_qs(urlsplit(pull.connect('tiktok', {'key': 'clientkey1', 'secret': 'secret1234'}, 'http://h')).query); pull.tiktok_back({'state': go['state'][0], 'code': 'c'}, 'http://h'); self.assertEqual(go['redirect_uri'], ['http://h/tiktok/callback/'])
         self.assertEqual(go['code_challenge'][0], hashlib.sha256(KEYS['form']['code_verifier'].encode()).hexdigest()); self.assertEqual(KEYS['facebook'], {'token': 'page-token-page'})
-        self.assertEqual(d.pull_all(), dict.fromkeys(pull.PULL, 'ok')); r = {x['platform']: x for x in d.load(d.NUMBERS, [])}
+        self.assertEqual(d.pull_all(), dict.fromkeys(pull.PULL, 'ok')); r = {x['platform']: x for x in d.kept('numbers', list)}
         self.assertEqual({k: (v['followers'], v['posts']['a']['views']) for k, v in r.items()}, {'tiktok': (5, 30), 'youtube': (3, 12), 'instagram': (7, 20), 'facebook': (7, 8)})
-        self.assertNotIn('likes', r['youtube']['posts']['a']); self.assertEqual(d.pull_all(hours=12), {}); self.assertRaises(pull.Failed, pull.tiktok_back, {'state': 'made-up', 'code': 'c'}, 1)
+        self.assertNotIn('likes', r['youtube']['posts']['a']); self.assertEqual(d.pull_all(hours=12), {}); self.assertRaises(pull.Failed, pull.tiktok_back, {'state': 'made-up', 'code': 'c'}, 'http://h')
         KEYS['instagram']['since'] = 0; d.pull_all(); self.assertEqual(KEYS['instagram']['token'], 'renewed-token')
 
     def test_one_platform_failing_leaves_the_rest(self):
@@ -78,10 +122,10 @@ class Dashboard(unittest.TestCase):
 
     def test_only_this_page_gets_in(self):
         self.assertEqual(self.call('GET', '/data')[0].status, 200); self.assertEqual(self.call('GET', '/data', headers={'Host': 'evil.com'})[0].status, 403)
-        self.assertEqual(self.call('POST', '/stage', {'id': '2027-01-01-2', 'stage': 'filmed'}, {'X-Dashboard': '0'})[0].status, 403)
-        r, out = self.call('POST', '/stage', {'id': 'x', 'stage': 'filmed'}); self.assertEqual(r.status, 400); self.assertIn('No post has the id', json.loads(out)['error'])
+        self.assertEqual(self.call('POST', '/mark', {'id': '2027-01-01-2', 'what': 'filmed'}, {'X-Dashboard': '0'})[0].status, 403)
+        r, out = self.call('POST', '/mark', {'id': 'x', 'what': 'filmed'}); self.assertEqual(r.status, 400); self.assertIn('No post has the id', json.loads(out)['error'])
         for path in ('/media/../posts.json', '/thumbs/%2e%2e/numbers.json', '/data/numbers.json', '/dashboard.py'): self.assertEqual(self.call('GET', path)[0].status, 404)
-        self.assertEqual(self.call('POST', '/connect', {'platform': 'youtube', 'keys': {'key': 'a b'}})[0].status, 400); self.assertEqual(self.call('POST', '/stage', [1])[0].status, 400)
+        self.assertEqual(self.call('POST', '/connect', {'platform': 'youtube', 'keys': {'key': 'a b'}})[0].status, 400); self.assertEqual(self.call('POST', '/mark', [1])[0].status, 400)
 
     def test_videos_can_jump(self):
         (TMP / 'media/a.mp4').write_bytes(bytes(range(100))); get = lambda rng: self.call('GET', '/media/a.mp4', headers={'Range': rng} if rng else {})
