@@ -2,7 +2,7 @@
   "expo": {
     "name": "RemitBridge",
     "slug": "remitbridge",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "remitbridge",
@@ -91,6 +91,16 @@
         "expo-notifications",
         {
           "color": "#14705A"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "extraProguardRules": "-keep class com.shopify.reactnative.skia.** { *; }\n-keep class expo.modules.sqlite.** { *; }\n-keep class expo.modules.ExpoModulesPackageList { *; }\n-keep class * implements expo.modules.apploader.HeadlessAppLoader { *; }\n-keep class com.facebook.react.views.view.WindowUtilKt { *; }\n-keep class expo.modules.kotlin.exception.** { *; }\n-keep class com.github.penfeizhou.animation.** { *; }"
+          }
         }
       ]
     ],

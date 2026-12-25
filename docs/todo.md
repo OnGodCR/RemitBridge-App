@@ -269,7 +269,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] **Google Play listing** (D210, D213): the new text, trailer and pictures (D217) are live, approved 2026-12-23 (D218).
 - [ ] **Version 1.1.0** (D213, D250): sent to Apple for review 2026-12-25 (build 15), and it goes live on its own once approved. Sent to Google Play too (build 14), usually up to 7 days. Left: both approvals.
 - [ ] **Apple's new age rating questions** (due 2027-01-15): two answers, location sharing and dating, both no. App Store Connect, App Information.
-- [ ] **Google Play wants smaller Android code** (due 2027-01-31): Play warns that code shrinking is below its limit, to fix by February 2027 or the app may be shown less. Turn on R8 and try it on a phone.
+- [ ] **Google Play wants smaller Android code** (due 2027-01-31): Play warns that code shrinking is below its limit, to fix by February 2027 or the app may be shown less. Shrinking is on and the store build is 1.1.1 (15) (D257). Left: get it onto Google Play.
 - [ ] **China on the App Store** (due 2027-01-31): Apple asks for a security assessment and an AI filing to stay in mainland China. Filing them, or taking China off the list, is Angad's call.
 - [x] **Tablet screenshots for Play**: new ones made and sent with the listing, 2026-12-23 (D217, D218).
 - [x] **Tax-help flyer** (2026-12-23): `marketing/flyer/RemitBridge-flyer-uwkc.pdf`, plus a general one.

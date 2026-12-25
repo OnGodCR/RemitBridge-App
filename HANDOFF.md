@@ -23,6 +23,13 @@ goes stale when that page changes. Checked in Chrome from 320 to 1280, with redu
 First screens are sized from the window (`--sh` and `--pw` in `landing.css`, D239); check 1280x720 after changing anything above the fold.
 The next app version carries the new privacy date, so signed-in people will be asked to accept again.
 
+## 2026-12-25: smaller Android code, version 1.1.1 (D257)
+
+Code shrinking is on for Android release builds (`expo-build-properties` in `mobile/app.json`). The store build is 1.1.1 (15), 753c013c on EAS; it still has to go into
+Google Play. Tests, typecheck and lint passed after shrinking was turned on; the last two keep rules came after that. **Nobody has opened a shrunk build on a phone** (Angad skipped it). If Android
+crashes after 1.1.1, look here first: receipt scan and its black boxes, Google sign-in, RemitTok, saved items, rate alerts. Turning shrinking off is the two `true` values.
+Waiting for a later version: 12 small Expo package updates (`npx expo install --check`).
+
 ## 2026-12-25: version 1.1.0 sent to the stores (D250)
 
 **Apple:** 1.1.0 (15) submitted, "Waiting for Review", up to 48 hours. It releases on its own once approved. **Google Play:** 14 (1.1.0)
