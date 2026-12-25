@@ -29,11 +29,11 @@ async function copy(text, what) { try { await navigator.clipboard.writeText(text
 
 // ---- pieces ----
 const picture = (p, lazy = true) => p.picture ? `<div class="pic"><img src="${esc(p.picture)}" alt=""${lazy ? ' loading="lazy"' : ''}></div>` : '<div class="pic blank"></div>';
-const state = (p) => p.late ? `<span class="state late">Late. ${esc(STATES[p.state])}</span>` : `<span class="state ${p.state}">${esc(STATES[p.state])}</span>`;
+const state = (p) => `<b class="${p.late ? 'late' : ['review', 'needs'].includes(p.state) ? 'you' : ''}">${p.late ? 'Late. ' : ''}${esc(STATES[p.state])}</b>`;
 const kind = (p) => p.series === 'Blog post' && p.blog ? `Blog post ${p.blog}` : p.series;
 function card(p) {
-  const foot = p.state === 'posted' ? `${many(views(p), 'view')}<span class="marks">${D.platforms.filter((x) => p.links[x]).map(logo).join('')}</span>` : p.state === 'needs' ? (p.script ? `Film it, about ${long(seconds(p.script))}` : 'Film it. The script is coming') : state(p);
-  return `<a class="post" href="#/post/${esc(p.id)}">${picture(p)}<div class="words"><div class="when"><span>${short(p.date)}</span><span>${SLOTS[p.slot]}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.caption || p.about)}</p><div class="foot">${foot}</div></div></a>`;
+  const foot = p.state === 'posted' ? `<b>${many(views(p), 'view')}</b><span>${fmt(p.date, { month: 'short', day: 'numeric' })}</span>` : p.state === 'idea' || p.state === 'waiting' ? `<span>${SLOTS[p.slot]}</span><span>${short(p.date)}</span>` : p.state === 'needs' && !p.late ? `<b class="you">${p.script ? long(seconds(p.script)) : 'Script coming'}</b><span>Up ${fmt(p.date, { month: 'short', day: 'numeric' })}</span>` : `${state(p)}<span>${fmt(p.date, { month: 'short', day: 'numeric' })}</span>`;
+  return `<a class="post" href="#/post/${esc(p.id)}">${picture(p)}<div class="words"><h3>${esc(p.title)}</h3><p>${esc(p.caption || p.about)}</p><div class="foot">${foot}</div></div></a>`;
 }
 const button = (act, label, more = '', cls = '') => `<button class="btn ${cls}" data-act="${act}" ${more}>${label}</button>`;
 
@@ -43,7 +43,7 @@ function list(tab) {
   const shown = all.filter((p) => (find.slot === 'all' || p.slot === find.slot) && (find.month === 'all' || p.date.startsWith(find.month)) && (!q || [p.title, p.series, p.about, p.caption, p.script, p.voice, p.part].join(' ').toLowerCase().includes(q)));
   const bar = `<div class="filters"><div class="pick" role="group" aria-label="Kind of post">${Object.entries({ all: 'All', ...SLOTS }).filter(([k]) => k === 'all' || all.some((p) => p.slot === k)).map(([k, v]) => `<button data-slot="${k}" aria-pressed="${find.slot === k}">${v}</button>`).join('')}</div>
     ${months.length > 1 ? `<select id="month" aria-label="Month"><option value="all">Every month</option>${months.map((m) => `<option value="${m}"${find.month === m ? ' selected' : ''}>${fmt(m + '-01', { month: 'long', year: 'numeric' })}</option>`).join('')}</select>` : ''}
-    <input type="search" id="q" placeholder="Search posts" aria-label="Search posts" value="${esc(find.q)}"></div>`;
+    <input type="search" id="q" placeholder="Search" aria-label="Search posts" value="${esc(find.q)}"></div>`;
   let body;
   if (!all.length) body = `<div class="empty"><h2>${{ needs: 'Nothing needs you right now', posted: 'Nothing is up yet', scheduled: 'Nothing is made yet', ideas: 'Every idea is made' }[tab]}</h2><p class="soft">${tab === 'needs' ? 'Everything is filmed and approved. New ones show up here with their scripts.' : 'Posts land here on their own.'}</p></div>`;
   else if (!shown.length) body = `<div class="empty"><h2>No posts match</h2><p class="soft">Try another word, or look at every kind of post.</p>${button('clear', 'Show all of them')}</div>`;
@@ -53,23 +53,23 @@ function list(tab) {
     for (const p of shown) { const k = key(p); groups.has(k) ? groups.get(k).push(p) : groups.set(k, [p]); }
     body = [...groups].sort(([a], [b]) => a < b ? -1 : 1).map(([k, ps]) => {
       const talk = ps.reduce((a, p) => a + (p.script ? seconds(p.script) : 0), 0), done = ps.filter((p) => p.script).length;
-      const head = k === '0' ? `<h2>Approve these</h2><span class="soft">${many(ps.length, 'post')} finished. Nothing goes up until you say yes.</span>` : tab === 'needs' ? `<h2>Film on ${full(k)}</h2><span class="soft">${many(ps.length, 'video')}${talk ? `, about ${long(talk)} of talking` : ''}</span>${done ? button('scripts', done > 1 ? `Copy ${done} scripts` : 'Copy the script', `data-film="${k}"`) : ''}` : `<h2>Week of ${fmt(k, { month: 'long', day: 'numeric' })}</h2><span class="soft">${many(ps.length, 'post')}</span>`;
+      const head = k === '0' ? `<h2>Approve these</h2><span class="soft">Nothing goes up until you say yes.</span>` : tab === 'needs' ? `<h2>Film on ${full(k)}</h2><span class="soft">${many(ps.length, 'video')}${talk ? `, about ${long(talk)} of talking` : ''}</span>${done ? button('scripts', done > 1 ? `Copy ${done} scripts` : 'Copy the script', `data-film="${k}"`) : ''}` : `<h2>Week of ${fmt(k, { month: 'long', day: 'numeric' })}</h2><span class="soft">${many(ps.length, 'post')}</span>`;
       return `<section class="group"><header>${head}</header><div class="grid">${ps.map(card).join('')}</div></section>`;
     }).join('');
   }
-  const lead = tab === 'scheduled' ? `Finished posts only. ${many(all.filter((p) => p.state === 'approved').length, 'post is', 'posts are')} approved, and ${all.filter((p) => p.state === 'review').length} still need your OK.` : tab === 'ideas' ? 'Planned, but not made yet. Each one gets its picture when the post exists.' : '';
-  return `<h1 hidden>${TABS[tab].name}</h1>${lead && all.length ? `<p class="lead">${lead}</p>` : ''}${bar}<div id="body">${body}</div>`;
+  const n = (state) => all.filter((p) => p.state === state).length, lead = { posted: `${many(all.length, 'post')} up, with ${many(all.reduce((a, p) => a + views(p), 0), 'view')} so far.`, scheduled: `Finished posts. ${n('approved')} approved, ${n('review')} waiting for your OK.`, needs: `${many(n('review'), 'post')} to approve and ${many(n('needs'), 'video')} to film.`, ideas: `${many(all.length, 'post')} planned but not made yet, so none of them has a picture.` }[tab];
+  return `<div class="hero"><h1>${TABS[tab].name}</h1>${all.length ? `<p>${lead}</p>` : ''}</div>${all.length ? bar : ''}<div id="body">${body}</div>`;
 }
 const teleprompter = (p) => `${p.title}\n\n${p.script}`;
 
 // ---- one post ----
 const TAKE = ['Hold the phone upright, about an arm away, and face a window.', 'Clap once at the start, so Claude can find the cut. One or two takes is plenty.'];
 function needs(p) {
-  if (p.state === 'editing') return `<section class="ask"><h2>You filmed this one</h2><p style="margin-bottom:1rem">Claude adds the captions and the outro next. Nothing else is needed from you.</p>${button('mark', "Undo, I haven't filmed it", 'data-what="unfilmed"')}</section>`;
-  if (p.state === 'review' || p.state === 'changes') return `<section class="ask"><h2>${p.state === 'review' ? 'Is this good to go?' : 'You asked for a change'}</h2>${p.note ? `<p class="said">${p.state === 'review' ? 'It was changed after you said: ' : ''}${esc(p.note)}</p>` : ''}<p style="margin-bottom:1rem">${p.state === 'review' ? `${p.video ? 'Watch it and read the caption' : 'Read the caption'}. It goes up ${full(p.date)}, and only if you approve it.` : 'It comes back here for your OK once it is redone. You can still approve it as it is.'}</p>
+  if (p.state === 'editing') return `<section class="ask"><h2>You filmed this one</h2><p>Claude adds the captions and the outro next. Nothing else is needed from you.</p>${button('mark', "Undo, I haven't filmed it", 'data-what="unfilmed"')}</section>`;
+  if (p.state === 'review' || p.state === 'changes') return `<section class="ask"><h2>${p.state === 'review' ? 'Is this good to go?' : 'You asked for a change'}</h2>${p.note ? `<p class="said">${p.state === 'review' ? 'It was changed after you said: ' : ''}${esc(p.note)}</p>` : ''}<p>${p.state === 'review' ? `${p.video ? 'Watch it and read the caption' : 'Read the caption'}. It goes up ${full(p.date)}, and only if you approve it.` : 'It comes back here for your OK once it is redone. You can still approve it as it is.'}</p>
     <div class="row">${button('mark', 'Approve it', 'data-what="approve"', p.state === 'review' ? 'main' : '')}${button('ask', p.state === 'review' ? 'Ask for a change' : 'Change what you asked for')}</div>
     <form class="note" hidden><label for="note">What should change?</label><textarea id="note" name="text" rows="3" maxlength="2000" required>${p.state === 'changes' ? esc(p.note) : ''}</textarea><button class="btn main">Send it to Claude</button></form></section>`;
-  if (p.state === 'approved') return `<section class="ask"><h2>You approved this</h2><p style="margin-bottom:1rem">It goes up ${full(p.date)}. If the video or the caption changes before then, it asks you again.</p>${button('mark', 'Take back my OK', 'data-what="undo"')}</section>`;
+  if (p.state === 'approved') return `<section class="ask"><h2>You approved this</h2><p>It goes up ${full(p.date)}. If the video or the caption changes before then, it asks you again.</p>${button('mark', 'Take back my OK', 'data-what="undo"')}</section>`;
   if (p.state !== 'needs') return '';
   const steps = p.parts ? [p.script ? `Film the whole script below, about ${long(seconds(p.script))}. Stop for a second between parts.` : `Wait for the script. Claude writes it before ${full(p.film)}, and it shows up right here.`, 'Film it sideways this time, in 4K if your phone has it, and sit in the middle of the picture. The clips get cut out of the middle.', 'Face a window, and put the phone somewhere it won\'t move.']
     : [`Film yourself saying the script below. It takes about ${long(seconds(p.script))}.`, ...TAKE];
@@ -81,21 +81,22 @@ function steps(p) {
   return at == null ? '' : `<ol class="steps">${names.map((n, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}"${i === at ? ' aria-current="step"' : ''}>${n}${i < at ? '<span hidden>, done</span>' : ''}</li>`).join('')}</ol>`;
 }
 const sum = (p, m) => { const v = p.need.map((x) => count(p, x, m)).filter((n) => n != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
-const figure = (n, w) => `<div><dt>${w}</dt><dd>${n == null ? '<span class="soft">Not shown</span>' : n.toLocaleString('en-US')}</dd></div>`;
+const figure = (n, w) => `<div><dt>${w}</dt><dd${n == null ? ' class="none"' : ''}>${n == null ? 'Not shown' : n.toLocaleString('en-US')}</dd></div>`;
+const meter = (v, most) => `<div class="meter"><i style="width:${most ? (v || 0) / most * 100 : 0}%"></i></div>`;
+const extras = (n) => [['likes', 'like'], ['comments', 'comment'], ['shares', 'share'], ['saves', 'save']].filter(([k]) => n[k] != null).map(([k, w]) => many(n[k], w)).join(', ');
 function platformCard(p, x, most) {
-  const up = p.links[x], n = latest(x)?.posts[p.id], v = n?.views, extra = [['shares', 'Shares'], ['saves', 'Saves'], ['reach', 'People reached']].filter(([k]) => n?.[k] != null);
-  if (!up) return `<div class="plat off"><h3>${logo(x)}${NAMES[x]}</h3><p class="soft">${p.state === 'posted' ? 'Not up here.' : `Planned for ${short(p.date)}.`}</p></div>`;
-  return `<div class="plat"><h3>${logo(x)}${NAMES[x]}</h3>${n ? `<p class="big"><b>${v == null ? 'Not shown' : v.toLocaleString('en-US')}</b> ${v == null ? '' : v === 1 ? 'view' : 'views'}</p><div class="meter" role="img" aria-label="${most ? Math.round((v || 0) / most * 100) : 0} percent of this post's best platform"><i style="width:${most ? (v || 0) / most * 100 : 0}%"></i></div><dl>${figure(n.likes, 'Likes')}${figure(n.comments, 'Comments')}${extra.map(([k, w]) => figure(n[k], w)).join('')}</dl>` : '<p class="soft">No numbers read yet.</p>'}<a class="btn" href="${esc(up)}" target="_blank" rel="noopener">Open on ${NAMES[x]}</a>${n ? `<p class="soft tiny">Read ${moment(latest(x).at)}</p>` : ''}</div>`;
+  const up = p.links[x], n = latest(x)?.posts[p.id];
+  if (!up) return `<div class="plat"><h3>${logo(x)}${NAMES[x]}</h3><p>Not up here</p></div>`;
+  return `<a class="plat" href="${esc(up)}" target="_blank" rel="noopener"><h3>${logo(x)}${NAMES[x]}</h3>${n ? `<div class="big">${n.views == null ? '<small>Views not shown</small>' : `${n.views.toLocaleString('en-US')} <small>${n.views === 1 ? 'view' : 'views'}</small>`}</div>${meter(n.views, most)}<p>${extras(n)}</p>` : '<p>No numbers read yet</p>'}<span class="go">Open</span></a>`;
 }
 function results(p) {
-  const up = D.posts.filter((x) => x.state === 'posted'), order = up.slice().sort((a, b) => views(b) - views(a)), rank = order.indexOf(p) + 1, mean = up.reduce((a, x) => a + views(x), 0) / up.length, v = views(p), most = Math.max(...p.need.map((x) => count(p, x) || 0));
-  const near = order.slice(0, 8); if (!near.includes(p)) near.splice(-1, 1, p); const best = p.need.reduce((a, x) => (count(p, x) || 0) > (count(p, a) || 0) ? x : a);
+  const up = D.posts.filter((x) => x.state === 'posted'), order = up.slice().sort((a, b) => views(b) - views(a)), mean = up.reduce((a, x) => a + views(x), 0) / up.length, v = views(p), most = Math.max(...p.need.map((x) => count(p, x) || 0));
+  const near = order.slice(0, 6); if (!near.includes(p)) near.splice(-1, 1, p); const best = p.need.reduce((a, x) => (count(p, x) || 0) > (count(p, a) || 0) ? x : a), read = p.need.map((x) => latest(x)).filter((r) => r?.posts[p.id]).map((r) => r.at).sort()[0];
   const time = trend(p.need.map((x) => D.readings.filter((r) => r.platform === x && r.posts[p.id]).map((r) => ({ x, at: r.at, n: r.posts[p.id].views || 0 }))).flat());
-  return `<section><h2>How it's doing</h2><dl class="totals"><div><dt>Views</dt><dd>${v.toLocaleString('en-US')}</dd></div>${figure(sum(p, 'likes'), 'Likes')}${figure(sum(p, 'comments'), 'Comments')}<div><dt>Rank by views</dt><dd>${rank} of ${up.length}</dd></div></dl>
-    <p class="soft">${v ? `Most of its views are on ${NAMES[best]}. ` : ''}${up.length > 1 && mean ? `Your posts average ${Math.round(mean)} views, so this one is ${v >= mean * 1.15 ? 'above' : v <= mean * .85 ? 'below' : 'about'} average.` : ''}</p></section>
-  <section><h2>On each platform</h2><div class="plats">${p.need.map((x) => platformCard(p, x, most)).join('')}</div></section>
-  <section><div class="two bare"><div><h2>Next to your other posts</h2><p class="soft">Views on every platform together.</p>${bars(near.map((x) => ({ name: x.title, n: views(x), href: `#/post/${x.id}`, on: x === p })))}</div>
-    <div><h2>Views over time</h2>${time || '<p class="soft">There is one reading so far. This turns into a line at the next one.</p>'}</div></div></section>`;
+  return `<section><dl class="totals">${figure(v, 'views')}${figure(sum(p, 'likes'), 'likes')}${figure(sum(p, 'comments'), 'comments')}</dl><p class="soft" style="margin-top:1rem">${v ? `Most views come from ${NAMES[best]}. ` : ''}${up.length > 1 && mean ? `That's ${v >= mean * 1.15 ? 'above' : v <= mean * .85 ? 'below' : 'about'} your average of ${Math.round(mean)}.` : ''}</p></section>
+  <section><h2>On each platform</h2><div class="plats">${p.need.map((x) => platformCard(p, x, most)).join('')}</div>${read ? `<p class="soft tiny" style="margin-top:.875rem">Numbers read ${moment(read)}.</p>` : ''}</section>
+  <section><h2>Next to your other posts</h2><div>${bars(near.map((x) => ({ name: x.title, n: views(x), href: `#/post/${x.id}`, on: x === p })))}</div></section>
+  <section><h2>Views over time</h2>${time || '<p class="soft">There is one reading so far. This becomes a line after the next one.</p>'}</section>`;
 }
 function onePost(id) {
   const p = by[id]; if (!p) return `<div class="empty"><h2>That post isn't here</h2><p class="soft">It may have moved to another day.</p><a class="btn" href="#/ideas">See what's planned</a></div>`;
@@ -104,17 +105,16 @@ function onePost(id) {
   const other = [parent && ['The long video it comes from', parent], ...clips.map((c) => ['Clip', c]), ...(twin || []).map((t) => [SLOTS[t.slot] + ' about the same post', t])].filter(Boolean);
   return `<a class="back" href="#/${tab}">Back to ${TABS[tab].name}</a><article class="one${wide ? ' flat' : ''}">
     <div class="media">${p.video ? `<video controls playsinline preload="metadata"${p.picture ? ` poster="${esc(p.picture)}"` : ''} src="${esc(p.video)}"></video>` : picture(p, false)}${real ? '' : '<p class="soft">No picture yet, because this post isn\'t made yet.</p>'}</div>
-    <div class="about"><header><div class="meta"><span>${full(p.date)}</span><span>${SLOTS[p.slot]}</span>${SLOTS[p.slot] === kind(p) ? '' : `<span>${esc(kind(p))}</span>`}</div><h1>${esc(p.title)}</h1>${done ? `<div class="row">${p.need.filter((x) => p.links[x]).map((x) => `<a class="btn" href="${esc(p.links[x])}" target="_blank" rel="noopener">${logo(x)}${NAMES[x]}</a>`).join('')}</div>` : state(p)}</header>
+    <div class="about"><header><h1>${esc(p.title)}</h1><p>${full(p.date)}. ${SLOTS[p.slot]}${SLOTS[p.slot] === kind(p) ? '' : `, ${esc(kind(p).toLowerCase())}`}${/[?!.]$/.test(kind(p)) ? '' : '.'}</p></header>
     ${done ? results(p) : steps(p) + needs(p)}
     ${p.script ? `<section><div class="head"><h2>Your script</h2>${button('copy', 'Copy for the teleprompter', 'data-what="script"')}</div><div class="script">${esc(p.script)}</div></section>` : ''}
     ${p.part ? `<section><h2>What you say in this clip</h2><div class="script">${esc(p.part)}</div></section>` : ''}
     ${p.voice ? `<section><div class="head"><h2>What the voice says</h2>${button('copy', 'Copy', 'data-what="voice"')}</div><div class="script">${esc(p.voice)}</div></section>` : ''}
     <section><div class="head"><h2>Caption</h2>${p.caption ? button('copy', 'Copy', 'data-what="caption"') : ''}</div>${p.caption ? `<p class="caption">${esc(p.caption)}</p>` : '<p class="soft">Not written yet. Claude writes it with the post.</p>'}</section>
-    ${done ? '' : `<section><h2>Where it goes</h2><div class="plats">${p.need.map((x) => platformCard(p, x)).join('')}</div>${p.slot === 'carousel' ? '<p class="soft" style="margin-top:.75rem">YouTube Shorts takes no pictures, and TikTok only takes them from a phone.</p>' : ''}</section>`}
-    <section><h2>What it's about</h2><p>${esc(p.about)}</p>${p.facts ? `<p style="margin-top:.75rem"><b>Where the facts come from:</b> ${esc(p.facts)}</p>` : ''}${p.blog ? `<p style="margin-top:.75rem"><a href="${esc(p.read)}" target="_blank" rel="noopener">Read blog post ${p.blog} on the website</a></p>` : ''}
-      ${p.face && !done ? `<p style="margin-top:.75rem">Your face is in it, so angad.buildz gets added as a collaborator. On TikTok that has to happen before it's posted.</p>` : ''}
+    <section><h2>What it's about</h2><p>${esc(p.about)}</p>${done ? '' : `<p>It goes on ${p.need.map((x) => NAMES[x]).join(', ').replace(/, ([^,]*)$/, ' and $1')}.${p.slot === 'carousel' ? ' YouTube Shorts takes no pictures, and TikTok only takes them from a phone.' : ''}</p>`}${p.facts ? `<p><b>Where the facts come from:</b> ${esc(p.facts)}</p>` : ''}${p.blog ? `<p><a href="${esc(p.read)}" target="_blank" rel="noopener">Read blog post ${p.blog} on the website</a></p>` : ''}
+      ${p.face && !done ? `<p>Your face is in it, so angad.buildz gets added as a collaborator. On TikTok that has to happen before it's posted.</p>` : ''}
       ${other.length ? `<ul class="others">${other.map(([w, x]) => `<li><span class="soft">${esc(w)}:</span> <a href="#/post/${esc(x.id)}">${esc(x.title)}</a> <span class="soft">${short(x.date)}</span></li>`).join('')}</ul>` : ''}</section>
-    <nav class="turn" aria-label="More posts">${before ? `<a href="#/post/${esc(before.id)}">Previous: ${esc(before.title)}</a>` : ''}${after ? `<a href="#/post/${esc(after.id)}">Next: ${esc(after.title)}</a>` : ''}</nav></div></article>`;
+    <nav class="turn" aria-label="More posts">${before ? `<a href="#/post/${esc(before.id)}">Previous<b>${esc(before.title)}</b></a>` : ''}${after ? `<a href="#/post/${esc(after.id)}">Next<b>${esc(after.title)}</b></a>` : ''}</nav></div></article>`;
 }
 
 // ---- analytics ----
@@ -137,13 +137,13 @@ function analytics(failed) {
   const all = (m) => add(rows.map((r) => r[m]).filter((n) => n != null)), most = Math.max(1, ...rows.map((r) => r.views || 0));
   const group = (key, names) => { const g = {}; for (const p of up) (g[p[key]] ||= []).push(views(p)); return Object.entries(g).map(([k, v]) => ({ name: names?.[k] || k, n: Math.round(v.reduce((a, b) => a + b, 0) / v.length), tip: `${names?.[k] || k}: ${many(v.reduce((a, b) => a + b, 0), 'view')} over ${many(v.length, 'post')}` })).sort((a, b) => b.n - a.n); };
   const time = trend(D.readings.map((r) => ({ x: r.platform, at: r.at, n: add(Object.values(r.posts).map((m) => m.views || 0)) || 0 }))), any = Object.values(D.connected).some(Boolean);
-  return `<div class="head"><h1>Analytics</h1>${button('pull', 'Refresh the numbers', any ? '' : 'disabled title="Connect a platform first"', 'main')}</div>
-  <div class="panel"><dl class="totals">${figure(all('views'), 'Views')}${figure(all('likes'), 'Likes')}${figure(all('comments'), 'Comments')}<div><dt>Followers</dt><dd>${rows.reduce((a, r) => a + (r.r?.followers || 0), 0).toLocaleString('en-US')}</dd></div><div><dt>Posts up</dt><dd>${up.length}</dd></div></dl></div>
-  <div class="plats wide">${rows.map(({ x, r, ...n }) => `<div class="plat"><h3>${logo(x)}${NAMES[x]}</h3>${r ? `<p class="big"><b>${n.views == null ? 'Not shown' : n.views.toLocaleString('en-US')}</b> ${n.views == null ? '' : n.views === 1 ? 'view' : 'views'}${n.more == null ? '' : ` <span class="soft">${n.more >= 0 ? '+' : ''}${n.more} since last time</span>`}</p><div class="meter"><i style="width:${(n.views || 0) / most * 100}%"></i></div><dl>${figure(r.followers, 'Followers')}${figure(n.posts, 'Posts up')}${figure(n.likes, 'Likes')}${figure(n.comments, 'Comments')}</dl><p class="soft tiny">Read ${moment(r.at)}</p>` : `<p class="soft">${many(n.posts, 'post')} up. No numbers read yet.</p>`}</div>`).join('')}</div>
-  <div class="two"><div class="panel"><h2>Views by post</h2><p class="soft">All platforms together.</p>${up.length ? bars(up.map((p) => ({ name: p.title, n: views(p), href: `#/post/${p.id}`, tip: D.platforms.filter((x) => count(p, x) != null).map((x) => `${NAMES[x]} ${count(p, x)}`).join(', ') })).sort((a, b) => b.n - a.n).slice(0, 12)) : '<p>Nothing is up yet.</p>'}</div>
-  <div class="panel"><h2>Views over time</h2>${time ? `<p class="soft">All platforms together.</p>${time}` : '<p class="soft">There is one reading so far. This turns into a line at the next one.</p>'}<h2 style="margin:1.75rem 0 .25rem">Views per post, by kind</h2><p class="soft" style="margin-bottom:1rem">The average for one post of each kind.</p>${bars(group('series'))}</div></div>
-  <div class="panel"><h2>Get the numbers on their own</h2><p class="soft">Connect a platform once, and the dashboard reads its numbers every day. It's free, it only reads, and the keys stay ${D.live ? "in this dashboard's private storage" : "in this Mac's Keychain"}.</p>${failed ? '<p class="bad">TikTok didn\'t finish connecting. Try it once more.</p>' : ''}
-  ${D.platforms.map((x) => `<div class="plug" id="plug-${x}"><div class="head"><h3>${NAMES[x]}</h3>${D.connected[x] ? `<span><span class="state ready">Connected</span> ${button('unplug', 'Disconnect', `data-platform="${x}" style="margin-left:.75rem"`)}</span>` : '<span class="state">Not connected</span>'}</div>${D.connected[x] ? '' : `<details><summary>How to connect it, ${HOW[x].time}</summary><ol>${HOW[x].steps.map((s) => `<li>${s}</li>`).join('')}</ol><form data-platform="${x}">${Object.entries(HOW[x].fields).map(([k, v]) => `<label>${v}<input type="password" name="${k}" autocomplete="off" spellcheck="false" required></label>`).join('')}<button class="btn main">Connect</button></form></details>`}</div>`).join('')}</div>`;
+  return `<div class="hero"><h1>Analytics</h1><p>Every platform together, ${many(up.length, 'post')} so far.</p></div>
+  <dl class="totals">${figure(all('views'), 'views')}${figure(all('likes'), 'likes')}${figure(all('comments'), 'comments')}${figure(rows.reduce((a, r) => a + (r.r?.followers || 0), 0), 'followers')}</dl>
+  <div class="plats">${rows.map(({ x, r, ...n }) => `<div class="plat"><h3>${logo(x)}${NAMES[x]}</h3>${r ? `<div class="big">${n.views == null ? '<small>Views not shown</small>' : `${n.views.toLocaleString('en-US')} <small>${n.views === 1 ? 'view' : 'views'}</small>`}</div>${meter(n.views, most)}<p>${extras(n)}${extras(n) ? ', ' : ''}${many(r.followers || 0, 'follower')}</p>${n.more ? `<p>${n.more > 0 ? '+' : ''}${n.more} views since last time</p>` : ''}<p class="tiny" style="margin-top:.5rem">Read ${moment(r.at)}</p>` : `<p>${many(n.posts, 'post')} up. No numbers read yet.</p>`}</div>`).join('')}</div>
+  <div class="panels"><div class="panel"><h2>Views by post</h2><p class="soft">All platforms together.</p>${up.length ? bars(up.map((p) => ({ name: p.title, n: views(p), href: `#/post/${p.id}`, tip: D.platforms.filter((x) => count(p, x) != null).map((x) => `${NAMES[x]} ${count(p, x)}`).join(', ') })).sort((a, b) => b.n - a.n).slice(0, 12)) : '<p>Nothing is up yet.</p>'}</div>
+  <div class="panel"><h2>Views over time</h2>${time ? `<p class="soft">All platforms together.</p>${time}` : '<p class="soft">There is one reading so far. This becomes a line after the next one.</p>'}<h2>Average views by kind</h2><p class="soft">For one post of each kind.</p>${bars(group('series'))}</div></div>
+  <section class="connect"><h2>Get the numbers on their own</h2><p>Connect a platform once and its numbers come in every day. It's free, it only reads, and the keys stay ${D.live ? "in this dashboard's private storage" : "in this Mac's Keychain"}.</p>${any ? `<p>${button('pull', 'Refresh the numbers', '', 'main')}</p>` : ''}${failed ? '<p class="bad">TikTok didn\'t finish connecting. Try it once more.</p>' : ''}
+  ${D.platforms.map((x) => D.connected[x] ? `<div class="on">${logo(x)}${NAMES[x]}<span>Connected</span>${button('unplug', 'Disconnect', `data-platform="${x}"`)}</div>` : `<details><summary>${logo(x)}${NAMES[x]}<span>Takes ${HOW[x].time}</span></summary><ol>${HOW[x].steps.map((s) => `<li>${s}</li>`).join('')}</ol><form data-platform="${x}">${Object.entries(HOW[x].fields).map(([k, v]) => `<label>${v}<input type="password" name="${k}" autocomplete="off" spellcheck="false" required></label>`).join('')}<button class="btn main">Connect</button></form></details>`).join('')}</section>`;
 }
 
 // ---- moving around ----
@@ -153,7 +153,7 @@ function draw(keep) {
   main.innerHTML = page === 'post' ? onePost(decodeURIComponent(id || '')) : here === 'analytics' ? analytics(id === 'tiktok-failed') : list(here);
   document.title = (page === 'post' ? by[id]?.title || 'Post' : TABS[here].name) + ' | RemitBridge posts'; scrollTo(0, keep ? y : page === 'post' ? 0 : spots[location.hash] || 0); was = location.hash;
 }
-addEventListener('scroll', () => { if (location.hash === was) spots[was] = scrollY; }, { passive: true });
+addEventListener('scroll', () => { $('.top').classList.toggle('on', scrollY > 8); if (location.hash === was) spots[was] = scrollY; }, { passive: true });
 history.scrollRestoration = 'manual'; addEventListener('hashchange', () => { $('#tip').hidden = true; draw(); main.focus({ preventScroll: true }); });
 main.addEventListener('input', (e) => { if (e.target.id === 'q') { find.q = e.target.value; const at = e.target.selectionStart; draw(true); const q = $('#q'); q.focus(); q.setSelectionRange(at, at); } if (e.target.id === 'month') { find.month = e.target.value; draw(true); $('#month')?.focus(); } });
 main.addEventListener('click', async (e) => {

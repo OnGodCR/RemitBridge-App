@@ -325,6 +325,7 @@ def live(link):
             for n in range(0, len(raw), PART): go('/upload?' + urlencode({'name': f'media/{f.stem}/{v}/{n // PART}'}), raw[n:n + PART], 'application/octet-stream')
         print('Sent', k, f.stem, f'{len(raw) / 1e6:.1f} MB', flush=True)
     got = sync(sent)
+    for f in (DATA / 'small').glob('*.mp4'): f.unlink()  # they're on the live site now, and this Mac is short of room
     for name in ('marks', 'numbers'): save(DATA / f'{name}.json', got[name])
     posts = build()['posts']; say = lambda what, state, more=lambda p: '': print(f'{what}:', ', '.join(f"{p['id']} {p['title']}{more(p)}" for p in posts if p['state'] == state) or 'none')
     say('Approved', 'approved'); say('Waiting for his OK', 'review'); say('He wants a change', 'changes', lambda p: f" ({p['note']})"); say('He filmed', 'editing')
