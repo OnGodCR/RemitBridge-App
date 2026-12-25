@@ -27,7 +27,8 @@
   "slot": "misc",
   "series": "Demo",
   "about": "The full three minute demo. What a remittance is, how a zero fee can hide a cost, then the app, receipts, Remmy, the WhatsApp bot and how it was built.",
-  "face": true
+  "face": true,
+  "learn": true
  },
  "clip-6": {
   "date": "2026-12-23",
@@ -87,7 +88,8 @@
   "slot": "misc",
   "series": "Clip",
   "about": "Cut from the demo. Why a zero fee transfer can still cost your family money.",
-  "face": true
+  "face": true,
+  "learn": true
  },
  "clip-3": {
   "date": "2026-12-24",
@@ -117,7 +119,8 @@
   "slot": "misc",
   "series": "Clip",
   "about": "Cut from the demo. One income that has to reach three homes.",
-  "face": true
+  "face": true,
+  "learn": true
  },
  "clip-5": {
   "date": "2026-12-24",

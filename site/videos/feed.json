@@ -1,0 +1,166 @@
+{
+ "videos": [
+  {
+   "id": "story",
+   "title": "The RemitBridge Story",
+   "line": "",
+   "date": "2026-12-24",
+   "seconds": 119,
+   "tall": false,
+   "learn": false,
+   "blog": null,
+   "video": null,
+   "poster": "https://app.remitbridgelabs.org/videos/story.jpg?v=e7207f1b",
+   "links": {
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722964752053357837",
+    "youtube": "https://www.youtube.com/watch?v=TI3fdtz-HRk",
+    "instagram": "https://www.instagram.com/reel/DhWXxm-yRqq/",
+    "facebook": "https://www.facebook.com/reel/1174177775587843"
+   }
+  },
+  {
+   "id": "clip-5",
+   "title": "The WhatsApp bot",
+   "line": "You don't even need to download anything for this one. Text the bot \"500 to India\" on WhatsApp and it tells you what each company would give your family. It works in English and Hindi",
+   "date": "2026-12-24",
+   "seconds": 19,
+   "tall": true,
+   "learn": false,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/clip-5.mp4?v=2714b30c",
+   "poster": "https://app.remitbridgelabs.org/videos/clip-5.jpg?v=e13f00d6",
+   "links": {
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723042589913517326",
+    "youtube": "https://www.youtube.com/shorts/uuFgTae2fvI",
+    "instagram": "https://www.instagram.com/reel/DhW0DDvgXR2/",
+    "facebook": "https://www.facebook.com/reel/1490844829836629"
+   }
+  },
+  {
+   "id": "clip-4",
+   "title": "This is Remmy",
+   "line": "This is Remmy. You can ask him something like \"how much would $500 to India be\" and he answers from prices we already checked. He is an AI though, so he can still get things wrong.",
+   "date": "2026-12-24",
+   "seconds": 20,
+   "tall": true,
+   "learn": false,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/clip-4.mp4?v=e5e7018a",
+   "poster": "https://app.remitbridgelabs.org/videos/clip-4.jpg?v=125be1e2",
+   "links": {
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722969997466717453",
+    "youtube": "https://www.youtube.com/shorts/Pfxp_aV1bCg",
+    "instagram": "https://www.instagram.com/reel/DhWz47mMilD/",
+    "facebook": "https://www.facebook.com/reel/1030966079558213"
+   }
+  },
+  {
+   "id": "clip-3",
+   "title": "Scan an old receipt",
+   "line": "If you still have a receipt from the last time you sent money home, scan it. It shows you what the fee took and what the exchange rate took. Your name and account number get covered on your phone first.",
+   "date": "2026-12-24",
+   "seconds": 24,
+   "tall": true,
+   "learn": false,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/clip-3.mp4?v=7b1a2b86",
+   "poster": "https://app.remitbridgelabs.org/videos/clip-3.jpg?v=a9643e55",
+   "links": {
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723041911631727886",
+    "youtube": "https://www.youtube.com/shorts/oHWBl4sVesk",
+    "instagram": "https://www.instagram.com/reel/DhWztGuSBAc/",
+    "facebook": "https://www.facebook.com/reel/1768128504910218"
+   }
+  },
+  {
+   "id": "clip-2",
+   "title": "Zero fees still cost you",
+   "line": "Next time an app says zero fees, look up the real exchange rate and then look at the one they gave you. That gap is money your family doesn't get.",
+   "date": "2026-12-24",
+   "seconds": 26,
+   "tall": true,
+   "learn": true,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/clip-2.mp4?v=9d3af19c",
+   "poster": "https://app.remitbridgelabs.org/videos/clip-2.jpg?v=bde4a22d",
+   "links": {
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723041659633634573",
+    "youtube": "https://www.youtube.com/shorts/qghADpNmEX0",
+    "instagram": "https://www.instagram.com/reel/DhWzdImBfFe/",
+    "facebook": "https://www.facebook.com/reel/2254944601899311"
+   }
+  },
+  {
+   "id": "clip-1",
+   "title": "One paycheck, three households",
+   "line": "1 paycheck, 3 households, 3 countries. When the money is already split that many ways, losing even a little of it on a transfer matters.",
+   "date": "2026-12-24",
+   "seconds": 34,
+   "tall": true,
+   "learn": true,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/clip-1.mp4?v=cd3960a2",
+   "poster": "https://app.remitbridgelabs.org/videos/clip-1.jpg?v=1b7a0e11",
+   "links": {
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723042125524372750",
+    "youtube": "https://www.youtube.com/shorts/XqeVW7BTUZA",
+    "instagram": "https://www.instagram.com/reel/DhW0Mf0MxOE/",
+    "facebook": "https://www.facebook.com/reel/2927409514310745"
+   }
+  },
+  {
+   "id": "trailer",
+   "title": "See what really arrives",
+   "line": "Sending $200 home costs about $12.72 on average (World Bank, Q3 2025). The fee is easy to see, but the part they take from the exchange rate usually isn't. So I built an app that shows you both before you send.",
+   "date": "2026-12-23",
+   "seconds": 50,
+   "tall": false,
+   "learn": false,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/trailer.mp4?v=5f1abbac",
+   "poster": "https://app.remitbridgelabs.org/videos/trailer.jpg?v=c44c88fe",
+   "links": {
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722688658351967501",
+    "youtube": "https://www.youtube.com/watch?v=mrIK1KUyOSg",
+    "instagram": "https://www.instagram.com/reel/DhSM3ILhPhr/",
+    "facebook": "https://www.facebook.com/reel/1052067200723622"
+   }
+  },
+  {
+   "id": "demo",
+   "title": "The full RemitBridge demo",
+   "line": "This is a full demo of the app I built. \"Zero fee\" transfers can still cost your family money, so it shows you how much before you send.",
+   "date": "2026-12-23",
+   "seconds": 177,
+   "tall": false,
+   "learn": true,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/demo.mp4?v=983fafbe",
+   "poster": "https://app.remitbridgelabs.org/videos/demo.jpg?v=6e34c5ca",
+   "links": {
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722689592243064095",
+    "youtube": "https://www.youtube.com/watch?v=W_eArDmC6X0",
+    "instagram": "https://www.instagram.com/reel/DhW1sddOUxg/",
+    "facebook": "https://www.facebook.com/reel/1743034970902698"
+   }
+  },
+  {
+   "id": "clip-6",
+   "title": "How I built it",
+   "line": "How I built my app. It's React Native, Supabase and Python, and then a LOT of double checking, because 1 wrong price would make the whole thing pointless.",
+   "date": "2026-12-23",
+   "seconds": 51,
+   "tall": true,
+   "learn": false,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/clip-6.mp4?v=df41ecc6",
+   "poster": "https://app.remitbridgelabs.org/videos/clip-6.jpg?v=529d59ad",
+   "links": {
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7722689973098482958",
+    "youtube": "https://www.youtube.com/shorts/1hRSGXAz234",
+    "instagram": "https://www.instagram.com/reel/DhWzECPsriZ/",
+    "facebook": "https://www.facebook.com/reel/2155278115193614"
+   }
+  }
+ ]
+}
