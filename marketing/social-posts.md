@@ -4,7 +4,7 @@
 |---|---|---|
 | YouTube | youtube.com/@RemitBridgeLabs | Banner, description, four links and contact email live. Trailer: https://youtu.be/mrIK1KUyOSg. Clip 6 as a Short: https://youtube.com/shorts/1hRSGXAz234. Added 2026-12-24: the story film, https://youtu.be/TI3fdtz-HRk, and clip 2 as a Short, https://youtube.com/shorts/qghADpNmEX0 |
 | TikTok | tiktok.com/@remitbridgelabs | Name and bio live. The trailer, clip 6 and the RemitBridge demo were posted by Angad from his phone, 2026-12-23. All six clips and the story film are up since 2026-12-24 (D226) |
-| Instagram | instagram.com/remitbridgelabs | Logo, bio, links and the trailer reel live. Nothing with Angad's face, until he says so |
+| Instagram | instagram.com/remitbridgelabs | Logo, bio and links live. Trailer, story film and clips 1 to 6 are up since 2026-12-24. The demo is still missing. Every post with Angad's face gets **angad.buildz** as a collaborator (Angad, 2026-12-24); none has it yet |
 
 Angad's pace (2026-12-23): two videos each on TikTok and YouTube to start, the trailer and clip 6. The
 demo went on YouTube the same day; clips 1 to 5 go up from December 24, two a day on TikTok (D207): 2 and 3, then 1 and 4, then 5.
@@ -79,7 +79,7 @@ App screens are from 2026, and prices change.
 
 ## Vertical clips from the RemitBridge demo (Angad approves before posting)
 
-1080x1920 with captions, made by `marketing/cac-clips`. For TikTok and YouTube Shorts. Not for Instagram: no clips with Angad's face there until he says so. Not made for kids.
+1080x1920 with captions, made by `marketing/cac-clips`. For TikTok, YouTube Shorts and, since Angad's yes on 2026-12-24, Instagram. Not made for kids.
 
 Each clip gets an animated opening, which adds about 2.3 s, and one line of text over the whole video. The lengths below leave the opening out. Angad approved it on clip 6, and clips 1 to 5 have it too.
 
@@ -142,6 +142,23 @@ Contact: hello@remitbridgelabs.org
 - TikTok caption: You don't even need to download anything for this one. Text the bot "500 to India" on WhatsApp and it tells you what each company would give your family. It works in English and Hindi #whatsapp #india #nri #sendingmoney
 - YouTube Shorts title: Compare the cost of sending money, on WhatsApp #Shorts
 - YouTube Shorts description: Don't want another app? Ask on WhatsApp, in English or Hindi. Then the lines above.
+
+### On Instagram (2026-12-24)
+
+The captions are the TikTok ones, with "link in the bio" added to most. Uploaded as 30 fps copies under 10 MB.
+
+- Clip 1: https://www.instagram.com/reel/DhW0Mf0MxOE/
+- Clip 2: https://www.instagram.com/reel/DhWzdImBfFe/
+- Clip 3: https://www.instagram.com/reel/DhWztGuSBAc/
+- Clip 4: https://www.instagram.com/reel/DhWz47mMilD/
+- Clip 5: https://www.instagram.com/reel/DhW0DDvgXR2/
+- Clip 6: https://www.instagram.com/reel/DhWzECPsriZ/
+- Story film: https://www.instagram.com/reel/DhWXxm-yRqq/ (his headshot is in it, so it gets the collaborator too)
+- Trailer: https://www.instagram.com/reel/DhSM3ILhPhr/ (no face, no collaborator)
+- Demo: refused twice with "could not be shared", while the browser was changing accounts. Try again.
+
+A posted reel can still get a collaborator: its three dots, Edit, Add collaborators. "angry.buildz" also comes up in that search and is a
+stranger. On 2026-12-24 RemitBridge's account couldn't find angad.buildz at all, though its page is public.
 
 ## The "What would you do?" videos (drafts, none posted)
 
