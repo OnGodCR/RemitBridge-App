@@ -17,9 +17,9 @@ The next app version carries the new privacy date, so signed-in people will be a
 
 ## 2026-12-25: version 1.1.0 sent to the stores (D250)
 
-**Apple:** 1.1.0 (15) submitted, "Waiting for Review", up to 48 hours. It releases on its own once approved. **Google Play:** a production release is
-open with its notes typed in, but not saved: Play saves a draft only once a file is in it. Build 14 is in Angad's Downloads as
-`RemitBridge-1.1.0-14-play.aab` (145 MB, over the 10 MB limit of Claude's browser tools), so he drags it in, then Claude presses Next and sends it.
+**Apple:** 1.1.0 (15) submitted, "Waiting for Review", up to 48 hours. It releases on its own once approved. **Google Play:** 14 (1.1.0)
+sent for review the same day, full rollout to every country already on the list; reviews usually take up to 7 days, and it also goes live on its own. Angad had to
+drag the .aab in (145 MB; Claude's browser tools stop at 10 MB). Its one warning, no deobfuscation file, is the optional one 1.0.0 had.
 Both builds are from commit 9493484 and were opened to check that RemitTok is inside. 256 of 256 tests pass. RemitTok has not been tried on a real phone.
 **The App Store pictures were half old:** the approved set (D217) was only in the large-iPhone slot, and the medium one, which most iPhones use, still had
 October's. `iphone-6.3` (1206 x 2622, resized from `iphone-6.9`) now fills it in all four languages through `mobile/store.config.json`. After any redraw,

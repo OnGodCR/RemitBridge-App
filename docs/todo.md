@@ -29,7 +29,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza goes through its web form.
 - [ ] **Send the 10 pilot emails** (due 2027-01-04): read them first and skip any you don't want.
 - [x] **Say yes to sending version 1.1.0 to both stores**: yes, 2026-12-25 (D250).
-- [ ] **Try version 1.1.0 on your phone**: open expo.dev/accounts/ongodcr/projects/remitbridge/builds/56d079e3-8af2-4264-aca3-fccc8b046fa9 in Samsung Internet and install it. Check a price, a scan and Remmy.
+- [ ] **Try version 1.1.0 on your phone**: once the update shows up in the App Store or Google Play. Swipe through RemitTok, then check a price, a scan and Remmy.
 - [ ] **Ask people who already use the app for a rating**: one at a time, never for anything in return. The message is in "Emails and posts to send".
 - [x] **Do YouTube's one-time verification**: it makes links in descriptions clickable. The phone part is done, so custom thumbnails already work. Done 2026-12-24.
 - [ ] **Message one Facebook group admin**: start with Indians in Seattle. The drafts are in "Facebook group posts".
@@ -263,7 +263,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 - [x] **RemitBridge inbox** cleaned 2026-12-23: 101 emails moved to Trash (Facebook alerts, newsletters, old automated notices, test messages). Replies, account and security mail kept. Gmail empties them after 30 days.
 - [x] **Google Play listing** (D210, D213): the new text, trailer and pictures (D217) are live, approved 2026-12-23 (D218).
-- [ ] **Version 1.1.0** (D213, D250): sent to Apple for review 2026-12-25 (build 15), and it goes live on its own once approved. Left: Google Play. Angad drags `RemitBridge-1.1.0-14-play.aab` from Downloads into the open release, then Claude sends it.
+- [ ] **Version 1.1.0** (D213, D250): sent to Apple for review 2026-12-25 (build 15), and it goes live on its own once approved. Sent to Google Play too (build 14), usually up to 7 days. Left: both approvals.
 - [ ] **Apple's new age rating questions** (due 2027-01-15): two answers, location sharing and dating, both no. App Store Connect, App Information.
 - [ ] **Google Play wants smaller Android code** (due 2027-01-31): Play warns that code shrinking is below its limit, to fix by February 2027 or the app may be shown less. Turn on R8 and try it on a phone.
 - [ ] **China on the App Store** (due 2027-01-31): Apple asks for a security assessment and an AI filing to stay in mainland China. Filing them, or taking China off the list, is Angad's call.
