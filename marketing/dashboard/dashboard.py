@@ -99,7 +99,7 @@ def build(today=None):
     for i in {**planned, **done}:
         p = {**planned.get(i, {}), **done.get(i, {}), 'id': i}; p['links'] = p.get('links', {}); p['need'] = targets(p); p['v'] = version(p)
         real = bool(p['links'] or p.get('made')); p['video'] = have['media'].get(i) if real else None; p['picture'] = have['thumbs'].get(i) if real else None; out[i] = p  # no picture until there is a post
-        if p['picture'] and p['slot'] == 'carousel': p['slides'] = [p['picture'], *(have['thumbs'][s] for n in range(2, 21) if (s := f'{i}_{n}') in have['thumbs'])]
+        if p['picture'] and p['slot'] == 'carousel': p['slides'] = [p['picture'], *(have['thumbs'][s] for n in range(2, p.get('count', 20) + 1) if (s := f'{i}_{n}') in have['thumbs'])]
         if not real and p.get('blog'): p['cover'] = have['thumbs'].get(f"blog-{p['blog']}")  # the blog post's own picture, for the calendar
     for i, p in out.items():
         m = marks.get(i, {}); long = out.get(p.get('of')); ok, note = m.get('ok', {}), m.get('note', {})
@@ -391,7 +391,7 @@ if __name__ == '__main__':
         if not a or a == ['--quiet']: serve(show=not a)
         elif a[0] == 'live' and len(a) == 2: live(a[1])
         elif a[0] == 'ok' and len(a) == 2: print('Yes. Angad approved', allowed(a[1])['title'])
-        elif a[0] == 'made' and len(a) == 2: change(a[1], lambda e: e.__setitem__('made', datetime.now().astimezone().isoformat(timespec='seconds'))); print(f'{a[1]} now waits for his OK')
+        elif a[0] == 'made' and len(a) == 2: change(a[1], lambda e: e.update({'made': datetime.now().astimezone().isoformat(timespec='seconds')} | ({'count': n} if a[1].endswith('-3') and (n := len(list((DATA / 'thumbs').glob(f'{a[1]}*.jpg')))) else {}))); print(f'{a[1]} now waits for his OK')
         elif a[0] == 'posted' and len(a) in (4, 5): posted(*a[1:]); print(f'{a[1]} is up on {a[2]}')
         elif a == ['insights']: tell()
         elif a == ['pull']: print('\n'.join(f'{k}: {v}' for k, v in pull_all().items()) or 'Nothing is connected on this Mac.')
