@@ -1,0 +1,17 @@
+/**
+ * The carousels and still posts, one list of slides per calendar ID.
+ * A slide is a photo and a few words. *Stars* turn words green. `source` names where a figure comes from, on the slide itself.
+ * Photos: the story film's own (../story-video/photo-list.md says who took them), or a file in photos/. They stay out of git.
+ */
+const film = (n) => `../story-video/photos/${n}`;
+export const POSTS = {
+  '2027-01-01-3': [
+    { photo: film('src/india-full.jpg'), at: '46% 100%', zoom: 1.0, words: ['$905 BILLION', '*SENT HOME*'], source: 'World Bank, 2024' },
+    { photo: film('src/key.jpg'), at: '50% 30%', zoom: 1.25, words: ['RENT'] },
+    { photo: film('src/chai.jpg'), at: '52% 42%', zoom: 1.5, words: ['FOOD'] },
+    { photo: film('src/backpack.jpg'), at: '50% 60%', zoom: 1.0, words: ['SCHOOL'] },
+    { photo: film('src/pills.jpg'), at: '38% 40%', zoom: 1.12, words: ['MEDICINE'] },
+    { photo: film('src/calculator.jpg'), at: '50% 45%', zoom: 1.35, words: ['FEES COME', '*OUT OF THIS*'] },
+    { end: true, words: ['SEE WHAT', '*ARRIVES*'] },
+  ],
+};

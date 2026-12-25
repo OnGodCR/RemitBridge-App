@@ -276,7 +276,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       (a weekly long video, its clips, or something else). 360 posts. Claude makes and posts them. Posts with his face get angad.buildz as a
       collaborator; on TikTok only before posting (D234). **The dashboard is live (D240, D242)** at remitbridge-posts.vercel.app, behind his Vercel sign-in: `marketing/dashboard/README.md`. **Never post anything he hasn't approved there** (`dashboard.py ok <id>`). Every script for
       January and all AI videos is written, with January's captions. Left: February and March's long scripts and captions; thumbnails (not until he says); Angad's filming (93 short scripts are ready); connecting the four
-      platforms, which needs keys he makes; where the AI voice comes from.
+      platforms, all set up to the point where he makes the keys (HANDOFF, 2026-12-25); songs for the carousels, which now follow Overtime's style (`marketing/stills`, D243).
 - [ ] **Version 1.1.0 and the store listings (D213-D217, 2026-12-23):** the pictures were redrawn like Duolingo's listing (D217), approved by Angad. **Google Play's new listing is live (approved 2026-12-23, D218).** The App Store's text and pictures (English, Spanish, Vietnamese, Hindi) are entered as 1.1.0; the rating box and five languages are in the code; builds started. The tax-help flyer is in
       `marketing/flyer/`. Left: a try on a phone, then his yes to submit 1.1.0.
 

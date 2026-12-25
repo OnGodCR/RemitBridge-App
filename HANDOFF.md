@@ -15,6 +15,15 @@ goes stale when that page changes. Checked in Chrome from 320 to 1280, with redu
 First screens are sized from the window (`--sh` and `--pw` in `landing.css`, D239); check 1280x720 after changing anything above the fold.
 The next app version carries the new privacy date, so signed-in people will be asked to accept again.
 
+## 2026-12-25: connecting the platforms, and the Overtime look
+
+Angad asked Claude to connect the analytics from his computer. Everything up to the keys is set; keys, sign-ins and new accounts are his.
+YouTube: the Data API is on in the Google Cloud project, and the key form is filled in, waiting for Create. Instagram: the Meta app has the basic and
+insights permissions, and `remitbridgelabs` was invited as an Instagram tester; the invitation has to be accepted from that account, then the token is
+made under "API setup with Instagram login". Facebook: the app has `pages_show_list`, `pages_read_engagement` and `read_insights`, and the Graph API
+Explorer is set to ask for only those. TikTok: needs a developer account, which he has to sign up for. The Meta app is the live WhatsApp one; its
+WhatsApp use case wasn't touched. Carousels: `marketing/stills` (D243), with January 1 drawn as the sample. Voice credits: D244.
+
 ## 2026-12-24: the posts dashboard, and four posts a day
 
 Angad's new plan (D241): each day an AI video with a voice, him explaining something, a carousel, and a misc post. 360 posts, in

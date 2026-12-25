@@ -2896,3 +2896,11 @@ approved by me before it actually gets posted"). It lives at remitbridge-posts.v
 his Mac only"; numbers, keys and small video copies sit in a private Vercel store. An OK covers one version of a post, so a new cut, caption or date
 asks again (Claude's default, the strict reading of his words). Posts that aren't made have a blank picture and their own Ideas tab: he asked
 whether everything "scheduled" existed, and 246 of 254 didn't. The look follows cluely.com, at his request, in the app website's green.
+
+**D243. Carousels and still posts follow Overtime's style** (Angad, 2026-12-24: "use the overtime style... they have very few words"). One close photo
+a slide, one to six huge condensed words at the bottom, brand green rising behind them. `marketing/stills` draws them; its README lists what we took.
+Which songs go on them is his to say.
+
+**D244. One ElevenLabs account, no extras** (Claude, 2026-12-24; Angad had offered several). ElevenLabs allows one free account per person and its use
+policy rules out extra ones for more credits, so a second could get his first shut off. One free month (10,000 credits) covers January's AI videos
+(7,899 characters). February and March run about 1,200 and 2,500 over. Its Impact Program gives approved nonprofits a year of Pro for free; applying is Angad's call.

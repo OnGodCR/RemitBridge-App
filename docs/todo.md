@@ -20,7 +20,9 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Film 16 short videos** (due 2026-12-30).
 - [ ] **Film 19 short videos** (due 2026-12-31).
 - [ ] **Film the first long video** (due 2027-01-02): sideways, about four minutes. After that, one every Saturday.
-- [ ] **Connect the four platforms to the dashboard**: the steps are at the bottom of its Analytics page. YouTube takes about 3 minutes, so start there.
+- [ ] **Connect the four platforms to the dashboard**: YouTube (press Create, copy the key), Instagram (accept the tester invite as remitbridgelabs, then make the token), Facebook (generate and extend the token), TikTok (sign up for a developer account). Paste each one on the Analytics page.
+- [ ] **Pick the songs for the carousels.**
+- [ ] **Say yes or no to applying for ElevenLabs' free year for nonprofits.** January is covered without it.
 - [ ] **TikTok account check** on your phone: profile, menu, TikTok Studio, Account check. Tell Claude if anything isn't green.
 - [ ] **Take Safari out of full screen** with Instagram's automations open, for the REMIT reply (Claude sees a blank picture in full screen): business.facebook.com/latest/inbox/automated_responses, choose RemitBridge, then Create automation.
 - [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.
