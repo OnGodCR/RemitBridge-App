@@ -4,7 +4,18 @@
 |---|---|---|
 | YouTube | youtube.com/@RemitBridgeLabs | Banner, description, four links and contact email live. Trailer: https://youtu.be/mrIK1KUyOSg. Clip 6 as a Short: https://youtube.com/shorts/1hRSGXAz234. Added 2026-12-24: the story film, https://youtu.be/TI3fdtz-HRk, and clip 2 as a Short, https://youtube.com/shorts/qghADpNmEX0 |
 | TikTok | tiktok.com/@remitbridgelabs | Name and bio live. The trailer, clip 6 and the RemitBridge demo were posted by Angad from his phone, 2026-12-23. All six clips and the story film are up since 2026-12-24 (D226) |
-| Instagram | instagram.com/remitbridgelabs | Logo, bio and links live. Trailer, story film and clips 1 to 6 are up since 2026-12-24. The demo is still missing. Every post with Angad's face gets **angad.buildz** as a collaborator (Angad, 2026-12-24); none has it yet |
+| Instagram | instagram.com/remitbridgelabs | Logo, bio and links live. All nine videos are up since 2026-12-24, and angad.buildz is a collaborator on the eight with Angad's face |
+
+## Collaborators: angad.buildz on every post with his face (D234)
+
+- **Instagram:** done on all eight (he accepted them himself). A posted reel can still get one: three dots, Edit, Add collaborators.
+- **YouTube:** done on all eight, accepted 2026-12-24. The channel is @Angad.buildz. A posted video can still get one: Studio, the video,
+  Show more, Collaboration, Invite a collaborator, Create link, Save. The link is the same for every video, and opening it as
+  @Angad.buildz lists all the open requests. Switch the channel on youtube.com first, then open Studio, then the link.
+- **TikTok: only while posting.** None of the nine has one, and Angad is fine with that (2026-12-24). TikTok's help describes "Invite collaborators" only
+  before a post goes up, and videos with the "Your brand" label can't be edited on the web at all. So **from now on, invite angad.buildz before
+  pressing Post.** TikTok doesn't give everyone the button. Its developer pages say an app can only start a collab for an account
+  with 50,000 followers or on TikTok's list, four a month. If the button isn't there, mention @angad.buildz in the caption.
 
 Angad's pace (2026-12-23): two videos each on TikTok and YouTube to start, the trailer and clip 6. The
 demo went on YouTube the same day; clips 1 to 5 go up from December 24, two a day on TikTok (D207): 2 and 3, then 1 and 4, then 5.
@@ -101,9 +112,9 @@ Contact: hello@remitbridgelabs.org
 - YouTube Shorts title: How I built RemitBridge, a free money transfer comparison app #Shorts
 - YouTube Shorts description: How I built RemitBridge: React Native, Supabase, Python and a lot of checking. Then the lines above.
 
-### Clips 1 to 5: all on TikTok since 2026-12-24 (on YouTube, clip 2 is up and the rest are scheduled, Pacific time)
+### Clips 1 to 5: all on TikTok and YouTube since 2026-12-24
 
-**1. One paycheck, three households** (32 s; YouTube Dec 25, 12 PM: https://youtube.com/shorts/XqeVW7BTUZA)
+**1. One paycheck, three households** (32 s; YouTube: https://youtube.com/shorts/XqeVW7BTUZA)
 
 - Text over the video: Remittances: one paycheck, three households
 - On TikTok: https://www.tiktok.com/@remitbridgelabs/video/7723042125524372750
@@ -119,7 +130,7 @@ Contact: hello@remitbridgelabs.org
 - YouTube Shorts title: "Zero fees" can still cost you #Shorts
 - YouTube Shorts description: "Zero fees" can still cost you. Check the exchange rate. Then the lines above.
 
-**3. Scan an old receipt** (22 s; YouTube Dec 24, 6 PM: https://youtube.com/shorts/oHWBl4sVesk)
+**3. Scan an old receipt** (22 s; YouTube: https://youtube.com/shorts/oHWBl4sVesk)
 
 - Text over the video: what your old transfer really cost
 - On TikTok: https://www.tiktok.com/@remitbridgelabs/video/7723041911631727886
@@ -127,7 +138,7 @@ Contact: hello@remitbridgelabs.org
 - YouTube Shorts title: Scan an old transfer receipt, see what it really cost #Shorts
 - YouTube Shorts description: Scan an old transfer receipt and see what it really cost. Then the lines above.
 
-**4. Meet Remmy** (18 s; YouTube Dec 25, 6 PM: https://youtube.com/shorts/Pfxp_aV1bCg)
+**4. Meet Remmy** (18 s; YouTube: https://youtube.com/shorts/Pfxp_aV1bCg)
 
 - Text over the video: meet remmy
 - On TikTok: https://www.tiktok.com/@remitbridgelabs/video/7722969997466717453
@@ -135,7 +146,7 @@ Contact: hello@remitbridgelabs.org
 - YouTube Shorts title: Meet Remmy, the assistant inside RemitBridge #Shorts
 - YouTube Shorts description: Meet Remmy, the assistant inside RemitBridge. Then the lines above.
 
-**5. The WhatsApp bot** (17 s; YouTube Dec 26, 12 PM: https://youtube.com/shorts/uuFgTae2fvI)
+**5. The WhatsApp bot** (17 s; YouTube: https://youtube.com/shorts/uuFgTae2fvI)
 
 - Text over the video: sending money home? text this bot first
 - On TikTok: https://www.tiktok.com/@remitbridgelabs/video/7723042589913517326
@@ -155,10 +166,12 @@ The captions are the TikTok ones, with "link in the bio" added to most. Uploaded
 - Clip 6: https://www.instagram.com/reel/DhWzECPsriZ/
 - Story film: https://www.instagram.com/reel/DhWXxm-yRqq/ (his headshot is in it, so it gets the collaborator too)
 - Trailer: https://www.instagram.com/reel/DhSM3ILhPhr/ (no face, no collaborator)
-- Demo: refused twice with "could not be shared", while the browser was changing accounts. Try again.
+- Demo: https://www.instagram.com/reel/DhW1sddOUxg/ (worked on the third try with the same file)
 
-A posted reel can still get a collaborator: its three dots, Edit, Add collaborators. "angry.buildz" also comes up in that search and is a
-stranger. On 2026-12-24 RemitBridge's account couldn't find angad.buildz at all, though its page is public.
+"angry.buildz" also comes up in the collaborator search and is a stranger.
+
+On YouTube, never change several scheduled videos to Public at once: on 2026-12-24 it failed and turned three of them private with no
+date. Publish each one from its own visibility menu.
 
 ## The "What would you do?" videos (drafts, none posted)
 

@@ -2842,3 +2842,9 @@ No price is on it, so it can't go out of date. It is on all eight paper videos, 
 **D233. The daily paper video is short and silent five days a week** (Claude's default, 2026-12-24). The free voice allows 10,000
 characters a month, about 14 stories, and a story every day would need about 60,000 over three months. So Mondays and Fridays get a
 long voiced story, and the other days get 10 to 20 seconds of paper, words and music. No paid plan. He can change this.
+
+**D234. The same posts on every platform, with angad.buildz as a collaborator** (Angad, 2026-12-24: "talking videos can go on
+instagram", "for every single post that has my face in it, add angadbuildz account as a collabrator", then the same for TikTok and
+YouTube). This ends "nothing with my face on Instagram". All nine videos are now public on TikTok, YouTube and Instagram. The eight with his face
+carry the collaborator on Instagram and YouTube. TikTok only offers it while posting, so he chose to leave the old ones and add it to
+future posts. How to do it on each platform is in `marketing/social-posts.md`.
