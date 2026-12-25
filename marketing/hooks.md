@@ -1,0 +1,103 @@
+# RemitBridge Hooks: The Master Guide
+
+Read this before writing any post. A hook is the first few seconds, the part that decides if somebody stays. On December 25, 2026 I went through TikTok and Instagram, opened the videos that did well in our kind of topics, and looked at their first seconds frame by frame. I also looked at videos from the same accounts that flopped, because the look and the voice are the same in both, so the difference is mostly the idea and the opening.
+
+Every view count below was read that day and has moved since. A hit has some luck in it, so treat these as strong hints. I add our own numbers here once we have enough posts to learn from.
+
+1) The five rules
+   a) Start with a person in trouble. A family, a phone, a decision. The fee, the word or the app comes after.
+   b) Say one thing that doesn't add up, inside three seconds. Everybody should get it with no background.
+   c) Show a face, or the thing itself, in the very first frame. No logo, no title card, no "hey guys", no empty room.
+   d) Put the first line on the screen in seven words or fewer, and make it the same words you say.
+   e) Make the ending something people argue about or send to someone.
+
+2) The biggest lesson for us: the feeling comes before the fee
+   _This one matters most, because most of our topics are about fees and rates._
+   a) I searched TikTok for videos explaining hidden fees and exchange rates. Most of them had between 0 and 30 likes, even the ones that were right and well made.
+   b) A young guy sitting in the dark, with one line about not getting why immigrant parents send money home, got [1.6 million views](https://www.tiktok.com/@777void/video/7676396127868030239). It is eight seconds long, and the account has about 2,000 followers.
+   c) A man talking about what sending $100 home really costs him, in hours of work, got [142,000 views](https://www.tiktok.com/@freddyfoffe/video/7696659789513805086). Same subject as ours, told as a life.
+   d) So we keep teaching the same things. We just open on the family, and the fee is the answer to the story.
+
+3) AI videos that did really well, and what their first seconds do
+   _These are the ones closest to ours: short animated stories where you have to pick a side._
+   a) [£800 on the last train](https://www.tiktok.com/@oddlylogicalwhatifs/video/7713712425824013607), 3.3 million views, 40 seconds. He is on screen in the first frame, the cash is in his hand before three seconds, and at about eight seconds you see his rent bill, for the same amount. Then around 26 seconds you find out the person who lost it is losing their home. Both answers hurt, and that's why it works.
+   b) [The A or B account you sent me](https://www.instagram.com/d1lemm0/reel/DhSutxYh6bD/), 1.8 million views, 47 seconds. A scared face fills the first frame. The first sentence is already a disaster, and every two or three seconds it gets worse.
+   c) [Two kids with the same name](https://www.tiktok.com/@coolfunstories4/video/7721623553644252424), 1.6 million views, 71 seconds. A normal classroom, then one strange thing, then a stranger one. No danger at all, you just need to know.
+   d) [Who's at the door](https://www.tiktok.com/@oddlylogicalwhatifs/video/7718842659539881249), 915,000 views, 64 seconds. Your husband is in the kitchen, so who is ringing the bell? One ordinary picture and one thing wrong with it, done by second three.
+   e) [The wrong number text](https://www.tiktok.com/@quietlygenius1/video/7715146023517113614), 340,000 views, from an account with 205 followers. It is paper cutouts on brown paper, so very close to our look. The first thing you see is a text message being typed on a phone.
+   f) Stories about sudden money do well on Instagram too: [finding $20 million](https://www.instagram.com/p/DeiLquUOdXr/) has 151,000 likes, and [an offer of $1 billion](https://www.instagram.com/p/DfLgM5mEaqL/) has 162,000.
+
+4) What those openings have in common
+   a) They say "you". You found it, you opened the door, it's your sister.
+   b) The first sentence is short and finished. It gives the place, the problem and who it's about.
+   c) The picture changes every two to four seconds at the start, and it always shows what the voice is saying right then.
+   d) Two to four words on screen at a time, right in the middle, often with the important word in another color.
+   e) Something new goes wrong around eight seconds, and again near the middle.
+   f) They run 40 to 70 seconds, longer than I expected. Ours can be 35 to 60 if the story earns it.
+
+5) What flopped, from the same people
+   a) [Your brother's money in a box](https://www.tiktok.com/@oddlylogicalwhatifs/video/7720991515438353697) got 6,400 views from the same account as the train video. It opens on a box in a closet with nobody in it, and you need three facts before you understand the problem. It is also newer, so some of the gap is time.
+   b) The paper account's other videos mostly sit between 250 and 3,500 views. They look the same. They're about old predictions and thought experiments, and the hit was about a text you probably got yourself.
+   c) The same A or B video that got 1.8 million on Instagram had about 5,500 on TikTok. So one platform being quiet doesn't mean the video is bad.
+
+6) Hooks for our AI videos
+   _All of these are ours and made up. If a story uses a rate or a price, the video still says on screen that it's an example._
+   a) What would you do: "You have two hundred dollars. Two people need it tonight." Or, "Your cousin owes you eight hundred dollars. He just posted a new car."
+   b) Spot the scam: show the message being typed, and say nothing about scams yet. "Your cousin needs money right now. But he can't talk on the phone."
+   c) Things parents say: "Your mom says she doesn't need anything. Look at her fridge."
+   d) Guess: "One of these apps says zero fees. It's the one that costs your mom more."
+   e) True or false: "If there's no fee, it's free. True or false?" Then three seconds to pick.
+   f) Word of the week: the person first and the word last. "Your mom got less than you thought. There's a word for where it went."
+
+7) Hooks for the videos where you talk
+   _Say the line first, then who you are. Nobody needs your name in the first sentence._
+   a) A real thing you did: "I followed two hundred dollars to Mexico, and it got smaller twice."
+   b) Something that sounds wrong: "Your app says sent. Your mom says there's nothing there. You're both right."
+   c) One plain instruction: "Don't send money home on a Friday night."
+   d) Your own story: "My grandparents live in India, and I couldn't find out how much of our money gets there."
+   e) A scam: read the message out loud like it was sent to you. [This one](https://www.tiktok.com/@john.finds.stuff/video/7721481697765641485) does exactly that, just a face and a small mic, and got 602,000 views.
+   f) Start talking the moment the video starts, close to the camera, with the line written above your head for the first three seconds.
+   g) Building an app is not a hook by itself. Most "I built an app in high school" videos I found had under 300 likes. An app you built for your grandparents is different: [an 18-year-old who made one for his grandma](https://www.tiktok.com/@celunaapp) gets around 4,400 views on a normal video and up to 79,000, with about 1,600 followers.
+
+8) Hooks for carousels and still posts
+   a) The first slide is the hook. One to six huge words over one close photo, the way we already do it. "SENT. NOT THERE." or "YOUR MOM GOT LESS."
+   b) The second slide has to work alone as well, in case that's the one somebody sees.
+   c) The money carousels with the most likes in my search were useful lists, with a number on the first slide. For ours: "5 things to check before you send".
+   d) The best posts from that 18-year-old's app were also practical lists, the kind you save for later.
+
+9) Hooks for the long video, its clips and the app
+   a) Long video: the first 20 seconds say what you'll find out and show the most surprising bit. YouTube marks a video as doing well at the start if at least half the people are still there after 30 seconds.
+   b) Clips: cut in on the strongest sentence, even if it's the middle of a thought. Then explain.
+   c) In the app and Ask Remmy: show the answer first, then how you got it.
+   d) The RemitBridge intro animation on our first clips goes against rule 1c. For new clips I'd open on the sentence and keep the animation for the end. That one is your call.
+
+10) Endings and captions
+   a) End on the question and stop. For stories, "A or B?" is enough.
+   b) Give people a reason to send it. A small account with [five videos](https://www.tiktok.com/@whatwouldyoudobabe) asks you to send each one to your boyfriend, and gets 14,500 to 477,000 views. Ours is "send this to whoever sends the money in your family".
+   c) The caption repeats the problem in one line. The app goes last, because the outro already says it.
+
+11) What the platforms and the studies say
+   a) TikTok tells advertisers to put the hook in the [first six seconds](https://ads.tiktok.com/help/article/creative-best-practices?lang=en), and to say what it's about in the first three.
+   b) Instagram said in 2023 that Reels are ranked by [how likely you are to send it on, watch to the end and like it](https://about.instagram.com/blog/announcements/instagram-ranking-explained). It shows a Reel to fewer people if it's mostly text, blurry, has a watermark or was already posted.
+   c) YouTube looks at [whether people watch or scroll past, and how long they stay](https://support.google.com/youtube/answer/11914225?hl=en). A Short counts a view the moment it starts, so views alone don't tell us if a hook worked.
+   d) A study of real headline tests found that each [negative word raised clicks by 2.3%](https://pmc.ncbi.nlm.nih.gov/articles/PMC10202797/), and sad worked better than angry or scary. It was news headlines, so it's a hint for us.
+   e) Another study found that [too vague and too detailed both lose](https://pmc.ncbi.nlm.nih.gov/articles/PMC11704130/). Give the problem and hold back the answer.
+   f) I skipped the percentages all over marketing blogs, like how many people leave in three seconds. They disagree with each other and I couldn't trace them.
+
+12) Check this before anything gets made
+   a) Would somebody who has never sent money home still want to know what happens?
+   b) Cover the sound. Does the first frame make sense? Now cover the picture. Does the first sentence?
+   c) Can you say the problem in one breath?
+   d) Is it true? A made-up example says so, and a real number has its source and date.
+   e) No strangers' faces, no kids, no emojis, nothing copied from the videos above. We take the idea of how they open, never their story, art or music.
+
+13) How we find out what works for us
+   a) Every new post opens one of five ways: a problem, something that doesn't add up, a message on a phone, a question, or a plain instruction. I write down which one.
+   b) After two weeks in January I compare them on each platform by itself, by how long people stayed and how many sent it on. Views come second.
+   c) We make more of the two best and drop the worst.
+   d) Our 9 posts so far are too few to learn from, so nothing here is based on them.
+
+14) What I couldn't check
+   a) I watched the pictures and read the words on screen. I didn't listen to the sound, so there's nothing here about voices or music.
+   b) Instagram hides most view counts, so some of its numbers are likes.
+   c) I could only see what these accounts left up. Flops that got deleted don't show.

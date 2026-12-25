@@ -41,18 +41,30 @@ Business, which gives Page permissions only through a login configuration. "Remi
 The dashboard also has a Docs page: every Google Doc Claude has written for Angad (D247).
 Carousels: `marketing/stills` (D243), with January 1 drawn as the sample. Voice credits: D244.
 
+## 2026-12-25: the hook guide, the calendar and one Drive folder (D248)
+
+- **Hooks:** `marketing/hooks.md`, also a [Google Doc](https://docs.google.com/document/d/1ifW3mACzS-PZ1oQrWtLMrFB-vDsXTT5OjhbRDCk7Wdk/edit). Read it before writing a script, caption or carousel. The short version: open on a
+  feeling or a person, never on "fees". Not checked: which sounds and voices work. Many January scripts open slowly by its rules; rewriting the
+  openings is offered, not done.
+- **Calendar:** the dashboard's Scheduled tab shows all 360 posts by month. Ideas is gone.
+- **Drive:** everything is in "RemitBridge" in Angad's personal Drive (the old "RemitBridge Final Videos" folder, same link), and the RemitBridge
+  account can edit it: 01 Plans and research, 02 Scripts, captions and blog posts, 03 Emails and posts to send, 04 Videos (with his raw footage),
+  05 Pictures and carousels, 06 Older versions, and RemitBridge Labs (the company papers, still owned by the RemitBridge account). The full-quality trailer and demo are only on his Mac, too big for Claude to upload.
+- **He wants the outro changed on all eight AI videos:** the brown at the end doesn't match our colors (his notes on 2027-01-04-1 and 2027-01-08-1).
+  Not started. After redoing them, run `dashboard.py made` for each, so he's asked again.
+
 ## 2026-12-24: the posts dashboard, and four posts a day
 
 Angad's new plan (D241): each day an AI video with a voice, him explaining something, a carousel, and a misc post. 360 posts, in
 `marketing/calendar/calendar.json`, made by `plan.py`. The dashboard is live at https://remitbridge-posts.vercel.app,
 behind Angad's Vercel sign-in (D240, D242). Each post needs his OK before it goes up: `dashboard.py ok <id>` first, always. The eight finished
-paper videos are waiting for it; the other 246 planned posts are ideas. No platform is connected yet. How it works: `marketing/dashboard/README.md`.
+paper videos are waiting for it. How it works: `marketing/dashboard/README.md`.
 He asked for the dashboard and post pages first, then scripts, and no thumbnails yet.
 Done: Posted, Scheduled, Needs you and Analytics, a page for every post, his 93 short scripts, and the part that gets numbers from the platforms.
 Then the words: `voice.md` (all 82 new AI videos), `long.md` (January's four long videos, whose five parts are also the clips) and `captions.md`
 (January), all in `marketing/calendar`. Left: long scripts and captions for February and March, making the posts, and thumbnails when he says go.
-Posts that aren't made show a blank picture. **No platform is connected yet**: he makes the keys, with the steps under Analytics.
-Instagram's numbers haven't been read at all. For him to decide: where the AI voice comes from, since the free allowance doesn't cover 82 videos at once.
+Posts that aren't made show a blank picture. All four platforms are connected since 2026-12-25.
+For him to decide: where the AI voice comes from, since the free allowance doesn't cover 82 videos at once.
 The Google Docs for the calendar and for recording session 1 are out of date; the dashboard replaced them.
 
 ## 2026-12-24: samples of the new post types, and the dashboard on hold
@@ -64,7 +76,7 @@ screen short on Yearly cost (story 102), the swipe-through for blog post 1, a wo
 The dashboard is not started: he asked for free tools to be looked at first. Findings: `marketing/analytics-tools.md`. Next: his notes on the
 samples, and which tool.
 
-## 2026-12-23: RemitBridge's Google Docs moved to the RemitBridge Drive
+## 2026-12-23: RemitBridge's Google Docs moved to the RemitBridge Drive (replaced on 2026-12-25 by D248)
 
 Eleven docs that were in Angad's personal Google account now belong to remitbridgelabs@gmail.com, in its My Drive: the
 marketing plan, Marketing ideas, Customer research, Facebook group posts, Emails and posts to send, Captions to copy,

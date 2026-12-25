@@ -6,9 +6,9 @@ Every post from January to March 2027, plus what is already up: its picture, cap
 account first. `open.command` opens the same address.
 
 - **Posted:** what is up, with the numbers for each platform and a link to it there.
-- **Scheduled:** finished posts, waiting for Angad's OK or approved.
+- **Scheduled:** the calendar: every post by month, four a day, with a mark for where each one stands (Angad, 2026-12-25). Posts that aren't made
+  yet are here too, with a blank picture on purpose: no stand-ins.
 - **Needs you:** what to approve, then what to film, by filming day, each with a script for a teleprompter.
-- **Ideas:** planned, not made. These have a blank picture on purpose: no stand-ins (Angad, 2026-12-24).
 - **Analytics:** every platform together, and where to connect them.
 - **Docs:** every Google Doc Claude has written for Angad, with a link to each (`docs.json`).
 
@@ -23,6 +23,7 @@ account first. `open.command` opens the same address.
   `dashboard.py made <id>`, commit, push, then `live`. It then asks for his OK.
 - **`dashboard.py live '<share link>'`** sends new videos, pictures and numbers up and brings his approvals, change requests and "I filmed it"
   down. The link comes from the Vercel connector (`get_access_to_vercel_url`), lasts about a day, and lets anyone holding it in: never show it or save it.
+- **Before writing any script, caption or carousel:** read `../hooks.md`, the master guide on how posts should open (D248).
 - **The plan:** `../calendar/plan.py` makes `calendar.json` here. What Angad says is in `../calendar/scripts.md` and `long.md`, what the AI voice
   says is in `voice.md`, and captions are in `captions.md`. Change those, never the JSON, then run
   `python3 plan.py <website repo>/src/data/posts.js` in that folder.

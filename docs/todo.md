@@ -43,6 +43,11 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] Claude: scripts for January's four long videos, 2026-12-24
 - [x] Claude: words for all 82 new AI videos, 2026-12-24
 - [x] Claude: captions for January's posts, 2026-12-24
+- [x] Claude: the hook guide, 2026-12-25 (D248): `marketing/hooks.md`, also a Google Doc
+- [x] Claude: all 360 posts on the dashboard's calendar, 2026-12-25 (D248)
+- [x] Claude: every RemitBridge file in one Drive folder, shared with the RemitBridge account, 2026-12-25 (D248)
+- [ ] Claude: a new outro in RemitBridge colors on all eight AI videos, then ask for his OK again (due 2026-12-30)
+- [ ] Claude: rewrite January's openings to the hook guide, if Angad says yes
 - [ ] Claude: captions for February and March (due 2027-01-24)
 - [ ] Claude: thumbnails, once Angad says go
 - [ ] Claude: the 28 blog carousels (due 2026-12-30)

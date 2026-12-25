@@ -3,8 +3,11 @@ const $ = (s, el = document) => el.querySelector(s), main = $('#main');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const NAMES = { tiktok: 'TikTok', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook' }, SLOTS = { ai: 'AI video', camera: 'You explain', carousel: 'Carousel', misc: 'Misc' };
 const STATES = { posted: 'Posted', review: 'Needs your OK', changes: 'Claude is changing it', approved: 'Approved', editing: 'Claude is editing it', idea: 'Not made yet', waiting: 'Waits for the long video', needs: 'Needs you to film it', skipped: 'Skipped' };
-const TABS = { posted: { name: 'Posted', has: ['posted'] }, scheduled: { name: 'Scheduled', has: ['review', 'changes', 'approved'] }, needs: { name: 'Needs you', has: ['review', 'needs'] }, ideas: { name: 'Ideas', has: ['editing', 'idea', 'waiting'] }, analytics: { name: 'Analytics', has: [] }, docs: { name: 'Docs', has: [] } };
-const homeOf = (p) => ({ posted: 'posted', review: 'needs', needs: 'needs', changes: 'scheduled', approved: 'scheduled' })[p.state] || 'ideas';
+const TABS = { posted: { name: 'Posted', has: ['posted'] }, scheduled: { name: 'Scheduled', has: ['review', 'changes', 'approved', 'needs', 'editing', 'idea', 'waiting', 'skipped'] }, needs: { name: 'Needs you', has: ['review', 'needs'] }, analytics: { name: 'Analytics', has: [] }, docs: { name: 'Docs', has: [] } };
+const homeOf = (p) => ({ posted: 'posted', review: 'needs', needs: 'needs' })[p.state] || 'scheduled';
+const KINDS = { ai: 'AI video', camera: 'You', carousel: 'Carousel', misc: 'Misc' };  // short enough for a square on the calendar
+const MARKS = { done: ['Approved or up', ['posted', 'approved']], ask: ['Needs your OK or being changed', ['review', 'changes']], film: ['You film it', ['needs']], none: ['Claude makes it', ['idea', 'editing', 'waiting', 'skipped']] };
+const markOf = (p) => Object.keys(MARKS).find((k) => MARKS[k][1].includes(p.state));
 const LOGOS = {
   tiktok: '<path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>',
   youtube: '<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>',
@@ -14,7 +17,7 @@ const logo = (x) => `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true" fi
 const day = (d) => new Date(d + 'T12:00'), fmt = (d, o) => day(d).toLocaleDateString('en-US', o), short = (d) => fmt(d, { weekday: 'short', month: 'short', day: 'numeric' }), full = (d) => fmt(d, { weekday: 'long', month: 'long', day: 'numeric' });
 const moment = (t) => new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }), many = (n, w, ws = w + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? w : ws}`;
 const seconds = (s) => Math.round(s.split(/\s+/).length / 2.5 / 5) * 5, long = (s) => s < 90 ? `${s} seconds` : `${Math.round(s / 60)} minutes`;
-let D, by, find = { slot: 'all', month: 'all', q: '' }, spots = {}, was = '';
+let D, by, find = { slot: 'all', month: 'all', q: '' }, spots = {}, was = '', from = '', shownMonth = '';
 
 function take(data) { D = data; by = Object.fromEntries(D.posts.map((p) => [p.id, p])); }
 const latest = (platform) => D.readings.filter((r) => r.platform === platform).at(-1);
@@ -37,15 +40,29 @@ function card(p) {
 }
 const button = (act, label, more = '', cls = '') => `<button class="btn ${cls}" data-act="${act}" ${more}>${label}</button>`;
 
-// ---- the three lists of posts ----
+// ---- the calendar ----
+const monthsOf = () => [...new Set(D.posts.map((p) => p.date.slice(0, 7)))].sort();
+function calendar(posts) {
+  const [y, m] = shownMonth.split('-').map(Number), last = new Date(y, m, 0).getDate(), lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, days = {}; for (const p of posts) (days[p.date] ||= []).push(p);
+  const cells = Array.from({ length: last }, (_, i) => {
+    const d = `${shownMonth}-${String(i + 1).padStart(2, '0')}`, ps = days[d] || [];
+    return `<li class="day${ps.length ? '' : ' none'}${d === D.today ? ' today' : ''}"${i ? '' : ` style="--at:${lead + 1}"`}><h3><span>${i + 1}</span><em>${fmt(d, { weekday: 'long', month: 'long', day: 'numeric' })}</em></h3>${ps.map((p) => `<a class="is-${markOf(p)}" href="#/post/${esc(p.id)}" data-tip="${esc(STATES[p.state])}"><b>${KINDS[p.slot]}</b><span>${esc(p.title)}</span><i hidden>, ${esc(STATES[p.state])}</i></a>`).join('')}</li>`;
+  });
+  const key = Object.entries(MARKS).map(([k, [name, has]]) => [k, name, posts.filter((p) => p.date.startsWith(shownMonth) && has.includes(p.state)).length]).filter((x) => x[2]);
+  return `<div class="month"><header><h2>${fmt(shownMonth + '-01', { month: 'long', year: 'numeric' })}</h2><p class="key">${key.map(([k, name, n]) => `<span class="is-${k}">${name} <b>${n}</b></span>`).join('')}</p></header>
+    <div class="week" aria-hidden="true">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((w) => `<span>${w}</span>`).join('')}</div><ol class="days">${cells.join('')}</ol></div>`;
+}
+
+// ---- the lists of posts ----
 function list(tab) {
-  const all = D.posts.filter((p) => TABS[tab].has.includes(p.state)), months = [...new Set(all.map((p) => p.date.slice(0, 7)))], q = find.q.trim().toLowerCase(); if (!months.includes(find.month)) find.month = 'all'; if (!all.some((p) => p.slot === find.slot)) find.slot = 'all';
-  const shown = all.filter((p) => (find.slot === 'all' || p.slot === find.slot) && (find.month === 'all' || p.date.startsWith(find.month)) && (!q || [p.title, p.series, p.about, p.caption, p.script, p.voice, p.part].join(' ').toLowerCase().includes(q)));
+  const cal = tab === 'scheduled', all = D.posts.filter((p) => TABS[tab].has.includes(p.state)), months = [...new Set(all.map((p) => p.date.slice(0, 7)))], q = find.q.trim().toLowerCase(); if (!months.includes(find.month)) find.month = 'all'; if (!all.some((p) => p.slot === find.slot)) find.slot = 'all';
+  const shown = all.filter((p) => (find.slot === 'all' || p.slot === find.slot) && (cal || find.month === 'all' || p.date.startsWith(find.month)) && (!q || [p.title, p.series, p.about, p.caption, p.script, p.voice, p.part].join(' ').toLowerCase().includes(q)));
   const bar = `<div class="filters"><div class="pick" role="group" aria-label="Kind of post">${Object.entries({ all: 'All', ...SLOTS }).filter(([k]) => k === 'all' || all.some((p) => p.slot === k)).map(([k, v]) => `<button data-slot="${k}" aria-pressed="${find.slot === k}">${v}</button>`).join('')}</div>
-    ${months.length > 1 ? `<select id="month" aria-label="Month"><option value="all">Every month</option>${months.map((m) => `<option value="${m}"${find.month === m ? ' selected' : ''}>${fmt(m + '-01', { month: 'long', year: 'numeric' })}</option>`).join('')}</select>` : ''}
+    ${cal ? `<div class="pick" role="group" aria-label="Month">${monthsOf().map((m) => `<button data-month="${m}" aria-pressed="${shownMonth === m && !q}">${fmt(m + '-01', { month: 'short' })}</button>`).join('')}</div>` : months.length > 1 ? `<select id="month" aria-label="Month"><option value="all">Every month</option>${months.map((m) => `<option value="${m}"${find.month === m ? ' selected' : ''}>${fmt(m + '-01', { month: 'long', year: 'numeric' })}</option>`).join('')}</select>` : ''}
     <input type="search" id="q" placeholder="Search" aria-label="Search posts" value="${esc(find.q)}"></div>`;
   let body;
-  if (!all.length) body = `<div class="empty"><h2>${{ needs: 'Nothing needs you right now', posted: 'Nothing is up yet', scheduled: 'Nothing is made yet', ideas: 'Every idea is made' }[tab]}</h2><p class="soft">${tab === 'needs' ? 'Everything is filmed and approved. New ones show up here with their scripts.' : 'Posts land here on their own.'}</p></div>`;
+  if (!all.length) body = `<div class="empty"><h2>${{ needs: 'Nothing needs you right now', posted: 'Nothing is up yet', scheduled: 'Nothing is planned yet' }[tab]}</h2><p class="soft">${tab === 'needs' ? 'Everything is filmed and approved. New ones show up here with their scripts.' : 'Posts land here on their own.'}</p></div>`;
+  else if (cal && !q) body = calendar(D.posts.filter((p) => find.slot === 'all' || p.slot === find.slot));
   else if (!shown.length) body = `<div class="empty"><h2>No posts match</h2><p class="soft">Try another word, or look at every kind of post.</p>${button('clear', 'Show all of them')}</div>`;
   else if (tab === 'posted') body = `<div class="grid">${shown.slice().reverse().map(card).join('')}</div>`;
   else {
@@ -57,7 +74,7 @@ function list(tab) {
       return `<section class="group"><header>${head}</header><div class="grid">${ps.map(card).join('')}</div></section>`;
     }).join('');
   }
-  const n = (state) => all.filter((p) => p.state === state).length, lead = { posted: `${many(all.length, 'post')} up, with ${many(all.reduce((a, p) => a + views(p), 0), 'view')} so far.`, scheduled: `Finished posts. ${n('approved')} approved, ${n('review')} waiting for your OK.`, needs: `${many(n('review'), 'post')} to approve and ${many(n('needs'), 'video')} to film.`, ideas: `${many(all.length, 'post')} planned but not made yet, so none of them has a picture.` }[tab];
+  const n = (state) => all.filter((p) => p.state === state).length, lead = { posted: `${many(all.length, 'post')} up, with ${many(all.reduce((a, p) => a + views(p), 0), 'view')} so far.`, scheduled: `${many(all.length, 'post')} from ${[all[0], all.at(-1)].map((p) => fmt(p?.date || D.today, { month: 'long', day: 'numeric' }).replace(' ', '\u00a0')).join(' to ')}, four a day.`, needs: `${many(n('review'), 'post')} to approve and ${many(n('needs'), 'video')} to film.` }[tab];
   return `<div class="hero"><h1>${TABS[tab].name}</h1>${all.length ? `<p>${lead}</p>` : ''}</div>${all.length ? bar : ''}<div id="body">${body}</div>`;
 }
 const teleprompter = (p) => `${p.title}\n\n${p.script}`;
@@ -98,12 +115,13 @@ function results(p) {
   <section><h2>Next to your other posts</h2><div>${bars(near.map((x) => ({ name: x.title, n: views(x), href: `#/post/${x.id}`, on: x === p })))}</div></section>
   <section><h2>Views over time</h2>${time || '<p class="soft">There is one reading so far. This becomes a line after the next one.</p>'}</section>`;
 }
+const tabOf = (p) => TABS[from]?.has.includes(p.state) ? from : homeOf(p);  // the list you came from, when the post is in it
 function onePost(id) {
-  const p = by[id]; if (!p) return `<div class="empty"><h2>That post isn't here</h2><p class="soft">It may have moved to another day.</p><a class="btn" href="#/ideas">See what's planned</a></div>`;
-  const tab = homeOf(p), near = D.posts.filter((x) => homeOf(x) === tab); if (tab === 'posted') near.reverse(); const k = near.indexOf(p), before = near[k - 1], after = near[k + 1], done = p.state === 'posted', real = done || p.made;
+  const p = by[id]; if (!p) return `<div class="empty"><h2>That post isn't here</h2><p class="soft">It may have moved to another day.</p><a class="btn" href="#/scheduled">See the calendar</a></div>`;
+  const tab = tabOf(p), near = D.posts.filter((x) => TABS[tab].has.includes(x.state)); if (tab === 'posted') near.reverse(); const k = near.indexOf(p), before = near[k - 1], after = near[k + 1], done = p.state === 'posted', real = done || p.made;
   const wide = p.video && ['demo', 'story', 'trailer'].includes(p.id), parent = by[p.of], clips = D.posts.filter((x) => x.of === p.id), twin = p.blog && D.posts.filter((x) => x.blog === p.blog && x.id !== p.id);
   const other = [parent && ['The long video it comes from', parent], ...clips.map((c) => ['Clip', c]), ...(twin || []).map((t) => [SLOTS[t.slot] + ' about the same post', t])].filter(Boolean);
-  return `<a class="back" href="#/${tab}">Back to ${TABS[tab].name}</a><article class="one${wide ? ' flat' : ''}">
+  return `<a class="back" href="#/${tab}">Back to ${tab === 'scheduled' ? 'the calendar' : TABS[tab].name}</a><article class="one${wide ? ' flat' : ''}">
     <div class="media">${p.video ? `<video controls playsinline preload="metadata"${p.picture ? ` poster="${esc(p.picture)}"` : ''} src="${esc(p.video)}"></video>` : picture(p, false)}${real ? '' : '<p class="soft">No picture yet, because this post isn\'t made yet.</p>'}</div>
     <div class="about"><header><h1>${esc(p.title)}</h1><p>${full(p.date)}. ${SLOTS[p.slot]}${SLOTS[p.slot] === kind(p) ? '' : `, ${esc(kind(p).toLowerCase())}`}${/[?!.]$/.test(kind(p)) ? '' : '.'}</p></header>
     ${done ? results(p) : steps(p) + needs(p)}
@@ -153,7 +171,8 @@ function docs() {
 
 // ---- moving around ----
 function draw(keep) {
-  const [, page = 'posted', id] = location.hash.split('/'), here = page === 'post' ? by[id] && homeOf(by[id]) : TABS[page] ? page : 'posted', y = scrollY;
+  const [, page = 'posted', id] = location.hash.split('/'), here = page === 'post' ? by[id] && tabOf(by[id]) : TABS[page] ? page : page === 'ideas' ? 'scheduled' : 'posted', y = scrollY; if (page !== 'post') from = here;
+  if (!monthsOf().includes(shownMonth)) shownMonth = (D.posts.find((p) => p.state !== 'posted' && p.date >= D.today) || D.posts.at(-1))?.date.slice(0, 7) || '';
   $('#tabs').innerHTML = Object.entries(TABS).map(([k, t]) => `<a href="#/${k}"${k === here ? ' aria-current="page"' : ''}>${t.name}${t.has.length ? ` <b>${D.posts.filter((p) => t.has.includes(p.state)).length}</b>` : ''}</a>`).join('');
   const tabs = $('#tabs'), t = $('[aria-current]', tabs).getBoundingClientRect(); if (t.left < 20 || t.right > innerWidth - 20) tabs.scrollLeft += t.left - (innerWidth - t.width) / 2;  // a phone can't fit them all
   main.innerHTML = page === 'post' ? onePost(decodeURIComponent(id || '')) : here === 'analytics' ? analytics(id === 'tiktok-failed', id) : here === 'docs' ? docs() : list(here);
@@ -165,6 +184,7 @@ history.scrollRestoration = 'manual'; addEventListener('hashchange', () => { $('
 main.addEventListener('input', (e) => { if (e.target.id === 'q') { find.q = e.target.value; const at = e.target.selectionStart; draw(true); const q = $('#q'); q.focus(); q.setSelectionRange(at, at); } if (e.target.id === 'month') { find.month = e.target.value; draw(true); $('#month')?.focus(); } });
 main.addEventListener('click', async (e) => {
   const slot = e.target.closest('[data-slot]'); if (slot) { find.slot = slot.dataset.slot; draw(true); return $(`[data-slot="${find.slot}"]`).focus(); }
+  const month = e.target.closest('[data-month]'); if (month) { shownMonth = month.dataset.month; find.q = ''; draw(true); return $(`[data-month="${shownMonth}"]`).focus(); }
   const b = e.target.closest('[data-act]'); if (!b) return; const p = by[location.hash.split('/')[2]], act = b.dataset.act;
   if (act === 'clear') { find = { slot: 'all', month: 'all', q: '' }; return draw(); }
   if (act === 'copy') return copy(p[b.dataset.what], b.dataset.what === 'caption' ? 'Caption' : 'Script');

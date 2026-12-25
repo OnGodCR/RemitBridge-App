@@ -2922,3 +2922,10 @@ are in it and this repo is public (D220). Metrics count RemitTok opened and a vi
 have come up with"). Ten docs, listed in `marketing/dashboard/docs.json`: the plan, what's ready to send, and older ones the dashboard replaced. Claude's
 defaults: it links to each doc instead of copying its text, so there is one version and nothing private lands in this public repo, and it lists only docs
 Claude wrote. A new doc gets added to the list in the same turn it's made.
+
+**D248. One hook guide, one calendar, one Drive folder** (Angad, 2026-12-25). `marketing/hooks.md` (also a [Google Doc](https://docs.google.com/document/d/1ifW3mACzS-PZ1oQrWtLMrFB-vDsXTT5OjhbRDCk7Wdk/edit)) is "the master document"
+for how a post opens: read it before writing any script, caption or carousel, and update both copies when something new is learned. The dashboard's
+Scheduled tab is now a month calendar with every planned post on it, made or not, and the Ideas tab is gone: he couldn't find the posts, because 352
+of the 360 sat under Needs you and Ideas. Four a day for 90 days is 360; he guessed 450 to 500, and Claude left it at four a day instead of padding it.
+All RemitBridge files now live in the "RemitBridge" folder of his personal Google Drive, which has far more room, and remitbridgelabs@gmail.com
+can edit all of it. This replaces keeping new docs in the RemitBridge account's Drive.

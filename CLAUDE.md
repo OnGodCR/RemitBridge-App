@@ -270,11 +270,11 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       (2026-12-23). The inbox was cleaned the same day. Left: Angad sends them.
 - [ ] **The RemitBridge story video (Angad's first priority, 2026-12-23):** like Wise's "The Wise Story". Script in
       `marketing/story-video/script.md`. Two versions (D219): the narrated one is made (`marketing/story-video/README.md`).
-      The handmade version, with real photos, was sent 2026-12-24 (D220, D221), then redone with his five notes (D222). **He called it final the same day.** He put the full file in Drive (RemitBridge Final Videos). The free ElevenLabs voice stays (D223), with no credit in titles or descriptions, and the film may go on Instagram (D224). **On Instagram and YouTube since 2026-12-24.** Left: TikTok (Angad), then
+      The handmade version, with real photos, was sent 2026-12-24 (D220, D221), then redone with his five notes (D222). **He called it final the same day.** He put the full file in Drive (now RemitBridge, 04 Videos, D248). The free ElevenLabs voice stays (D223), with no credit in titles or descriptions, and the film may go on Instagram (D224). **On Instagram and YouTube since 2026-12-24.** Left: TikTok (Angad), then
       his voiceover for the first-person one.
 - [ ] **Four posts a day from January 1 (D241, 2026-12-24):** an AI video with a voice, Angad explaining something, a carousel, and misc
       (a weekly long video, its clips, or something else). 360 posts. Claude makes and posts them. Posts with his face get angad.buildz as a
-      collaborator; on TikTok only before posting (D234). **The dashboard is live (D240, D242)** at remitbridge-posts.vercel.app, behind his Vercel sign-in: `marketing/dashboard/README.md`. **Never post anything he hasn't approved there** (`dashboard.py ok <id>`). Every script for
+      collaborator; on TikTok only before posting (D234). **The dashboard is live (D240, D242)** at remitbridge-posts.vercel.app, behind his Vercel sign-in: `marketing/dashboard/README.md`. **Never post anything he hasn't approved there** (`dashboard.py ok <id>`). **Read `marketing/hooks.md` before writing any script, caption or carousel (D248)**; its calendar shows all 360. Every script for
       January and all AI videos is written, with January's captions. Left: February and March's long scripts and captions; thumbnails (not until he says); Angad's filming (93 short scripts are ready); a new Facebook key
       by 2027-03-25 (all four platforms are connected, 2026-12-25); a trending song cleared for businesses on each carousel, picked that week (D245); carousels follow Overtime's style (`marketing/stills`, D243).
 - [ ] **Version 1.1.0 and the store listings (D213-D217, 2026-12-23):** the pictures were redrawn like Duolingo's listing (D217), approved by Angad. **Google Play's new listing is live (approved 2026-12-23, D218).** The App Store's text and pictures (English, Spanish, Vietnamese, Hindi) are entered as 1.1.0; the rating box and five languages are in the code; builds started. The tax-help flyer is in
@@ -323,8 +323,8 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       the EIN put off the same day (nothing needs it yet); no bank account or 501(c)(3).
       Left: the bylaws and board consent read, officers chosen, three signatures. Yearly:
       Washington's annual report, and an accountant's check on a federal return.
-- [x] **Corporate documents in Drive** (2026-10-10): the RemitBridge Google Drive (not
-      Angad's personal one) has "RemitBridge Labs" with 00 Read me first, then 01 Corporate
+- [x] **Corporate documents in Drive** (2026-10-10; since 2026-12-25 inside the
+      "RemitBridge" folder of Angad's personal Drive, D248): "RemitBridge Labs" with 00 Read me first, then 01 Corporate
       records, 02 Registrations and accounts, 03 Policies, 04 App store and launch, 05 Brand,
       06 Prices and research, 07 Costs and receipts. No passwords or keys in it. Signed bylaws,
       the CP 575 (if the EIN happens) and the D-U-N-S letter go into 01 and 02 when they exist.
