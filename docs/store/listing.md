@@ -75,7 +75,9 @@ RemitBridge is made by RemitBridge Labs, a nonprofit corporation. Prices change,
 **What's New** (1.1.0):
 
 ```
-The app now asks for a rating once in a while, after you have looked at a few prices. The App Store also lists all five languages: English, Hindi, Spanish, Tagalog and Vietnamese.
+You can now watch our videos in the app. Swipe through short ones on fees, exchange rates and what your family really gets, or sit down with a full one. The button is at the top, next to Account, and the learning videos are in Learn too.
+
+The app may also ask for a rating once in a while, after you have looked at a few prices.
 ```
 
 ### App Privacy ("nutrition label")
