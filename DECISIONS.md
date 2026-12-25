@@ -2934,3 +2934,8 @@ can edit all of it. This replaces keeping new docs in the RemitBridge account's 
 to be posted on that day and the next 2 days so I can make sure and approve that stuff before you schedule it"). Home shows today, tomorrow and the day
 after, each post with its own Approve button. Posted and Needs you group by day instead of by month or week, and each day on the calendar opens a page of its own.
 Claude's defaults: a post whose day passed stays at the top of Home, and before the first posting day Home shows that day too, so it is never empty.
+
+**D250. Version 1.1.0, with RemitTok, goes to both stores** (Angad, 2026-12-25: "remittok looks good so go ahead and get everything on the app store
++ play store"). Sent without a try on a real phone. Claude's defaults: Apple releases it as soon as it is approved, to everyone at once; the store
+notes talk about "our videos" and leave out the name RemitTok, because it is close to TikTok's trademark; the reviewer notes do name it, and
+say that only we can post there.

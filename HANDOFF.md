@@ -15,13 +15,23 @@ goes stale when that page changes. Checked in Chrome from 320 to 1280, with redu
 First screens are sized from the window (`--sh` and `--pw` in `landing.css`, D239); check 1280x720 after changing anything above the fold.
 The next app version carries the new privacy date, so signed-in people will be asked to accept again.
 
+## 2026-12-25: version 1.1.0 sent to the stores (D250)
+
+**Apple:** 1.1.0 (15) submitted, "Waiting for Review", up to 48 hours. It releases on its own once approved. **Google Play:** a production release is
+open with its notes typed in, but not saved: Play saves a draft only once a file is in it. Build 14 is in Angad's Downloads as
+`RemitBridge-1.1.0-14-play.aab` (145 MB, over the 10 MB limit of Claude's browser tools), so he drags it in, then Claude presses Next and sends it.
+Both builds are from commit 9493484 and were opened to check that RemitTok is inside. 256 of 256 tests pass. RemitTok has not been tried on a real phone.
+**The App Store pictures were half old:** the approved set (D217) was only in the large-iPhone slot, and the medium one, which most iPhones use, still had
+October's. `iphone-6.3` (1206 x 2622, resized from `iphone-6.9`) now fills it in all four languages through `mobile/store.config.json`. After any redraw,
+make that folder again. Also seen: Apple's new age rating questions are due 2027-01-15, and Play wants code shrinking by February 2027 (docs/todo.md).
+
 ## 2026-12-25: RemitTok (D246)
 
 The list is `site/videos/feed.json`, written by `marketing/dashboard/feed.py` and live at app.remitbridgelabs.org/videos/feed.json. **Run `feed.py` after
 each `dashboard.py posted`**, and a new video shows up with no app update. In the app: `src/app/remittok.tsx` (the scroll and Full videos),
 `src/app/video/[id].tsx` (the full player), `src/lib/remittok.ts` (reads the list, drops anything it can't show or that isn't on our site), and a Watch
 row in Learn's library. Checked in a web render at phone size: it plays, only the video on screen makes sound, and the whole frame fits.
-**Not tried on a phone yet.** `expo-video` is a native module, so store builds made before this don't have RemitTok; it needs new ones. Expo Go has it.
+**Not tried on a phone yet.** `expo-video` is a native module; the 1.1.0 store builds 14 (Android) and 15 (iPhone) are the first with it. Expo Go has it.
 The app doesn't run on the web as it is: `getLastNotificationResponse`, `isBoldTextEnabled` and `Image.resolveAssetSource` each need a guard
 for a render, which was put in and taken out again. The website's page is live at remitbridgelabs.org/remittok (website repo, c0e9348).
 
