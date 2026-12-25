@@ -20,7 +20,7 @@ function take(data) { D = data; by = Object.fromEntries(D.posts.map((p) => [p.id
 const latest = (platform) => D.readings.filter((r) => r.platform === platform).at(-1);
 const count = (p, platform, k = 'views') => latest(platform)?.posts[p.id]?.[k];
 const views = (p) => D.platforms.reduce((a, x) => a + (count(p, x) ?? 0), 0);
-function say(text) { const s = $('#say'); s.textContent = text; s.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => s.classList.remove('on'), 2600); }
+function say(text) { const s = $('#say'); s.textContent = text; s.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => s.classList.remove('on'), Math.max(2600, text.length * 70)); }
 async function send(path, body) {
   const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Dashboard': '1' }, body: JSON.stringify(body) }).catch(() => null);
   if (!r) throw new Error("The dashboard isn't running any more. Check the internet and reload this page."); const j = await r.json().catch(() => ({ error: `The dashboard answered with ${r.status}.` })); if (!r.ok) throw new Error(j.error); return j;
@@ -190,4 +190,4 @@ main.addEventListener('pointermove', (e) => { const t = e.target.closest?.('[dat
 main.addEventListener('pointerleave', () => { $('#tip').hidden = true; });
 main.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
 fetch('/data').then((r) => r.json().then((j) => { if (!r.ok) throw new Error(j.error); take(j); draw();
-  const old = D.platforms.some((x) => D.connected[x] && !(Date.now() - new Date(latest(x)?.at) < 12 * 36e5)); if (old) send('/pull', { hours: 12 }).then((n) => { take(n.data); if (!$('.note:not([hidden]), details[open]')) draw(true); }).catch(() => {}); })).catch((e) => { main.innerHTML = `<div class="empty"><h2>The dashboard couldn't load</h2><p class="soft">${esc(e.message)}</p></div>`; });
+  const old = D.platforms.some((x) => D.connected[x] && !(Date.now() - new Date(latest(x)?.at) < 12 * 36e5)); if (old) send('/pull', { hours: 12 }).then((n) => { take(n.data); if (!$('.note:not([hidden]), details[open]')) draw(true); const bad = Object.values(n.said).filter((v) => /stops working|said no/.test(v)); if (bad.length) say(bad.join(' ')); }).catch(() => {}); })).catch((e) => { main.innerHTML = `<div class="empty"><h2>The dashboard couldn't load</h2><p class="soft">${esc(e.message)}</p></div>`; });

@@ -20,7 +20,8 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Film 16 short videos** (due 2026-12-30).
 - [ ] **Film 19 short videos** (due 2026-12-31).
 - [ ] **Film the first long video** (due 2027-01-02): sideways, about four minutes. After that, one every Saturday.
-- [ ] **Connect the platforms to the dashboard** (YouTube, Instagram and TikTok are done, 2026-12-25): Facebook is left. In the Graph API Explorer press Configurations, choose RemitBridge posts, generate the token, extend it, and paste it on the Analytics page. The steps are there too.
+- [x] **Connect the platforms to the dashboard**: all four are connected and reading (2026-12-25).
+- [ ] **Give Facebook a new key by March 25** (due 2027-03-18): Facebook stops sharing the numbers after 90 days. The dashboard says so in the last week, and the steps are on its Analytics page.
 - [ ] **Say yes or no to applying for ElevenLabs' free year for nonprofits.** January is covered without it.
 - [ ] **TikTok account check** on your phone: profile, menu, TikTok Studio, Account check. Tell Claude if anything isn't green.
 - [ ] **Take Safari out of full screen** with Instagram's automations open, for the REMIT reply (Claude sees a blank picture in full screen): business.facebook.com/latest/inbox/automated_responses, choose RemitBridge, then Create automation.

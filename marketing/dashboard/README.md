@@ -49,12 +49,13 @@ local copy, the Mac's Keychain), and never into git or the chat.
 
 - **YouTube:** an API key. Views, likes, comments, subscribers.
 - **Instagram:** a token from the RemitBridge Meta app. No review is needed for our own account. It lasts 60 days and renews itself.
-- **Facebook:** a Page token. It has no end date when it comes from an extended one.
+- **Facebook:** a Page token. It has no end date when it comes from an extended one, and connecting refuses one that wasn't extended. Its access
+  to the numbers still ends after 90 days (2027-03-25 for the one in use), and the dashboard says so in the last week.
   The Meta app uses Facebook Login for Business, which leaves out Page permissions asked for one by one: both tokens made that way had only the
   WhatsApp ones. They come through a login configuration, "RemitBridge posts" (1677500560512166: `pages_show_list`, `pages_read_engagement` and
   `read_insights`, a user token), picked in the Graph API Explorer under Configurations.
 - **TikTok:** a sandbox app, which needs no review. It does return video numbers.
 
-YouTube, Instagram and TikTok work with their real keys (2026-12-25: all 9 posts read on each). Facebook hasn't worked with a real key yet. A platform is
+All four work with their real keys (2026-12-25: all 9 posts read on each). A platform is
 read the moment it connects, and `#/analytics/instagram` (or any platform's name) opens straight to the box for its key. Also not confirmed: whether Vercel's
 own daily timer gets past the sign-in. Opening the page refreshes old numbers either way.
