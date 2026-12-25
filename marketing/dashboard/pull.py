@@ -139,7 +139,7 @@ def connect(platform, keys, home):
         if not page:
             has = {p['permission'] for p in ask('Facebook', f'{FB}/me/permissions', {'access_token': k['token']}).get('data', []) if p.get('status') == 'granted'}
             missing = [p for p in ('pages_show_list', 'pages_read_engagement', 'read_insights') if p not in has]
-            if missing: raise Failed(f"This key is missing {', '.join(missing)}. Add that in the Graph API Explorer, then press Generate Access Token again.")
+            if missing: raise Failed(f"This key is missing {', '.join(missing)}. In the Graph API Explorer, press Configurations, choose RemitBridge posts, then press Generate Access Token again.")
             raise Failed(f"This key can't see the {PAGE} Page. Pick that Page when Facebook asks which ones to share.")
         facebook({}, page['access_token']); remember(platform, {'token': page['access_token']})
     else:

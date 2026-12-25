@@ -35,7 +35,9 @@ Explorer is set to ask for only those. TikTok: needs a developer account, which 
 WhatsApp use case wasn't touched. Later the same day: YouTube and
 Instagram are connected, and all 9 posts read on each. TikTok's app is built: "RemitBridge posts" on
 developers.tiktok.com (owner: Individual, under the RemitBridge Gmail), with a sandbox called Dashboard: Login Kit, the dashboard's callback address,
-`user.info.stats` and `video.list`. Connected 2026-12-25, and it returns video numbers (all 9 posts). Left: Facebook. The first token had only the WhatsApp permissions, because the Graph API Explorer resets them on reload.
+`user.info.stats` and `video.list`. Connected 2026-12-25, and it returns video numbers (all 9 posts). Left: Facebook. Two tokens came back with only the WhatsApp permissions: the Meta app uses Facebook Login for
+Business, which gives Page permissions only through a login configuration. "RemitBridge posts" (1677500560512166) is made, and Facebook's approval screen now asks for all three.
+The dashboard also has a Docs page: every Google Doc Claude has written for Angad (D247).
 The Explorer lost its Facebook permissions when the app restarted. Carousels: `marketing/stills` (D243), with January 1 drawn as the sample. Voice credits: D244.
 
 ## 2026-12-24: the posts dashboard, and four posts a day

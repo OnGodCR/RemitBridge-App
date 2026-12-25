@@ -2917,3 +2917,8 @@ the five tabs Android allows; Learn's library shows only videos that teach somet
 Reduce Motion nothing plays until it's tapped. The videos come from our own site, so watching one tells no video platform who is watching. Only videos that are
 already posted get in, so his OK on a post (D242) covers this too. The RemitBridge Story opens on YouTube instead, because his family's photos
 are in it and this repo is public (D220). Metrics count RemitTok opened and a video watched for three seconds, by video.
+
+**D247. A Docs page on the dashboard** (Angad, 2026-12-25: "add a docs page to the Analytics dashboard where I can see all the google doc plans that you
+have come up with"). Ten docs, listed in `marketing/dashboard/docs.json`: the plan, what's ready to send, and older ones the dashboard replaced. Claude's
+defaults: it links to each doc instead of copying its text, so there is one version and nothing private lands in this public repo, and it lists only docs
+Claude wrote. A new doc gets added to the list in the same turn it's made.

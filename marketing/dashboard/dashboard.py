@@ -12,7 +12,8 @@ it there, and runs a copy here for trying changes.
   dashboard.py pull                  get the numbers from every platform connected on this Mac
   dashboard.py read <platform> < reading.json               save numbers that were read by hand
 
-Claude's side is in git: calendar.json is the plan (../calendar/plan.py makes it) and posts.json is what got made and where it's up. Angad's
+Claude's side is in git: calendar.json is the plan (../calendar/plan.py makes it), posts.json is what got made and where it's up, and
+docs.json is the list of Google Docs. Angad's
 side is marks.json: what he filmed, approved or wants changed. That, the numbers, videos and pictures are in data/ here and in private
 storage on the live site. A reading is {"followers": 1, "posts": {"<id>": {"views": 4, "likes": 2}}}. Leave a number out when the platform
 doesn't show it: a blank is honest, a made-up 0 isn't."""
@@ -111,7 +112,7 @@ def build(today=None):
         else: p['state'] = 'idea'
         p['late'] = p['state'] not in ('posted', 'skipped') and p['date'] < today
         p['face'] = p.get('face', 'film' in p or 'of' in p)
-    return {'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'platforms': list(PLATFORMS), 'connected': on}
+    return {'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'platforms': list(PLATFORMS), 'connected': on, 'docs': load(HERE / 'docs.json', [])}
 
 
 def find(i):

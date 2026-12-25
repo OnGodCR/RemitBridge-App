@@ -10,6 +10,7 @@ account first. `open.command` opens the same address.
 - **Needs you:** what to approve, then what to film, by filming day, each with a script for a teleprompter.
 - **Ideas:** planned, not made. These have a blank picture on purpose: no stand-ins (Angad, 2026-12-24).
 - **Analytics:** every platform together, and where to connect them.
+- **Docs:** every Google Doc Claude has written for Angad, with a link to each (`docs.json`).
 
 **Nothing goes up without Angad's OK on that post.** His OK covers the version he saw. If the video, caption, title or date changes, it asks again.
 
@@ -25,6 +26,8 @@ account first. `open.command` opens the same address.
 - **The plan:** `../calendar/plan.py` makes `calendar.json` here. What Angad says is in `../calendar/scripts.md` and `long.md`, what the AI voice
   says is in `voice.md`, and captions are in `captions.md`. Change those, never the JSON, then run
   `python3 plan.py <website repo>/src/data/posts.js` in that folder.
+- **A new Google Doc for Angad:** add it to `docs.json` (group, title, the ID from its link, date, one line about it) and push. Update the date and
+  the line when a doc changes. List only docs Claude made: this repo is public, and his own papers stay out of it.
 - `posts.json` is what happened: links, and when a post was made. Run `dashboard.py` with a wrong word to see every command.
 - **To work on it:** `python3 marketing/dashboard/dashboard.py` runs a copy at http://127.0.0.1:8090 with its own marks in `data/`, which stays out
   of git. Approvals there don't reach the live one.
@@ -47,8 +50,9 @@ local copy, the Mac's Keychain), and never into git or the chat.
 - **YouTube:** an API key. Views, likes, comments, subscribers.
 - **Instagram:** a token from the RemitBridge Meta app. No review is needed for our own account. It lasts 60 days and renews itself.
 - **Facebook:** a Page token. It has no end date when it comes from an extended one.
-  The Graph API Explorer goes back to its old permissions every time it reloads, so check that the three Page ones are listed right before
-  pressing Generate Access Token.
+  The Meta app uses Facebook Login for Business, which leaves out Page permissions asked for one by one: both tokens made that way had only the
+  WhatsApp ones. They come through a login configuration, "RemitBridge posts" (1677500560512166: `pages_show_list`, `pages_read_engagement` and
+  `read_insights`, a user token), picked in the Graph API Explorer under Configurations.
 - **TikTok:** a sandbox app, which needs no review. It does return video numbers.
 
 YouTube, Instagram and TikTok work with their real keys (2026-12-25: all 9 posts read on each). Facebook hasn't worked with a real key yet. A platform is

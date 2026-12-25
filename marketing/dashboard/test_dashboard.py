@@ -51,6 +51,10 @@ class Dashboard(unittest.TestCase):
         self.assertTrue(all(p.get('script') for p in plan if p['slot'] == 'camera')); made = json.loads((HERE / 'posts.json').read_text()); self.assertEqual([p['title'] for p in plan if p['slot'] == 'ai' and not p.get('voice') and p['id'] not in made], []); by = {p['id']: p for p in plan}
         self.assertEqual({by[p['of']]['series'] for p in plan if 'of' in p}, {'Long video'}); self.assertEqual(sum(p['late'] for p in d.build('2027-01-03')['posts']), 8)
 
+    def test_docs(self):
+        docs = json.loads(self.call('GET', '/data')[1])['docs']; self.assertEqual(len({x['id'] for x in docs}), len(docs)); self.assertGreaterEqual(len(docs), 10)
+        for x in docs: self.assertRegex(x['id'], r'^[\w-]{40,50}$'); self.assertRegex(x['date'], r'^2\d{3}-\d\d-\d\d$'); self.assertTrue(x['title'] and x['about'] and x['group'])
+
     def state(self, i): return next(p['state'] for p in d.build('2026-12-25')['posts'] if p['id'] == i)
 
     def test_filming(self):
