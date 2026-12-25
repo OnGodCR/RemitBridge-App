@@ -282,7 +282,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 
 - [ ] **RemitTok (D246, 2026-12-25):** our own videos to scroll through, in the app and on remitbridgelabs.org. The list is live and the app side is
       built, tested and checked in a web render. **Run `marketing/dashboard/feed.py` after every `dashboard.py posted`.** Left: a try on both phones,
-      new store builds (`expo-video` is native), his mother's Hindi for 16 rows, and the website's page (its own session).
+      new store builds (`expo-video` is native), his mother's Hindi for 16 rows. The website's page is live at /remittok (2026-12-25).
 
 - [ ] **Permission requests:** all 8 sent 2026-09-28; Wise said yes, the rest only
       auto-replies (Xoom's media desk, Xe ticket 26724746). Follow-ups sent 2026-10-04 to

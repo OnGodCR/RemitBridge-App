@@ -23,7 +23,7 @@ each `dashboard.py posted`**, and a new video shows up with no app update. In th
 row in Learn's library. Checked in a web render at phone size: it plays, only the video on screen makes sound, and the whole frame fits.
 **Not tried on a phone yet.** `expo-video` is a native module, so store builds made before this don't have RemitTok; it needs new ones. Expo Go has it.
 The app doesn't run on the web as it is: `getLastNotificationResponse`, `isBoldTextEnabled` and `Image.resolveAssetSource` each need a guard
-for a render, which was put in and taken out again. The website's page is being built in its own repo.
+for a render, which was put in and taken out again. The website's page is live at remitbridgelabs.org/remittok (website repo, c0e9348).
 
 ## 2026-12-25: connecting the platforms, and the Overtime look
 
