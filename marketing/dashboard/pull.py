@@ -106,6 +106,14 @@ def facebook(links, token=None):
     return {'followers': int(me['followers_count']), 'posts': posts}
 
 
+def facebook_ends(token):
+    """When Facebook stops taking a key, in seconds since 1970, or None when it never does. Asked because a key that wasn't extended lasts about an hour."""
+    try: d = ask('Facebook', f'{FB}/debug_token', {'input_token': token, 'access_token': token})['data']
+    except (Failed, KeyError) as e: print('Facebook would not say when its key ends:', e, flush=True); return None
+    print('Facebook key ends:', d.get('expires_at'), 'and its data access:', d.get('data_access_expires_at'), flush=True)
+    return min((t for t in (d.get('expires_at'), d.get('data_access_expires_at')) if t), default=None)
+
+
 def tiktok(links, token=None):
     if not token:
         have = need('tiktok')
@@ -141,6 +149,7 @@ def connect(platform, keys, home):
             missing = [p for p in ('pages_show_list', 'pages_read_engagement', 'read_insights') if p not in has]
             if missing: raise Failed(f"This key is missing {', '.join(missing)}. In the Graph API Explorer, press Configurations, choose RemitBridge posts, then press Generate Access Token again.")
             raise Failed(f"This key can't see the {PAGE} Page. Pick that Page when Facebook asks which ones to share.")
+        if (ends := facebook_ends(k['token'])) and ends < time.time() + 2 * 86400: raise Failed('This key stops working in an hour or two. Open it in the Access Token Tool, press Extend Access Token at the bottom, and paste the new one.')
         facebook({}, page['access_token']); remember(platform, {'token': page['access_token']})
     else:
         verifier, state = secrets.token_urlsafe(48), secrets.token_urlsafe(24); remember('tiktok-waiting', {**k, 'verifier': verifier, 'state': state})

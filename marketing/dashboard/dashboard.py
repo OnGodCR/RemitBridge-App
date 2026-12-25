@@ -195,7 +195,10 @@ def pull_all(hours=0, only=None):
         last = next((r for r in reversed(numbers) if r['platform'] == platform), None)
         if not on or (only and platform != only) or (hours and last and (datetime.now().astimezone() - datetime.fromisoformat(last['at'])).total_seconds() < hours * 3600): continue
         links = {i: p['links'][platform] for i, p in load(POSTS, {}).items() if platform in p.get('links', {})}
-        try: notes = read(platform, pull.PULL[platform](links)); said[platform] = ' '.join(notes) or 'ok'
+        try:
+            notes = read(platform, pull.PULL[platform](links))
+            if platform == 'facebook' and (ends := pull.facebook_ends(pull.recall(platform)['token'])) and ends < datetime.now().timestamp() + 7 * 86400: notes.append(f"Facebook's key stops working on {datetime.fromtimestamp(ends, PACIFIC):%B %-d}. Connect it again with a new one.")
+            said[platform] = ' '.join(notes) or 'ok'
         except (pull.Failed, Wrong) as e: said[platform] = str(e)
     return said
 

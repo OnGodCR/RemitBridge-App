@@ -1,5 +1,5 @@
 """python3 -m unittest marketing/dashboard/test_dashboard.py. Fake platforms and a throwaway folder: nothing real is read or changed."""
-import hashlib, http.client, json, os, sys, tempfile, threading, unittest
+import hashlib, http.client, json, os, sys, tempfile, threading, time, unittest
 from pathlib import Path
 from unittest import mock
 from urllib.parse import parse_qs, urlsplit
@@ -9,7 +9,7 @@ os.environ |= {'DASHBOARD_DATA': str(TMP), 'DASHBOARD_POSTS': str(TMP / 'posts.j
 sys.path.insert(0, str(HERE)); import blob, dashboard as d, pull
 
 UP = {'a': {'title': 'A', 'date': '2026-12-24', 'slot': 'misc', 'series': 'Clip', 'about': 'x', 'links': {'tiktok': 'https://www.tiktok.com/@r/video/111', 'youtube': 'https://youtube.com/shorts/abcdefghijk', 'instagram': 'https://www.instagram.com/reel/IG1/', 'facebook': 'https://www.facebook.com/reel/333'}}}
-KEYS = {}
+KEYS, ENDS = {}, {}
 
 
 def platform(name, url, params=None, headers=None, form=None, body=None):
@@ -27,6 +27,7 @@ def platform(name, url, params=None, headers=None, form=None, body=None):
     if 'oauth/token' in url: KEYS['form'] = form; return {'access_token': 'at', 'refresh_token': 'second-refresh'}
     if 'user/info' in url: return {'data': {'user': {'follower_count': 5}}}
     if 'video/list' in url: return {'data': {'videos': [{'id': '111', 'view_count': 30, 'like_count': 6, 'comment_count': 1, 'share_count': 0}], 'has_more': False}}
+    if url.endswith('/debug_token'): return {'data': {'expires_at': ENDS.get(p['input_token'], 0), 'data_access_expires_at': 0}}
     raise AssertionError(url)
 
 
@@ -118,6 +119,12 @@ class Dashboard(unittest.TestCase):
         with mock.patch.object(pull, 'ask', lacking(['whatsapp_business_messaging', 'pages_show_list'])): self.assertRaisesRegex(pull.Failed, 'missing pages_read_engagement, read_insights', pull.connect, 'facebook', {'token': 'fbtoken12345'}, 'http://h')
         with mock.patch.object(pull, 'ask', lacking(['pages_show_list', 'pages_read_engagement', 'read_insights'])): self.assertRaisesRegex(pull.Failed, 'Pick that Page', pull.connect, 'facebook', {'token': 'fbtoken12345'}, 'http://h')
         self.assertNotIn('facebook', KEYS)
+
+    def test_facebook_says_when_its_key_ends(self):
+        soon = int(time.time()) + 3600; self.addCleanup(ENDS.clear); ENDS['fbtoken12345'] = soon
+        self.assertRaisesRegex(pull.Failed, 'press Extend', pull.connect, 'facebook', {'token': 'fbtoken12345'}, 'http://h'); self.assertNotIn('facebook', KEYS)
+        ENDS['fbtoken12345'] = soon + 60 * 86400; pull.connect('facebook', {'token': 'fbtoken12345'}, 'http://h'); self.assertEqual(d.pull_all()['facebook'], 'ok')
+        ENDS['page-token-page'] = soon; self.assertIn('stops working on', d.pull_all()['facebook'])
 
     def test_one_platform_failing_leaves_the_rest(self):
         KEYS.update(youtube={'key': 'k'}, facebook={'token': 't'})
