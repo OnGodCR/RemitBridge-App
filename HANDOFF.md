@@ -33,7 +33,9 @@ insights permissions, and `remitbridgelabs` was invited as an Instagram tester; 
 made under "API setup with Instagram login". Facebook: the app has `pages_show_list`, `pages_read_engagement` and `read_insights`, and the Graph API
 Explorer is set to ask for only those. TikTok: needs a developer account, which he has to sign up for. The Meta app is the live WhatsApp one; its
 WhatsApp use case wasn't touched. Later the same day: YouTube and
-Instagram are connected, and all 9 posts read on each. Left: Facebook's token, and TikTok's developer account.
+Instagram are connected, and all 9 posts read on each. TikTok's app is built: "RemitBridge posts" on
+developers.tiktok.com (owner: Individual, under the RemitBridge Gmail), with a sandbox called Dashboard: Login Kit, the dashboard's callback address,
+`user.info.stats` and `video.list`. Left: `remitbridgelabs` logs in as the sandbox's target user, its key and secret get pasted, and Facebook's token.
 The Explorer lost its Facebook permissions when the app restarted. Carousels: `marketing/stills` (D243), with January 1 drawn as the sample. Voice credits: D244.
 
 ## 2026-12-24: the posts dashboard, and four posts a day
