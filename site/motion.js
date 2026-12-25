@@ -7,9 +7,9 @@
   var all = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
   // Things that rise in as you reach them. Neighbours in a list arrive one after another.
-  var waiting = all('.landing section:not(.hero) :is(h2, .lead, .card, .tool-row > li, .trailer, .qa, .badges, .figure, .fact, .band, .rooms > li)');
+  var waiting = all('.landing section:not(.hero) :is(h2, .lead, .card, .tool-row > li, .trailer, .qa, .badges, .scene, .fact, .door, .delete, .band, .rooms > li)');
   waiting.forEach(function (el) {
-    if (el.matches('.card, .tool-row > li, .fact, .rooms > li')) el.style.setProperty('--i', Array.prototype.indexOf.call(el.parentNode.children, el) % 5);
+    if (el.matches('.card, .tool-row > li, .scene, .fact, .door, .rooms > li')) el.style.setProperty('--i', Array.prototype.indexOf.call(el.parentNode.children, el) % 5);
     el.classList.add('rise');
   });
 

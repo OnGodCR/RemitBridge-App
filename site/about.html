@@ -25,7 +25,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 <header><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>RemitBridge</a><nav><a href="/about">About</a><a href="/lab">Full lab</a><a href="/support">Support</a><a class="cta" href="/#get">Get the app</a></nav></div></header>
 
 <main>
-  <section class="hero" aria-labelledby="about">
+  <section class="hero film-first" aria-labelledby="about">
     <div class="wrap">
       <h1 id="about"><span style="--i:0">It</span> <span style="--i:1">started</span> <span style="--i:2">with</span> <span style="--i:3">one</span> <span style="--i:4">question.</span></h1>
       <p class="lead">Angad’s family sends money to his grandparents in India. How much of it really gets there?</p>
@@ -41,12 +41,15 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     </div>
   </section>
 
-  <section aria-labelledby="cost">
+  <section aria-labelledby="found">
     <div class="wrap">
-      <p class="figure">$12.72</p>
-      <h2 id="cost">is what sending $200 costs, on average</h2>
-      <p class="lead">For a lot of families, that’s part of the rent, or somebody’s medicine.</p>
-      <p class="dated">World average, 6.36%. World Bank, Remittance Prices Worldwide, Q3 2025.</p>
+      <h2 id="found">What he found</h2>
+      <!-- Stills from the film, none with the family's photos in them (D220). -->
+      <div class="scenes">
+        <div class="scene"><img src="/video/story-fee.webp" alt="A paper phone that says Fee $0. Two threads leave it, one marked the real rate and one marked the rate you get, with coins in the gap between them." width="1000" height="563" loading="lazy"><h3>“Zero fees” can still cost you</h3><p>The rest hides in the exchange rate.</p></div>
+        <div class="scene"><img src="/video/story-rent.webp" alt="A paper house lit from inside, a key, and a bottle of medicine." width="1000" height="563" loading="lazy"><h3>For many families, it’s the rent</h3><p>Sending $200 costs $12.72 on average.</p><p><small>World average, 6.36%. World Bank, Remittance Prices Worldwide, Q3 2025.</small></p></div>
+        <div class="scene"><img src="/video/story-arrives.webp" alt="The app beside three paper slips: WorldRemit ₹46,163, Western Union ₹46,138 and Xe ₹46,024 for $500 to India, checked December 23, 2026." width="1000" height="563" loading="lazy"><h3>So he built an app that shows it</h3><p>Type an amount, and see what arrives.</p></div>
+      </div>
     </div>
   </section>
 

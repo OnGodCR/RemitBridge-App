@@ -25,18 +25,19 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 <header><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>RemitBridge</a><nav><a href="/about">About</a><a href="/lab">Full lab</a><a href="/support">Support</a><a class="cta" href="/#get">Get the app</a></nav></div></header>
 
 <main>
-  <section class="hero" aria-label="RemitBridge">
+  <section class="hero app" aria-label="RemitBridge">
     <div class="wrap">
+      <div>
       <h1><span style="--i:0">See</span> <span style="--i:1">what</span> <span style="--i:2">your</span> <span style="--i:3">family</span> <span style="--i:4">really</span> <span style="--i:5">receives.</span></h1>
       <p class="lead">Compare money transfers by what arrives, not by what’s advertised.</p>
       <div class="badges">
           <a class="appstore" href="https://apps.apple.com/us/app/remitbridge/id6828251107"><img src="/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a>
           <a class="play" href="https://play.google.com/store/apps/details?id=org.remitbridgelabs.app"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
         </div>
+      </div>
+      <div class="stand">
       <div class="show d-compare">
         <button type="button" class="pause" aria-label="Pause the animations"><svg class="stop" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg><svg class="go" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg></button>
-        <img class="screen side l" src="/screens/learn.webp" alt="" width="1100" height="2390">
-        <img class="screen side r" src="/screens/yearly-cost.webp" alt="" width="1100" height="2390">
         <div class="screen phone">
               <img src="/screens/compare.webp" alt="Compare: $500 from the US to India, providers ranked by rupees received, WorldRemit first with ₹46,163" width="1100" height="2390" loading="eager">
               <span class="typed"><i></i></span>
@@ -45,6 +46,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
               <img class="next" src="/screens/quote.webp" alt="" width="1100" height="2390" loading="lazy"></div>
       </div>
       <p class="dated">Prices shown were checked on December 23, 2026.</p>
+      </div>
     </div>
   </section>
 

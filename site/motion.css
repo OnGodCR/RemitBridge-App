@@ -52,13 +52,10 @@ html.motion .landing header.scrolled { background: rgba(255, 255, 255, 0.72); -w
 .motion .hero .lead, .motion .hero .badges, .motion .hero .act, .motion .hero .film, .motion .hero .window { animation: word 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both; }
 .motion .hero .badges, .motion .hero .act { animation-delay: 0.5s; }
 .motion .hero .film, .motion .hero .window { animation-delay: 0.6s; }
-/* Then the phones come up, the outer two from behind the middle one. */
+/* Then the phone comes up. */
 .motion .show { animation: word 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.55s both; }
 .motion .show > .screen { animation: up 1.3s cubic-bezier(0.16, 0.8, 0.2, 1) 0.65s both; }
-.motion .show > .side { animation-name: out; animation-delay: 1s; }
-.motion .show > .side.r { --from: -60%; }
 @keyframes up { from { transform: translateY(160px); } to { transform: none; } }
-@keyframes out { from { opacity: 0; transform: translate(var(--from, 60%), 60px) scale(0.92); } to { opacity: 1; transform: none; } }
 @keyframes word { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
 
 /* Rises in once. motion.js adds .in, and --i for things that arrive as a group. */

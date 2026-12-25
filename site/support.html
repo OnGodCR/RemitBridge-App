@@ -5,28 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact and support | RemitBridge</title>
 <meta name="description" content="Help with the RemitBridge app, and how to reach RemitBridge Labs.">
+<meta name="theme-color" content="#ffffff">
 <!--HEAD-->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preload" href="/fonts/PlusJakartaSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/styles.css">
+<script>
+// Movement only where it's wanted, and only if motion.js arrives to finish what this starts.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('motion');
+  setTimeout(function () { if (!window.remitMotion) document.documentElement.classList.remove('motion'); }, 4000);
+}
+</script>
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/motion.css">
 </head>
-<body>
+<body class="landing">
 <header><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>RemitBridge</a><nav><a href="/about">About</a><a href="/lab">Full lab</a><a href="/support">Support</a><a class="cta" href="/#get">Get the app</a></nav></div></header>
-<main class="wrap">
-<h1>Contact and support</h1>
-<p>Questions, a price that looks wrong, or a provider or country you'd like to see? Email <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>. A person reads every message.</p>
 
-<h2>Get the app</h2>
-<div class="badges"><a class="appstore" href="https://apps.apple.com/us/app/remitbridge/id6828251107"><img src="/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a><a class="play" href="https://play.google.com/store/apps/details?id=org.remitbridgelabs.app"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a></div>
+<main>
+<section class="hero plain" aria-labelledby="contact">
+<div class="wrap">
+<h1 id="contact">Contact and support</h1>
+<p class="lead">A question, or a price that looks wrong? A person reads every message.</p>
+<p class="act"><a class="button" href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
+</div>
+</section>
 
-<h2>Who runs RemitBridge</h2>
-<p>{{LEGAL_ENTITY}} publishes and operates the RemitBridge app, this site and the RemitBridge WhatsApp bot.</p>
-<p><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
-{{MAILING_ADDRESS_LINE}}
+<section aria-label="Policies">
+<div class="wrap doors">
+<a class="door" href="/privacy"><b>Privacy policy</b><span>What we keep, and what we don’t.</span></a>
+<a class="door" href="/terms"><b>Terms of use</b><span>The rules for using RemitBridge.</span></a>
+<a class="door" href="/licenses"><b>Licenses</b><span>The open-source work it’s built on.</span></a>
+</div>
+</section>
 
-<h2>Where do the prices come from?</h2>
-<p>From five kinds of source:</p>
+<section aria-labelledby="questions">
+<div class="wrap">
+<h2 id="questions">Questions</h2>
+<div class="qa">
+<details id="where-do-the-prices-come-from"><summary>Where do the prices come from?</summary><p>From five kinds of source:</p>
 <ul>
 <li>providers' public websites;</li>
 <li>provider APIs we use with the provider's permission, such as Wise's;</li>
@@ -34,28 +53,47 @@
 <li>prices entered by RemitBridge staff from a provider's public price calculator;</li>
 <li>mid-market references such as Frankfurter, ExchangeRate-API and Wise.</li>
 </ul>
-<p>Each price is checked against the mid-market rate before it's shown, and its details show when it was collected. A price that fails a check is held back. Prices change during the day, so one may be out of date by the time you see it.</p>
+<p>Each price is checked against the mid-market rate before it's shown, and its details show when it was collected. A price that fails a check is held back. Prices change during the day, so one may be out of date by the time you see it.</p></details>
+<details id="can-i-send-money-through-remitbridge"><summary>Can I send money through RemitBridge?</summary><p>No. RemitBridge only shows prices. It never sends, holds or exchanges money. To send, go to the provider you pick.</p></details>
+<details id="how-are-providers-ranked"><summary>How are providers ranked?</summary><p>By the amount your family receives, and nothing else. No provider pays us, and there are no affiliate links.</p></details>
+<details id="why-does-a-price-differ-from-what-i-see-on-the-providers-site"><summary>Why does a price differ from what I see on the provider's site?</summary><p>Rates move during the day, and some fees change with the amount or how you pay. Tap a price to see when it was collected. If one looks wrong, email us with the provider, route and amount.</p></details>
+<details id="what-can-remmy-do"><summary>What can Remmy do?</summary><p>Ask Remmy to explain fees, compare a route, open account settings or start a lesson. A requested navigation happens once. Reopening Remmy keeps the conversation without repeating the action. Start a new chat to clear the conversation from app memory. Saving a comparison needs your tap and an account. Remmy cannot send money or change your settings.</p>
+<p>Chat uses Cloudflare or Groq after you allow it. Do not share passwords, codes or bank details. AI can be wrong: confirm prices before acting. To flag an answer, tap Report reply beneath it and confirm inside the app. The selected reply is kept for review separately from the chat. For a connection error, retry once you are online; daily and short-term limits protect the free service. Compare and Learn remain available when AI capacity is unavailable.</p></details>
+<details id="why-bank-account-funding-and-what-is-remitbridge-choice"><summary>Why bank-account funding, and what is RemitBridge choice?</summary><p>Compare uses bank-account-funded quotes only. RemitBridge choice marks the highest amount received among the listed standard quotes for your choices; promotions are separate. Tap a quote for its source and collection time. Hand-checked prices stay listed until we check them again, which can take weeks. Prices can change sooner, so confirm on the provider's site.</p></details>
+<details id="learning-alerts-and-newsletter"><summary>Learning, alerts and newsletter</summary><p>Learn includes lessons and games, with progress on your phone. Rate alerts need an account and notification permission, and send at most once per alert per day. The newsletter is optional: turn it off in Account or use the unsubscribe link in any issue.</p></details>
+<details id="who-runs-remitbridge"><summary>Who runs RemitBridge</summary><p>{{LEGAL_ENTITY}} publishes and operates the RemitBridge app, this site and the RemitBridge WhatsApp bot.</p>
+<p><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
+{{MAILING_ADDRESS_LINE}}</details>
+</div>
+</div>
+</section>
 
-<h2>Can I send money through RemitBridge?</h2>
-<p>No. RemitBridge only shows prices. It never sends, holds or exchanges money. To send, go to the provider you pick.</p>
-
-<h2>How are providers ranked?</h2>
-<p>By the amount your family receives, and nothing else. No provider pays us, and there are no affiliate links.</p>
-
-<h2>Why does a price differ from what I see on the provider's site?</h2>
-<p>Rates move during the day, and some fees change with the amount or how you pay. Tap a price to see when it was collected. If one looks wrong, email us with the provider, route and amount.</p>
-
-<h2>What can Remmy do?</h2>
-<p>Ask Remmy to explain fees, compare a route, open account settings or start a lesson. A requested navigation happens once. Reopening Remmy keeps the conversation without repeating the action. Start a new chat to clear the conversation from app memory. Saving a comparison needs your tap and an account. Remmy cannot send money or change your settings.</p>
-<p>Chat uses Cloudflare or Groq after you allow it. Do not share passwords, codes or bank details. AI can be wrong: confirm prices before acting. To flag an answer, tap Report reply beneath it and confirm inside the app. The selected reply is kept for review separately from the chat. For a connection error, retry once you are online; daily and short-term limits protect the free service. Compare and Learn remain available when AI capacity is unavailable.</p>
-<h2>Why bank-account funding, and what is RemitBridge choice?</h2>
-<p>Compare uses bank-account-funded quotes only. RemitBridge choice marks the highest amount received among the listed standard quotes for your choices; promotions are separate. Tap a quote for its source and collection time. Hand-checked prices stay listed until we check them again, which can take weeks. Prices can change sooner, so confirm on the provider's site.</p>
-<h2>Learning, alerts and newsletter</h2>
-<p>Learn includes lessons and games, with progress on your phone. Rate alerts need an account and notification permission, and send at most once per alert per day. The newsletter is optional: turn it off in Account or use the unsubscribe link in any issue.</p>
-<h2>How do I delete my account?</h2>
+<!-- Open on the page, not folded away: the stores send people here to find out how to delete an account. -->
+<section aria-labelledby="how-do-i-delete-my-account">
+<div class="wrap">
+<div class="delete">
+<h2 id="how-do-i-delete-my-account">How do I delete my account?</h2>
 <p>In the app, go to Account, then Delete account. Everything saved to your account is deleted at once. See the <a href="/privacy">privacy policy</a>.</p>
 <p>Don't have the app anymore? Email <a href="mailto:{{CONTACT_EMAIL}}?subject=Delete%20my%20account">{{CONTACT_EMAIL}}</a> from the email address on your account (or say which Apple or Google account you signed in with), and ask us to delete it. We delete the account and everything saved to it within 30 days and reply when it's done. The account link on usage events is removed; pseudonymous installation and operational records may remain. Scans, suggestions and Remmy reports are stored separately. See the privacy policy for their deletion and retention rules.</p>
+</div>
+</div>
+</section>
+
+<section class="get" id="get" aria-labelledby="get-heading">
+<div class="wrap">
+<h2 id="get-heading">Get the app</h2>
+<div class="badges"><a class="appstore" href="https://apps.apple.com/us/app/remitbridge/id6828251107"><img src="/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a><a class="play" href="https://play.google.com/store/apps/details?id=org.remitbridgelabs.app"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a></div>
+</div>
+</section>
 </main>
 <!--FOOTER-->
+<script>
+// A link to one question opens it.
+(function () {
+  function open() { var d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } }
+  open(); addEventListener('hashchange', open);
+})();
+</script>
+<script src="/motion.js"></script>
 </body>
 </html>

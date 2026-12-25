@@ -2871,3 +2871,10 @@ has"). The first version of D236 kept the old feature lists. Now each section ha
 point. The film plays from YouTube's no-cookie player and only after someone presses play; the file stays out of git because his family's
 photos are in it (D220). The privacy policy says so, on Angad's yes, dated December 24. That date asks signed-in people to accept again once an
 app version carrying it ships (D188). Full lab (`/lab`) leads to remitbridgelabs.org. Privacy and Terms moved from the header to the footer.
+
+**D239. The first screen fits the window, and the rest of the site catches up** (Angad, 2026-12-24, on a voice call: the phones at the top "are
+cut off", "I have to scroll to get there"; the $12.72 "really stands out"; link the policies from Contact; update the look of those pages). On
+computers the home page puts the words beside the app, sized from the window's height, so it shows whole. Three phones filled the screen edge to
+edge and he found that "a little too much", so it is one phone with room round it. Full lab opens the same way, and About's film is sized so too. The big $12.72 is now a line under a still: About tells the story in three stills from the film, chosen without the family's photos
+(D220). Contact links Privacy, Terms and Licenses at the top and folds its questions, except how to delete an account, which the
+stores send people to find. Privacy, Terms and Licenses take the landing page's soft light in place of the green band he picked on 2026-10-09.

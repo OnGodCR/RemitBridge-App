@@ -12,6 +12,7 @@ resume. Update it at the end of every working session.
 by position, so replacing `compare.webp` or `remmy-chat.webp` means redoing the `--t`/`--h` numbers in `index.html`**, the figures in the example
 receipt and the WhatsApp exchange, and the "checked on December 23, 2026" line. `screens/lab.webp` is a picture of the lab's home page and
 goes stale when that page changes. Checked in Chrome from 320 to 1280, with reduced motion and with no script. Not tried on a real phone.
+First screens are sized from the window (`--sh` and `--pw` in `landing.css`, D239); check 1280x720 after changing anything above the fold.
 The next app version carries the new privacy date, so signed-in people will be asked to accept again.
 
 ## 2026-12-24: the posts dashboard, half built
