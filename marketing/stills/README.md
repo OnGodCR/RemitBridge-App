@@ -9,16 +9,16 @@ There are two styles (D258). Pick by what the post is:
 
 The model is Wealthsimple's TLDR posts and The Financial Diet's lists, looked at on 2026-12-25. What they do, and what ours do:
 
+- Every slide is one big sentence, one small sentence and one picture. Nothing else: no table, list, label or source line. Angad cut the first try down because it
+  had "too much going on" (2026-12-25).
+- Five slides is enough. The big sentence fits on two lines.
 - One plain paper background, the same on every inside slide. The first and the last are a strong color.
-- The first slide says something that doesn't add up, then one line on what this is about.
-- One point a slide: a short heading, then one or two full sentences, said the way Angad would say them.
-- One picture that does the explaining. Six coins for a $6 fee, or the two rates next to each other. If it's only decoration, leave it out.
-- A comparison is a plain table with thin lines. No boxes, badges or icons.
-- The last slide is a short list worth saving, and one line about the app.
-- Every slide with a figure has its source and date in small type at the top.
+- The first slide says something that doesn't add up.
+- The picture does the explaining. Six gold coins for a $6 fee, then four red ones on top for the exchange rate.
+- The source and its date go in the caption, because they're no longer on the slides.
 
-In `posts.mjs`, a slide has `art: [story, second]`, `title`, `body`, and `list`, `table` or `notes` if it needs them. The pictures are drawn by the video engine from
-`../dilemmas/story301.js`, one second a slide, with paper people and props. Keep the art in the bottom half. Never put our logo on money: it looks like we charge the fee.
+In `posts.mjs`, a slide has `art: [story, second]`, `title` and `body`. The pictures are drawn by the video engine from `../dilemmas/story300.js` and `story301.js`,
+one second a slide. Keep the art in the bottom half. Never put our logo on money: it looks like we charge the fee.
 
 ## News, for USDC, stablecoins and fintech
 

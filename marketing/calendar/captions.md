@@ -4,7 +4,7 @@ One line per post: its id, then the caption. `plan.py` puts them in the dashboar
 The eight finished paper videos have their captions in `../dashboard/posts.json`.
 
 2026-12-25-2: I'm going through every post on my blog this month and this is the first one. Do you call it a remittance or do you just say you're sending money home? #remittance #immigrantfamily #sendingmoney
-2026-12-25-3: What a remittance is, and why $905 billion of it went home in 2024. Swipe for the short version. The full post is on remitbridgelabs.org #remittance #immigrantfamily #migrantworkers
+2026-12-25-3: What a remittance is, and why $905 billion of it went home in 2024. Swipe for the short version. The numbers are from the World Bank, 2024 and 2025, and the full post is on remitbridgelabs.org #remittance #immigrantfamily #migrantworkers
 2026-12-26-1: If you won something, they pay you. Send this to whoever in your family answers every text. #scamalert #moneytips #immigrantparents
 2026-12-26-2: 2 companies, the same $6 fee, and one still cost more. I did not guess the right one. Which would you have picked, the bank or the shop? #sendingmoney #mexico #exchangerate
 2026-12-26-3: Same $200, same $6 fee, 2 places, and one of them cost $9.95 and the other one was $8.24, because of the exchange rate. The cheaper one was the bank. These are real World Bank numbers from August 2025, for sending from the US to Mexico. Which one would you have picked? #sendingmoney #mexico #remittance

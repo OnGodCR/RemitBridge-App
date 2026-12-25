@@ -2976,6 +2976,7 @@ shows up as a crash on a release build.
 **D258. Two carousel styles: big photos for news, paper pictures with real sentences for everything else** (Angad, 2026-12-25: "that style should only be used for the
 breaking news style content about USDC, etc", and for the rest "try finding informational carousals on instagram and make an example before creating more"). Changes D243.
 What the informational ones do, from Wealthsimple's TLDR posts and The Financial Diet: a plain background, one point a slide, a short heading and one or two full sentences,
-a drawing that does the explaining, and a dense last slide worth saving (The Financial Diet's one-page list had 4,908 likes). Ours use the videos' cut paper people and
-props, so a carousel looks like it came from the same place. The $905 billion carousel was held back on December 25, because it was in the photo style. No others get made
-until he approves the new example.
+a drawing that does the explaining, and a last slide worth saving. The first try had a table, a list and labels, and Angad said it had "too much going on. there should just be 1 sentence
+big text and 1 sentence small text, along with a few image renders. cut down", so that's the rule now, and sources go in the caption. Ours use the videos' cut paper people and
+props, so a carousel looks like it came from the same place. The $905 billion carousel for December 25 was redrawn this way ("Only tonight's"). No others get made
+until he says so.
