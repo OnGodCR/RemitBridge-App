@@ -54,3 +54,8 @@ benchmark/receipts/*.heic
 outputs/
 graphify-out/
 .ruff_cache/
+# Videos and marketing files: gigabytes the app never uses. This file replaces .gitignore for
+# uploads, so folders git ignores have to be named here too.
+marketing/
+site/videos/
+.claude/
