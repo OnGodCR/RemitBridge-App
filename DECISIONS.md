@@ -3029,3 +3029,10 @@ gets, so the list says to look each one up in the app first (D245). A scheduled 
 first before sending the link? 2 links can get confusing"). Meta's comment tool takes text and a picture, no buttons, and asking first would lose people who don't write back. So
 the link does it: `site/vercel.json` sends an iPhone to the App Store and an Android to Google Play, and a computer gets a page with both store buttons. Use it anywhere there's
 room for one link. Bios and store badges keep their own.
+
+**D267. A caption is two sentences: what the post is about, then "Comment REMIT to get..."** (Angad, 2026-12-25: "The captions really should not be more than one, maybe two sentences",
+"the second sentence is always going to be comment XYZ to get whatever", because he thinks the platforms flag captions that sound like AI). Changes D227 and the longer captions of
+D248. `captions.md` holds one sentence a post and `plan.py` adds the second, and stops if there's a third. Every caption that hadn't gone up was rewritten, which put the
+finished posts back in front of him for an OK, because an OK covers the words he saw. Sources used to go in the caption (D258): now the one sentence names who a number is
+from. TikTok and YouTube can't send DMs, so their second sentence says where to find it. We don't know that captions are why views are low. Nothing any platform
+told us says so.

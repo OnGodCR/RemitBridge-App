@@ -18,7 +18,7 @@ KINDS = {
               ["And there's a lot more of these words, so comment REMIT and I'll send you the whole list, in plain English."]),
     'year': ('the yearly cost page', f'{SITE}/reckoner', "Here's where you can see what yours costs in a year:",
              ["And if you wanna see what yours adds up to in a year, comment REMIT and I'll send you the page for it."]),
-    'lab': ('the lab', SITE, "Here's the lab:", ["Comment REMIT and I'll send you the lab's website."]),
+    'lab': ("the lab's website", SITE, "Here's the lab:", ["Comment REMIT and I'll send you the lab's website."]),
     'blog': ('the blog post', None, "Here's the blog post:",
              ["And I wrote a whole post about this one, so comment REMIT and I'll send it to you.", "And if you wanna read the whole thing, comment REMIT and I'll send you the post.", "So comment REMIT and I'll send you the whole post, it goes a lot deeper than this."]),
 }
@@ -49,6 +49,15 @@ def reply(row, blog, turn=0):
     dm = f'{hello}\n{APP if k == "app" else page}'  # one line and the link: the first version was "way too long" (Angad, 2026-12-25)
     assert len(dm) <= 220 and not re.search(r'[\u2014\u2013]', dm), (len(dm), row['title'])
     return dict(gets=gets, page=page, dm=dm, say=says[turn % len(says)])
+
+
+def caption(line, reply):
+    """One sentence about the post, one that says what REMIT gets you, then the hashtags. Never a third (Angad, 2026-12-25). TikTok and YouTube can't send DMs,
+    so there the second one says where to find it."""
+    first, tags = re.fullmatch(r'(.+?[.?])((?: #\w+)+)', line).groups()
+    assert len(re.findall(r'[.?!](?=\s|$)', first)) == 1 and 'REMIT' not in first and not re.search(r'[\u2014\u2013]', first), line
+    app = reply['gets'] == 'the app'; there = "The app is free, just look up RemitBridge." if app else 'The lab is on remitbridgelabs.org.' if 'lab' in reply['gets'] else f"{reply['gets'].capitalize()} is on remitbridgelabs.org."
+    return f"{first} Comment REMIT to get {reply['gets']}.{tags}", f'{first} {there}{tags}'
 
 
 def ending(script, say):

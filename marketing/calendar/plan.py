@@ -4,7 +4,7 @@ A post's id is its day and its place in that day, and the dashboard keeps links 
 import json, re, sys
 from datetime import date, timedelta
 from pathlib import Path
-from replies import ending, reply
+from replies import caption, ending, reply
 
 HERE = Path(__file__).resolve().parent
 BLOG = [(int(i), t, a.replace('\\"', '"')) for i, t, a in re.findall(r'"id": (\d+),.*?"title": "([^"]+)".*?"abstract": "((?:[^"\\]|\\.)*)"', open(sys.argv[1]).read(), re.S)]
@@ -274,6 +274,7 @@ def build():
     for _, rows in days:
         for r in rows:
             r['reply'] = reply(r, posts, turn); say = r['reply'].pop('say')
+            if 'caption' in r: r['caption'], r['elsewhere'] = caption(r['caption'], r['reply'])
             if 'film' in r: r['script'] = ending(r.get('script', ''), say); turn += 1
     return days
 

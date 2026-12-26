@@ -77,7 +77,7 @@ Every view count below was read that day and has moved since. A hit has some luc
 10) Endings and captions
    a) End on the question and stop. For the AI stories, "A or B?" is enough. Angad's own videos never end on a this or that question. They end on why to follow, and then "comment REMIT and I'll send you" whatever the video was about: the blog post, the app, the scam check. The last line of every script has it.
    b) Give people a reason to send it. A small account with [five videos](https://www.tiktok.com/@whatwouldyoudobabe) asks you to send each one to your boyfriend, and gets 14,500 to 477,000 views. Ours is "send this to whoever sends the money in your family".
-   c) The caption repeats the problem in one line. The app goes last, because the outro already says it. The outro fits the video too: a scam video ends on the app's scam check.
+   c) A caption is two sentences and never more, then the hashtags (Angad, December 25: he thinks we get flagged because the captions sound AI). The first says what the post is about or asks something, like "would you pick A or B?" The second is "Comment REMIT to get" whatever that post sends. If there's a real number, the first sentence says who it's from. The outro fits the video too: a scam video ends on the app's scam check.
 
 11) What the platforms and the studies say
    a) TikTok tells advertisers to put the hook in the [first six seconds](https://ads.tiktok.com/help/article/creative-best-practices?lang=en), and to say what it's about in the first three.

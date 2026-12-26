@@ -1,5 +1,5 @@
 """python3 -m unittest marketing/dashboard/test_dashboard.py. Fake platforms and a throwaway folder: nothing real is read or changed."""
-import io, hashlib, http.client, json, os, sys, tempfile, threading, time, unittest
+import io, hashlib, http.client, json, os, re, sys, tempfile, threading, time, unittest
 from pathlib import Path
 from unittest import mock
 from urllib.parse import parse_qs, urlsplit
@@ -80,6 +80,12 @@ class Dashboard(unittest.TestCase):
         for p in plan:
             if 'read' in p: self.assertIn(p['read'], p['reply']['dm'])
             if p.get('film'): self.assertIn('REMIT', p['script'].split('\n\n')[-1], p['title'])
+
+    def test_captions_are_two_sentences(self):
+        for p in d.build('2026-12-25')['posts']:
+            if not p.get('elsewhere'): continue  # what went up before December 25's evening keeps the caption it had
+            for words in (p['caption'], p['elsewhere']): self.assertEqual(len(re.findall(r'[.?!](?=\s|$)', words.split(' #')[0])), 2, words)
+            self.assertIn(f"Comment REMIT to get {p['reply']['gets']}.", p['caption']); self.assertNotIn('REMIT', p['elsewhere'])
 
     def test_songs_and_jobs(self):
         got = json.loads(self.call('GET', '/data')[1]); s = got['songs']; self.assertTrue(30 <= len(s['list']) <= 50); self.assertEqual(len({x['title'] for x in s['list']}), len(s['list'])); self.assertRegex(s['checked'], r'^2\d{3}-\d\d-\d\d$')
