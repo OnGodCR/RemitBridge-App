@@ -21,12 +21,14 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Film 16 short videos** (due 2026-12-30).
 - [ ] **Film 19 short videos** (due 2026-12-31).
 - [ ] **Film the second long video** (due 2027-01-02): sideways, about five minutes. After that, one every Saturday.
-- [ ] **Say yes or no to the two carousels** (due 2026-12-25): both are on the dashboard, with the app on the last slide. No more get made until you do.
+- [ ] **Press OK on the 10 finished posts** (due 2026-12-25): their captions got shorter, so they need it again. Tonight's 9 pm film first, then tomorrow's 8 am and noon ones.
+- [ ] **Put tonight's carousel on Instagram from your phone** (due 2026-12-25): the slides and caption are in Drive. The song is "Paper Moon Static". Send Claude the link.
+- [ ] **Say if the rest of the carousels can be made**: you approved the first two, and no others get made until you say so.
 - [x] **Connect the platforms to the dashboard**: all four are connected and reading (2026-12-25).
 - [ ] **Give Facebook a new key by March 25** (due 2027-03-18): Facebook stops sharing the numbers after 90 days. The dashboard says so in the last week, and the steps are on its Analytics page.
 - [ ] **Say yes or no to applying for ElevenLabs' free year for nonprofits.** January is covered without it.
 - [ ] **TikTok account check** on your phone: profile, menu, TikTok Studio, Account check. Tell Claude if anything isn't green.
-- [ ] **Try the REMIT reply** (due 2026-12-26): from another account, comment REMIT on any @remitbridgelabs post and tell Claude if the DM with the links arrives.
+- [ ] **Try the REMIT reply** (due 2026-12-26): from another account, comment REMIT on any @remitbridgelabs post and tell Claude if the DM arrives.
 - [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.
 - [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza goes through its web form.
 - [ ] **Send the 10 pilot emails** (due 2027-01-04): read them first and skip any you don't want.
@@ -55,7 +57,9 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] Claude: thumbnails, once Angad says go
 - [x] Claude: the plan starts December 25, with a calendar, posting times and timing insights, 2026-12-25 (D252, D253)
 - [ ] Claude: the six carousels for the rest of December, then the others, once Angad approves the example (D256)
-- [ ] Claude: pick a trending song cleared for businesses for each of the first week's carousels (D245) (due 2026-12-31)
+- [ ] Claude: pick a song from the dashboard's list for each of the first week's carousels (D245, D265) (due 2026-12-31)
+- [ ] Claude: redo the song list on the 1st and 15th (scheduled task `refresh-song-list`) (due 2027-01-01)
+- [ ] Claude: put the two-sentence captions and the scam video's new ending in the Google Docs (due 2026-12-26)
 - [ ] Claude: the AI videos that aren't made yet, starting with December 27, 29, 30 and 31 (due 2026-12-26)
 - [ ] Claude: cut the first recordings, with captions and the outro (due 2026-12-30)
 - [x] Claude: scripts for the long videos to March 15, 2026-12-25 (D255)
