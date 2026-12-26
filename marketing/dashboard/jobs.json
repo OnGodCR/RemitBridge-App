@@ -1,0 +1,10 @@
+[
+ {"kind": "auto", "title": "Find new songs", "when": "The 1st and 15th of every month", "days": [1, 15], "last": "songs", "about": "Looks at what's trending, takes out the songs that are over, adds new ones, and keeps the list between 30 and 50. It runs when the Claude app is open on your Mac."},
+ {"kind": "auto", "title": "Read the numbers", "when": "Every morning at about 5", "last": "numbers", "about": "Views, likes, comments and followers from all four platforms, straight into Results."},
+ {"kind": "auto", "title": "Watch this page for you", "when": "While Claude is working with you", "about": "When you approve something, write a note or change a script here, Claude sees it within about ten minutes and starts on it."},
+ {"kind": "post", "title": "Check that you said yes", "when": "Before every post", "about": "If you haven't approved it, or it changed after you did, it doesn't go up."},
+ {"kind": "post", "title": "Switch the REMIT reply", "when": "When a post goes up", "about": "Puts that post's own reply into Instagram and Facebook. Meta keeps one reply for every post, so a comment on an older post gets the newest reply."},
+ {"kind": "post", "title": "Add angad.buildz", "when": "Every video with your face in it", "about": "As a collaborator, and on TikTok before it's posted, because it can't be added after. Never on Facebook."},
+ {"kind": "post", "title": "Pick the song", "when": "Every carousel", "about": "From the Songs list, the first one that fits and that Instagram offers us."},
+ {"kind": "post", "title": "Save the links", "when": "Right after a post goes up", "about": "Puts the links on the post's page here, and adds new videos to RemitTok in the app and on the website."}
+]

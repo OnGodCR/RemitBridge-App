@@ -3002,9 +3002,30 @@ section of the post. Later that evening he asked for the store badges and "Link 
 website link, etc)"). It's in Meta Business Suite, Inbox, Automations, "REMIT sends the links": the keyword REMIT, a DM with both store links, app.remitbridgelabs.org and
 www.remitbridgelabs.org, and no public reply under the comment, because he didn't ask for one. It's on for Facebook and Instagram: Angad connected
 @remitbridgelabs to the Page the same evening, which the Instagram half needs. Not tried with a real comment yet, so no video or
-caption says "comment REMIT" (D227). A function of our own was written first and thrown away: Meta only pushes comments to apps it has reviewed, so it would have had to look
+caption says "comment REMIT" (D227). (D263 changed that.) A function of our own was written first and thrown away: Meta only pushes comments to apps it has reviewed, so it would have had to look
 every minute, and the built-in one covers Facebook as well. TikTok and YouTube have nothing like it.
 
 **D262. Videos keep rendering on the Mac, not on Google Colab** (Angad, 2026-12-25: "can you try setting up google collab so videos can render really fast?"). Tried with
 December 26's video: his plan gives a Tesla T4, which took 0.29 to 0.61 seconds a frame once it was going, against about 0.3 on his Mac, plus a minute of setup on every new
 machine. The faster cards are only in Google AI Ultra. A 30-second video takes about 80 seconds here. No more than two at once: with three, the Mac ground to a halt.
+
+**D263. Every video with his face ends on "comment REMIT", and each post sends its own thing** (Angad, 2026-12-25: "for all posts from now on that ill have my face in, add a
+part at the end thats comment "REMIT" for XYZ. XYZ will vary based on what the reel is about", and "each post's reply should be specific to what the post is about").
+Changes D261, which kept REMIT out of videos and captions. One word everywhere, so nobody has to remember which. `marketing/calendar/replies.py` picks what all 360 posts
+send: the blog post, the app, the scam check, the rate check, the money words, the yearly cost page or the lab, and ends the 105 filmed scripts on the matching line. The first live
+message was "way too long", so each one is now a line and its link, 220 characters at the most, and a test holds it there. Meta's tool can't pick a post: one message answers
+all of them, so Claude swaps it when a post goes up, and a late comment on an older post gets the newest one. ManyChat could do it per post, but its free plan stops at 25
+people a month. TikTok and YouTube can't send DMs. angad.buildz is a collaborator on every one of these videos.
+
+**D264. The ending fits the video** (Angad, 2026-12-25, about the scam video: "dont use the default outro every time. in this case, talk about the scam check tool on the
+app"). December 26's video ends on the app's own scam check, question 3 of 8, instead of the usual outro. The usual one stays for videos about prices.
+
+**D265. A list of 30 to 50 songs, redone every two weeks, and Claude's repeating jobs on the dashboard** (Angad, 2026-12-25: "Create a list of songs that we can repeat", "revisit
+biweekly", "add them to the dashboard as automated tasks or something along those lines so i know you are doing them"). A sixth tab, Claude, has Jobs and Songs. The 47 songs
+come from eight pages that track Reels audio in December 2026, plus what money carousels on TikTok were using. None of those pages says which songs an organization account
+gets, so the list says to look each one up in the app first (D245). A scheduled task in the Claude app redoes it on the 1st and 15th. It runs only while that app is open.
+
+**D266. One link for the app: app.remitbridgelabs.org/get** (Angad, 2026-12-25: "can we instead encode buttons rather than just pasting 2 links? or ask them if they use android or iPhone
+first before sending the link? 2 links can get confusing"). Meta's comment tool takes text and a picture, no buttons, and asking first would lose people who don't write back. So
+the link does it: `site/vercel.json` sends an iPhone to the App Store and an Android to Google Play, and a computer gets a page with both store buttons. Use it anywhere there's
+room for one link. Bios and store badges keep their own.

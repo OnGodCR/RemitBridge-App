@@ -74,6 +74,18 @@ class Dashboard(unittest.TestCase):
         docs = json.loads(self.call('GET', '/data')[1])['docs']; self.assertEqual(len({x['id'] for x in docs}), len(docs)); self.assertGreaterEqual(len(docs), 10)
         for x in docs: self.assertRegex(x['id'], r'^[\w-]{40,50}$'); self.assertRegex(x['date'], r'^2\d{3}-\d\d-\d\d$'); self.assertTrue(x['title'] and x['about'] and x['group'])
 
+    def test_every_post_has_its_own_reply(self):
+        plan = json.loads((HERE / 'calendar.json').read_text())
+        for p in plan: self.assertTrue(p['reply']['dm'].startswith("Here's ") and len(p['reply']['dm']) <= 220 and p['reply']['dm'].count('http') == 1, p['title'])  # the first was "way too long", and "2 links can get confusing"
+        for p in plan:
+            if 'read' in p: self.assertIn(p['read'], p['reply']['dm'])
+            if p.get('film'): self.assertIn('REMIT', p['script'].split('\n\n')[-1], p['title'])
+
+    def test_songs_and_jobs(self):
+        got = json.loads(self.call('GET', '/data')[1]); s = got['songs']; self.assertTrue(30 <= len(s['list']) <= 50); self.assertEqual(len({x['title'] for x in s['list']}), len(s['list'])); self.assertRegex(s['checked'], r'^2\d{3}-\d\d-\d\d$')
+        for x in s['list']: self.assertTrue(x['title'] and x['artist'] and x['why'] and x['for'] in s['uses'] and x['from'] in s['from'])
+        for j in got['jobs']: self.assertTrue(j['title'] and j['about'] and j['when'] and j['kind'] in ('auto', 'post'))
+
     def state(self, i): return next(p['state'] for p in d.build('2026-12-25')['posts'] if p['id'] == i)
 
     def test_filming(self):

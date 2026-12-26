@@ -3,6 +3,32 @@
   "outputDirectory": "dist",
   "ignoreCommand": "git diff --quiet HEAD^ HEAD -- .",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/get",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPad|iPod).*"
+        }
+      ],
+      "destination": "https://apps.apple.com/us/app/remitbridge/id6828251107",
+      "permanent": false
+    },
+    {
+      "source": "/get",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*Android.*"
+        }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=org.remitbridgelabs.app",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/p/:partner",

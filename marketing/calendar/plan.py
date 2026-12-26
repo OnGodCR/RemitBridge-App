@@ -4,6 +4,7 @@ A post's id is its day and its place in that day, and the dashboard keeps links 
 import json, re, sys
 from datetime import date, timedelta
 from pathlib import Path
+from replies import ending, reply
 
 HERE = Path(__file__).resolve().parent
 BLOG = [(int(i), t, a.replace('\\"', '"')) for i, t, a in re.findall(r'"id": (\d+),.*?"title": "([^"]+)".*?"abstract": "((?:[^"\\]|\\.)*)"', open(sys.argv[1]).read(), re.S)]
@@ -269,6 +270,11 @@ def build():
     for w in range(7): assert s[w] == len(STILL[w][1]), (w, s[w], len(STILL[w][1]))
     assert len(days) == 90 and week + 1 == len(LONG) and all(len(p) == 5 for _, p in LONG) and next(ideas, None) is None and next(other, None) is None and next(blog, None) is None
     assert not CAPTIONS, CAPTIONS  # a caption for a day that isn't there
+    posts = {i: (t, address(t)) for i, t, _ in BLOG}; turn = 0
+    for _, rows in days:
+        for r in rows:
+            r['reply'] = reply(r, posts, turn); say = r['reply'].pop('say')
+            if 'film' in r: r['script'] = ending(r.get('script', ''), say); turn += 1
     return days
 
 SLOTS = {'ai': 'AI video', 'camera': 'You explain', 'carousel': 'Carousel', 'misc': 'Misc'}

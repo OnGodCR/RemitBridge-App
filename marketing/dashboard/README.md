@@ -5,7 +5,7 @@ Every post from December 25, 2026 to March 24, 2027, plus what is already up: it
 **Open it:** https://remitbridge-posts.vercel.app, on any computer or phone. It is private: Vercel asks Angad to sign in with his own Vercel
 account first. `open.command` opens the same address.
 
-Five places (Angad, 2026-12-25: "its not very easy to navigate so making it cleaner would help"; it had seven). On a phone they sit at the bottom.
+Six places (Angad, 2026-12-25: "its not very easy to navigate so making it cleaner would help"; it had seven). On a phone they sit at the bottom.
 
 - **Home:** everything waiting for his OK: today and the next two days, then posts made early. A post whose day passed stays at the top.
 - **Calendar:** a month, a week and a day view, laid out like Google Calendar. Red needs him, yellow is approved and waiting for its time, green is
@@ -15,6 +15,8 @@ Five places (Angad, 2026-12-25: "its not very easy to navigate so making it clea
   go back to Claude's version. A half-written one stays in his browser until he saves or cancels.
 - **Results:** the numbers for every platform together, when posts do best, and every post that is up.
 - **Docs:** every Google Doc Claude has written for Angad, with a link to each (`docs.json`).
+- **Claude:** the jobs Claude does over and over, with when each was last done (`jobs.json`), and 30 to 50 songs to pick from (`songs.json`), so he can
+  see it's happening (D265).
 
 Links to the old tabs still work.
 
@@ -25,7 +27,13 @@ Links to the old tabs still work.
 - **Before posting anything:** bring his marks down (`live`, below), then run `dashboard.py ok <id>`. If it fails, don't post. After posting, run
   `dashboard.py posted <id> <platform> <link>`, which refuses a post he hasn't approved. If he said
   yes to that exact post in the chat instead of pressing the button, add `himself` at the end.
-  Then run `feed.py`, which puts the video in RemitTok, in the app and on the website (D246). `feed.py learn <id>` shows it in Learn too.
+  Then put that post's REMIT reply into Meta (below), and run `feed.py`, which puts the video in RemitTok, in the app and on the website (D246). `feed.py learn <id>` shows it in Learn too.
+- **The REMIT reply (D263):** each post has its own, on its page under "If somebody comments REMIT". `../calendar/replies.py` writes them: one line and
+  the link, never longer (the first one was "way too long"). Meta keeps one message for every post, so each time a post goes up, open Meta Business Suite, Inbox,
+  Automations, "REMIT sends the links", and swap the private message for that post's. Its box doesn't take Cmd+A or typed line breaks: select it
+  with a script, press Backspace, then type a line, press Return, type the next. Reload the page to see that it saved.
+- **His face:** every video with him in it ends on his "comment REMIT" line and gets angad.buildz as a collaborator (never on Facebook).
+- **Songs:** a scheduled task in the Claude app, `refresh-song-list`, redoes `songs.json` on the 1st and 15th.
 - **What the numbers say:** `dashboard.py insights` prints the usual views on each platform, how each time of day, weekday and kind of post does
   next to that, and when every post went up. Run `live` first, so the numbers are today's. It names a winner only once five posts share a time.
 - **When a post is finished or changed:** put the video at `data/media/<id>.mp4` and a picture at `data/thumbs/<id>.jpg` (for a carousel,

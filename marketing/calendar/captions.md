@@ -3,10 +3,10 @@
 One line per post: its id, then the caption. `plan.py` puts them in the dashboard. Posts from January 25 on get theirs the month before.
 The eight finished paper videos have their captions in `../dashboard/posts.json`.
 
-2026-12-25-2: I built an app because I couldn't tell how much of our money gets to my grandparents, and this is day one of explaining everything I learned. The $905 billion is from the World Bank for 2024 and the $13 is their average for 2025. #studentfounder #fintech #remittance #immigrantfamily
+2026-12-25-2: Day one. A remittance is just sending money home, and about $13 of every $200 is gone before it gets there. The $905 billion is from the World Bank for 2024, and the $13 is their average for 2025. Comment REMIT and I'll send you the whole post. #studentfounder #fintech #remittance #internationalbanking
 2026-12-25-3: Okay so $905 billion got sent home in 2024, which is kind of a crazy number for something we all just call sending money. The numbers are from the World Bank, 2024 for the big one and 2025 for the $13, and I wrote a longer version on remitbridgelabs.org if you want it. #remittance #immigrantfamily #migrantworkers
 2026-12-26-1: If you won something, they pay you. Send this to whoever in your family answers every text. RemitBridge, on the App Store and Google Play #scamalert #moneytips #immigrantparents
-2026-12-26-2: 2 places, the same $6 fee, and one of them cost $9.95 and the other one was $8.24. These are real World Bank numbers from August 2025, for $200 from the US to Mexico. Day three is tomorrow. #studentfounder #fintech #sendingmoney #mexico
+2026-12-26-2: 2 places, the same $6 fee, and one of them cost $9.95 and the other one was $8.24. These are real World Bank numbers from August 2025, for $200 from the US to Mexico. Comment REMIT and I'll send you the whole post, and day three is tomorrow. #studentfounder #fintech #sendingmoney #mexico
 2026-12-26-3: Same $200, same $6 fee, 2 places, and one of them cost $9.95 and the other one was $8.24, because of the exchange rate. The cheaper one was the bank. These are real World Bank numbers from August 2025, for sending from the US to Mexico. Which one would you have picked? #sendingmoney #mexico #remittance
 2026-12-26-4: Everybody asks what the catch is so here is the whole answer. It's free on the App Store and Google Play. #appdev #studentdeveloper #sendingmoney
 2026-12-27-1: She's asking a lot more than that. What does yours say instead? #immigrantparents #brownparents #familyabroad

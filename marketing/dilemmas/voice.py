@@ -7,9 +7,10 @@ SR = 48000; LEAD = .12; COUNT = 3.0
 S = {1: (2, 0, 141, 141, 2.9), 2: (1, 142, 256, 289, 2.6), 3: (2, 290, 412, 412, 2.9),
      4: (4, 0, 147, 147, 2.9), 5: (4, 148, 271, 271, 2.9), 6: (4, 272, 404, 404, 2.9), 7: (4, 405, 535, 535, 2.9), 8: (4, 536, 633, 660, 2.6),
      9: (8, 0, 85, 85, -2.45),  # no countdown: it stops a moment after the last word
+     98: (9, 0, 42, 42, -2.2),  # the ending about the app's scam check, for scam videos
      99: (5, 21, 44, 44, -2.35)}  # 99 is the outro: no countdown, so the page ends a second after the last word
 FIX = {'300': '$300', '10': 'ten', 'India.': 'India,', '$97': '97', 'OK,': 'Okay,', 'OK.': 'Okay...', 'posted,': 'posted', 'deal,': 'deal.'}
-FIXN = {9: {'200.': '$200.'}}  # only in one story
+FIXN = {9: {'200.': '$200.'}, 98: {'Remit': 'RemitBridge,', 'Bridge,': ''}}  # only in one story
 out = {}
 for n, (k, a, c, z, tail) in S.items():
     x = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f'work/take{k}.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).copy()

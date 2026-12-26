@@ -3,10 +3,10 @@ const $ = (s, el = document) => el.querySelector(s), main = $('#main');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const NAMES = { tiktok: 'TikTok', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook' }, SLOTS = { ai: 'AI video', camera: 'You explain', carousel: 'Carousel', misc: 'Misc' };
 const STATES = { posted: 'Posted', review: 'Needs your OK', changes: 'You asked for a change', approved: 'Approved', editing: 'Claude is editing it', idea: 'Not made yet', waiting: 'Waits for the long video', needs: 'Needs you to film it', skipped: 'Skipped' };
-// Five places, and each one answers one question. Everything that needs an approval is on Home, and everything to film is in Scripts.
-const TABS = { home: 'Home', calendar: 'Calendar', scripts: 'Scripts', results: 'Results', docs: 'Docs' };
+// Six places, and each one answers one question. Everything that needs an approval is on Home, and everything to film is in Scripts.
+const TABS = { home: 'Home', calendar: 'Calendar', scripts: 'Scripts', results: 'Results', docs: 'Docs', claude: 'Claude' };
 const MOVED = { scheduled: ['calendar'], ideas: ['calendar'], day: ['calendar', 'day'], needs: ['home'], posted: ['results', 'posts'], long: ['scripts', 'long'], analytics: ['results'] };  // links from before
-const ICONS = { home: '<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>', calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/>', scripts: '<path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 9h6M9 12.5h6M9 16h3.5"/>', results: '<path d="M4 19.5h16M6 16l4-5 3.5 3L19 7"/>', docs: '<path d="M4 7.5a2 2 0 0 1 2-2h3.5l2 2.5H18a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>' };
+const ICONS = { home: '<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>', calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/>', scripts: '<path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 9h6M9 12.5h6M9 16h3.5"/>', results: '<path d="M4 19.5h16M6 16l4-5 3.5 3L19 7"/>', docs: '<path d="M4 7.5a2 2 0 0 1 2-2h3.5l2 2.5H18a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>', claude: '<path d="M19.5 11a7.6 7.6 0 0 0-13.6-3.600M4.500 13a7.6 7.600 0 0 0 13.6 3.6"/><path d="M5.500 3.500v4h4M18.500 20.500v-4h-4"/>' };
 // What a color means everywhere: red waits on Angad, yellow is ready for its time, green is up, and plain is still Claude's to make
 const MARKS = { ask: ['Needs you', ['review', 'needs']], ready: ['Ready to go up', ['approved']], done: ['Posted', ['posted']], none: ["Claude's making it", ['idea', 'editing', 'waiting', 'changes', 'skipped']] };
 const KINDS = { ai: 'AI.', camera: 'You.', carousel: 'Carousel.', misc: 'Misc.' };  // short enough for a square on the calendar
@@ -219,6 +219,7 @@ function onePost(id) {
     ${p.part ? `<section><h2>What you say in this clip</h2><div class="script">${esc(p.part)}</div></section>` : ''}
     ${p.voice ? `<section><div class="head"><h2>What the voice says</h2>${button('copy', 'Copy', 'data-what="voice"')}</div><div class="script">${esc(p.voice)}</div></section>` : ''}
     <section><div class="head"><h2>Caption</h2>${p.caption ? button('copy', 'Copy', 'data-what="caption"') : ''}</div>${p.caption ? `<p class="caption">${esc(p.caption)}</p>` : '<p class="soft">Not written yet. Claude writes it with the post.</p>'}</section>
+    ${p.reply ? `<section><div class="head"><h2>If somebody comments REMIT</h2></div><p class="soft">They get ${esc(p.reply.gets)} in their DMs. Instagram and Facebook only.</p><p class="caption">${esc(p.reply.dm)}</p></section>` : ''}
     <section><h2>What it's about</h2><p>${esc(p.about)}</p>${done ? '' : `<p>It goes on ${p.need.map((x) => NAMES[x]).join(', ').replace(/, ([^,]*)$/, ' and $1')}.${p.slot === 'carousel' ? ' YouTube Shorts takes no pictures.' : ''}</p>`}${p.facts ? `<p><b>Where the facts come from:</b> ${esc(p.facts)}</p>` : ''}${p.blog ? `<p><a href="${esc(p.read)}" target="_blank" rel="noopener">Read blog post ${p.blog} on the website</a></p>` : ''}
       ${p.face && !done ? `<p>Your face is in it, so angad.buildz gets added as a collaborator. On TikTok that has to happen before it's posted.</p>` : ''}
       ${other.length ? `<ul class="others">${other.map(([w, x]) => `<li><span class="soft">${esc(w)}:</span> <a href="#/post/${esc(x.id)}">${esc(x.title)}</a> <span class="soft">${short(x.date)}</span></li>`).join('')}</ul>` : ''}</section>
@@ -279,6 +280,18 @@ function docs() {
   return `${lead('Docs', "Every Google Doc Claude has written for RemitBridge. They're private, so open them signed in to your Google account.")}${[...new Set(D.docs.map((d) => d.group))].map((g) => `<section class="docs"><h2>${esc(g)}</h2>${D.docs.filter((d) => d.group === g).map((d) => `<a href="https://docs.google.com/document/d/${esc(d.id)}/edit" target="_blank" rel="noopener"><div><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p></div><span>${fmt(d.date, { month: 'short', day: 'numeric' })}</span></a>`).join('')}</section>`).join('')}`;
 }
 
+// ---- what Claude does over and over, and the songs to pick from ----
+const JOBS = { '': 'Jobs', songs: 'Songs' };
+const nextOf = (days) => { const t = day(D.today); do t.setDate(t.getDate() + 1); while (!days.includes(t.getDate())); return t.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+const lastOf = (j) => j.last === 'songs' ? short(D.songs.checked) : j.last === 'numbers' && D.readings.length ? moment(D.readings.map((r) => r.at).sort().at(-1)) : '';
+function claude(view) {
+  const nav = inside('claude', JOBS, view), S = D.songs, groups = [...new Set((S.list || []).map((s) => s.for))];
+  if (view === 'songs') return `${lead('Songs', `${many(S.list.length, 'song')} to pick from, checked ${short(S.checked)}. Claude goes through them again on ${nextOf([1, 15])}.`, nav)}<p class="soft songnote">${esc(S.note)}</p>
+    ${groups.map((g) => { const list = S.list.filter((s) => s.for === g); return `<section class="docs songs"><h2>${esc(g)}</h2><p class="soft">${esc(S.uses[g] || '')}</p><ul>${list.map((s) => `<li><div><h3>${esc(s.title)}</h3><p>${esc(s.artist)}</p></div><p>${esc(s.why)} ${S.from[s.from] ? `<a href="${esc(S.from[s.from])}" target="_blank" rel="noopener">${esc(s.from)}</a>` : `<span class="soft">${esc(s.from)}</span>`}</p></li>`).join('')}</ul></section>`; }).join('')}`;
+  const kinds = [['auto', 'Runs by itself', "You don't have to do anything for these."], ['post', 'Every time something goes up', 'Claude does these in the chat, when it posts.']];
+  return `${lead('Claude', 'The jobs Claude does over and over, so you know they are being done.', nav)}${kinds.map(([k, name, says]) => `<section class="docs jobs"><h2>${name}</h2><p class="soft">${says}</p>${D.jobs.filter((j) => j.kind === k).map((j) => `<div class="job"><div><h3>${esc(j.title)}</h3><p>${esc(j.about)}</p></div><span>${esc(j.when)}${lastOf(j) ? `<br>Last done ${lastOf(j)}` : ''}${j.days ? `<br>Next on ${nextOf(j.days)}` : ''}</span></div>`).join('')}</section>`).join('')}`;
+}
+
 // ---- moving around ----
 function where() {  // [page, the rest], with old links sent to their new place
   const [, page = 'home', ...more] = location.hash.split('/'); if (page === 'post') return ['post', ...more]; if (MOVED[page]) return [...MOVED[page], ...more]; return TABS[page] ? [page, ...more] : ['home'];
@@ -288,7 +301,7 @@ function draw(keep) {
   if (page === 'calendar') { if (VIEWS[id]) shown.view = id; if (/^\d{4}-\d\d-\d\d$/.test(extra)) shown.date = extra; } shown.date ||= D.today; main.classList.toggle('wide', page === 'calendar');
   const badge = { home: D.posts.filter((x) => x.state === 'review').length, scripts: toFilm().filter((x) => x.film <= D.today).length }, means = { home: 'to approve', scripts: 'to film today' };
   $('#tabs').innerHTML = Object.entries(TABS).map(([k, name]) => `<a href="#/${k}"${k === here ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg><span>${name}</span>${badge[k] ? `<b aria-label="${badge[k]} ${means[k]}">${badge[k]}</b>` : ''}</a>`).join('');
-  main.innerHTML = page === 'post' ? onePost(decodeURIComponent(id || '')) : page === 'calendar' ? calendarPage() : page === 'scripts' ? scripts(['long', 'filmed'].includes(id) ? id : '') : page === 'results' ? (id === 'posts' ? postedPage() : analytics(id === 'tiktok-failed', id)) : page === 'docs' ? docs() : home();
+  main.innerHTML = page === 'post' ? onePost(decodeURIComponent(id || '')) : page === 'calendar' ? calendarPage() : page === 'scripts' ? scripts(['long', 'filmed'].includes(id) ? id : '') : page === 'results' ? (id === 'posts' ? postedPage() : analytics(id === 'tiktok-failed', id)) : page === 'docs' ? docs() : page === 'claude' ? claude(id === 'songs' ? id : '') : home();
   document.title = (page === 'post' ? p?.title || 'Post' : TABS[here]) + ' | RemitBridge posts'; scrollTo(0, keep ? y : page === 'post' ? 0 : spots[location.hash] || 0); was = location.hash;
   const box = page === 'results' && !keep && D.platforms.includes(id) && $(`form[data-platform="${id}"]`); if (box) { box.scrollIntoView({ block: 'center' }); $('input', box).focus({ preventScroll: true }); }  // #/results/instagram goes straight to its key
 }
