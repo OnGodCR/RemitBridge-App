@@ -390,12 +390,12 @@ class Page(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
 
-def small(path):
-    """A 720p copy to judge a post by. The full one stays in Google Drive and on this Mac."""
-    out = DATA / f'small/{path.stem}-{int(path.stat().st_mtime)}.mp4'
+def small(path, sharp=False):
+    """A 720p copy to judge a post by, or a 1080p one while a video of Angad waits for him (2026-12-26: "compressed down"). The full one stays on this Mac and in Google Drive."""
+    size, rate = ('1920,1080', '6000k') if sharp else ('1280,720', '1500k'); out = DATA / f'small/{path.stem}-{int(path.stat().st_mtime)}-{rate}.mp4'
     if not out.exists():
         out.parent.mkdir(parents=True, exist_ok=True); part = out.with_suffix('.part.mp4')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-vf', "scale='if(gt(iw,ih),1280,720)':-2", '-c:v', 'h264_videotoolbox', '-b:v', '1500k', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', part], check=True); part.replace(out)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-vf', f"scale='if(gt(iw,ih),{size})':-2", '-c:v', 'h264_videotoolbox', '-b:v', rate, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', part], check=True); part.replace(out)
     return out
 
 
@@ -428,10 +428,11 @@ def watch(link, every=600):
 def live(link):
     go = visit(link); sync = lambda sent, **more: json.loads(go('/sync', json.dumps({'files': sent, 'numbers': kept('numbers', list), **more}).encode())); there = sync({})['files']; sent = {'media': {}, 'thumbs': {}}
     real = {i for i, p in load(POSTS, {}).items() if p.get('links') or p.get('made')} | {f"blog-{p['blog']}" for p in load(CALENDAR, []) if p.get('blog')}  # the blog's own pictures too, for the calendar
+    him = {p['id'] for p in load(CALENDAR, []) if 'film' in p} - {i for i, p in load(POSTS, {}).items() if p.get('links')}  # once it's up, the small copy takes its place, because storage is only free up to a point
     for f in sorted([*(DATA / 'thumbs').glob('*.jpg'), *(DATA / 'media').glob('*.mp4')]):
-        k, v = f.parent.name, int(f.stat().st_mtime)
+        k, v = f.parent.name, int(f.stat().st_mtime); sharp = k == 'media' and f.stem in him; v += sharp
         if f.stem.partition('_')[0] not in real or there.get(k, {}).get(f.stem, {}).get('v') == v: continue
-        raw = (small(f) if k == 'media' else f).read_bytes(); sent[k][f.stem] = {'v': v, 'size': len(raw)}
+        raw = (small(f, sharp) if k == 'media' else f).read_bytes(); sent[k][f.stem] = {'v': v, 'size': len(raw)}
         if k == 'thumbs': go('/upload?' + urlencode({'name': f'thumbs/{f.stem}'}), raw, 'image/jpeg')
         else:
             for n in range(0, len(raw), PART): go('/upload?' + urlencode({'name': f'media/{f.stem}/{v}/{n // PART}'}), raw[n:n + PART], 'application/octet-stream')

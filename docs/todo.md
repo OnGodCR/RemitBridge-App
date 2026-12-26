@@ -12,7 +12,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
 - [ ] **Watch one paper video to the end**, with the sound on: the last 8 seconds are the new RemitBridge outro, and Claude can't hear it.
-- [ ] **Film 3 short videos** (due 2026-12-25): day one, day two and "Is it free? What's the catch?". Scripts are in the dashboard, under "Needs you". Put the recordings in your Drive.
+- [x] **Film 3 short videos**: day one, day two and "Is it free? What's the catch?", 2026-12-26.
 - [ ] **Film 11 short videos and the first long one** (due 2026-12-26): the long one sideways, about five minutes.
 - [ ] **Film 16 short videos** (due 2026-12-27): the rest of the blog posts.
 - [ ] **Film 11 short videos** (due 2026-12-28).
@@ -21,8 +21,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Film 19 short videos** (due 2026-12-31).
 - [ ] **Film the second long video** (due 2027-01-02): sideways, about five minutes. After that, one every Saturday.
 - [x] **Press OK on the 9 finished posts**: all nine, 2026-12-25. They go up on their days, starting with December 26 at 8 am.
-- [ ] **Put tonight's carousel on Instagram from your phone** (due 2026-12-25): the slides and caption are in Drive. The song is "Paper Moon Static". Send Claude the link.
-- [ ] **Say if the rest of the carousels can be made**: you approved the first two, and no others get made until you say so.
+- [ ] **OK December's posts on the dashboard**: day one, day two, "What's the catch?" and the carousels for December 27 to 31.
 - [x] **Connect the platforms to the dashboard**: all four are connected and reading (2026-12-25).
 - [ ] **Give Facebook a new key by March 25** (due 2027-03-18): Facebook stops sharing the numbers after 90 days. The dashboard says so in the last week, and the steps are on its Analytics page.
 - [ ] **Say yes or no to applying for ElevenLabs' free year for nonprofits.** January is covered without it.
@@ -56,7 +55,8 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] Claude: captions for February and March (due 2027-01-24)
 - [ ] Claude: thumbnails, once Angad says go
 - [x] Claude: the plan starts December 25, with a calendar, posting times and timing insights, 2026-12-25 (D252, D253)
-- [ ] Claude: the six carousels for the rest of December, then the others, once Angad approves the example (D256)
+- [x] Claude: the carousels for the rest of December, 2026-12-26 (D273); they wait for Angad's OK on the dashboard
+- [ ] Claude: January's carousels (due 2026-12-30)
 - [ ] Claude: pick a song from the dashboard's list for each of the first week's carousels (D245, D265) (due 2026-12-31)
 - [ ] Claude: redo the song list on the 1st and 15th (scheduled task `refresh-song-list`) (due 2027-01-01)
 - [ ] Claude: put the two-sentence captions and the scam video's new ending in the Google Docs (due 2026-12-26)

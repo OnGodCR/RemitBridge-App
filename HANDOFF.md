@@ -3,7 +3,14 @@
 This file shows where the project stands right now. Read it first when you
 resume. Update it at the end of every working session.
 
-**Last updated:** 2026-12-25 (see the sections just below; the older status after them is kept for history)
+**Last updated:** 2026-12-26 (see the sections just below; the older status after them is kept for history)
+
+## 2026-12-26: his own videos (D273)
+
+Day one, day two and "What's the catch?" are cut from his takes by `marketing/my-videos/cut.py`, with real stock footage over him. Finished files and footage stay on his Mac (`work/`, git-ignored).
+The dashboard shows a 1080p copy of a video of his until it's posted, then the small one. Each needs his OK there before it goes up. Day one goes up as soon as he says yes, the catch
+video at 4 pm and day two at 7 pm on December 26. The carousels for December 27 to 31 are made; December 28's has 11 slides, which Meta Business Suite may not take.
+This Mac has well under 1 GB free, so finished copies share disk space (`cp -c`) and old renders get deleted. Stop-motion paper in his videos (D271, below) is over.
 
 ## 2026-12-25: posting started, a week early (D252 to D256)
 

@@ -1,15 +1,22 @@
 # Angad's own videos
 
-He films himself talking, drops the clips in Drive, and `cut.py` puts them together. The look (D273, 2026-12-26): mostly him talking, one plain white
-caption that sits still, hard cuts, and a few still things on top (a photo, a number, the page he's talking about). No stop motion, no bouncing words, no slow zooms.
+He films himself talking, drops the clips in Drive, and `cut.py` puts them together. The look (D273, 2026-12-26): mostly him talking, one plain white caption that
+sits still, hard cuts, and real stock video or photos over him every few seconds. No stop motion, no bouncing words, no slow zooms, and never AI-made footage.
 
 ```
 cd marketing/my-videos
+uv run --no-project --python 3.12 --with numpy --with pillow python -B cut.py day01 plan
+uv run --no-project --python 3.12 --with numpy --with pillow python -B cut.py day01 listen
 uv run --no-project --python 3.12 --with numpy --with pillow python -B cut.py day01 final
 ```
 
-- One small file a video (`day01.py`, `catch.py`): which clips, from which second to which, the caption lines, and what goes on top.
-- Clips go in `work/<name>/clips/`, with word times from `../dilemmas/words.py` next to them. `work/` never goes to GitHub, because it's his face.
+- `plan` prints when each line and each piece of footage lands. `listen` makes only the sound, to check the joins before drawing anything.
+- One small file a video (`day01.py`, `day02.py`, `catch.py`): which clips, from which second to which, the caption lines, and what goes on top.
+- **Whole words.** Whisper's end times come early, so look at the sound itself to find where a last word fades out. When he runs straight into the next word, `hush` adds a breath of the room's own quiet after it, with footage on top of his face.
+- **Full quality.** His phone's picture goes through once: no denoising, no zoom past 1.14, and a high bitrate.
+- Clips go in `work/<name>/clips/`, with word times from `../dilemmas/words.py` next to them, and stock footage in `work/broll/` with `credits.json`. `work/` never goes to GitHub.
+- Stock footage: no logos, no dollar bills, and nobody's face you could recognize.
 - The phone's front camera films a mirror, so every shot is flipped back. Paper with writing on it reads backwards otherwise.
+- `hide` blurs a spot in a take, for the family photo behind him.
 - The caption lines have to use up every word the clip's word list heard. `word~2` covers two heard words, `_` is a space.
 - Afterwards: look at a frame every second or two, and transcribe the finished file to make sure no word got cut.

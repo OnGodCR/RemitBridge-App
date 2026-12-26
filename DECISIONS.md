@@ -3056,3 +3056,10 @@ one piece by piece are in `marketing/filming.md`. He approved it the same evenin
 which Instagram cut. 1350 is the tallest size Instagram, Facebook and TikTok all show whole. `dashboard.py made` now measures the slides or the video first and refuses the wrong size.
 Facebook also crops the first slide to 900 wide when it lays several out together, so that slide's words sit further in. Post carousels to Facebook and Instagram together from
 Meta Business Suite, which shows both before anything goes up. A song can only go on in the phone app, while making the post.
+
+**D273. His own videos are him talking, with real footage over it** (Angad, 2026-12-26: "I feel like I do a decent job of just like talking on camera", "go for like more of a like less animated style",
+"add more b-roll pictures or videos", "just don't make it AI Generated"). Changes D271: no stop motion and no moving graphics in videos with his face. Plain white captions, hard cuts, and stock
+video or real photos every few seconds. Paper in his hands is welcome and never needed. Every take keeps its whole last word, because the first cut of day one clipped some of them ("I dont
+finish my word"), and nothing gets denoised, zoomed far or squeezed ("this video has been compressed down"). The stock footage never goes in this public repo, and who made each clip is written
+down next to it on his Mac. The AI videos stay cut paper. Day two goes up at 7 pm and "What's the catch?" at 4 pm on December 26; no post moves to another day ("dont move any posts").
+The five carousels after December 26's got made the same night, at his word, so the hold from D256 is over.
