@@ -87,6 +87,10 @@ class Dashboard(unittest.TestCase):
             for words in (p['caption'], p['elsewhere']): self.assertEqual(len(re.findall(r'[.?!](?=\s|$)', words.split(' #')[0])), 2, words)
             self.assertIn(f"Comment REMIT to get {p['reply']['gets']}.", p['caption']); self.assertNotIn('REMIT', p['elsewhere'])
 
+    def test_youtube_titles_are_one_crisp_line(self):
+        for p in d.build('2026-12-25')['posts']:
+            if p['slot'] != 'carousel' and p.get('elsewhere'): self.assertRegex(p.get('youtube', ''), r'^(?!.*\.(?!\d))[^#?!]{8,60}$', p['id'])
+
     def test_songs_and_jobs(self):
         got = json.loads(self.call('GET', '/data')[1]); s = got['songs']; self.assertTrue(30 <= len(s['list']) <= 50); self.assertEqual(len({x['title'] for x in s['list']}), len(s['list'])); self.assertRegex(s['checked'], r'^2\d{3}-\d\d-\d\d$')
         for x in s['list']: self.assertTrue(x['title'] and x['artist'] and x['why'] and x['for'] in s['uses'] and x['from'] in s['from'])

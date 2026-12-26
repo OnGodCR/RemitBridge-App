@@ -32,8 +32,10 @@ Links to the old tabs still work.
   the link, never longer (the first one was "way too long"). Meta keeps one message for every post, so each time a post goes up, open Meta Business Suite, Inbox,
   Automations, "REMIT sends the links", and swap the private message for that post's. Its box doesn't take Cmd+A or typed line breaks: select it
   with a script, press Backspace, then type a line, press Return, type the next. Reload the page to see that it saved.
-- **Captions:** two sentences and the hashtags, never more (D267). `captions.md` holds the first one, and the plan adds the second. On TikTok and YouTube use the
+- **Captions:** two sentences and the hashtags, never more (D267). `captions.md` holds the first one, and the plan adds the second. On TikTok use the
   one marked `elsewhere`, because nobody gets a DM there.
+- **YouTube:** only the title from `calendar/youtube.md` (D268): one short line, no period, no hashtags, no link, and an empty description. An OK doesn't cover the title,
+  so if one changes after he approves the post, tell him.
 - **His face:** every video with him in it ends on his "comment REMIT" line and gets angad.buildz as a collaborator (never on Facebook).
 - **Songs:** a scheduled task in the Claude app, `refresh-song-list`, redoes `songs.json` on the 1st and 15th.
 - **What the numbers say:** `dashboard.py insights` prints the usual views on each platform, how each time of day, weekday and kind of post does

@@ -118,6 +118,8 @@ def longs(path):
             for p in re.split(r'(?m)^### ', b)[1:]} for b in re.split(r'(?m)^## ', path.read_text())[1:]}
 FILM = longs(HERE / 'long.md')
 CAPTIONS = dict(re.findall(r'(?m)^(\d{4}-\d\d-\d\d-\d): (.+)$', (HERE / 'captions.md').read_text()))
+YOUTUBE = dict(re.findall(r'(?m)^(\d{4}-\d\d-\d\d-\d): (.+)$', (HERE / 'youtube.md').read_text()))  # one crisp title a video, and nothing else goes with it
+for t in YOUTUBE.values(): assert len(t) <= 60 and not re.search(r'[#?!\u2014\u2013]|\.(?!\d)|http', t), t
 EARLY = [t for t, s in SAY.items() if s['section'].startswith('Extra')]
 IDEAS = [t for t, s in SAY.items() if s['section'].startswith('Money ideas')]
 # 4. Misc. A long video every Monday, and its five parts as clips from Tuesday to Saturday. Sundays are something else.
@@ -265,10 +267,11 @@ def build():
         elif not days: rows.append(dict(slot='misc', series='Story film', title='The story of RemitBridge Labs', about='The paper film about how you started RemitBridge, and then the lab. Two and a half minutes.'))
         elif week < 0: t = next(early); rows.append(dict(slot='misc', series='You on camera', about='An extra one for the first weekend, before the long videos start.', **camera(t, t, d)))
         else: monday = d - timedelta(w); x = FILM.get(LONG[week][0], {}).get(LONG[week][1][w - 1], {}); rows.append(dict(slot='misc', series='Clip', title=LONG[week][1][w - 1], **({'part': x['say'], 'facts': x['facts']} if x else {}), about=f'Part {w} of "{LONG[week][0]}", cut to stand on its own.', of=f'{monday}-4'))
-        days.append((d, [dict(id=f'{d}-{k + 1}', date=d.isoformat(), time=(TIMES if days else FIRST)[r['slot']], **r, **({'caption': CAPTIONS.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in CAPTIONS else {})) for k, r in enumerate(rows)])); d += timedelta(1)
+        days.append((d, [dict(id=f'{d}-{k + 1}', date=d.isoformat(), time=(TIMES if days else FIRST)[r['slot']], **r, **({'caption': CAPTIONS.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in CAPTIONS else {}), **({'youtube': YOUTUBE.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in YOUTUBE else {})) for k, r in enumerate(rows)])); d += timedelta(1)
     for k, src in dict(story=STORY, word=WORD, guess=GUESS, tf=TF, scam=SCAM, parent=PARENT).items(): assert n[k] == len(src), (k, n[k], len(src))
     for w in range(7): assert s[w] == len(STILL[w][1]), (w, s[w], len(STILL[w][1]))
     assert len(days) == 90 and week + 1 == len(LONG) and all(len(p) == 5 for _, p in LONG) and next(ideas, None) is None and next(other, None) is None and next(blog, None) is None
+    assert not YOUTUBE, YOUTUBE
     assert not CAPTIONS, CAPTIONS  # a caption for a day that isn't there
     posts = {i: (t, address(t)) for i, t, _ in BLOG}; turn = 0
     for _, rows in days:

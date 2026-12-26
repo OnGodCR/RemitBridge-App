@@ -218,7 +218,8 @@ function onePost(id) {
     ${p.script && !done ? talk(p, 'Ask Claude to change the script', 'Like: make the start funnier, or cut it to 30 seconds') : talk(p, 'Send Claude feedback', done ? 'What worked, what didn\'t, what you want more of' : 'Anything you want this one to do, say or look like')}
     ${p.part ? `<section><h2>What you say in this clip</h2><div class="script">${esc(p.part)}</div></section>` : ''}
     ${p.voice ? `<section><div class="head"><h2>What the voice says</h2>${button('copy', 'Copy', 'data-what="voice"')}</div><div class="script">${esc(p.voice)}</div></section>` : ''}
-    <section><div class="head"><h2>Caption</h2>${p.caption ? button('copy', 'Copy', 'data-what="caption"') : ''}</div>${p.caption ? `<p class="caption">${esc(p.caption)}</p>${p.elsewhere && p.slot !== 'carousel' ? `<p class="soft">TikTok and YouTube can't send DMs, so there it says: ${esc(p.elsewhere.replace(/ #.*/, ''))}</p>` : ''}` : '<p class="soft">Not written yet. Claude writes it with the post.</p>'}</section>
+    <section><div class="head"><h2>Caption</h2>${p.caption ? button('copy', 'Copy', 'data-what="caption"') : ''}</div>${p.caption ? `<p class="caption">${esc(p.caption)}</p>${p.elsewhere && p.slot !== 'carousel' ? `<p class="soft">TikTok can't send DMs, so there it says: ${esc(p.elsewhere.replace(/ #.*/, ''))}</p>` : ''}` : '<p class="soft">Not written yet. Claude writes it with the post.</p>'}</section>
+    ${p.youtube && !done ? `<section><div class="head"><h2>YouTube title</h2>${button('copy', 'Copy', 'data-what="youtube"')}</div><p class="caption">${esc(p.youtube)}</p><p class="soft">Only this. No hashtags, no link and no description.</p></section>` : ''}
     ${p.reply ? `<section><div class="head"><h2>If somebody comments REMIT</h2></div><p class="soft">They get ${esc(p.reply.gets)} in their DMs. Instagram and Facebook only.</p><p class="caption">${esc(p.reply.dm)}</p></section>` : ''}
     <section><h2>What it's about</h2><p>${esc(p.about)}</p>${done ? '' : `<p>It goes on ${p.need.map((x) => NAMES[x]).join(', ').replace(/, ([^,]*)$/, ' and $1')}.${p.slot === 'carousel' ? ' YouTube Shorts takes no pictures.' : ''}</p>`}${p.facts ? `<p><b>Where the facts come from:</b> ${esc(p.facts)}</p>` : ''}${p.blog ? `<p><a href="${esc(p.read)}" target="_blank" rel="noopener">Read blog post ${p.blog} on the website</a></p>` : ''}
       ${p.face && !done ? `<p>Your face is in it, so angad.buildz gets added as a collaborator. On TikTok that has to happen before it's posted.</p>` : ''}
@@ -316,7 +317,7 @@ main.addEventListener('click', async (e) => {
   if (act === 'rest') { rest = true; return draw(true); }
   if (act === 'write') { writing = p.id; draw(true); return $('#script').focus({ preventScroll: true }); }
   if (act === 'cancel') { if (draft.get(p) != null && draft.get(p) !== p.script && !confirm('Throw away what you changed?')) return; draft.set(p, null); writing = ''; return draw(true); }
-  if (act === 'copy') return copy(p[b.dataset.what], b.dataset.what === 'caption' ? 'Caption' : 'Script');
+  if (act === 'copy') return copy(p[b.dataset.what], ({ caption: 'Caption', youtube: 'Title' })[b.dataset.what] || 'Script');
   if (act === 'scripts') { const ps = D.posts.filter((x) => x.film === b.dataset.film && x.state === 'needs' && x.script); return copy(ps.map(teleprompter).join('\n\n\n'), many(ps.length, 'script')); }
   b.disabled = true; const label = b.textContent;
   try {
