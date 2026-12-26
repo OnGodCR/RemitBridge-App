@@ -12,7 +12,6 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
 - [ ] **Watch one paper video to the end**, with the sound on: the last 8 seconds are the new RemitBridge outro, and Claude can't hear it.
-- [ ] **Approve the 7 finished videos** (the first went up 2026-12-25): remitbridge-posts.vercel.app, under "Needs you". Nothing goes up without your OK.
 - [ ] **Film 3 short videos** (due 2026-12-25): day one, day two and "Is it free? What's the catch?". Scripts are in the dashboard, under "Needs you". Put the recordings in your Drive.
 - [ ] **Film 11 short videos and the first long one** (due 2026-12-26): the long one sideways, about five minutes.
 - [ ] **Film 16 short videos** (due 2026-12-27): the rest of the blog posts.
@@ -21,7 +20,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Film 16 short videos** (due 2026-12-30).
 - [ ] **Film 19 short videos** (due 2026-12-31).
 - [ ] **Film the second long video** (due 2027-01-02): sideways, about five minutes. After that, one every Saturday.
-- [ ] **Press OK on the 9 finished posts** (due 2026-12-25): their captions got shorter and the blog one got a new slide, so they need it again. Tomorrow's 8 am and noon ones first.
+- [x] **Press OK on the 9 finished posts**: all nine, 2026-12-25. They go up on their days, starting with December 26 at 8 am.
 - [ ] **Put tonight's carousel on Instagram from your phone** (due 2026-12-25): the slides and caption are in Drive. The song is "Paper Moon Static". Send Claude the link.
 - [ ] **Say if the rest of the carousels can be made**: you approved the first two, and no others get made until you say so.
 - [x] **Connect the platforms to the dashboard**: all four are connected and reading (2026-12-25).
