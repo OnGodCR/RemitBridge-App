@@ -4,7 +4,7 @@
 //                                    (- in place of the soundtrack makes a silent piece)
 //   node render.mjs events <out.json>          every move on the table, for soundtrack.py
 //   node render.mjs serve            a live preview at http://localhost:4178/marketing/dilemmas/
-// Needs Google Chrome and ffmpeg.
+// Needs Google Chrome and ffmpeg. GPU_ARGS picks another way to reach the graphics card, for colab.sh.
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -22,7 +22,7 @@ server.listen(mode === 'serve' ? 4178 : 0, '127.0.0.1'); await once(server, 'lis
 const url = `http://127.0.0.1:${server.address().port}/marketing/dilemmas/`;
 if (mode === 'serve') console.log(url);
 else {
-  const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), page = await browser.newPage();
+  const browser = await chromium.launch({ channel: 'chrome', args: [...(process.env.GPU_ARGS || '--use-angle=metal').split(' '), '--enable-gpu', '--ignore-gpu-blocklist'] }), page = await browser.newPage();
   page.on('pageerror', (e) => { console.error('PAGE ERROR', e.stack || e.message); process.exitCode = 1; });
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.error(m.type(), m.text().slice(0, 600)); });
   await page.goto(url + '?render&story=' + (process.env.STORY || 1)); await page.evaluate(() => window.ready);
