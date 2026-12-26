@@ -27,6 +27,146 @@
       ],
       "destination": "https://play.google.com/store/apps/details?id=org.remitbridgelabs.app",
       "permanent": false
+    },
+    {
+      "source": "/blog/1",
+      "destination": "https://www.remitbridgelabs.org/blog/what-is-an-international-remittance-and-why-is-it-more-than-a-money-transfer",
+      "permanent": false
+    },
+    {
+      "source": "/blog/2",
+      "destination": "https://www.remitbridgelabs.org/blog/where-does-a-200-transfer-actually-go",
+      "permanent": false
+    },
+    {
+      "source": "/blog/3",
+      "destination": "https://www.remitbridgelabs.org/blog/the-advertised-fee-is-not-the-true-price",
+      "permanent": false
+    },
+    {
+      "source": "/blog/4",
+      "destination": "https://www.remitbridgelabs.org/blog/why-the-same-transfer-can-cost-more-on-one-corridor-than-another",
+      "permanent": false
+    },
+    {
+      "source": "/blog/5",
+      "destination": "https://www.remitbridgelabs.org/blog/why-families-often-send-small-amounts-frequently",
+      "permanent": false
+    },
+    {
+      "source": "/blog/6",
+      "destination": "https://www.remitbridgelabs.org/blog/remittances-as-household-insurance",
+      "permanent": false
+    },
+    {
+      "source": "/blog/7",
+      "destination": "https://www.remitbridgelabs.org/blog/swift-sends-the-message-so-who-moves-the-money",
+      "permanent": false
+    },
+    {
+      "source": "/blog/8",
+      "destination": "https://www.remitbridgelabs.org/blog/correspondent-banks-vostro-accounts-and-the-hidden-chain-behind-a-transfer",
+      "permanent": false
+    },
+    {
+      "source": "/blog/9",
+      "destination": "https://www.remitbridgelabs.org/blog/clearing-settlement-and-finality-are-not-the-same-thing",
+      "permanent": false
+    },
+    {
+      "source": "/blog/10",
+      "destination": "https://www.remitbridgelabs.org/blog/why-can-an-international-transfer-still-take-several-days",
+      "permanent": false
+    },
+    {
+      "source": "/blog/11",
+      "destination": "https://www.remitbridgelabs.org/blog/how-fragmented-standards-increase-cross-border-payment-friction",
+      "permanent": false
+    },
+    {
+      "source": "/blog/12",
+      "destination": "https://www.remitbridgelabs.org/blog/why-a-new-payment-system-must-connect-to-existing-banks",
+      "permanent": false
+    },
+    {
+      "source": "/blog/13",
+      "destination": "https://www.remitbridgelabs.org/blog/why-base-layer-blockchains-struggle-with-remittance-scale-traffic",
+      "permanent": false
+    },
+    {
+      "source": "/blog/14",
+      "destination": "https://www.remitbridgelabs.org/blog/sharding-explained-through-a-remittance-network",
+      "permanent": false
+    },
+    {
+      "source": "/blog/15",
+      "destination": "https://www.remitbridgelabs.org/blog/could-sidechains-become-specialized-remittance-rails",
+      "permanent": false
+    },
+    {
+      "source": "/blog/16",
+      "destination": "https://www.remitbridgelabs.org/blog/payment-channels-are-fast-but-the-money-has-to-be-there",
+      "permanent": false
+    },
+    {
+      "source": "/blog/17",
+      "destination": "https://www.remitbridgelabs.org/blog/sharding-vs-sidechains-vs-payment-channels-are-we-comparing-equivalent-systems",
+      "permanent": false
+    },
+    {
+      "source": "/blog/18",
+      "destination": "https://www.remitbridgelabs.org/blog/the-remittance-version-of-the-blockchain-trilemma",
+      "permanent": false
+    },
+    {
+      "source": "/blog/19",
+      "destination": "https://www.remitbridgelabs.org/blog/how-many-transactions-per-second-would-a-remittance-network-really-need",
+      "permanent": false
+    },
+    {
+      "source": "/blog/20",
+      "destination": "https://www.remitbridgelabs.org/blog/averages-hide-the-transfers-that-go-wrong",
+      "permanent": false
+    },
+    {
+      "source": "/blog/21",
+      "destination": "https://www.remitbridgelabs.org/blog/what-does-a-blockchain-transfer-really-cost",
+      "permanent": false
+    },
+    {
+      "source": "/blog/22",
+      "destination": "https://www.remitbridgelabs.org/blog/what-happens-when-nodes-validators-or-bridges-fail",
+      "permanent": false
+    },
+    {
+      "source": "/blog/23",
+      "destination": "https://www.remitbridgelabs.org/blog/security-kyc-aml-and-privacy-all-pull-against-each-other",
+      "permanent": false
+    },
+    {
+      "source": "/blog/24",
+      "destination": "https://www.remitbridgelabs.org/blog/a-plan-for-connecting-blockchain-rails-to-bank-rails",
+      "permanent": false
+    },
+    {
+      "source": "/blog/26",
+      "destination": "https://www.remitbridgelabs.org/blog/building-test-traffic-without-touching-anyones-real-data",
+      "permanent": false
+    },
+    {
+      "source": "/blog/27",
+      "destination": "https://www.remitbridgelabs.org/blog/does-faster-also-mean-less-energy",
+      "permanent": false
+    },
+    {
+      "source": "/blog/28",
+      "destination": "https://www.remitbridgelabs.org/blog/when-digital-access-still-leaves-people-out",
+      "permanent": false
+    },
+    {
+      "source": "/blog/29",
+      "destination": "https://www.remitbridgelabs.org/blog/scams-fake-exchange-rates-and-crypto-promises",
+      "permanent": false
     }
   ],
   "rewrites": [
