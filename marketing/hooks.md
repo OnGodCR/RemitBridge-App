@@ -63,7 +63,7 @@ Every view count below was read that day and has moved since. A hit has some luc
 8) Hooks for carousels and still posts
    a) The first slide is the hook. For news it's one to six huge words over one close photo. For the rest it's one short line that doesn't add up, like "They said $6, but it really cost $9.95."
    b) The second slide has to work alone as well, in case that's the one somebody sees.
-   c) News about USDC, stablecoins and fintech gets the big photo and a few huge words. Every other carousel explains: one big sentence, one small sentence and one paper picture a slide, and nothing else. Both sentences talk like a person: "It's like Venmo, but for Grandma" and never a dictionary line like "It's called a remittance."
+   c) News about USDC, stablecoins and fintech gets the big photo and a few huge words. Every other carousel explains: one big sentence, one small sentence and one paper picture a slide, and nothing else. Both sentences talk like a person: "It's like Venmo, but for Grandma" and never a dictionary line like "It's called a remittance." A carousel about a blog post gets one slide for each section of the post, after the opening one.
    d) The money carousels with the most likes in my search were useful lists, with a number on the first slide. For ours: "5 things to check before you send".
    e) The best posts from that 18-year-old's app were also practical lists, the kind you save for later.
 

@@ -40,6 +40,8 @@ Songs: something trending that week from TikTok's Commercial Music Library or Me
 
 ## The rest
 
+A carousel about a blog post has an opening slide and then one slide for each section of the post, in the same order (Angad, December 25). Sub-headings and sources don't get their own.
+
 Nothing past the example (`2026-12-26-3`) gets made until Angad says yes (D256). The list is in `../carousels.md`.
 
 ## Photos
