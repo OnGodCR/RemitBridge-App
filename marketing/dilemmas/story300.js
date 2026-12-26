@@ -1,7 +1,8 @@
 // The paper pictures behind the "what is a remittance" carousel (D258), one second a slide. See story301.js.
 export const cue = { words: [[0, 0.01, '', 0]], count: 90, end: 90, dur: 9 };
+const compare = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = '../store-pictures/screens/phone/compare.png'; });
 export function tell(k) {
-  const { C, rect, disc, poly, group, at, X, L, wall, table, shot, rnd, WHO, inHand, phoneBack, EAR, makeRemmy } = k;
+  const { C, rect, disc, poly, group, print, at, X, L, wall, table, shot, rnd, WHO, inHand, phoneBack, EAR, makeRemmy } = k;
   const CREAM = '#f3ecd9', RED = '#a83c2e';
   WHO.mama = { skin: '#ad7a50', hair: '#aab3ae', style: 'bun', top: RED, earrings: true, glasses: true, seed: 10 };
   const stall = () => { const g = group(at(rect(0.26, 5.0, C.goldDk, { th: 0.1, seed: 1 }), -2.75, 0, 0), at(rect(0.26, 5.0, C.goldDk, { th: 0.1, seed: 2 }), 2.75, 0, 0), at(rect(6.3, 1.9, C.deep, { th: 0.2, seed: 3 }), 0, -1.75, 0.2));
@@ -26,5 +27,8 @@ export function tell(k) {
   page(6, CREAM, (s) => { s.still(tower(), -1.7, -3.0, 0, -0.01, 0.9); s.still(X.house(), 2.45, -4.75, 0.3, 0.02, 0.5); });
   // 7: the last page.
   page(7, C.gold, (s) => { const m = makeRemmy(); X.clay(m); s.put(m, (o) => { o.position.set(0, -3.3, 0.8); o.scale.setScalar(2.1); o.rotation.set(-0.05, 0, 0.05); o.userData.pose({ lx: 0, ly: 0.6, wink: 0, blink: 0, shades: -1, sx: 1, sy: 1 }); }); });
+  // 8: the app. The slide cuts the screen off above the prices, so nothing on it goes out of date.
+  page(8, C.green, (s) => { const H = 12.4, W = H * 0.462, ph = X.phone(H, { seed: 5, screen: '#14705a' }); ph.add(at(print(W * 0.985, H * 0.985, (g) => g.drawImage(compare, 0, 0, W * 0.985, H * 0.985), { r: 0.34, th: 0.02, wob: 0.006, seed: 12, px: 170 }), 0, 0, 0.2)); s.still(ph, -0.7, -7.2, 0.2, 0.03);
+    const m = makeRemmy(); X.clay(m); s.put(m, (o) => { o.position.set(3.0, -4.3, 1.2); o.scale.setScalar(1.35); o.rotation.set(-0.05, -0.3, 0.05); o.userData.pose({ lx: -0.8, ly: 0.1, wink: 0, blink: 0, shades: -1, sx: 1, sy: 1 }); }); });
   return { pickAt: 99, badge: '', quiet: [[-1, 99]] };
 }

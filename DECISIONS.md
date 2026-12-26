@@ -2989,3 +2989,11 @@ session looks every ten minutes, and the page says "Claude hasn't read it yet" u
 His rewrite replaces Claude's script straight away, with no approval, because it's his voice. Needs you, Posted and Long videos went into Home, Results and Scripts.
 Later the same day ("i should be able to ask you to edit the script and send you feedback too"): every post has a box to ask Claude for something, Home has one for
 feedback that isn't about one post, and Claude's answer shows under his note. The notes and answers stay in the private store, because the repository is public.
+
+**D260. His videos are built like other high schoolers' ones, and every carousel ends on the app** (Angad, 2026-12-25, on the dashboard: "dont go for the A or B style. Look
+at all the other creators who have made videos like this; there are so many high schoolers who do this", and "Add one final thing thats a call to action"). Days one and two
+were rewritten: his family or a real number first, then "I'm in high school, and this is day one of...", what he found out, why he built the app, and what tomorrow's video is
+about. No this or that question at the end. It comes from a handful of transcripts read on TikTok that day, before its search answered "Access Denied" because Claude had
+opened too many too fast, so look at videos one at a time. The rest of the series still opens the older way (D252) until he has filmed one and says he likes it. The last slide
+of both carousels is the Compare screen, cut off above the prices so nothing on it goes out of date. He also repeated that every slide of a blog carousel has to match a
+section of the post.

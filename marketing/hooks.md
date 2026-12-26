@@ -59,11 +59,12 @@ Every view count below was read that day and has moved since. A hit has some luc
    f) Start talking the moment the video starts, close to the camera, with the line written above your head for the first three seconds.
    g) Building an app is not a hook by itself. Most "I built an app in high school" videos I found had under 300 likes. An app you built for your grandparents is different: [an 18-year-old who made one for his grandma](https://www.tiktok.com/@celunaapp) gets around 4,400 views on a normal video and up to 79,000, with about 1,600 followers.
    h) January's 28 blog videos all open with the same line first, because Angad wants them to feel like one series: "Day two of making international banking easy, for anybody who's into fintech." Then the hook, right away. On screen it says "DAY 2" and the hook, so somebody who doesn't know the series still has a reason to stay.
+   i) Angad wants his videos built like the ones other high schoolers make (December 25), not like the A or B ones. Days one and two are: your family or a real number first, then "I'm in high school, and this is day one of...", what you found out, why you built the app, and what tomorrow's is about. The ones I read that day do it in that order: [a junior whose parents almost paid $5,000 for recruiting help](https://www.tiktok.com/@getsignd), and [high schoolers on day one of a home bakery, where nobody showed up](https://www.tiktok.com/@neighborlybakes). Both had around 1,900 plays, so it's the shape to copy and not a promise.
 
 8) Hooks for carousels and still posts
    a) The first slide is the hook. For news it's one to six huge words over one close photo. For the rest it's one short line that doesn't add up, like "They said $6, but it really cost $9.95."
    b) The second slide has to work alone as well, in case that's the one somebody sees.
-   c) News about USDC, stablecoins and fintech gets the big photo and a few huge words. Every other carousel explains: one big sentence, one small sentence and one paper picture a slide, and nothing else. Both sentences talk like a person: "It's like Venmo, but for Grandma" and never a dictionary line like "It's called a remittance." A carousel about a blog post gets one slide for each section of the post, after the opening one.
+   c) News about USDC, stablecoins and fintech gets the big photo and a few huge words. Every other carousel explains: one big sentence, one small sentence and one paper picture a slide, and nothing else. Both sentences talk like a person: "It's like Venmo, but for Grandma" and never a dictionary line like "It's called a remittance." A carousel about a blog post gets one slide for each section of the post, after the opening one. The last slide of every carousel sends people to the app: "Check what gets there first", with the Compare screen (Angad, December 25).
    d) The money carousels with the most likes in my search were useful lists, with a number on the first slide. For ours: "5 things to check before you send".
    e) The best posts from that 18-year-old's app were also practical lists, the kind you save for later.
 
@@ -74,7 +75,7 @@ Every view count below was read that day and has moved since. A hit has some luc
    d) The RemitBridge intro animation on our first clips goes against rule 1c. For new clips I'd open on the sentence and keep the animation for the end. That one is your call.
 
 10) Endings and captions
-   a) End on the question and stop. For stories, "A or B?" is enough.
+   a) End on the question and stop. For the AI stories, "A or B?" is enough. Angad's own videos never end on a this or that question. They end on what tomorrow's is about.
    b) Give people a reason to send it. A small account with [five videos](https://www.tiktok.com/@whatwouldyoudobabe) asks you to send each one to your boyfriend, and gets 14,500 to 477,000 views. Ours is "send this to whoever sends the money in your family".
    c) The caption repeats the problem in one line. The app goes last, because the outro already says it.
 

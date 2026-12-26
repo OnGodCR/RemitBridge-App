@@ -1,8 +1,9 @@
 // Not a story: the paper pictures behind the informational carousels (D258). One second per slide, drawn as stills by
 // ../stills/render.mjs, which crops them to 1080 by 1440 and sets the words on top. Keep things below y 0: the words sit above.
 export const cue = { words: [[0, 0.01, '', 0]], count: 90, end: 90, dur: 9 };
+const compare = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = '../store-pictures/screens/phone/compare.png'; });
 export function tell(k) {
-  const { THREE, C, rect, disc, poly, group, at, X, L, wall, table, shot, WHO, makeRemmy } = k;
+  const { THREE, C, rect, disc, poly, group, print, at, X, L, wall, table, shot, WHO, makeRemmy } = k;
   const CREAM = '#f3ecd9', MEXICO = '#a83c2e';
   WHO.sender = { skin: '#b9835a', style: 'short', top: C.gold, collar: C.goldDk, seed: 1 };
   WHO.mama = { skin: '#ad7a50', hair: '#aab3ae', style: 'bun', top: MEXICO, earrings: true, glasses: true, seed: 10 };
@@ -28,5 +29,8 @@ export function tell(k) {
   page(4, C.green, (s) => { s.still(bank(4), 0, -3.05, 0.2, -0.02, 1.2); });
   // 5: the last page.
   page(5, C.gold, (s) => { const m = makeRemmy(); X.clay(m); s.put(m, (o) => { o.position.set(0, -3.3, 0.8); o.scale.setScalar(2.1); o.rotation.set(-0.05, 0, 0.05); o.userData.pose({ lx: 0, ly: 0.6, wink: 0, blink: 0, shades: -1, sx: 1, sy: 1 }); }); });
+  // 6: the app. The slide cuts the screen off above the prices, so nothing on it goes out of date.
+  page(6, C.green, (s) => { const H = 12.4, W = H * 0.462, ph = X.phone(H, { seed: 5, screen: '#14705a' }); ph.add(at(print(W * 0.985, H * 0.985, (g) => g.drawImage(compare, 0, 0, W * 0.985, H * 0.985), { r: 0.34, th: 0.02, wob: 0.006, seed: 12, px: 170 }), 0, 0, 0.2)); s.still(ph, -0.7, -7.2, 0.2, 0.03);
+    const m = makeRemmy(); X.clay(m); s.put(m, (o) => { o.position.set(3.0, -4.3, 1.2); o.scale.setScalar(1.35); o.rotation.set(-0.05, -0.3, 0.05); o.userData.pose({ lx: -0.8, ly: 0.1, wink: 0, blink: 0, shades: -1, sx: 1, sy: 1 }); }); });
   return { pickAt: 99, badge: '', quiet: [[-1, 99]] };
 }

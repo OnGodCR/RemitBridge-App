@@ -504,11 +504,15 @@ So ask them. "How much did you actually get?" It's a good question.
 # Spot the scam
 
 ## The prize you have to pay for
-You won ten thousand dollars! That's what the message says, anyway. You just need to send two hundred first, for the taxes.
+You won ten thousand dollars! That's what the message says, anyway. And they just need two hundred dollars from you first, for the taxes.
 
-Okay, where's the scam? It's the two hundred. If you won something, they pay you. You don't pay them.
+Okay, so where's the scam?
 
-And, um, you also didn't enter anything. So there's that.
+It's the two hundred. Because if you really won something, they pay you. You don't pay them. Like, that's not how winning works.
+
+And also, you never entered anything. So I don't even know what you would have won.
+
+So if your mom gets one of these, just tell her, if you have to pay for it, it's not a prize.
 Opens: a message on a phone
 
 ## "You have ten minutes"
