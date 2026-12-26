@@ -239,7 +239,7 @@ SERIES = {'What would you do?': 'A short A or B story about family and money, to
 # When each one goes up, in Seattle. AI video, carousel, Angad, then misc (his order, D253). The first day started late.
 TIMES = {'ai': '08:00', 'carousel': '12:00', 'camera': '16:00', 'misc': '19:00'}
 FIRST = {'ai': '16:00', 'carousel': '18:00', 'camera': '19:30', 'misc': '21:00'}
-LATE = timedelta(1)  # Angad filmed day one a day late, and it ends on "tomorrow is day two", so every blog post video moved back a day (2026-12-26). Ids stay the same. The money ideas after them don't move, since some belong to a holiday, so the last blog post video shares January 22 with the first one.
+MOVED = {'2026-12-26-2': '19:00', '2026-12-26-4': '16:00'}  # day two at 7 pm (Angad, 2026-12-26), so the other one of him takes 4 pm
 
 def address(title):
     """The post's page on the website, named the same way as its src/lib/slug.js does it."""
@@ -268,7 +268,7 @@ def build():
         elif not days: rows.append(dict(slot='misc', series='Story film', title='The story of RemitBridge Labs', about='The paper film about how you started RemitBridge, and then the lab. Two and a half minutes.'))
         elif week < 0: t = next(early); rows.append(dict(slot='misc', series='You on camera', about='An extra one for the first weekend, before the long videos start.', **camera(t, t, d)))
         else: monday = d - timedelta(w); x = FILM.get(LONG[week][0], {}).get(LONG[week][1][w - 1], {}); rows.append(dict(slot='misc', series='Clip', title=LONG[week][1][w - 1], **({'part': x['say'], 'facts': x['facts']} if x else {}), about=f'Part {w} of "{LONG[week][0]}", cut to stand on its own.', of=f'{monday}-4'))
-        days.append((d, [dict(id=f'{d}-{k + 1}', date=(d + LATE if r['slot'] == 'camera' and 'blog' in r else d).isoformat(), time='14:00' if r['slot'] == 'camera' and r.get('blog') == BLOG[-1][0] else (TIMES if days or r['slot'] == 'camera' else FIRST)[r['slot']], **r, **({'caption': CAPTIONS.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in CAPTIONS else {}), **({'youtube': YOUTUBE.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in YOUTUBE else {})) for k, r in enumerate(rows)])); d += timedelta(1)
+        days.append((d, [dict(id=f'{d}-{k + 1}', date=d.isoformat(), time=MOVED.get(f'{d}-{k + 1}') or (TIMES if days else FIRST)[r['slot']], **r, **({'caption': CAPTIONS.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in CAPTIONS else {}), **({'youtube': YOUTUBE.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in YOUTUBE else {})) for k, r in enumerate(rows)])); d += timedelta(1)
     for k, src in dict(story=STORY, word=WORD, guess=GUESS, tf=TF, scam=SCAM, parent=PARENT).items(): assert n[k] == len(src), (k, n[k], len(src))
     for w in range(7): assert s[w] == len(STILL[w][1]), (w, s[w], len(STILL[w][1]))
     assert len(days) == 90 and week + 1 == len(LONG) and all(len(p) == 5 for _, p in LONG) and next(ideas, None) is None and next(other, None) is None and next(blog, None) is None
@@ -287,10 +287,8 @@ INTRO = ["December 25, 2026 to March 24, 2027. Four posts a day: an AI video, a 
  "The dashboard shows the same posts with their scripts, links and numbers: `python3 marketing/dashboard/dashboard.py`.",
  "Dates can move. If something is doing well, or a comment deserves an answer, it takes that day's place."]
 if __name__ == '__main__':
-    days = build(); by_day = {}
-    for r in sorted((r for _, rows in days for r in rows), key=lambda r: (r['date'], r['id'][11:])): by_day.setdefault(date.fromisoformat(r['date']), []).append(r)
-    md = ['# RemitBridge posting calendar', '', *[y for l in INTRO for y in (l, '')], 'Made by `calendar/plan.py`. Change it there, never here.', '']; wk = []
-    for d, rows in by_day.items():
+    days = build(); md = ['# RemitBridge posting calendar', '', *[y for l in INTRO for y in (l, '')], 'Made by `calendar/plan.py`. Change it there, never here.', '']; wk = []
+    for d, rows in days:
         if not wk or d.weekday() == 0: wk.append([])
         wk[-1].append((d, rows))
     assert len(wk) == len(WEEKS), len(wk)
@@ -300,5 +298,5 @@ if __name__ == '__main__':
             md.append(f'- **{d:%A}, {d:%B} {d.day}**'); md += [f"  - {SLOTS[r['slot']]}. {r['series']}{' ' + str(r['blog']) if 'blog' in r else ''}: {r['title']}" for r in rows]
         md.append('')
     (HERE.parent / 'posting-calendar.md').write_text('\n'.join(md).rstrip() + '\n')
-    (HERE.parent / 'dashboard/calendar.json').write_text('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for rows in by_day.values() for r in rows) + '\n]\n')
+    (HERE.parent / 'dashboard/calendar.json').write_text('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for _, rows in days for r in rows) + '\n]\n')
     print(len(days), 'days,', sum(len(r) for _, r in days), 'posts,', sum('film' in r for _, rows in days for r in rows), 'to film')

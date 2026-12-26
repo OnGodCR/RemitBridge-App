@@ -14,16 +14,17 @@ Made by `calendar/plan.py`. Change it there, never here.
 
 - **Friday, December 25**
   - AI video. What would you do?: Zero fees or five dollars
+  - You explain. Blog post 1: What is an international remittance, and why is it more than a money transfer?
   - Carousel. Blog post 1: What is an international remittance, and why is it more than a money transfer?
   - Misc. Story film: The story of RemitBridge Labs
 - **Saturday, December 26**
   - AI video. Spot the scam: The prize you have to pay for
-  - You explain. Blog post 1: What is an international remittance, and why is it more than a money transfer?
+  - You explain. Blog post 2: Where does a $200 transfer actually go?
   - Carousel. Blog post 2: Where does a $200 transfer actually go?
   - Misc. You on camera: Is it free? What's the catch?
 - **Sunday, December 27**
   - AI video. Things parents say: Did you eat?
-  - You explain. Blog post 2: Where does a $200 transfer actually go?
+  - You explain. Blog post 3: The advertised fee is not the true price
   - Carousel. Blog post 3: The advertised fee is not the true price
   - Misc. You on camera: Who do you send money to?
 
@@ -33,37 +34,37 @@ Made by `calendar/plan.py`. Change it there, never here.
 
 - **Monday, December 28**
   - AI video. What would you do?: Dad says stop sending
-  - You explain. Blog post 3: The advertised fee is not the true price
+  - You explain. Blog post 4: Why the same transfer can cost more on one corridor than another
   - Carousel. Blog post 4: Why the same transfer can cost more on one corridor than another
   - Misc. Long video: What it really costs to send money home
 - **Tuesday, December 29**
   - AI video. Word of the week: Remittance
-  - You explain. Blog post 4: Why the same transfer can cost more on one corridor than another
+  - You explain. Blog post 5: Why families often send small amounts frequently
   - Carousel. Blog post 5: Why families often send small amounts frequently
   - Misc. Clip: The number they show you
 - **Wednesday, December 30**
   - AI video. Guess: $0 fee or $3.99 fee?
-  - You explain. Blog post 5: Why families often send small amounts frequently
+  - You explain. Blog post 6: Remittances as household insurance
   - Carousel. Blog post 6: Remittances as household insurance
   - Misc. Clip: The number they don't show you
 - **Thursday, December 31**
   - AI video. True or false: Zero fees means it's free
-  - You explain. Blog post 6: Remittances as household insurance
+  - You explain. Blog post 7: SWIFT sends the message, so who moves the money?
   - Carousel. Blog post 7: SWIFT sends the message, so who moves the money?
   - Misc. Clip: What it costs on the other end
 - **Friday, January 1**
   - AI video. What would you do?: They think you're rich
-  - You explain. Blog post 7: SWIFT sends the message, so who moves the money?
+  - You explain. Blog post 8: Correspondent banks, Vostro accounts, and the hidden chain behind a transfer
   - Carousel. Blog post 8: Correspondent banks, Vostro accounts, and the hidden chain behind a transfer
   - Misc. Clip: What it adds up to in a year
 - **Saturday, January 2**
   - AI video. Spot the scam: "You have ten minutes"
-  - You explain. Blog post 8: Correspondent banks, Vostro accounts, and the hidden chain behind a transfer
+  - You explain. Blog post 9: Clearing, settlement, and finality are not the same thing
   - Carousel. Blog post 9: Clearing, settlement, and finality are not the same thing
   - Misc. Clip: How to check it in one minute
 - **Sunday, January 3**
   - AI video. Things parents say: Is the rate good today?
-  - You explain. Blog post 9: Clearing, settlement, and finality are not the same thing
+  - You explain. Blog post 10: Why can an international transfer still take several days?
   - Carousel. Blog post 10: Why can an international transfer still take several days?
   - Misc. Ask Remmy: What's a mid-market rate?
 
@@ -73,37 +74,37 @@ Made by `calendar/plan.py`. Change it there, never here.
 
 - **Monday, January 4**
   - AI video. What would you do?: Send now or wait
-  - You explain. Blog post 10: Why can an international transfer still take several days?
+  - You explain. Blog post 11: How fragmented standards increase cross-border payment friction
   - Carousel. Blog post 11: How fragmented standards increase cross-border payment friction
   - Misc. Long video: I followed $200 from the US to Mexico
 - **Tuesday, January 5**
   - AI video. Word of the week: Mid-market rate
-  - You explain. Blog post 11: How fragmented standards increase cross-border payment friction
+  - You explain. Blog post 12: Why a new payment system must connect to existing banks
   - Carousel. Blog post 12: Why a new payment system must connect to existing banks
   - Misc. Clip: Two companies, same fee, different price
 - **Wednesday, January 6**
   - AI video. Guess: A $5 fee on $50: how much is that, really?
-  - You explain. Blog post 12: Why a new payment system must connect to existing banks
+  - You explain. Blog post 13: Why base-layer blockchains struggle with remittance-scale traffic
   - Carousel. Blog post 13: Why base-layer blockchains struggle with remittance-scale traffic
   - Misc. Clip: Who touches the money on the way
 - **Thursday, January 7**
   - AI video. True or false: Every company uses the same rate
-  - You explain. Blog post 13: Why base-layer blockchains struggle with remittance-scale traffic
+  - You explain. Blog post 14: Sharding explained through a remittance network
   - Carousel. Blog post 14: Sharding explained through a remittance network
   - Misc. Clip: Why it takes days
 - **Friday, January 8**
   - AI video. What would you do?: The first-time deal
-  - You explain. Blog post 14: Sharding explained through a remittance network
+  - You explain. Blog post 15: Could sidechains become specialized remittance rails?
   - Carousel. Blog post 15: Could sidechains become specialized remittance rails?
   - Misc. Clip: What "sent" really means
 - **Saturday, January 9**
   - AI video. Spot the scam: The new friend who needs money
-  - You explain. Blog post 15: Could sidechains become specialized remittance rails?
+  - You explain. Blog post 16: Payment channels are fast, but the money has to be there
   - Carousel. Blog post 16: Payment channels are fast, but the money has to be there
   - Misc. Clip: What I'd do differently
 - **Sunday, January 10**
   - AI video. Things parents say: We don't need anything
-  - You explain. Blog post 16: Payment channels are fast, but the money has to be there
+  - You explain. Blog post 17: Sharding vs. sidechains vs. payment channels: are we comparing equivalent systems?
   - Carousel. Blog post 17: Sharding vs. sidechains vs. payment channels: are we comparing equivalent systems?
   - Misc. In the app: Scan an old receipt
 
@@ -113,37 +114,37 @@ Made by `calendar/plan.py`. Change it there, never here.
 
 - **Monday, January 11**
   - AI video. What would you do?: The wedding money
-  - You explain. Blog post 17: Sharding vs. sidechains vs. payment channels: are we comparing equivalent systems?
+  - You explain. Blog post 18: The remittance version of the blockchain trilemma
   - Carousel. Blog post 18: The remittance version of the blockchain trilemma
   - Misc. Long video: Every way to send money home, compared
 - **Tuesday, January 12**
   - AI video. Word of the week: Exchange-rate markup
-  - You explain. Blog post 18: The remittance version of the blockchain trilemma
+  - You explain. Blog post 19: How many transactions per second would a remittance network really need?
   - Carousel. Blog post 19: How many transactions per second would a remittance network really need?
   - Misc. Clip: A bank wire
 - **Wednesday, January 13**
   - AI video. Guess: Which took more, the fee or the rate?
-  - You explain. Blog post 19: How many transactions per second would a remittance network really need?
+  - You explain. Blog post 20: Averages hide the transfers that go wrong
   - Carousel. Blog post 20: Averages hide the transfers that go wrong
   - Misc. Clip: An app and your bank account
 - **Thursday, January 14**
   - AI video. True or false: "Sent" means they can spend it
-  - You explain. Blog post 20: Averages hide the transfers that go wrong
+  - You explain. Blog post 21: What does a blockchain transfer really cost?
   - Carousel. Blog post 21: What does a blockchain transfer really cost?
   - Misc. Clip: Cash at a counter
 - **Friday, January 15**
   - AI video. What would you do?: Your brother's new bike
-  - You explain. Blog post 21: What does a blockchain transfer really cost?
+  - You explain. Blog post 22: What happens when nodes, validators, or bridges fail?
   - Carousel. Blog post 22: What happens when nodes, validators, or bridges fail?
   - Misc. Clip: A friend with an envelope
 - **Saturday, January 16**
   - AI video. Spot the scam: The wrong number text
-  - You explain. Blog post 22: What happens when nodes, validators, or bridges fail?
+  - You explain. Blog post 23: Security, KYC, AML, and privacy all pull against each other
   - Carousel. Blog post 23: Security, KYC, AML, and privacy all pull against each other
   - Misc. Clip: Crypto
 - **Sunday, January 17**
   - AI video. Things parents say: Your cousin bought a house
-  - You explain. Blog post 23: Security, KYC, AML, and privacy all pull against each other
+  - You explain. Blog post 24: A plan for connecting blockchain rails to bank rails
   - Carousel. Blog post 24: A plan for connecting blockchain rails to bank rails
   - Misc. Ask Remmy: Can you send my money? (No)
 
@@ -153,27 +154,26 @@ Made by `calendar/plan.py`. Change it there, never here.
 
 - **Monday, January 18**
   - AI video. What would you do?: Carry the cash
-  - You explain. Blog post 24: A plan for connecting blockchain rails to bank rails
+  - You explain. Blog post 26: Building test traffic without touching anyone's real data
   - Carousel. Blog post 26: Building test traffic without touching anyone's real data
   - Misc. Long video: How to read any transfer screen
 - **Tuesday, January 19**
   - AI video. Word of the week: Amount received
-  - You explain. Blog post 26: Building test traffic without touching anyone's real data
+  - You explain. Blog post 27: Does faster also mean less energy?
   - Carousel. Blog post 27: Does faster also mean less energy?
   - Misc. Clip: Start at the bottom
 - **Wednesday, January 20**
   - AI video. Guess: Sent Friday night. When does it land?
-  - You explain. Blog post 27: Does faster also mean less energy?
+  - You explain. Blog post 28: When digital access still leaves people out
   - Carousel. Blog post 28: When digital access still leaves people out
   - Misc. Clip: The crossed-out price
 - **Thursday, January 21**
   - AI video. True or false: A flat fee hurts a small transfer more
-  - You explain. Blog post 28: When digital access still leaves people out
+  - You explain. Blog post 29: Scams, fake exchange rates, and crypto promises
   - Carousel. Blog post 29: Scams, fake exchange rates, and crypto promises
   - Misc. Clip: The rate line
 - **Friday, January 22**
   - AI video. What would you do?: The cousin's loan: lend it, or say you can't
-  - You explain. Blog post 29: Scams, fake exchange rates, and crypto promises
   - You explain. Money idea: Ignore everything except the amount that arrives
   - Carousel. Country carousel: India: five things to check
   - Misc. Clip: The arrival date
