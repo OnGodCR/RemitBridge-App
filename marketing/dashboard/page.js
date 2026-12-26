@@ -2,9 +2,11 @@
 const $ = (s, el = document) => el.querySelector(s), main = $('#main');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const NAMES = { tiktok: 'TikTok', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook' }, SLOTS = { ai: 'AI video', camera: 'You explain', carousel: 'Carousel', misc: 'Misc' };
-const STATES = { posted: 'Posted', review: 'Needs your OK', changes: 'Claude is changing it', approved: 'Approved', editing: 'Claude is editing it', idea: 'Not made yet', waiting: 'Waits for the long video', needs: 'Needs you to film it', skipped: 'Skipped' };
-const TABS = { home: { name: 'Home', has: [] }, posted: { name: 'Posted', has: ['posted'] }, scheduled: { name: 'Scheduled', has: ['review', 'changes', 'approved', 'needs', 'editing', 'idea', 'waiting', 'skipped'] }, needs: { name: 'Needs you', has: ['review', 'needs'] }, long: { name: 'Long videos', has: [] }, analytics: { name: 'Analytics', has: [] }, docs: { name: 'Docs', has: [] } };
-const homeOf = (p) => ({ posted: 'posted', review: 'needs', needs: 'needs' })[p.state] || 'scheduled';
+const STATES = { posted: 'Posted', review: 'Needs your OK', changes: 'You asked for a change', approved: 'Approved', editing: 'Claude is editing it', idea: 'Not made yet', waiting: 'Waits for the long video', needs: 'Needs you to film it', skipped: 'Skipped' };
+// Five places, and each one answers one question. Everything that needs an approval is on Home, and everything to film is in Scripts.
+const TABS = { home: 'Home', calendar: 'Calendar', scripts: 'Scripts', results: 'Results', docs: 'Docs' };
+const MOVED = { scheduled: ['calendar'], ideas: ['calendar'], day: ['calendar', 'day'], needs: ['home'], posted: ['results', 'posts'], long: ['scripts', 'long'], analytics: ['results'] };  // links from before
+const ICONS = { home: '<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>', calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/>', scripts: '<path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 9h6M9 12.5h6M9 16h3.5"/>', results: '<path d="M4 19.5h16M6 16l4-5 3.5 3L19 7"/>', docs: '<path d="M4 7.5a2 2 0 0 1 2-2h3.5l2 2.5H18a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>' };
 // What a color means everywhere: red waits on Angad, yellow is ready for its time, green is up, and plain is still Claude's to make
 const MARKS = { ask: ['Needs you', ['review', 'needs']], ready: ['Ready to go up', ['approved']], done: ['Posted', ['posted']], none: ["Claude's making it", ['idea', 'editing', 'waiting', 'changes', 'skipped']] };
 const KINDS = { ai: 'AI.', camera: 'You.', carousel: 'Carousel.', misc: 'Misc.' };  // short enough for a square on the calendar
@@ -21,7 +23,7 @@ const logo = (x) => `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true" fi
 const day = (d) => new Date(d + 'T12:00'), fmt = (d, o) => day(d).toLocaleDateString('en-US', o), short = (d) => fmt(d, { weekday: 'short', month: 'short', day: 'numeric' }), full = (d) => fmt(d, { weekday: 'long', month: 'long', day: 'numeric' });
 const moment = (t) => new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }), many = (n, w, ws = w + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? w : ws}`;
 const seconds = (s) => Math.round(s.split(/\s+/).length / 2.5 / 5) * 5, long = (s) => s < 90 ? `${s} seconds` : `${Math.round(s / 60)} minutes`;
-let D, by, find = { slot: 'all', month: 'all', q: '' }, spots = {}, was = '', from = '', shown = { view: 'week', date: '' };
+let D, by, find = { slot: 'all', q: '' }, spots = {}, was = '', from = { tab: '', at: '' }, writing = '', rest = false, shown = { view: innerWidth < 704 ? 'day' : 'week', date: '' };
 
 function take(data) { D = data; by = Object.fromEntries(D.posts.map((p) => [p.id, p])); }
 const latest = (platform) => D.readings.filter((r) => r.platform === platform).at(-1);
@@ -45,6 +47,14 @@ function card(p) {
 }
 const button = (act, label, more = '', cls = '') => `<button class="btn ${cls}" data-act="${act}" ${more}>${label}</button>`;
 
+const lead = (title, lead, more = '') => `<header class="lead"><div><h1>${title}</h1>${lead ? `<p>${lead}</p>` : ''}</div>${more}</header>`;
+const inside = (tab, views, now) => `<nav class="pick" aria-label="${TABS[tab]}">${Object.entries(views).map(([k, v]) => `<a href="#/${tab}${k ? '/' + k : ''}"${k === now ? ' aria-current="true"' : ''}>${v}</a>`).join('')}</nav>`;
+const filters = (all) => `<div class="filters"><div class="pick" role="group" aria-label="Kind of post">${Object.entries({ all: 'All', ...SLOTS }).filter(([k]) => k === 'all' || all.some((p) => p.slot === k)).map(([k, v]) => `<button data-slot="${k}" aria-pressed="${find.slot === k}">${v}</button>`).join('')}</div>${searchBox('Search every post')}</div>`;
+const searchBox = (words) => `<input type="search" id="q" placeholder="${words}" aria-label="${words}" value="${esc(find.q)}">`;
+const matches = (p) => { const q = find.q.trim().toLowerCase(); return !q || [p.title, p.series, p.about, p.caption, p.script, p.voice, p.part].join(' ').toLowerCase().includes(q); };
+const nothing = () => `<div class="empty"><h2>Nothing matches</h2><p class="soft">Try another word.</p>${button('clear', 'Show all of them')}</div>`;
+const seen = (p) => p.seen === undefined ? '' : p.seen ? `Claude read this ${moment(p.seen * 1000)}.` : "Sent. Claude hasn't read it yet.";
+
 // ---- when ----
 const plus = (d, n) => { const x = day(d); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
 const ups = (p) => D.platforms.filter((x) => p.links[x]).map((x) => [x, count(p, x, 'up')]).filter(([, t]) => t).sort((a, b) => a[1] - b[1]);  // [platform, seconds], as each platform reports it
@@ -56,7 +66,7 @@ const inOrder = (ps) => ps.slice().sort((a, b) => (mins(a) ?? 0) - (mins(b) ?? 0
 // ---- the calendar: a month, a week or a day, like the calendar he already uses ----
 const VIEWS = { month: 'Month', week: 'Week', day: 'Day' }, WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const monday = (d) => plus(d, -day(d).getDay());  // weeks start on Sunday, as his calendar does
-const go = (view, d) => `#/scheduled/${view}/${d}`;
+const go = (view, d) => `#/calendar/${view}/${d}`;
 const label = (p) => `${clock(mins(p))} ${SLOTS[p.slot]}, ${MARKS[markOf(p)][0]}: ${p.title}`;
 function turn(n) {  // the date the arrows lead to
   if (shown.view !== 'month') return plus(shown.date, n * (shown.view === 'week' ? 7 : 1));
@@ -80,19 +90,19 @@ function monthView(dates, days) {
   }).join('')}</ol></div>`;
 }
 function weekView(dates, days) {
-  const every = dates.flatMap((d) => days[d] || []).map(mins).filter((m) => m != null), from = Math.min(7, ...every.map((m) => m / 60 | 0)), to = Math.max(22, ...every.map((m) => Math.ceil(m / 60) + 1)), TALL = 150, now = inSeattle(Date.now() / 1000);
+  const every = dates.flatMap((d) => days[d] || []).map(mins).filter((m) => m != null), from = 7, to = Math.max(22, ...every.map((m) => Math.ceil(m / 60) + 1)), TALL = 150, now = inSeattle(Date.now() / 1000);
   const column = (d) => {
-    const groups = []; for (const p of inOrder(days[d] || [])) { const m = mins(p) ?? 720, g = groups.at(-1); if (g && m - g.m < 45) g.ps.push(p); else groups.push({ m, ps: [p] }); }  // posts minutes apart share a place
+    const groups = []; for (const p of inOrder(days[d] || [])) { const m = Math.max(from * 60, mins(p) ?? 720), g = groups.at(-1); if (g && m - g.m < 45) g.ps.push(p); else groups.push({ m, ps: [p] }); }  // posts minutes apart share a place, and one from the night goes at the top with its real time
     return `<div class="col${d === D.today ? ' today' : ''}"><h3><a href="${go('day', d)}" aria-label="${full(d)}"><small>${WEEKDAYS[day(d).getDay()]}</small><span>${+d.slice(8)}</span></a></h3><div class="lane">${groups.map((g, i) => {
       const [p, ...rest] = g.ps, tall = Math.min(TALL, (groups[i + 1]?.m ?? to * 60 + 30) - g.m - 6), y = `--y:${(g.m - from * 60) / 60};--t:${tall / 60}`;
-      return `<div class="at" style="${y}"><a class="ev is-${markOf(p)}${tall < 120 ? ' low' : ''}" href="#/post/${esc(p.id)}" aria-label="${esc(label(p))}">${thumb(p)}<span class="what"><b>${clock(g.m)}${sign(p)}</b><em>${KINDS[p.slot]}</em> ${esc(p.title)}</span></a>${rest.length ? `<a class="more" href="${go('day', d)}">${rest.length} more</a>` : ''}</div>`;
+      return `<div class="at" style="${y}"><a class="ev is-${markOf(p)}${tall < 120 ? ' low' : ''}" href="#/post/${esc(p.id)}" aria-label="${esc(label(p))}">${thumb(p)}<span class="what"><b>${clock(mins(p) ?? g.m)}${sign(p)}</b><em>${KINDS[p.slot]}</em> ${esc(p.title)}</span></a>${rest.length ? `<a class="more" href="${go('day', d)}">${rest.length} more</a>` : ''}</div>`;
     }).join('')}${d === D.today && now >= from * 60 && now <= to * 60 + 30 ? `<i class="nowline" style="--y:${(now - from * 60) / 60}"></i>` : ''}</div></div>`;
   };
   return `<div class="week"><div class="grid-w" style="--n:${to - from + .5}"><div class="hours" aria-hidden="true">${Array.from({ length: to - from }, (_, i) => `<span style="--y:${i + 1}">${clock((from + i + 1) * 60)}</span>`).join('')}</div>${dates.map(column).join('')}</div></div>`;
 }
 function dayView(d, ps) {
   const film = D.posts.filter((p) => p.state === 'needs' && p.film === d);
-  return `<div class="oneday">${ps.map((p) => `<div class="hour"><time>${clock(mins(p))}</time>${slip(p, true)}</div>`).join('') || '<p class="soft empty">Nothing goes up this day.</p>'}${film.length ? `<p class="film">You ${ps.length ? 'also ' : ''}have ${many(film.length, 'video')} to film this day. <a href="#/needs">See the scripts</a></p>` : ''}</div>`;
+  return `<div class="oneday">${ps.map((p) => `<div class="hour"><time>${clock(mins(p))}</time>${slip(p, true)}</div>`).join('') || '<p class="soft empty">Nothing goes up this day.</p>'}${film.length ? `<p class="film">You ${ps.length ? 'also ' : ''}have ${many(film.length, 'video')} to film this day. <a href="#/scripts">See the scripts</a></p>` : ''}</div>`;
 }
 
 // ---- one day at a time: Home is today and the next two ----
@@ -105,41 +115,41 @@ const homePosts = () => [...D.posts.filter((p) => p.late), ...homeDays().flatMap
 function slip(p, timed) {
   const act = p.state === 'review' ? `${button('mark', 'Approve it', `data-what="approve" data-id="${esc(p.id)}"`, 'main')}<a class="btn" href="#/post/${esc(p.id)}">${p.video ? 'Watch it' : 'See it'}</a>` : p.state === 'needs' ? `<a class="btn" href="#/post/${esc(p.id)}">See the script</a>` : p.state === 'approved' ? button('mark', 'Take back my OK', `data-what="undo" data-id="${esc(p.id)}"`) : '';
   const where = p.state === 'posted' ? `Up, with ${many(views(p), 'view')}` : p.state === 'needs' ? `You film it, by ${short(p.film)}` : p.state === 'approved' ? 'Approved, ready to go up' : STATES[p.state];
-  return `<article class="slip is-${markOf(p)}"><a href="#/post/${esc(p.id)}">${thumb(p)}<div><p>${[!timed && clock(mins(p)), SLOTS[p.slot]].filter(Boolean).join(', ')}</p><h3>${esc(p.title)}</h3><b>${sign(p)}${p.late ? `Was meant for ${short(p.date)}. ` : ''}${esc(where)}</b></div></a>${act ? `<div class="row">${act}</div>` : ''}</article>`;
+  return `<article class="slip is-${markOf(p)}"><a href="#/post/${esc(p.id)}">${thumb(p)}<div><p>${[!timed && !homeDays().includes(p.date) && short(p.date), !timed && clock(mins(p)), SLOTS[p.slot]].filter(Boolean).join(', ')}</p><h3>${esc(p.title)}</h3><b>${sign(p)}${p.late ? `Was meant for ${short(p.date)}. ` : ''}${esc(where)}</b></div></a>${act ? `<div class="row">${act}</div>` : ''}</article>`;
 }
 function dayOf(d, name) {
   const ps = onDay(d), ok = ps.filter((p) => p.state === 'review').length, film = D.posts.filter((p) => p.state === 'needs' && p.film === d);
   const says = [name && full(d), ps.length ? many(ps.length, 'post') + (ps.every((p) => p.state === 'posted') ? ' up' : ok ? `, ${ok} to approve` : '') : 'Nothing goes up'].filter(Boolean).join('. ');
-  return `<section class="oneday"><header><h2>${name || full(d)}</h2><span class="soft">${says}</span></header>${ps.map((p) => slip(p)).join('')}${film.length ? `<p class="film">You ${ps.length ? 'also ' : ''}have ${many(film.length, 'video')} to film. <a href="#/needs">See the scripts</a></p>` : ''}</section>`;
+  return `<section class="oneday"><header><h2>${name || full(d)}</h2><span class="soft">${says}</span></header>${ps.map((p) => slip(p)).join('')}${film.length ? `<p class="film">You ${ps.length ? 'also ' : ''}have ${many(film.length, 'video')} to film. <a href="#/scripts">See the scripts</a></p>` : ''}</section>`;
 }
+const later = () => { const here = new Set(homePosts()); return D.posts.filter((p) => p.state === 'review' && !here.has(p)); };  // made early, so he can approve them early
 function home() {
-  const days = homeDays(), late = D.posts.filter((p) => p.late), ask = homePosts().filter((p) => p.state === 'review').length, name = (d, i) => ['Today', 'Tomorrow'][i] || (i === 2 ? fmt(d, { weekday: 'long' }) : 'First day of posting');
-  return `<div class="hero"><h1>Home</h1><p>${ask ? `${many(ask, 'post')} to approve. Nothing goes up until you say yes.` : 'Nothing here is waiting for your OK.'}</p></div>${late.length ? `<section class="oneday"><header><h2>Not up yet</h2><span class="soft">Their day has passed</span></header>${late.map((p) => slip(p)).join('')}</section>` : ''}${days.map((d, i) => dayOf(d, name(d, i))).join('')}`;
+  const days = homeDays(), late = D.posts.filter((p) => p.late), more = later(), ask = D.posts.filter((p) => p.state === 'review').length, film = toFilm().filter((p) => p.film <= D.today).length, name = (d, i) => ['Today', 'Tomorrow'][i] || (i === 2 ? fmt(d, { weekday: 'long' }) : 'First day of posting');
+  const says = [ask && `${many(ask, 'post')} to approve`, film && `${many(film, 'video')} to film today`].filter(Boolean).join(' and ');
+  const list = (title, says, ps) => ps.length ? `<section class="oneday"><header><h2>${title}</h2><span class="soft">${says}</span></header>${ps.map((p) => slip(p)).join('')}</section>` : '';
+  return `${lead('Home', says ? `${says}. Nothing goes up until you say yes.` : 'Nothing is waiting for you.')}${list('Not up yet', 'Their day has passed', late)}${days.map((d, i) => dayOf(d, name(d, i))).join('')}${list('Ready early', 'Approve these whenever you like', more)}`;
 }
 
 // ---- the lists of posts ----
-function list(tab) {
-  const cal = tab === 'scheduled', all = D.posts.filter((p) => TABS[tab].has.includes(p.state)), months = [...new Set(all.map((p) => p.date.slice(0, 7)))], q = find.q.trim().toLowerCase(); if (!months.includes(find.month)) find.month = 'all'; if (!all.some((p) => p.slot === find.slot)) find.slot = 'all';
-  const shown = all.filter((p) => (find.slot === 'all' || p.slot === find.slot) && (cal || find.month === 'all' || p.date.startsWith(find.month)) && (!q || [p.title, p.series, p.about, p.caption, p.script, p.voice, p.part].join(' ').toLowerCase().includes(q)));
-  const bar = `<div class="filters"><div class="pick" role="group" aria-label="Kind of post">${Object.entries({ all: 'All', ...SLOTS }).filter(([k]) => k === 'all' || all.some((p) => p.slot === k)).map(([k, v]) => `<button data-slot="${k}" aria-pressed="${find.slot === k}">${v}</button>`).join('')}</div>
-    ${!cal && months.length > 1 ? `<select id="month" aria-label="Month"><option value="all">Every month</option>${months.map((m) => `<option value="${m}"${find.month === m ? ' selected' : ''}>${fmt(m + '-01', { month: 'long', year: 'numeric' })}</option>`).join('')}</select>` : ''}
-    <input type="search" id="q" placeholder="Search" aria-label="Search posts" value="${esc(find.q)}"></div>`;
-  let body;
-  if (!all.length) body = `<div class="empty"><h2>${{ needs: 'Nothing needs you right now', posted: 'Nothing is up yet', scheduled: 'Nothing is planned yet' }[tab]}</h2><p class="soft">${tab === 'needs' ? 'Everything is filmed and approved. New ones show up here with their scripts.' : 'Posts land here on their own.'}</p></div>`;
-  else if (cal && !q) body = calendar(D.posts.filter((p) => find.slot === 'all' || p.slot === find.slot));
-  else if (!shown.length) body = `<div class="empty"><h2>No posts match</h2><p class="soft">Try another word, or look at every kind of post.</p>${button('clear', 'Show all of them')}</div>`;
-  else {
-    const groups = new Map(), key = (p) => tab !== 'needs' ? p.date : p.state === 'review' ? `0${p.date}` : `1${p.film}`;  // by day: when it goes up, or when it's filmed
-    for (const p of shown) { const k = key(p); groups.has(k) ? groups.get(k).push(p) : groups.set(k, [p]); }
-    body = [...groups].sort(([a], [b]) => (a < b ? -1 : 1) * (tab === 'posted' ? -1 : 1)).map(([key, ps]) => {
-      const k = key.slice(-10), film = tab === 'needs' && key[0] === '1';
-      const talk = ps.reduce((a, p) => a + (p.script ? seconds(p.script) : 0), 0), done = ps.filter((p) => p.script).length;
-      const head = film ? `<h2>Film on ${full(k)}</h2><span class="soft">${many(ps.length, 'video')}${talk ? `, about ${long(talk)} of talking` : ''}</span>${done ? button('scripts', done > 1 ? `Copy ${done} scripts` : 'Copy the script', `data-film="${k}"`) : ''}` : `<h2>${tab === 'needs' ? 'Approve for ' : ''}${full(k)}</h2><span class="soft">${many(ps.length, 'post')}${tab === 'posted' ? `, ${many(ps.reduce((a, p) => a + views(p), 0), 'view')}` : ''}</span>`;
-      return `<section class="group"><header>${head}</header><div class="grid">${ps.map(card).join('')}</div></section>`;
-    }).join('');
-  }
-  const n = (state) => all.filter((p) => p.state === state).length, lead = { posted: `${many(all.length, 'post')} up, with ${many(all.reduce((a, p) => a + views(p), 0), 'view')} so far.`, scheduled: `${many(all.length, 'post')} from ${[all[0], all.at(-1)].map((p) => fmt(p?.date || D.today, { month: 'long', day: 'numeric' }).replace(' ', '\u00a0')).join(' to ')}, four a day.`, needs: `${many(n('review'), 'post')} to approve and ${many(n('needs'), 'video')} to film.` }[tab];
-  return `<div class="hero${cal ? ' tight' : ''}"><h1>${TABS[tab].name}</h1>${all.length ? `<p>${lead}</p>` : ''}</div>${all.length ? bar : ''}<div id="body">${body}</div>`;
+function calendarPage() {
+  const all = D.posts.filter((p) => p.state !== 'skipped'), kind = all.filter((p) => find.slot === 'all' || p.slot === find.slot), hits = kind.filter(matches), days = {}; for (const p of hits) (days[p.date] ||= []).push(p);
+  return `${lead('Calendar', 'Four posts a day. Press one to open it.')}${filters(all)}${!find.q.trim() ? calendar(kind) : !hits.length ? nothing() : `<p class="soft found-n">${many(hits.length, 'post')}</p>${Object.entries(days).map(([d, ps]) => `<section class="oneday"><header><h2>${full(d)}</h2></header>${inOrder(ps).map((p) => slip(p)).join('')}</section>`).join('')}`}`;
+}
+const toFilm = () => D.posts.filter((p) => p.state === 'needs' && p.script).sort((a, b) => a.film < b.film ? -1 : a.film > b.film ? 1 : a.id < b.id ? -1 : 1);
+const gist = (p) => p.script.replace(/^Day [\w-]+ of making international banking easy[^.]*\.\s*/i, '');  // they all open the same way, so show what comes next
+const line = (p) => `<a class="line" href="#/post/${esc(p.id)}"><div><h3>${esc(p.title)}</h3><p>${esc(gist(p))}</p></div><span>${p.edited ? '<b>Your words</b>' : ''}${long(seconds(p.script))}</span></a>`;
+function scripts(view) {
+  const film = toFilm(), done = D.posts.filter((p) => p.state === 'editing'), nav = inside('scripts', { '': 'To film', long: 'Long videos', filmed: 'Filmed' }, view); if (view === 'long') return longs(nav);
+  if (view === 'filmed') return `${lead('Scripts', done.length ? `${many(done.length, 'video')} filmed. Claude adds the captions and the outro next.` : '', nav)}${done.map((p) => slip(p)).join('') || '<div class="empty"><h2>Nothing filmed yet</h2><p class="soft">Press "I filmed it" on a script and it moves here.</p></div>'}`;
+  const hits = film.filter(matches), days = [...new Set(hits.map((p) => p.film))], few = find.q.trim() || rest ? days : days.slice(0, 5), left = hits.filter((p) => !few.includes(p.film)).length;
+  return `${lead('Scripts', film.length ? `${many(film.length, 'video')} to film. Open one to read it or change the words.` : 'Everything is filmed.', nav)}${film.length ? `<div class="filters">${searchBox('Search your scripts')}</div>` : ''}${film.length && !hits.length ? nothing() : ''}
+    ${few.map((d) => { const ps = hits.filter((p) => p.film === d); return `<section class="oneday"><header><h2>${d === D.today ? 'Today' : d < D.today ? `${full(d)}, already passed` : full(d)}</h2><span class="soft">${many(ps.length, 'video')}, about ${long(ps.reduce((a, p) => a + seconds(p.script), 0))} of talking</span>${button('scripts', ps.length > 1 ? `Copy all ${ps.length}` : 'Copy it', `data-film="${d}"`)}</header><div class="lines">${ps.map(line).join('')}</div></section>`; }).join('')}
+    ${left ? `<p class="all">${button('rest', `Show the other ${left}`)}</p>` : ''}`;
+}
+const RESULTS = { '': 'Numbers', posts: 'Posts' };
+function postedPage() {
+  const all = D.posts.filter((p) => p.state === 'posted').reverse(), kind = all.filter((p) => find.slot === 'all' || p.slot === find.slot), hits = kind.filter(matches);
+  return `${lead('Results', `${many(all.length, 'post')} up, with ${many(all.reduce((a, p) => a + views(p), 0), 'view')} so far.`, inside('results', RESULTS, 'posts'))}${filters(all)}${hits.length ? `<div class="grid">${hits.map(card).join('')}</div>` : nothing()}`;
 }
 const teleprompter = (p) => `${p.title}\n\n${p.script}`;
 
@@ -147,14 +157,20 @@ const teleprompter = (p) => `${p.title}\n\n${p.script}`;
 const TAKE = ['Hold the phone upright, about an arm away, and face a window.', 'Clap once at the start, so Claude can find the cut. One or two takes is plenty.'];
 function needs(p) {
   if (p.state === 'editing') return `<section class="ask"><h2>You filmed this one</h2><p>Claude adds the captions and the outro next. Nothing else is needed from you.</p>${button('mark', "Undo, I haven't filmed it", 'data-what="unfilmed"')}</section>`;
-  if (p.state === 'review' || p.state === 'changes') return `<section class="ask"><h2>${p.state === 'review' ? 'Is this good to go?' : 'You asked for a change'}</h2>${p.note ? `<p class="said">${p.state === 'review' ? 'It was changed after you said: ' : ''}${esc(p.note)}</p>` : ''}<p>${p.state === 'review' ? `${p.video ? 'Watch it and read the caption' : p.slides?.length > 1 ? 'Look at every slide and read the caption' : 'Read the caption'}. It goes up ${full(p.date)}, and only if you approve it.` : 'It comes back here for your OK once it is redone. You can still approve it as it is.'}</p>
+  if (p.state === 'review' || p.state === 'changes') return `<section class="ask"><h2>${p.state === 'review' ? 'Is this good to go?' : 'You asked for a change'}</h2>${p.note ? `<p class="said">${p.state === 'review' ? 'It was changed after you said: ' : ''}${esc(p.note)}</p>` : ''}<p>${p.state === 'review' ? `${p.video ? 'Watch it and read the caption' : p.slides?.length > 1 ? 'Look at every slide and read the caption' : 'Read the caption'}. It goes up ${full(p.date)}, and only if you approve it.` : `${seen(p)} It comes back here for your OK once it is redone.`}</p>
     <div class="row">${button('mark', 'Approve it', 'data-what="approve"', p.state === 'review' ? 'main' : '')}${button('ask', p.state === 'review' ? 'Ask for a change' : 'Change what you asked for')}</div>
     <form class="note" hidden><label for="note">What should change?</label><textarea id="note" name="text" rows="3" maxlength="2000" required>${p.state === 'changes' ? esc(p.note) : ''}</textarea><button class="btn main">Send it to Claude</button></form></section>`;
-  if (p.state === 'approved') return `<section class="ask"><h2>You approved this</h2><p>It goes up ${full(p.date)}. If the video or the caption changes before then, it asks you again.</p>${button('mark', 'Take back my OK', 'data-what="undo"')}</section>`;
+  if (p.state === 'approved') return `<section class="ask"><h2>You approved this</h2><p>It goes up ${full(p.date)}. ${seen(p)} If the video or the caption changes before then, it asks you again.</p>${button('mark', 'Take back my OK', 'data-what="undo"')}</section>`;
   if (p.state !== 'needs') return '';
   const steps = p.parts ? [p.script ? `Film the whole script below, about ${long(seconds(p.script))}. Stop for a second between parts.` : p.date > '2027-03-01' ? 'Wait for the script. This one is about how the three months went, so it gets written near the end.' : `Wait for the script. Claude writes it before ${full(p.film)}, and it shows up right here.`, 'Film it sideways this time, in 4K if your phone has it, and sit in the middle of the picture. The clips get cut out of the middle.', 'Face a window, and put the phone somewhere it won\'t move.']
     : [`Film yourself saying the script below. It takes about ${long(seconds(p.script))}.`, ...TAKE];
   return `<section class="ask"><h2>What I need from you, by ${full(p.film)}</h2><ol>${steps.map((s) => `<li>${esc(s)}</li>`).join('')}<li>Put the video in your Google Drive and name it <code>${esc(p.id)}</code></li></ol>${button('mark', 'I filmed it', 'data-what="filmed"' + (p.script ? '' : ' disabled'), 'main')}</section>`;
+}
+const draft = { key: (p) => `script ${p.id}`, get: (p) => { try { return localStorage.getItem(draft.key(p)); } catch { return null; } }, set: (p, v) => { try { v == null ? localStorage.removeItem(draft.key(p)) : localStorage.setItem(draft.key(p), v); } catch { /* private window */ } } };
+function scriptOf(p) {
+  if (!p.script) return ''; const mine = 'film' in p && !Object.keys(p.links).length, open = mine && (writing === p.id || draft.get(p) != null);
+  if (open) { const words = draft.get(p) ?? p.script; return `<section><form class="edit"><div class="head"><h2><label for="script">Change your script</label></h2><span class="soft" id="talk">About ${long(seconds(words))}</span></div><textarea id="script" name="text" maxlength="15000" required>${esc(words)}</textarea><div class="row"><button class="btn main">Save the script</button>${button('cancel', 'Cancel', 'type="button"')}</div></form></section>`; }
+  return `<section><div class="head"><h2>Your script</h2><div class="row">${mine ? button('write', 'Edit it') : ''}${button('copy', 'Copy for the teleprompter', 'data-what="script"')}</div></div>${p.edited ? `<p class="mine soft">You changed this ${moment(p.edited)}. ${seen(p)} <button class="link" data-act="mark" data-what="unscript">Go back to Claude's version</button></p>` : ''}<div class="script">${esc(p.script)}</div></section>`;
 }
 function steps(p) {
   const film = 'film' in p, at = { needs: 0, waiting: 0, idea: 1, editing: 1, changes: 1, review: 2, approved: 3, posted: 4 }[p.state];
@@ -179,17 +195,18 @@ function results(p) {
   <section><h2>Next to your other posts</h2><div>${bars(near.map((x) => ({ name: x.title, n: views(x), href: `#/post/${x.id}`, on: x === p })))}</div></section>
   <section><h2>Views over time</h2>${time || '<p class="soft">There is one reading so far. This becomes a line after the next one.</p>'}</section>`;
 }
-const tabOf = (p) => TABS[from]?.has.includes(p.state) || from === 'home' && homePosts().includes(p) || from === 'long' && p.parts ? from : homeOf(p);  // the list you came from, when the post is in it
+const natural = (p) => p.state === 'posted' ? 'results' : p.state === 'review' ? 'home' : p.state === 'needs' && p.script ? 'scripts' : 'calendar';
+const tabOf = (p) => from.tab || natural(p);
 function onePost(id) {
-  const p = by[id]; if (!p) return `<div class="empty"><h2>That post isn't here</h2><p class="soft">It may have moved to another day.</p><a class="btn" href="#/scheduled">See the calendar</a></div>`;
-  const tab = tabOf(p), near = tab === 'home' ? homePosts() : tab === 'long' ? longOnes() : D.posts.filter((x) => TABS[tab].has.includes(x.state)); if (tab === 'posted') near.reverse(); const k = near.indexOf(p), before = near[k - 1], after = near[k + 1], done = p.state === 'posted', real = done || p.made;
+  const p = by[id]; if (!p) return `<div class="empty"><h2>That post isn't here</h2><p class="soft">It may have moved to another day.</p><a class="btn" href="#/calendar">See the calendar</a></div>`;
+  const tab = tabOf(p), near = tab === 'home' ? [...homePosts(), ...later()] : from.at === '#/scripts/long' ? longOnes() : tab === 'scripts' ? toFilm() : tab === 'results' ? D.posts.filter((x) => x.state === 'posted').reverse() : D.posts.filter((x) => x.state !== 'skipped'); const k = near.indexOf(p), before = near[k - 1], after = k < 0 ? null : near[k + 1], done = p.state === 'posted', real = done || p.made;
   const wide = p.video && (p.wide || ['demo', 'story', 'trailer'].includes(p.id)), parent = by[p.of], clips = D.posts.filter((x) => x.of === p.id), twin = p.blog && D.posts.filter((x) => x.blog === p.blog && x.id !== p.id);
   const other = [parent && ['The long video it comes from', parent], ...clips.map((c) => ['Clip', c]), ...(twin || []).map((t) => [SLOTS[t.slot] + ' about the same post', t])].filter(Boolean);
-  return `<a class="back" href="#/${tab}">Back to ${tab === 'scheduled' ? 'the calendar' : tab === 'long' ? 'the long videos' : TABS[tab].name}</a><article class="one${wide ? ' flat' : ''}">
+  return `<a class="back" href="${esc(from.at || '#/' + tab)}">${arrow('M10 3 5 8l5 5')}${TABS[tab]}</a><article class="one${wide ? ' flat' : ''}">
     <div class="media">${p.video ? `<video controls playsinline preload="metadata"${p.picture ? ` poster="${esc(p.picture)}"` : ''} src="${esc(p.video)}"></video>` : p.slides?.length > 1 ? `<div class="slides" tabindex="0" role="group" aria-label="${p.slides.length} slides, scroll sideways">${p.slides.map((s, i) => `<img src="${esc(s)}" alt="Slide ${i + 1}"${i > 1 ? ' loading="lazy"' : ''}>`).join('')}</div><p class="soft">${p.slides.length} slides. Scroll sideways to see them all.</p>` : picture(p, false)}${real ? '' : '<p class="soft">No picture yet, because this post isn\'t made yet.</p>'}</div>
     <div class="about"><header><h1>${esc(p.title)}</h1><p>${full(p.date)}${done || !p.time ? '' : ` at ${clock(mins(p))}`}. ${SLOTS[p.slot]}${SLOTS[p.slot] === kind(p) ? '' : `, ${esc(kind(p).toLowerCase())}`}${/[?!.]$/.test(kind(p)) ? '' : '.'}</p></header>
     ${done ? results(p) : steps(p) + needs(p)}
-    ${p.script ? `<section><div class="head"><h2>Your script</h2>${button('copy', 'Copy for the teleprompter', 'data-what="script"')}</div><div class="script">${esc(p.script)}</div></section>` : ''}
+    ${scriptOf(p)}
     ${p.part ? `<section><h2>What you say in this clip</h2><div class="script">${esc(p.part)}</div></section>` : ''}
     ${p.voice ? `<section><div class="head"><h2>What the voice says</h2>${button('copy', 'Copy', 'data-what="voice"')}</div><div class="script">${esc(p.voice)}</div></section>` : ''}
     <section><div class="head"><h2>Caption</h2>${p.caption ? button('copy', 'Copy', 'data-what="caption"') : ''}</div>${p.caption ? `<p class="caption">${esc(p.caption)}</p>` : '<p class="soft">Not written yet. Claude writes it with the post.</p>'}</section>
@@ -219,7 +236,7 @@ function analytics(failed, open) {
   const all = (m) => add(rows.map((r) => r[m]).filter((n) => n != null)), most = Math.max(1, ...rows.map((r) => r.views || 0));
   const group = (key, names) => { const g = {}; for (const p of up) (g[p[key]] ||= []).push(views(p)); return Object.entries(g).map(([k, v]) => ({ name: names?.[k] || k, n: Math.round(v.reduce((a, b) => a + b, 0) / v.length), tip: `${names?.[k] || k}: ${many(v.reduce((a, b) => a + b, 0), 'view')} over ${many(v.length, 'post')}` })).sort((a, b) => b.n - a.n); };
   const time = trend(D.readings.map((r) => ({ x: r.platform, at: r.at, n: add(Object.values(r.posts).map((m) => m.views || 0)) || 0 }))), any = Object.values(D.connected).some(Boolean);
-  return `<div class="hero"><h1>Analytics</h1><p>Every platform together, ${many(up.length, 'post')} so far.</p></div>
+  return `${lead('Results', `Every platform together, ${many(up.length, 'post')} so far.`, inside('results', RESULTS, ''))}
   <dl class="totals">${figure(all('views'), 'views')}${figure(all('likes'), 'likes')}${figure(all('comments'), 'comments')}${figure(rows.reduce((a, r) => a + (r.r?.followers || 0), 0), 'followers')}</dl>
   <div class="plats">${rows.map(({ x, r, ...n }) => `<div class="plat"><h3>${logo(x)}${NAMES[x]}</h3>${r ? `<div class="big">${n.views == null ? '<small>Views not shown</small>' : `${n.views.toLocaleString('en-US')} <small>${n.views === 1 ? 'view' : 'views'}</small>`}</div>${meter(n.views, most)}<p>${extras(n)}${extras(n) ? ', ' : ''}${many(r.followers || 0, 'follower')}</p>${n.more ? `<p>${n.more > 0 ? '+' : ''}${n.more} views since last time</p>` : ''}<p class="tiny" style="margin-top:.5rem">Read ${moment(r.at)}</p>` : `<p>${many(n.posts, 'post')} up. No numbers read yet.</p>`}</div>`).join('')}</div>
   <div class="panels"><div class="panel"><h2>Views by post</h2><p class="soft">All platforms together.</p>${up.length ? bars(up.map((p) => ({ name: p.title, n: views(p), href: `#/post/${p.id}`, tip: D.platforms.filter((x) => count(p, x) != null).map((x) => `${NAMES[x]} ${count(p, x)}`).join(', ') })).sort((a, b) => b.n - a.n).slice(0, 12)) : '<p>Nothing is up yet.</p>'}</div>
@@ -241,49 +258,59 @@ function timing() {  // worked out by insights() in dashboard.py, so the page an
 
 // ---- the long videos, one a week ----
 const longOnes = () => D.posts.filter((p) => p.parts);
-function longs() {
+function longs(nav) {
   const all = longOnes(), ready = all.filter((p) => p.script).length, up = (p) => D.posts.filter((x) => x.of === p.id && x.state === 'posted').length;
-  return `<div class="hero tight"><h1>Long videos</h1><p>${many(all.length, 'video')}, one each Monday, about five minutes long. ${ready === all.length ? 'Every script is' : `${ready} scripts are`} ready.</p></div>
+  return `${lead('Scripts', `${many(all.length, 'long video')}, one each Monday, about five minutes long. ${ready === all.length ? 'Every script is' : `${ready} scripts are`} ready.`, nav)}
   <div class="longs">${all.map((p) => `<article class="long is-${markOf(p)}"><header><p>${full(p.date)}</p><h2><a href="#/post/${esc(p.id)}">${esc(p.title)}</a></h2><b>${sign(p)}${p.state === 'needs' ? (p.script ? `Film it by ${short(p.film)}` : 'No script yet') : STATES[p.state]}</b></header>
     <div><ol>${p.parts.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p class="soft">Each part goes up again as a clip, Tuesday to Saturday.${up(p) ? ` ${many(up(p), 'clip')} up.` : ''}</p><a class="btn" href="#/post/${esc(p.id)}">${p.script ? 'Read the script' : 'Open it'}</a></div></article>`).join('')}</div>`;
 }
 
 // ---- the Google Docs ----
 function docs() {
-  return `<div class="hero"><h1>Docs</h1><p>Every Google Doc Claude has written for RemitBridge. They're private, so open them signed in to your Google account.</p></div>${[...new Set(D.docs.map((d) => d.group))].map((g) => `<section class="docs"><h2>${esc(g)}</h2>${D.docs.filter((d) => d.group === g).map((d) => `<a href="https://docs.google.com/document/d/${esc(d.id)}/edit" target="_blank" rel="noopener"><div><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p></div><span>${fmt(d.date, { month: 'short', day: 'numeric' })}</span></a>`).join('')}</section>`).join('')}`;
+  return `${lead('Docs', "Every Google Doc Claude has written for RemitBridge. They're private, so open them signed in to your Google account.")}${[...new Set(D.docs.map((d) => d.group))].map((g) => `<section class="docs"><h2>${esc(g)}</h2>${D.docs.filter((d) => d.group === g).map((d) => `<a href="https://docs.google.com/document/d/${esc(d.id)}/edit" target="_blank" rel="noopener"><div><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p></div><span>${fmt(d.date, { month: 'short', day: 'numeric' })}</span></a>`).join('')}</section>`).join('')}`;
 }
 
 // ---- moving around ----
+function where() {  // [page, the rest], with old links sent to their new place
+  const [, page = 'home', ...more] = location.hash.split('/'); if (page === 'post') return ['post', ...more]; if (MOVED[page]) return [...MOVED[page], ...more]; return TABS[page] ? [page, ...more] : ['home'];
+}
 function draw(keep) {
-  const [, page = 'home', id, rest] = location.hash.split('/'), here = page === 'post' ? by[id] && tabOf(by[id]) : TABS[page] ? page : ['ideas', 'day'].includes(page) ? 'scheduled' : 'home', y = scrollY; if (page !== 'post') from = here;
-  const d = page === 'day' ? id : rest; if (page === 'day') shown.view = 'day'; else if (page === 'scheduled' && VIEWS[id]) shown.view = id; if (/^\d{4}-\d\d-\d\d$/.test(d)) shown.date = d; shown.date ||= D.today; main.classList.toggle('wide', here === 'scheduled' && page !== 'post');
-  $('#tabs').innerHTML = Object.entries(TABS).map(([k, t]) => `<a href="#/${k}"${k === here ? ' aria-current="page"' : ''}>${t.name}${t.has.length ? ` <b>${D.posts.filter((p) => t.has.includes(p.state)).length}</b>` : ''}</a>`).join('');
-  const tabs = $('#tabs'), t = $('[aria-current]', tabs).getBoundingClientRect(); if (t.left < 20 || t.right > innerWidth - 20) tabs.scrollLeft += t.left - (innerWidth - t.width) / 2;  // a phone can't fit them all
-  main.innerHTML = page === 'post' ? onePost(decodeURIComponent(id || '')) : here === 'analytics' ? analytics(id === 'tiktok-failed', id) : here === 'long' ? longs() : here === 'docs' ? docs() : here === 'home' ? home() : list(here);
-  document.title = (page === 'post' ? by[id]?.title || 'Post' : TABS[here].name) + ' | RemitBridge posts'; scrollTo(0, keep ? y : page === 'post' ? 0 : spots[location.hash] || 0); was = location.hash;
-  const box = here === 'analytics' && !keep && D.platforms.includes(id) && $(`form[data-platform="${id}"]`); if (box) { box.scrollIntoView({ block: 'center' }); $('input', box).focus({ preventScroll: true }); }  // #/analytics/instagram goes straight to its key
+  const [page, id, extra] = where(), y = scrollY, p = page === 'post' && by[decodeURIComponent(id || '')], here = page !== 'post' ? page : p ? tabOf(p) : 'home'; if (page !== 'post') from = { tab: page, at: location.hash || '#/home' };
+  if (page === 'calendar') { if (VIEWS[id]) shown.view = id; if (/^\d{4}-\d\d-\d\d$/.test(extra)) shown.date = extra; } shown.date ||= D.today; main.classList.toggle('wide', page === 'calendar');
+  const badge = { home: D.posts.filter((x) => x.state === 'review').length, scripts: toFilm().filter((x) => x.film <= D.today).length }, means = { home: 'to approve', scripts: 'to film today' };
+  $('#tabs').innerHTML = Object.entries(TABS).map(([k, name]) => `<a href="#/${k}"${k === here ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg><span>${name}</span>${badge[k] ? `<b aria-label="${badge[k]} ${means[k]}">${badge[k]}</b>` : ''}</a>`).join('');
+  main.innerHTML = page === 'post' ? onePost(decodeURIComponent(id || '')) : page === 'calendar' ? calendarPage() : page === 'scripts' ? scripts(['long', 'filmed'].includes(id) ? id : '') : page === 'results' ? (id === 'posts' ? postedPage() : analytics(id === 'tiktok-failed', id)) : page === 'docs' ? docs() : home();
+  document.title = (page === 'post' ? p?.title || 'Post' : TABS[here]) + ' | RemitBridge posts'; scrollTo(0, keep ? y : page === 'post' ? 0 : spots[location.hash] || 0); was = location.hash;
+  const box = page === 'results' && !keep && D.platforms.includes(id) && $(`form[data-platform="${id}"]`); if (box) { box.scrollIntoView({ block: 'center' }); $('input', box).focus({ preventScroll: true }); }  // #/results/instagram goes straight to its key
 }
 addEventListener('scroll', () => { $('.top').classList.toggle('on', scrollY > 8); if (location.hash === was) spots[was] = scrollY; }, { passive: true });
-history.scrollRestoration = 'manual'; addEventListener('hashchange', () => { $('#tip').hidden = true; const turned = /^#\/(scheduled|day)/.test(was) && /^#\/(scheduled|day)/.test(location.hash); draw(turned); main.focus({ preventScroll: true }); });
-main.addEventListener('input', (e) => { if (e.target.id === 'q') { find.q = e.target.value; const at = e.target.selectionStart; draw(true); const q = $('#q'); q.focus(); q.setSelectionRange(at, at); } if (e.target.id === 'month') { find.month = e.target.value; draw(true); $('#month')?.focus(); } });
+history.scrollRestoration = 'manual'; addEventListener('hashchange', () => { $('#tip').hidden = true; const turned = /^#\/calendar\//.test(location.hash) && /^#\/calendar/.test(was); if (where()[0] !== 'post' && from.tab !== where()[0]) find = { slot: 'all', q: '' }; writing = ''; draw(turned); main.focus({ preventScroll: true }); });
+main.addEventListener('input', (e) => { if (e.target.id === 'q') { find.q = e.target.value; const at = e.target.selectionStart; draw(true); const q = $('#q'); q.focus(); q.setSelectionRange(at, at); } if (e.target.id === 'script') { draft.set(by[where()[1]], e.target.value); $('#talk').textContent = `About ${long(seconds(e.target.value))}`; } });
 main.addEventListener('click', async (e) => {
   const slot = e.target.closest('[data-slot]'); if (slot) { find.slot = slot.dataset.slot; draw(true); return $(`[data-slot="${find.slot}"]`).focus(); }
   const b = e.target.closest('[data-act]'); if (!b) return; const p = by[b.dataset.id || location.hash.split('/')[2]], act = b.dataset.act;
-  if (act === 'clear') { find = { slot: 'all', month: 'all', q: '' }; return draw(); }
+  if (act === 'clear') { find = { slot: 'all', q: '' }; return draw(); }
+  if (act === 'rest') { rest = true; return draw(true); }
+  if (act === 'write') { writing = p.id; draw(true); return $('#script').focus({ preventScroll: true }); }
+  if (act === 'cancel') { if (draft.get(p) != null && draft.get(p) !== p.script && !confirm('Throw away what you changed?')) return; draft.set(p, null); writing = ''; return draw(true); }
   if (act === 'copy') return copy(p[b.dataset.what], b.dataset.what === 'caption' ? 'Caption' : 'Script');
   if (act === 'scripts') { const ps = D.posts.filter((x) => x.film === b.dataset.film && x.state === 'needs' && x.script); return copy(ps.map(teleprompter).join('\n\n\n'), many(ps.length, 'script')); }
   b.disabled = true; const label = b.textContent;
   try {
     if (act === 'ask') { b.disabled = false; const f = $('.note'); f.hidden = !f.hidden; if (!f.hidden) $('textarea', f).focus(); return; }
-    if (act === 'mark') { const w = b.dataset.what; take(await send('/mark', { id: p.id, what: w, v: p.v })); draw(true); say({ approve: 'Approved', undo: 'Not approved any more', filmed: 'Marked as filmed', unfilmed: 'Back on your list' }[w]); }
+    if (act === 'mark') { const w = b.dataset.what; take(await send('/mark', { id: p.id, what: w, v: p.v })); draw(true); say({ approve: 'Approved', undo: 'Not approved any more', filmed: 'Marked as filmed', unfilmed: 'Back on your list', unscript: "Claude's version is back" }[w]); }
     if (act === 'pull') { b.textContent = 'Reading the numbers'; const r = await send('/pull', {}); take(r.data); draw(true); say(Object.entries(r.said).map(([k, v]) => v === 'ok' ? `${NAMES[k]} is up to date` : v).join('. ')); }
     if (act === 'unplug') { take((await send('/disconnect', { platform: b.dataset.platform })).data); draw(true); say(`${NAMES[b.dataset.platform]} is disconnected`); }
   } catch (err) { b.disabled = false; b.textContent = label; say(err.message); }
 });
 main.addEventListener('submit', async (e) => {
-  e.preventDefault(); if (e.target.matches('.note')) {
+  e.preventDefault(); if (e.target.matches('.edit')) {
+    const p = by[where()[1]], b = $('button', e.target); b.disabled = true;
+    try { take(await send('/mark', { id: p.id, what: 'script', text: e.target.text.value })); draft.set(p, null); writing = ''; draw(true); say('Saved. This is your script now'); } catch (err) { b.disabled = false; say(err.message); } return;
+  }
+  if (e.target.matches('.note')) {
     const p = by[location.hash.split('/')[2]], b = $('button', e.target); b.disabled = true;
-    try { take(await send('/mark', { id: p.id, what: 'change', v: p.v, text: e.target.text.value })); draw(true); say('Sent. Claude reads it next time'); } catch (err) { b.disabled = false; say(err.message); } return;
+    try { take(await send('/mark', { id: p.id, what: 'change', v: p.v, text: e.target.text.value })); draw(true); say('Sent. This page says when Claude has read it'); } catch (err) { b.disabled = false; say(err.message); } return;
   }
   const f = e.target, x = f.dataset.platform, b = $('button', f); b.disabled = true; $('.bad', f.parentElement)?.remove();
   try { const r = await send('/connect', { platform: x, keys: Object.fromEntries(new FormData(f)) }); if (r.go) return location.assign(r.go); take(r.data); draw(true); say(`${NAMES[x]} is connected`); }
@@ -293,4 +320,4 @@ main.addEventListener('pointermove', (e) => { const t = e.target.closest?.('[dat
 main.addEventListener('pointerleave', () => { $('#tip').hidden = true; });
 main.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
 fetch('/data').then((r) => r.json().then((j) => { if (!r.ok) throw new Error(j.error); take(j); draw();
-  const old = D.platforms.some((x) => D.connected[x] && !(Date.now() - new Date(latest(x)?.at) < 12 * 36e5)); if (old) send('/pull', { hours: 12 }).then((n) => { take(n.data); if (!$('.note:not([hidden]), details[open]')) draw(true); const bad = Object.values(n.said).filter((v) => /stops working|said no/.test(v)); if (bad.length) say(bad.join(' ')); }).catch(() => {}); })).catch((e) => { main.innerHTML = `<div class="empty"><h2>The dashboard couldn't load</h2><p class="soft">${esc(e.message)}</p></div>`; });
+  const old = D.platforms.some((x) => D.connected[x] && !(Date.now() - new Date(latest(x)?.at) < 12 * 36e5)); if (old) send('/pull', { hours: 12 }).then((n) => { take(n.data); if (!$('.note:not([hidden]), .edit, details[open]')) draw(true); const bad = Object.values(n.said).filter((v) => /stops working|said no/.test(v)); if (bad.length) say(bad.join(' ')); }).catch(() => {}); })).catch((e) => { main.innerHTML = `<div class="empty"><h2>The dashboard couldn't load</h2><p class="soft">${esc(e.message)}</p></div>`; });

@@ -6,6 +6,8 @@ it there, and runs a copy here for trying changes.
 
   dashboard.py                       a copy on this Mac (http://127.0.0.1:8090)
   dashboard.py live <share link>     send new videos, pictures and readings up, bring his clicks down, and say what is waiting
+  dashboard.py watch <share link>    wait until he clicks, writes or edits something there, then stop and say what. Run it in the background
+  dashboard.py script <id>           the script as it is now, with his own edits in it
   dashboard.py ok <id>               may this go up? Fails unless he approved it as it is now. Always run it before posting
   dashboard.py made <id>             a post is finished, or finished again, so ask him to approve it
   dashboard.py posted <id> <platform> <link> [himself]      a post went up. "himself" when Angad posted it
@@ -14,10 +16,10 @@ it there, and runs a copy here for trying changes.
 
 Claude's side is in git: calendar.json is the plan (../calendar/plan.py makes it), posts.json is what got made and where it's up, and
 docs.json is the list of Google Docs. Angad's
-side is marks.json: what he filmed, approved or wants changed. That, the numbers, videos and pictures are in data/ here and in private
+side is marks.json: what he filmed, approved, rewrote or wants changed, and when Claude last read it. That, the numbers, videos and pictures are in data/ here and in private
 storage on the live site. A reading is {"followers": 1, "posts": {"<id>": {"views": 4, "likes": 2}}}. Leave a number out when the platform
 doesn't show it: a blank is honest, a made-up 0 isn't."""
-import hashlib, json, os, re, subprocess, sys, threading, webbrowser
+import hashlib, json, os, re, subprocess, sys, threading, time, webbrowser
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from http.cookiejar import CookieJar
@@ -102,7 +104,9 @@ def build(today=None):
         if p['picture'] and p['slot'] == 'carousel': p['slides'] = [p['picture'], *(have['thumbs'][s] for n in range(2, p.get('count', 20) + 1) if (s := f'{i}_{n}') in have['thumbs'])]
         if not real and p.get('blog'): p['cover'] = have['thumbs'].get(f"blog-{p['blog']}")  # the blog post's own picture, for the calendar
     for i, p in out.items():
-        m = marks.get(i, {}); long = out.get(p.get('of')); ok, note = m.get('ok', {}), m.get('note', {})
+        m = marks.get(i, {}); long = out.get(p.get('of')); ok, note = m.get('ok', {}), m.get('note', {}); mine = m.get('script')
+        if mine and mine['text'] != p.get('script'): p['script'], p['edited'] = mine['text'], mine['at']  # his words win until the plan has them too
+        if m.get('at'): p['seen'] = m['read'] if m.get('read', 0) >= m['at'] else None  # when Claude read his last click, or that it hasn't
         if m.get('skipped'): p['state'] = 'skipped'
         elif p['links']: p['state'] = 'posted'
         elif p.get('made'):
@@ -159,22 +163,32 @@ def find(i):
     return p
 
 
+def news(marks):
+    """What he did that Claude hasn't read yet."""
+    return [{'id': i, 'did': m['did'], 'text': m.get('note', {}).get('text', '') if m['did'] == 'change' else ''} for i, m in marks.items() if m.get('at', 0) > m.get('read', 0)]
+
+
 def mark(i, what, v=None, text=''):
     """What Angad clicks. An approval has to name the version he was looking at."""
     p = find(i); at = datetime.now().astimezone().isoformat(timespec='minutes')
     if what in ('approve', 'change') and p['state'] not in ('review', 'changes', 'approved'): raise Wrong("There is nothing to approve yet. This one isn't made, or it's already up.")
     if what in ('approve', 'change') and v != p['v']: raise Wrong('This post changed while you were looking. Reload the page and look again.')
-    text = str(text).strip()[:2000]
+    if what == 'script' and (p['links'] or not p.get('script')): raise Wrong('This one has no script to change, or it is already up.')
+    text = str(text).replace('\r\n', '\n').strip()
     if what == 'change' and not text: raise Wrong('Say what to change first.')
+    if what == 'script' and not text: raise Wrong('The script is empty. Write something, or cancel to keep the old one.')
+    if len(text) > (15_000 if what == 'script' else 2000): raise Wrong('That is too long to save.')
     def edit(marks):
         m = marks.setdefault(i, {})
         if what == 'approve': m['ok'] = {'v': v, 'at': at}; m.pop('note', None)
         elif what == 'change': m['note'] = {'v': v, 'at': at, 'text': text}; m.pop('ok', None)
         elif what == 'undo': m.pop('ok', None); m.pop('note', None)
+        elif what == 'script': m['script'] = {'at': at, 'text': text}
+        elif what == 'unscript': m.pop('script', None)
         elif what == 'filmed': m['filmed'] = at
         elif what == 'unfilmed': m.pop('filmed', None)
         else: raise Wrong('The page asked for something this dashboard does not do.')
-        if not m: del marks[i]
+        m['did'], m['at'] = what, time.time()
     keep('marks', dict, edit)
 
 
@@ -297,9 +311,10 @@ class Page(BaseHTTPRequestHandler):
             if path == '/data': return self.answer(build())
             if path.rstrip('/') == '/tiktok/callback':
                 q = {k: v[0] for k, v in parse_qs(url.query).items()}
-                try: pull.tiktok_back(q, HOME); pull_all(only='tiktok'); where = '/#/analytics'
-                except pull.Failed as e: print('TikTok:', e, flush=True); where = '/#/analytics/tiktok-failed'
+                try: pull.tiktok_back(q, HOME); pull_all(only='tiktok'); where = '/#/results'
+                except pull.Failed as e: print('TikTok:', e, flush=True); where = '/#/results/tiktok-failed'
                 return self.give(b'', status=302, extra=[('Location', where)])
+            if path == '/news': return self.answer(news(kept('marks', dict)))  # one read, because it is asked often
             if path == '/cron': return self.answer(pull_all(hours=12))
             if LIVE and (m := re.fullmatch(r'/media/([\w-]+)\.mp4', path)): return self.part(m[1], {k: x[0] for k, x in parse_qs(url.query).items()})
             if LIVE and (m := re.fullmatch(r'/thumbs/([\w-]+)\.jpg', path)):
@@ -317,7 +332,7 @@ class Page(BaseHTTPRequestHandler):
         if not self.mine() or self.headers.get('X-Dashboard') != '1': return self.give(b'', status=403)
         try:
             size = int(self.headers.get('Content-Length', 0)); url = urlsplit(self.path)
-            if size > (PART if url.path == '/upload' else 2_000_000 if url.path == '/sync' else 20_000): raise Wrong('That is too long.')
+            if size > (PART if url.path == '/upload' else 2_000_000 if url.path == '/sync' else 90_000): raise Wrong('That is too long.')
             raw = self.rfile.read(size)
             if url.path == '/upload' and LIVE:
                 name = parse_qs(url.query).get('name', [''])[0]
@@ -332,7 +347,9 @@ class Page(BaseHTTPRequestHandler):
                 if body['files']: keep('files', dict, lambda f: [f.setdefault(k, {}).update(body['files'].get(k, {})) for k in ('media', 'thumbs')])
                 have = kept('numbers', list); add = [r for r in body['numbers'] if r not in have]
                 if add: keep('numbers', list, lambda old: old.__setitem__(slice(None), thin([*old, *add])))
-                return self.answer({'marks': kept('marks', dict), 'numbers': kept('numbers', list), 'files': kept('files', dict)})
+                new = news(kept('marks', dict)) if body.get('read') else []
+                if new: keep('marks', dict, lambda m: [m[n['id']].__setitem__('read', time.time()) for n in new if n['id'] in m])
+                return self.answer({'new': new, 'marks': kept('marks', dict), 'numbers': kept('numbers', list), 'files': kept('files', dict)})
             self.give(b'', status=404)
         except (Wrong, pull.Failed) as e: self.answer({'error': str(e)}, 400)
         except (ValueError, KeyError, TypeError) as e: self.answer({'error': f'The page sent something odd: {e}'}, 400)
@@ -349,14 +366,34 @@ def small(path):
     return out
 
 
-def live(link):
+def visit(link):
     """The link comes from Vercel's connector (get_access_to_vercel_url) and lasts a day. It stands in for signing in."""
     web = build_opener(HTTPCookieProcessor(CookieJar())); u = urlsplit(link); home = f'https://{u.netloc}'
     def go(path, data=None, kind='application/json'):
         try:
             with web.open(Request(path if path.startswith('https:') else home + path, data=data, headers={'X-Dashboard': '1', 'Content-Type': kind, 'User-Agent': 'RemitBridge dashboard'}), timeout=60) as r: return r.read()
         except HTTPError as e: raise Wrong(f'The live dashboard said no ({e.code}). {e.read().decode(errors="replace")[:200]}') from None
-    go(link); sync = lambda sent: json.loads(go('/sync', json.dumps({'files': sent, 'numbers': kept('numbers', list)}).encode())); there = sync({})['files']; sent = {'media': {}, 'thumbs': {}}
+    go(link); return go
+
+
+DID = {'approve': 'approved', 'undo': 'took back his OK for', 'change': 'wants a change to', 'filmed': 'filmed', 'unfilmed': "hasn't filmed", 'script': 'rewrote the script of', 'unscript': "put Claude's script back for"}
+def told(new, title=lambda i: ''): return '\n'.join(f"He {DID[n['did']]} {n['id']} {title(n['id'])}".rstrip() + (f": {n['text']}" if n['text'] else '') for n in new)
+
+
+def watch(link, every=600):
+    """Storage is only free up to so many reads a month, so it looks every ten minutes."""
+    go, missed = visit(link), 0
+    while True:
+        try: new, missed = json.loads(go('/news')), 0
+        except OSError:  # this Mac went to sleep or lost its connection
+            missed += 1; new = []
+            if missed > 12: raise Wrong('No connection to the live dashboard for two hours.') from None
+        if new: return print(told(new))
+        time.sleep(every)
+
+
+def live(link):
+    go = visit(link); sync = lambda sent, **more: json.loads(go('/sync', json.dumps({'files': sent, 'numbers': kept('numbers', list), **more}).encode())); there = sync({})['files']; sent = {'media': {}, 'thumbs': {}}
     real = {i for i, p in load(POSTS, {}).items() if p.get('links') or p.get('made')} | {f"blog-{p['blog']}" for p in load(CALENDAR, []) if p.get('blog')}  # the blog's own pictures too, for the calendar
     for f in sorted([*(DATA / 'thumbs').glob('*.jpg'), *(DATA / 'media').glob('*.mp4')]):
         k, v = f.parent.name, int(f.stat().st_mtime)
@@ -366,11 +403,11 @@ def live(link):
         else:
             for n in range(0, len(raw), PART): go('/upload?' + urlencode({'name': f'media/{f.stem}/{v}/{n // PART}'}), raw[n:n + PART], 'application/octet-stream')
         print('Sent', k, f.stem, f'{len(raw) / 1e6:.1f} MB', flush=True)
-    got = sync(sent)
+    got = sync(sent, read=True)
     for f in (DATA / 'small').glob('*.mp4'): f.unlink()  # they're on the live site now, and this Mac is short of room
     for name in ('marks', 'numbers'): save(DATA / f'{name}.json', got[name])
-    posts = build()['posts']; say = lambda what, state, more=lambda p: '': print(f'{what}:', ', '.join(f"{p['id']} {p['title']}{more(p)}" for p in posts if p['state'] == state) or 'none')
-    say('Approved', 'approved'); say('Waiting for his OK', 'review'); say('He wants a change', 'changes', lambda p: f" ({p['note']})"); say('He filmed', 'editing')
+    posts = build()['posts']; print(told(got.get('new', []), {p['id']: p['title'] for p in posts}.get) or 'Nothing new from him'); say = lambda what, state, more=lambda p: '': print(f'{what}:', ', '.join(f"{p['id']} {p['title']}{more(p)}" for p in posts if p['state'] == state) or 'none')
+    say('Approved', 'approved'); say('Waiting for his OK', 'review'); say('He wants a change', 'changes', lambda p: f" ({p['note']})"); say('He filmed', 'editing'); print('His own words in the script:', ', '.join(p['id'] for p in posts if p.get('edited')) or 'none')
 
 
 def serve(show=True):
@@ -390,6 +427,8 @@ if __name__ == '__main__':
     try:
         if not a or a == ['--quiet']: serve(show=not a)
         elif a[0] == 'live' and len(a) == 2: live(a[1])
+        elif a[0] == 'watch' and len(a) == 2: watch(a[1])
+        elif a[0] == 'script' and len(a) == 2: print(find(a[1]).get('script', 'It has no script.'))
         elif a[0] == 'ok' and len(a) == 2: print('Yes. Angad approved', allowed(a[1])['title'])
         elif a[0] == 'made' and len(a) == 2: change(a[1], lambda e: e.update({'made': datetime.now().astimezone().isoformat(timespec='seconds')} | ({'count': n} if a[1].endswith('-3') and (n := len(list((DATA / 'thumbs').glob(f'{a[1]}*.jpg')))) else {}))); print(f'{a[1]} now waits for his OK')
         elif a[0] == 'posted' and len(a) in (4, 5): posted(*a[1:]); print(f'{a[1]} is up on {a[2]}')

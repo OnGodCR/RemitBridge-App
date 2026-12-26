@@ -2980,3 +2980,9 @@ a drawing that does the explaining, and a last slide worth saving. The first try
 big text and 1 sentence small text, along with a few image renders. cut down", so that's the rule now, and sources go in the caption. Ours use the videos' cut paper people and
 props, so a carousel looks like it came from the same place. The $905 billion carousel for December 25 was redrawn this way ("Only tonight's"). No others get made
 until he says so.
+
+**D259. The dashboard has five tabs, he edits his own scripts on it, and it says whether Claude has read his notes** (Angad, 2026-12-25: "if i need updates on the
+script for videos i may be recording myself in, i should be able to add that directly on the dashboard", "make navigation on the dashboard better", and "when i click send
+to claude does it actually send to you?"). It didn't: a note was only saved, and Claude saw it at the next check. A website can't wake Claude up, so a watcher in the open
+session looks every ten minutes, and the page says "Claude hasn't read it yet" until it has. Ten minutes, because the free storage plan limits reads by the month.
+His rewrite replaces Claude's script straight away, with no approval, because it's his voice. Needs you, Posted and Long videos went into Home, Results and Scripts.

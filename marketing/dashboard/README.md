@@ -5,16 +5,18 @@ Every post from December 25, 2026 to March 24, 2027, plus what is already up: it
 **Open it:** https://remitbridge-posts.vercel.app, on any computer or phone. It is private: Vercel asks Angad to sign in with his own Vercel
 account first. `open.command` opens the same address.
 
-- **Home:** what goes up today and the next two days, with an Approve button on each post that's ready, and what to film. A post whose day passed
-  stays at the top. Until posting starts, it shows the first posting day too (Angad, 2026-12-25).
-- **Posted:** what is up, by day, with the numbers for each platform and a link to it there.
-- **Scheduled:** a calendar with a month, a week and a day view, laid out like Google Calendar (Angad, 2026-12-25). Red needs him, yellow is
-  approved and waiting for its time, green is up, and gray is still Claude's to make. Each color has its own small sign too. A post that isn't
+Five places (Angad, 2026-12-25: "its not very easy to navigate so making it cleaner would help"; it had seven). On a phone they sit at the bottom.
+
+- **Home:** everything waiting for his OK: today and the next two days, then posts made early. A post whose day passed stays at the top.
+- **Calendar:** a month, a week and a day view, laid out like Google Calendar. Red needs him, yellow is approved and waiting for its time, green is
+  up, and gray is still Claude's to make. Each color has its own small sign too. Search looks through every post. A post that isn't
   made shows its blog post's own picture, or a plain drawing of what kind of post it is: never a pretend thumbnail.
-- **Needs you:** what to approve, by the day it goes up, then what to film, by filming day, each with a script for a teleprompter.
-- **Long videos:** the 13 weekly ones, with their five parts and scripts.
-- **Analytics:** every platform together, when each post went up on each one, which times, days and kinds do best, and where to connect them.
+- **Scripts:** what to film, by filming day, plus the 13 long videos and what he has filmed. **He can rewrite any script he records** ("Edit it"), and
+  go back to Claude's version. A half-written one stays in his browser until he saves or cancels.
+- **Results:** the numbers for every platform together, when posts do best, and every post that is up.
 - **Docs:** every Google Doc Claude has written for Angad, with a link to each (`docs.json`).
+
+Links to the old tabs still work.
 
 **Nothing goes up without Angad's OK on that post.** His OK covers the version he saw. If the video, caption, title or date changes, it asks again.
 
@@ -31,6 +33,11 @@ account first. `open.command` opens the same address.
   `dashboard.py made <id>`, commit, push, then `live`. It then asks for his OK.
 - **`dashboard.py live '<share link>'`** sends new videos, pictures and numbers up and brings his approvals, change requests and "I filmed it"
   down. The link comes from the Vercel connector (`get_access_to_vercel_url`), lasts about a day, and lets anyone holding it in: never show it or save it.
+- **Hearing from him:** nothing he does on the dashboard reaches Claude by itself. While a session is open, keep `dashboard.py watch '<share link>'`
+  running in the background: it looks every ten minutes and stops with what he approved, wrote or edited. Then run `live`, act on it, and start
+  `watch` again. With no session open, it waits in the store until the next `live`. The page tells him whether Claude has read it.
+- **When he rewrites a script:** his words are used at once. `dashboard.py script <id>` prints them. Put them in `../calendar/scripts.md` or `long.md`
+  and in the Google Doc, word for word, and rebuild the plan; once they match, the "You changed this" line goes away. Never write over his version.
 - **Before writing any script, caption or carousel:** read `../hooks.md`, the master guide on how posts should open (D248).
 - **The plan:** `../calendar/plan.py` makes `calendar.json` here. What Angad says is in `../calendar/scripts.md` and `long.md`, what the AI voice
   says is in `voice.md`, and captions are in `captions.md`. Change those, never the JSON, then run
@@ -53,7 +60,7 @@ what one request can carry.
 ## The numbers
 
 `pull.py` asks each platform through its own free, official API, once a day, when the page is opened with numbers over 12 hours old, or with the
-Refresh button. It can only read. Angad connects each platform once, under Analytics, where the steps are. Keys go into the private store (on a
+Refresh button. It can only read. Angad connects each platform once, under Results, where the steps are. Keys go into the private store (on a
 local copy, the Mac's Keychain), and never into git or the chat.
 
 - **YouTube:** an API key. Views, likes, comments, subscribers.
@@ -66,5 +73,5 @@ local copy, the Mac's Keychain), and never into git or the chat.
 - **TikTok:** a sandbox app, which needs no review. It does return video numbers.
 
 All four work with their real keys (2026-12-25: all 9 posts read on each). A platform is
-read the moment it connects, and `#/analytics/instagram` (or any platform's name) opens straight to the box for its key. Also not confirmed: whether Vercel's
+read the moment it connects, and `#/results/instagram` (or any platform's name) opens straight to the box for its key. Also not confirmed: whether Vercel's
 own daily timer gets past the sign-in. Opening the page refreshes old numbers either way.

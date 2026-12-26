@@ -8,10 +8,12 @@ resume. Update it at the end of every working session.
 ## 2026-12-25: posting started, a week early (D252 to D256)
 
 The plan runs December 25 to March 24. `calendar/plan.py` holds the dates, the times and who films what when; post ids are the date plus 1 (AI), 2 (Angad),
-3 (carousel) or 4 (misc), so moving the plan renames them everywhere, including pictures and videos in `dashboard/data`. The dashboard has a month, week and day calendar, a Long videos
-page, and "When you post" in Analytics. **TikTok can't be scheduled from the computer** without letting it keep the videos on its servers, which Angad hasn't been asked to
+3 (carousel) or 4 (misc), so moving the plan renames them everywhere, including pictures and videos in `dashboard/data`. The dashboard has a month, week and day calendar, the scripts,
+and "When you post" in Results. **TikTok can't be scheduled from the computer** without letting it keep the videos on its servers, which Angad hasn't been asked to
 accept, so somebody presses Post at the time. Instagram is the same; YouTube and Facebook schedule fine. The lab's story film is `film/story` in the website repo.
 No more carousels until he approves the example, which is December 26's in the new informational style (D258). The $905 billion one for December 25 is redrawn in it too. The AI videos for December 26, 27, 29, 30 and 31 aren't made.
+The dashboard now has five tabs, and Angad can rewrite any script he films on it (D259). Keep `dashboard.py watch` running while a session is open, or his notes
+wait until the next `live`.
 
 ## 2026-12-24: the app website redone, with About and Full lab (D236 to D238)
 
@@ -71,14 +73,14 @@ Carousels: `marketing/stills`, in two styles (D258): one big sentence, one small
 - **Hooks:** `marketing/hooks.md`, also a [Google Doc](https://docs.google.com/document/d/1ifW3mACzS-PZ1oQrWtLMrFB-vDsXTT5OjhbRDCk7Wdk/edit). Read it before writing a script, caption or carousel. The short version: open on a
   feeling or a person, never on "fees". Not checked: which sounds and voices work. January's scripts open by its rules since 2026-12-25
   (D251). February and March's short scripts and AI videos still have their old openings.
-- **Calendar:** the dashboard's Scheduled tab shows all 360 posts by month. Ideas is gone.
+- **Calendar:** the dashboard's Calendar tab shows all 360 posts.
 - **Drive:** everything is in "RemitBridge" in Angad's personal Drive (the old "RemitBridge Final Videos" folder, same link), and the RemitBridge
   account can edit it: 01 Plans and research, 02 Scripts, captions and blog posts, 03 Emails and posts to send, 04 Videos (with his raw footage),
   05 Pictures and carousels, 06 Older versions, and RemitBridge Labs (the company papers, still owned by the RemitBridge account). The full-quality trailer and demo are only on his Mac, too big for Claude to upload.
 - **He wants the outro changed on all eight AI videos:** the brown at the end doesn't match our colors (his notes on 2027-01-04-1 and 2027-01-08-1).
   **Done 2026-12-25:** redrawn in `story99.js` in our greens, and on all eight after he saw it on one and said yes. The dashboard plays the new ones and
   asks for his OK again on each; the Drive copies are replaced under the same links. The old outro is in `work/outro-1`, on this Mac only.
-- **Home tab (D249):** the dashboard opens on today and the next two days, with Approve buttons. Posted and Needs you go day by day.
+- **Home tab (D249):** the dashboard opens on today and the next two days, with Approve buttons. 
 
 ## 2026-12-24: the posts dashboard, and four posts a day
 

@@ -1,5 +1,5 @@
 """python3 -m unittest marketing/dashboard/test_dashboard.py. Fake platforms and a throwaway folder: nothing real is read or changed."""
-import hashlib, http.client, json, os, sys, tempfile, threading, time, unittest
+import io, hashlib, http.client, json, os, sys, tempfile, threading, time, unittest
 from pathlib import Path
 from unittest import mock
 from urllib.parse import parse_qs, urlsplit
@@ -77,7 +77,7 @@ class Dashboard(unittest.TestCase):
     def state(self, i): return next(p['state'] for p in d.build('2026-12-25')['posts'] if p['id'] == i)
 
     def test_filming(self):
-        i = '2027-01-01-2'; self.assertEqual(self.state(i), 'needs'); d.mark(i, 'filmed'); self.assertEqual(self.state(i), 'editing'); d.mark(i, 'unfilmed'); self.assertEqual(self.state(i), 'needs'); self.assertEqual(d.kept('marks', dict), {})
+        i = '2027-01-01-2'; self.assertEqual(self.state(i), 'needs'); d.mark(i, 'filmed'); self.assertEqual(self.state(i), 'editing'); d.mark(i, 'unfilmed'); self.assertEqual(self.state(i), 'needs'); self.assertNotIn('filmed', d.kept('marks', dict)[i])
         self.assertEqual(self.state('2027-01-05-4'), 'waiting'); d.mark('2027-01-04-4', 'filmed'); self.assertEqual(self.state('2027-01-05-4'), 'idea')
 
     def test_nothing_goes_up_without_his_ok(self):
@@ -90,6 +90,30 @@ class Dashboard(unittest.TestCase):
         d.change(i, lambda e: e.__setitem__('made', '2')); self.assertEqual((see()['state'], see()['note']), ('review', 'Slower')); d.mark(i, 'approve', see()['v']); d.posted(i, 'tiktok', link); self.assertEqual(see()['state'], 'posted')
         d.posted('2027-01-02-2', 'tiktok', link, 'himself'); self.assertEqual(self.state('2027-01-02-2'), 'posted')
         for bad in (lambda: d.mark('nope', 'filmed'), lambda: d.mark(i, 'explode'), lambda: d.posted(i, 'tiktok', 'https://tiktok.com.evil.com/x'), lambda: d.posted(i, 'myspace', 'x')): self.assertRaises(d.Wrong, bad)
+
+    def test_his_own_script(self):
+        i = '2027-01-01-2'; see = lambda: d.find(i); old = see()['script']; self.assertNotIn('edited', see()); self.assertNotIn('seen', see())
+        self.assertEqual(self.call('POST', '/mark', {'id': i, 'what': 'script', 'text': ' Okay so\r\nनमस्ते ' + 'word ' * 1500})[0].status, 200)
+        self.assertTrue(see()['script'].startswith('Okay so\nनमस्ते word')); self.assertTrue(see()['edited']); self.assertEqual(see()['state'], 'needs'); self.assertIsNone(see()['seen'])
+        for bad in ('', '  ', 'x' * 15001): self.assertRaises(d.Wrong, d.mark, i, 'script', None, bad)
+        self.assertRaises(d.Wrong, d.mark, '2027-01-02-1', 'script', None, 'x'); self.assertRaises(d.Wrong, d.mark, 'a', 'script', None, 'x')
+        d.mark(i, 'script', None, old); self.assertNotIn('edited', see()); d.mark(i, 'script', None, 'Mine'); d.mark(i, 'unscript'); self.assertEqual(see()['script'], old)
+
+    def test_claude_reads_what_he_did(self):
+        i = '2027-01-02-1'; d.change(i, lambda e: e.__setitem__('made', '1')); ask = lambda: json.loads(self.call('GET', '/news')[1]); self.assertEqual(ask(), [])
+        d.mark(i, 'change', d.find(i)['v'], 'Slower'); self.assertEqual(ask(), [{'id': i, 'did': 'change', 'text': 'Slower'}]); self.assertEqual(d.told(ask()), f'He wants a change to {i}: Slower')
+        sync = lambda **k: json.loads(self.call('POST', '/sync', {'files': {}, 'numbers': [], **k})[1])['new']
+        self.assertEqual(sync(), []); self.assertIsNone(d.find(i)['seen']); self.assertEqual(len(sync(read=True)), 1); self.assertTrue(d.find(i)['seen']); self.assertEqual((ask(), sync(read=True)), ([], []))
+        d.mark(i, 'undo'); self.assertEqual(ask()[0]['did'], 'undo'); self.assertIsNone(d.find(i)['seen'])
+
+    def test_watch_waits_for_him(self):
+        answers = [b'[]', OSError('asleep'), b'[{"id": "a", "did": "script", "text": ""}]']; out = io.StringIO()
+        def go(path):
+            a = answers.pop(0)
+            if isinstance(a, Exception): raise a
+            return a
+        with mock.patch.object(d, 'visit', lambda link: go), mock.patch.object(d.time, 'sleep', lambda s: None), mock.patch('sys.stdout', out): d.watch('x')
+        self.assertEqual((out.getvalue(), answers), ('He rewrote the script of a\n', []))
 
     def test_no_picture_until_it_is_made(self):
         (TMP / 'thumbs').mkdir(exist_ok=True); i = '2027-01-02-1'; (TMP / f'thumbs/{i}.jpg').write_bytes(b'x'); self.assertIsNone(d.find(i)['picture']); d.change(i, lambda e: e.__setitem__('made', '1')); self.assertIn(i, d.find(i)['picture'])
