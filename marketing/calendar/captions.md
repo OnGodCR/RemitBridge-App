@@ -12,14 +12,14 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2026-12-26-4: Everybody asks me what the catch is, so here's the whole answer. #appdev #studentdeveloper #sendingmoney
 2026-12-27-1: She's asking a lot more than that, so what does yours say instead? #immigrantparents #brownparents #familyabroad
 2026-12-27-2: The ad tells you about 1 cost and there are at least 4, so which one surprised you? #sendingmoney #moneytips #exchangerate
-2026-12-27-3: Check these 4 costs against the last transfer you sent. #sendingmoney #moneytips #remittance
+2026-12-27-3: The $8.24 and $9.95 are from August 2025, so check these 4 costs against the last transfer you sent. #sendingmoney #moneytips #remittance
 2026-12-27-4: Mine is my grandparents in India, so who is it for you? #immigrantfamily #familyabroad #india
 2026-12-28-2: What country do you send to, because the same $200 can cost you 1.5% or over 16%? #sendingmoney #remittance #exchangerate
-2026-12-28-3: A lot of why some countries cost more is just how many companies are fighting over you. #remittance #sendingmoney #immigrantfamily
+2026-12-28-3: These are World Bank prices from 2025, and a lot of it is just how many companies are fighting over you. #remittance #sendingmoney #immigrantfamily
 2026-12-28-4: This is everything a transfer costs, including the parts they don't put on the front page. #sendingmoney #moneytips #remittance
 2026-12-29-1: You've probably sent one of these and never used the word. #remittance #wordoftheday #sendingmoney
 2026-12-29-2: How many times a year do you send money home, because in one study to Mexico it was around 16? #sendingmoney #mexico #immigrantfamily
-2026-12-29-3: Sending a little at a time makes a lot of sense, even with all the extra fees. #remittance #sendingmoney #immigrantfamily
+2026-12-29-3: People sent money from the US to Mexico about 16 times a year in 2023, and it makes a lot of sense even with all the extra fees. #remittance #sendingmoney #immigrantfamily
 2026-12-29-4: The fee is the part they want you to look at. #sendingmoney #moneytips #zerofees
 2026-12-30-1: The rates are made up, but did you get it before the 3 seconds were up? #sendingmoney #exchangerate #guess
 2026-12-30-2: When something goes wrong back home, are you the one they call? #immigrantfamily #familyabroad #remittance

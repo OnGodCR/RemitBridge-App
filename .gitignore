@@ -56,3 +56,6 @@ outputs/
 
 # The posts dashboard: numbers read from the platforms stay on this Mac
 marketing/dashboard/data/
+
+# Angad's own footage, and the videos cut from it. His face stays out of GitHub.
+marketing/my-videos/work/

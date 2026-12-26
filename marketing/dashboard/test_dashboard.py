@@ -50,7 +50,7 @@ class Dashboard(unittest.TestCase):
     def test_calendar(self):
         posts = d.build('2026-12-25')['posts']; plan = [p for p in posts if p['id'] != 'a']; self.assertEqual(len(plan), 360)
         self.assertTrue(all(p.get('script') for p in plan if p['slot'] == 'camera')); made = json.loads((HERE / 'posts.json').read_text()); self.assertEqual([p['title'] for p in plan if p['slot'] == 'ai' and not p.get('voice') and p['id'] not in made], []); by = {p['id']: p for p in plan}
-        self.assertEqual({by[p['of']]['series'] for p in plan if 'of' in p}, {'Long video'}); self.assertEqual(sum(p['late'] for p in d.build('2026-12-27')['posts']), 8)
+        self.assertEqual({by[p['of']]['series'] for p in plan if 'of' in p}, {'Long video'}); self.assertEqual(sum(p['late'] for p in d.build('2026-12-27')['posts']), 7)  # three posts from the 25th, and four from the 26th
 
     def test_dated_posts_land_on_their_day(self):
         on = {p['title']: p['date'] for p in d.build('2026-12-25')['posts'] if p['slot'] in ('ai', 'camera')}
