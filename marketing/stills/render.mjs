@@ -23,10 +23,13 @@ h1 span{display:block;transform:scaleY(var(--tall));transform-origin:50% 100%}h1
 .end{background:radial-gradient(74% 44% at 50% 31%,#d9f5ea,#8fd4bb 42%,#0f7a5f 92%,#0a5442)}.end .remmy{position:absolute;left:50%;top:96px;height:600px;transform:translateX(-50%)}
 .info{color:#1c2a26;background:#f3ecd9;font-family:J}.info.dark{color:#fbfcf9}.info .photo{filter:none;object-position:50% 50%}
 .info h2{position:absolute;left:76px;right:76px;top:130px;font:800 108px/1.04 J;letter-spacing:-.025em;text-wrap:balance}.info .under{position:absolute;left:76px;right:90px;font:600 46px/1.34 J;text-wrap:pretty}
+.stores img{height:136px;display:block}.stores{display:grid;grid-template-columns:auto auto;gap:34px 26px;justify-content:start;margin-top:26px}.stores span{height:136px;overflow:hidden;width:457px;position:relative}.stores span img{position:absolute;height:202px;left:-33px;top:-33px}.stores p{grid-column:1/-1;font:800 54px/1.2 J}
 .info .mark{right:70px;top:62px;width:74px;filter:none}.info:not(.dark) .mark{stroke:#14705a}
 .end h1{bottom:210px}.end p{position:absolute;left:0;right:0;bottom:104px;text-align:center;font:700 40px/1.3 J}`;
 const words = (s) => `<h1>${s.words.map((w) => `<span>${w.replace(/\*(.+?)\*/g, '<em>$1</em>')}</span>`).join('')}</h1>`;
-const info = (s, i) => `<body class="info ${s.tone || ''}"><img class="photo" src="${url(`art/${i}.jpg`)}">${mark}<h2>${s.title}</h2><p class="under">${s.body}</p>`;
+// Google's picture has clear space around the badge, so it's cropped to match Apple's.
+const stores = `<div class="under stores"><img src="${url('../../site/app-store-badge.svg')}"><span><img src="${url('../../site/google-play-badge.png')}"></span><p>Link in bio</p></div>`;
+const info = (s, i) => `<body class="info ${s.tone || ''}"><img class="photo" src="${url(`art/${i}.jpg`)}">${mark}<h2>${s.title}</h2>${s.badges ? stores : `<p class="under">${s.body}</p>`}`;
 // The paper art comes from the video engine, one still per slide.
 const paper = (slides) => { const [n] = slides.find((s) => s.art).art, dir = path.join(here, 'art'); rmSync(dir, { recursive: true, force: true }); mkdirSync(dir); const r = spawnSync('node', ['render.mjs', 'stills', dir, '40', ...slides.map((s) => String(s.art[1]))], { cwd: path.join(here, '../dilemmas'), env: { ...process.env, STORY: String(n) }, stdio: ['ignore', 'inherit', 'ignore'] }); if (r.status) throw new Error('the paper art did not draw'); };
 const slide = (s, i) => s.art ? info(s, s.art[1].toFixed(2).padStart(5, '0')) : s.end

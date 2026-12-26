@@ -2996,7 +2996,7 @@ were rewritten: his family or a real number first, then "I'm in high school, and
 about. No this or that question at the end. It comes from a handful of transcripts read on TikTok that day, before its search answered "Access Denied" because Claude had
 opened too many too fast, so look at videos one at a time. The rest of the series still opens the older way (D252) until he has filmed one and says he likes it. The last slide
 of both carousels is the Compare screen, cut off above the prices so nothing on it goes out of date. He also repeated that every slide of a blog carousel has to match a
-section of the post.
+section of the post. Later that evening he asked for the store badges and "Link in bio" on the last slide "instead of the smaller sentence", so every last slide has them.
 
 **D261. REMIT comments get the links from Meta's own automation** (Angad, 2026-12-25: "everytime someone comments REMIT they should get something sent in DMs (app link,
 website link, etc)"). It's in Meta Business Suite, Inbox, Automations, "REMIT sends the links": the keyword REMIT, a DM with both store links, app.remitbridgelabs.org and

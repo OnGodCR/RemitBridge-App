@@ -33,7 +33,7 @@ The look comes from @overtime's still posts, which Angad asked for on 2026-12-24
 - A small logo top right, and a tiny credit top left. We put a figure's source there.
 - The first slide makes you ask something, and the rest answer it one word at a time. Details go in the caption.
 
-Take the idea, never their photos, logo or wording. No strangers' faces, no real dollar bills, no emojis. The last slide sends people to the app.
+Take the idea, never their photos, logo or wording. No strangers' faces, no real dollar bills, no emojis. The last slide sends people to the app: `badges: true` puts the two store badges and "Link in bio" in place of the small sentence.
 Photos stay out of git, like the story film's.
 
 Songs: something trending that week from TikTok's Commercial Music Library or Meta's Sound Collection, never a chart song from the personal library (D245).
