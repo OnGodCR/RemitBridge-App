@@ -1,6 +1,23 @@
 {
  "videos": [
   {
+   "id": "2026-12-25-1",
+   "title": "Zero fees or five dollars",
+   "line": "Don't scroll before the countdown is done, just guess. A or B? The rates are made up for the example but this really happens.",
+   "date": "2026-12-25",
+   "seconds": 63,
+   "tall": true,
+   "learn": false,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/2026-12-25-1.mp4?v=9f37c40c",
+   "poster": "https://app.remitbridgelabs.org/videos/2026-12-25-1.jpg?v=652e5777",
+   "links": {
+    "youtube": "https://youtube.com/shorts/MUluH5tDkQE",
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723395722007039245",
+    "instagram": "https://www.instagram.com/reel/DhZBK81P347/"
+   }
+  },
+  {
    "id": "story",
    "title": "The RemitBridge Story",
    "line": "",
