@@ -25,7 +25,7 @@ Every video now ends the same way.
 - The caption ends with what to do next: "RemitBridge, on the App Store and Google Play".
 - The first comment, from us, says where the link is.
 - The link in every bio goes to app.remitbridgelabs.org.
-- Replying REMIT to a post will send the link, once Instagram's automation is set up.
+- Commenting REMIT on a post sends the links on Facebook, and on Instagram once the account is connected to the Page.
 
 ## 3. January
 

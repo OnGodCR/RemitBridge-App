@@ -11,7 +11,10 @@ The plan runs December 25 to March 24. `calendar/plan.py` holds the dates, the t
 3 (carousel) or 4 (misc), so moving the plan renames them everywhere, including pictures and videos in `dashboard/data`. The dashboard has a month, week and day calendar, the scripts,
 and "When you post" in Results. **TikTok can't be scheduled from the computer** without letting it keep the videos on its servers, which Angad hasn't been asked to
 accept, so somebody presses Post at the time. Instagram is the same; YouTube and Facebook schedule fine. The lab's story film is `film/story` in the website repo.
-No more carousels until he approves the example, which is December 26's in the new informational style (D258). The $905 billion one for December 25 is redrawn in it too. The AI videos for December 26, 27, 29, 30 and 31 aren't made.
+No more carousels until he approves the example, which is December 26's in the new informational style (D258). The $905 billion one for December 25 is redrawn in it too. **Tonight and tomorrow (written 7:45 pm, December 25):** the 4 pm video is up on all four platforms. The $905 billion carousel, December 26's AI video and
+December 26's carousel wait for his OK. His day one and day two scripts are rewritten the way other high schoolers build theirs (D260). The lab's story film is
+approved and goes up at 9 pm. The AI videos for December 27, 29, 30 and 31 have their voice (take 8 in `dilemmas/work`), and no pictures yet.
+**REMIT comments** answer on Facebook; Instagram waits for him to connect the account (D261).
 The dashboard now has five tabs, and Angad can rewrite any script he films on it (D259). Keep `dashboard.py watch` running while a session is open, or his notes
 wait until the next `live`.
 
@@ -260,7 +263,7 @@ made with five subagents the same evening, and he likes them all ("overall video
 folder (phone-size copies) and in `~/Downloads/RemitBridge/What would you do` (full quality). None are posted; they start January 1 (D231). How to add one:
 `marketing/dilemmas/ADDING-A-STORY.md`. ElevenLabs has about 1,730 free credits left, two more scripts.
 All nine TikTok posts carry the promotional label since that evening, as a test (D228).
-The REMIT reply on Instagram (D227) waits for him to open the page in Safari. The RemitBridge
+The REMIT reply is set up (D261). The RemitBridge
 Labs Facebook Page is live with all nine videos (D235, `marketing/facebook-page.md`), so all four platforms match. His personal
 Facebook account must not be deleted: the Meta business portfolio behind the WhatsApp bot hangs on it.
 

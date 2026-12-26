@@ -2997,3 +2997,14 @@ about. No this or that question at the end. It comes from a handful of transcrip
 opened too many too fast, so look at videos one at a time. The rest of the series still opens the older way (D252) until he has filmed one and says he likes it. The last slide
 of both carousels is the Compare screen, cut off above the prices so nothing on it goes out of date. He also repeated that every slide of a blog carousel has to match a
 section of the post.
+
+**D261. REMIT comments get the links from Meta's own automation** (Angad, 2026-12-25: "everytime someone comments REMIT they should get something sent in DMs (app link,
+website link, etc)"). It's in Meta Business Suite, Inbox, Automations, "REMIT sends the links": the keyword REMIT, a DM with both store links, app.remitbridgelabs.org and
+www.remitbridgelabs.org, and no public reply under the comment, because he didn't ask for one. It's on for Facebook. Instagram is ticked but does nothing until he connects
+@remitbridgelabs to the Page, which takes his Instagram login ("Connect Instagram" on the Business Suite home page). Not tried with a real comment yet, so no video or
+caption says "comment REMIT" (D227). A function of our own was written first and thrown away: Meta only pushes comments to apps it has reviewed, so it would have had to look
+every minute, and the built-in one covers Facebook as well. TikTok and YouTube have nothing like it.
+
+**D262. Videos keep rendering on the Mac, not on Google Colab** (Angad, 2026-12-25: "can you try setting up google collab so videos can render really fast?"). Tried with
+December 26's video: his plan gives a Tesla T4, which took 0.29 to 0.61 seconds a frame once it was going, against about 0.3 on his Mac, plus a minute of setup on every new
+machine. The faster cards are only in Google AI Ultra. A 30-second video takes about 80 seconds here. No more than two at once: with three, the Mac ground to a halt.
