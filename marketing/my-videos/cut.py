@@ -46,6 +46,12 @@ captions[-1][1] = min(total, captions[-1][1]+12)
 # --- What goes over him. Footage cuts into the picture; photos and words are drawn on top.
 spot = lambda p: at[p[0]] + fr(p[1])
 over = sorted(((spot(s), min(total, spot(e)), kind, what) for s, e, kind, what in day.STILLS), key=lambda x: x[0])
+def footage(path):
+    if (here/path).exists(): return here/path
+    if final: sys.exit(f'{path} is missing')
+    print('Not here yet, so the draft has a grey picture for', path); f = tmp/'grey.mp4'
+    if not f.exists(): run('ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=0x777777:s={W}x{H}:r=30:d=9', '-pix_fmt', 'yuv420p', f)
+    return f
 def cut_in(shots, s, e, new):
     out = []
     for q in shots:
@@ -57,7 +63,7 @@ def cut_in(shots, s, e, new):
 for s, e, kind, what in over:
     if kind == 'footage':  # a flash of his face under 0.8 s between two shots looks like a mistake, so the footage runs up to the next cut
         near = [q[1] for q in shots if q[0] <= e < q[1] and q[1]-e < 24]; e = near[0] if near else e; near = [q[0] for q in shots if q[0] < s < q[1] and s-q[0] < 24]; s = near[0] if near else s
-        shots = cut_in(shots, s, e, ['footage', here/what['path'] if (here/what['path']).exists() else work/what['path'], what.get('at', 0), what, None])
+        shots = cut_in(shots, s, e, ['footage', footage(what['path']), what.get('at', 0), what, None])
 assert shots[0][0] == 0 and shots[-1][1] == total and all(p[1] == q[0] for p, q in zip(shots, shots[1:])), 'a hole in the picture'
 if 'plan' in sys.argv or not final:
     print(round(total/FPS, 1), 's'); print(' / '.join(f'{a/FPS:.1f} {x}' for a, b, x, _ in captions)); print('Footage and photos:', [(round(s/FPS, 1), round((e-s)/FPS, 1), k, w.get('path', '')) for s, e, k, w in over if k != 'words'])
