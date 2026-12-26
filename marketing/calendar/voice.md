@@ -207,9 +207,11 @@ So which one? A, or B?
 ## Remittance
 You've probably sent one of these. And it's got a name that sounds like something from a tax form. It's called a remittance.
 
-It's when somebody moves to another country for work, and they send some of the money back home. To their mom, their kids, whoever. That's it. That's a remittance.
+And okay, all it means is, somebody moves to another country for work, and they send some of the money back home, to their mom, their kids, whoever. That's it, that's a remittance.
 
 So if you've ever done that, well, now you know what the news is talking about.
+
+And our app's got a whole list of these words, like, in normal English. It's called RemitBridge, it's free, and it's on the App Store and Google Play.
 Opens: something that doesn't add up
 
 ## Mid-market rate
@@ -299,11 +301,13 @@ Facts: SWIFT carries the instruction, in blog post 7.
 # Guess
 
 ## $0 fee or $3.99 fee?
-One of these gets your mom less. Okay, you're sending two hundred dollars. App A has no fee, and the rate's ninety. App B charges you three ninety-nine, and the rate's ninety-three. Which one gets more money there? You've got three seconds.
+One of these gets your mom less money. Okay, so you're sending her $200. App A has no fee, and the rate's 90. App B charges you $3.99, and the rate's 93. So which one gets more money there? You've got three seconds.
 
-It's B! By more than two hundred rupees. Because that better rate, it's working on the whole amount.
+It's B, by more than 200 rupees! Because that better rate, it's working on the whole amount, and the fee's just, like, one time.
 
-And I made those numbers up, but this happens. So check what arrives.
+And I made those numbers up, but this really happens. So before you send it, check what arrives.
+
+Or, you could just let our app do the math. You put in the amount, and it puts whoever gets your family the most money right at the top. It's called RemitBridge, it's free, and it's on the App Store and Google Play.
 Opens: a problem
 Facts: made-up rates. (200 x 90 = 18,000; 196.01 x 93 = 18,229.)
 
@@ -411,9 +415,11 @@ Facts: $8.24 and $9.95 on $200, World Bank Remittance Prices Worldwide, August 2
 ## Zero fees means it's free
 If there's no fee, it's free. True or false?
 
-False! I know, it's annoying. They can still make money on the exchange rate. They give you one that's a little lower, and they keep the rest, and it never shows up as a fee.
+False! I know, it's annoying. But they can still make money on the exchange rate. They give you one that's a little lower, and they keep the rest, and it never shows up as a fee.
 
 So when you see a big zero, just go, okay, and what's the rate?
+
+And if you've still got an old receipt, you can type it into our app, and it shows you what that rate actually took. It's called RemitBridge, it's free, and it's on the App Store and Google Play.
 Opens: something that doesn't add up
 
 ## Every company uses the same rate
@@ -611,9 +617,11 @@ And I know it's hard, because you've already paid so much. But what you've paid 
 ## Did you eat?
 "Did you eat?" Okay, so what does she actually mean?
 
-She means, are you okay? Are you sad? Is it cold there? Did that person ever text you back? And she's not going to ask any of that. She's going to ask if you ate.
+She means, are you okay? Are you sad? Is it cold over there? Did that person ever text you back? And she's not gonna ask any of that. She's gonna ask if you ate. And you could be, like, 35, with a job and a whole mortgage, and she's still gonna ask.
 
-So just say yes. And then tell her what it was. She wants to know what it was.
+So just say yes, and then tell her what it was, because, trust me, she wants to know what it was.
+
+Oh, and if you're sending money home for real, just check RemitBridge first. It shows you what actually gets there, and it's free.
 Opens: a question
 
 ## Is the rate good today?
