@@ -60,7 +60,9 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] Claude: pick a song from the dashboard's list for each of the first week's carousels (D245, D265) (due 2026-12-31)
 - [ ] Claude: redo the song list on the 1st and 15th (scheduled task `refresh-song-list`) (due 2027-01-01)
 - [ ] Claude: put the two-sentence captions and the scam video's new ending in the Google Docs (due 2026-12-26)
-- [ ] Claude: the AI videos that aren't made yet, starting with December 27, 29, 30 and 31 (due 2026-12-26)
+- [x] Claude: the AI videos for December 27, 29, 30 and 31, 2026-12-26
+- [x] Claude: every carousel at 1080 by 1350, with a check that stops the wrong size, 2026-12-26 (D272)
+- [ ] Claude: the AI videos that aren't made yet, starting with January 2 (due 2026-12-31)
 - [ ] Claude: cut the first recordings, with captions and the outro (due 2026-12-30)
 - [x] Claude: scripts for the long videos to March 15, 2026-12-25 (D255)
 - [ ] Claude: the last long script, "What three months of this taught me", from what really happened (due 2027-03-18)

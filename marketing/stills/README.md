@@ -1,7 +1,7 @@
 # Carousels and still posts
 
 `posts.mjs` is the list: one calendar ID, then a photo and a few words per slide. `node marketing/stills/render.mjs [id]` draws them to
-`out/<id>/`, 1080 by 1440. It needs Chrome and a Mac, because the letters are the Mac's Helvetica Neue.
+`out/<id>/`, 1080 by 1350, which Instagram, Facebook and TikTok all show whole (D272). Don't change it. It needs Chrome and a Mac, because the letters are the Mac's Helvetica Neue.
 
 There are two styles (D258). Pick by what the post is:
 
@@ -15,7 +15,7 @@ The model is Wealthsimple's TLDR posts and The Financial Diet's lists, looked at
 - It sounds like Angad talking to a friend: "Okay so", "like", "super normal stuff", a small sentence that runs on a little. His note on the first words was
   "a little too clauded", which meant neat, clipped facts ("It's called a remittance."). Read it out loud before drawing it.
 - One plain paper background, the same on every inside slide. The first and the last are a strong color.
-- The first slide says something that doesn't add up.
+- The first slide says something that doesn't add up. Its words stay 120 in from both sides, because Facebook crops the first slide to 900 wide in the feed.
 - The picture does the explaining. Six gold coins for a $6 fee, then four red ones on top for the exchange rate.
 - The source and its date go in the caption, because they're no longer on the slides.
 

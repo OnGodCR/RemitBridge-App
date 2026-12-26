@@ -188,6 +188,16 @@ def reply(i, text, rewrote=False):
     keep('marks', dict, edit)
 
 
+def fits(i, files):
+    """The size every platform takes without cutting it: slides 1080 by 1350, short videos 1080 by 1920, and a sideways film only in the misc slot (D272)."""
+    if not files: raise Wrong(f'{i} has nothing to look at yet. Make it first.')
+    ok = {'3': [(1080, 1350)], '4': [(1080, 1920), (1920, 1080), (1600, 900), (1080, 1350)]}.get(i[-1], [(1080, 1920)])
+    for f in files:
+        got = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', str(f)], capture_output=True, text=True).stdout.strip().strip(',').split(',')
+        got = tuple(int(n) for n in got if n.isdigit())
+        if got not in ok: raise Wrong(f"{f.name} is {' by '.join(map(str, got)) or 'not a picture or a video'}, and {i} has to be {' or '.join(f'{w} by {h}' for w, h in ok)}. Draw it again at that size.")
+
+
 def mark(i, what, v=None, text=''):
     """What Angad clicks. An approval has to name the version he was looking at."""
     p = {} if (i, what) == ('all', 'ask') else find(i); at = datetime.now().astimezone().isoformat(timespec='minutes')
@@ -454,7 +464,7 @@ if __name__ == '__main__':
         elif a[0] == 'reply' and len(a) in (4, 5): visit(a[1])('/sync', json.dumps({'files': {}, 'numbers': [], 'reply': {'id': a[2], 'text': a[3], 'rewrote': a[4:] == ['rewrote']}}).encode()); print('He can see it under', a[2])
         elif a[0] == 'script' and len(a) == 2: print(find(a[1]).get('script', 'It has no script.'))
         elif a[0] == 'ok' and len(a) == 2: print('Yes. Angad approved', allowed(a[1])['title'])
-        elif a[0] == 'made' and len(a) == 2: change(a[1], lambda e: e.update({'made': datetime.now().astimezone().isoformat(timespec='seconds')} | ({'count': n} if a[1].endswith('-3') and (n := len(list((DATA / 'thumbs').glob(f'{a[1]}*.jpg')))) else {}))); print(f'{a[1]} now waits for his OK')
+        elif a[0] == 'made' and len(a) == 2: fits(a[1], sorted((HERE.parent / f'stills/out/{a[1]}').glob('*.jpg')) or [f for f in [DATA / f'media/{a[1]}.mp4'] if f.exists()]); change(a[1], lambda e: e.update({'made': datetime.now().astimezone().isoformat(timespec='seconds')} | ({'count': n} if a[1].endswith('-3') and (n := len(list((DATA / 'thumbs').glob(f'{a[1]}*.jpg')))) else {}))); print(f'{a[1]} now waits for his OK')
         elif a[0] == 'posted' and len(a) in (4, 5): posted(*a[1:]); print(f'{a[1]} is up on {a[2]}')
         elif a == ['insights']: tell()
         elif a == ['pull']: print('\n'.join(f'{k}: {v}' for k, v in pull_all().items()) or 'Nothing is connected on this Mac.')

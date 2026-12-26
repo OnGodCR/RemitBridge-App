@@ -18,6 +18,8 @@ Opens: a question
 # Blog posts, December 25 to January 21
 
 ## Blog post 1
+Really quickly: Imagine this is $200. If you wanted to send it to a family member abroad, you'd lose $13. Just like that.
+
 This is day one of making international banking easy for anybody who's into fintech.
 
  Clear disclaimer: I'm in high school, so I'm gonna keep it simple so anybody can follow along, even if you have never heard about fintech before. 
@@ -33,7 +35,7 @@ But here's the part that nobody really explains. Say you send 200 dollars. On av
 That mostly covers remittances!
 
 Tomorrow's day two, and I'll be covering where a $200 transfer of such a remittance actually goes, so follow along if you wanna see more.
-Opens: the day, then today's word
+Opens: something that doesn't add up, then the day
 Facts: $905 billion in 2024, World Bank, in blog post 1. The $13 is the World Bank's average cost of sending $200, about 6.5%, 2025.
 
 ## Blog post 2

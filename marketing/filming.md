@@ -30,16 +30,17 @@ Claude does the rest: picks the takes, cuts the pauses, adds the captions, the s
 He rewrote this script himself, so the lines here are his. Paper to make: a big **1**, **REMIT**, **REMITTANCE**, a long strip that says **$200** (no real bills and nothing that
 looks like one), and **ZERO FEES** folded so the inside says **exchange rate**.
 
-1. "This is day one of making international banking easy." He puts the 1 right up to the camera, then pulls it away.
-2. "Comment REMIT and I'll send it to you." Holds up the word. It comes near the start now.
-3. "Today's word is remittance." Holds up the word.
-4. "It's literally just sending money home to your family." Stop motion: a paper phone, a paper house, coins going across.
-5. "905 billion dollars." Stop motion: the number fills the screen, with "World Bank, 2024" under it.
-6. "Say you send 200 dollars." Holds the strip by both ends.
-7. "About 13 of it is gone." **Tears the end off and drops it.** Nothing else on the screen, so you hear the tear.
-8. "Some of that you'll see, because that's the fee. The rest is in the exchange rate." Stop motion: the torn piece splits in two, fee and rate.
-9. "When an app says zero fees, that's kind of only half the answer." Holds up ZERO FEES and unfolds it.
-10. "Tomorrow's day two, and I'll be covering where a $200 transfer actually goes." Holds up what's left of the $200.
+1. "Imagine this is $200." Holds the strip by both ends, right up at the camera. No hello first.
+2. "You'd lose $13. Just like that." **Tears the end off and drops it.** Nothing else on the screen, so you hear the tear.
+3. "This is day one of making international banking easy." He puts the 1 right up to the camera, then pulls it away.
+4. "Comment REMIT and I'll send it to you." Holds up the word.
+5. "Today's word is remittance." Holds up the word.
+6. "It's literally just sending money home to your family." Stop motion: a paper phone, a paper house, coins going across.
+7. "905 billion dollars." Stop motion: the number fills the screen, with "World Bank, 2024" under it.
+8. "Say you send 200 dollars. About 13 of it is gone." Picks the torn piece back up and holds it next to the strip, so you see the gap.
+9. "Some of that you'll see, because that's the fee. The rest is in the exchange rate." Stop motion: the torn piece splits in two, fee and rate.
+10. "When an app says zero fees, that's kind of only half the answer." Holds up ZERO FEES and unfolds it.
+11. "Tomorrow's day two, and I'll be covering where a $200 transfer actually goes." Holds up what's left of the $200.
 
 ## Day two, piece by piece
 

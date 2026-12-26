@@ -15,6 +15,17 @@ Stories 4 to 8 were made the same evening. All eight are in his "RemitBridge Fin
 | 7. They think you're rich | 49 s | Tell them, or keep it up |
 | 8. The first-time deal | 53 s | The big first-time rate, or the boring one. This one has an answer |
 
+December 27, 29, 30 and 31 (made December 26). These are shorter, and each has its own ending in place of the usual one:
+
+| Story | Length with ending | What it is | Ending |
+|---|---|---|---|
+| 10. Did you eat? | 33 s | What she's really asking | 99, the usual one |
+| 11. Remittance | 31 s | The word, unfolded like a form | 97, the glossary in the app |
+| 12. $0 fee or $3.99 fee? | 45 s | A guess. It's B | 96, Compare. Its numbers are story 12's, so change them before using it again |
+| 13. No fee means it's free | 32 s | True or false. It's false | 95, TrueCost finds $10 in the rate |
+
+Story 12's rates (90 and 93) and ending 95's (19 and 20) are made up, and it says so on screen. 200 x 90 is 18,000; 196.01 x 93 is 18,229.
+
 The rates in story 2 are examples, and it says so on screen: $500 at 93 rupees is 46,500; $495 at 95 is 47,025.
 Story 8's are too: $500 a month for a year at 97 once and 91 after is 549,000; at 94 every time it is 564,000.
 
@@ -40,8 +51,9 @@ puts it on finished stories, in `work/final`. `./outro.sh in.mp4 all out.mp4` pu
 | File | What it holds |
 |---|---|
 | `stories.js` | The rooms, the props, and every shot of stories 1 to 3 |
-| `story4.js` to `story8.js` | One story each |
-| `music4.py` to `music8.py` | The tune for each of those |
+| `story4.js` to `story13.js` | One story each |
+| `story95.js` to `story99.js` | The endings |
+| `music4.py` to `music13.py`, `music95.py` to `music99.py` | The tune for each of those |
 | `puppets.js` | The paper people and their faces |
 | `captions.js` | The paper strips with the words, and the badge |
 | `film.js` | The camera and the light |

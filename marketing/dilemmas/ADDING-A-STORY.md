@@ -49,6 +49,9 @@ export function tell(k) {
 
 - Shots must cover the whole time with no gaps: each starts where the last ends, the last one goes to `END + 1`.
 - `w(i)` is when word i starts, `e(i)` when it ends. Word numbers are in `work/words.txt`.
+  They run through the whole recording, so a story in the middle doesn't start at 0. Count from its own first word with `const N0 = cue.words[0][3], w = (i) => k.w(i + N0)`, the
+  same for `e`, `talk` and `word(i)` in the music. `story12.js` does it.
+- `pick` always draws A and B. For true or false, copy the signs from `story13.js`.
 - Pose: `lx ly` where the eyes look (-1 to 1), `wide`, `shut`, `tiltB` (brows: 1 angry, -1 worried), `lift` (brows up), `mouth`
   (flat, smile, sad, o, grin, side), `tilt nod breath shrug`, and arms in degrees out from hanging: `ls le` (left shoulder,
   elbow), `rs re` (right). `EAR` is a phone at the right ear, `CHEST` is arms folded in, `SHRUG` is a shrug.

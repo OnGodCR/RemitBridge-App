@@ -74,6 +74,12 @@ class Dashboard(unittest.TestCase):
         docs = json.loads(self.call('GET', '/data')[1])['docs']; self.assertEqual(len({x['id'] for x in docs}), len(docs)); self.assertGreaterEqual(len(docs), 10)
         for x in docs: self.assertRegex(x['id'], r'^[\w-]{40,50}$'); self.assertRegex(x['date'], r'^2\d{3}-\d\d-\d\d$'); self.assertTrue(x['title'] and x['about'] and x['group'])
 
+    def test_nothing_the_wrong_size_gets_finished(self):
+        import subprocess
+        def draw(name, w, h): p = TMP / name; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=s={w}x{h}', '-frames:v', '1', str(p)], check=True); return p
+        d.fits('2027-01-02-3', [draw('ok.jpg', 1080, 1350)]); d.fits('2027-01-02-1', [draw('ok.mp4', 1080, 1920)]); d.fits('2027-01-02-4', [draw('wide.mp4', 1920, 1080)])
+        for i, files in (('2027-01-02-3', [draw('ok.jpg', 1080, 1350), draw('tall.jpg', 1080, 1440)]), ('2027-01-02-1', [draw('wide.mp4', 1920, 1080)]), ('2027-01-02-1', [])): self.assertRaises(d.Wrong, d.fits, i, files)
+
     def test_every_post_has_its_own_reply(self):
         plan = json.loads((HERE / 'calendar.json').read_text())
         for p in plan: self.assertTrue(p['reply']['dm'].startswith("Here's ") and len(p['reply']['dm']) <= 220 and p['reply']['dm'].count('http') == 1, p['title'])  # the first was "way too long", and "2 links can get confusing"

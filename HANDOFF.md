@@ -14,10 +14,11 @@ accept, so somebody presses Post at the time. Instagram is the same; YouTube and
 No more carousels until he approves the example, which is December 26's in the new informational style (D258). The $905 billion one for December 25 is redrawn in it too. **Tonight and tomorrow (written 9 pm, December 25):** the 4 pm video and the lab's story film are up on all four
 platforms, the film on TikTok without the brand label as a test (D270). The $905 billion carousel is up on Facebook, and Instagram waits on Angad adding a song from his phone (the slides and caption are in Drive). Every caption was cut to two
 sentences (D267), so the nine finished posts left needed his OK again; he gave it on all nine that evening. December 26's AI video ends on the scam check (D264). Days one and two were rewritten
-again, less about him (D263). The AI videos for December 27, 29, 30 and 31 have their voice (take 8 in `dilemmas/work`), and no pictures yet.
+again, less about him (D263). The AI videos for December 27, 29, 30 and 31 are made (stories 10 to 13, endings 95 to 97) and wait for his OK on the dashboard; nobody has listened to them yet, only measured the sound. Next to make: January 2.
+**Carousels are 1080 by 1350 now (D272).** The $905 billion one went up on Instagram and Facebook together on December 26, without a song. Two older copies are still on Facebook in the old size: ours from 8:06 pm, and the one Angad posted from his phone at 9:33 pm with the song. Take neither down without his yes. December 26's carousel was redrawn, so it needs his OK again.
 **REMIT comments** get one line and one link on Facebook and Instagram, about the post they're on (D263, D266). Swap Meta's message each time a post goes up: the steps are in
 `marketing/dashboard/README.md`. Tested with a real comment on Instagram on December 25: the DM came in about ten seconds. Facebook's hasn't been tried, because a comment there would show his own account. The Google Doc of captions has the old, longer ones and says so.
-**How his own videos look:** real paper in his hands (D271, `marketing/filming.md`, days one and two piece by piece). He approved it on December 25 after a mockup, and rewrote day one's script himself.
+**How his own videos look:** real paper in his hands (D271, `marketing/filming.md`, days one and two piece by piece). He approved it on December 25 after a mockup, and rewrote day one's script himself, twice; it now opens on the torn $200.
 The dashboard now has six tabs (Claude has the repeating jobs and the song list, D265), and Angad can rewrite any script he films on it (D259). Keep `dashboard.py watch` running while a session is open, or his notes
 wait until the next `live`.
 

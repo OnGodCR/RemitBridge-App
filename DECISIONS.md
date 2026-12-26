@@ -3051,3 +3051,8 @@ your own product, and says a post without it may be left out of For You. If TikT
 **D271. His videos: real paper in his hands** (Angad, 2026-12-25: "I don't want to do the animations that we did for our earlier clips", "I want to keep it
 consistent so that we can build a consistent brand"). He writes on paper and tears, folds or flips it while he talks, and the same paper moves by itself in our stop motion. The plan and day
 one piece by piece are in `marketing/filming.md`. He approved it the same evening, after a mockup with a paper person in his place ("I like this idea"). Slides on a laptop he holds up stay for videos about reading a real screen.
+
+**D272. Carousels are 1080 by 1350, and nothing the wrong size can be finished** (Angad, 2026-12-26: "make sure the resolution is never a problem moving forward"). They were 1080 by 1440,
+which Instagram cut. 1350 is the tallest size Instagram, Facebook and TikTok all show whole. `dashboard.py made` now measures the slides or the video first and refuses the wrong size.
+Facebook also crops the first slide to 900 wide when it lays several out together, so that slide's words sit further in. Post carousels to Facebook and Instagram together from
+Meta Business Suite, which shows both before anything goes up. A song can only go on in the phone app, while making the post.

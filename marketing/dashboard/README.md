@@ -43,6 +43,7 @@ Links to the old tabs still work.
 - **When a post is finished or changed:** put the video at `data/media/<id>.mp4` and a picture at `data/thumbs/<id>.jpg` (for a carousel,
   `slides.py <id>` does every slide), run
   `dashboard.py made <id>`, commit, push, then `live`. It then asks for his OK.
+  `made` stops if anything is the wrong size: slides are 1080 by 1350, short videos 1080 by 1920 (D272).
 - **`dashboard.py live '<share link>'`** sends new videos, pictures and numbers up and brings his approvals, change requests and "I filmed it"
   down. The link comes from the Vercel connector (`get_access_to_vercel_url`), lasts about a day, and lets anyone holding it in: never show it or save it.
 - **Hearing from him:** nothing he does on the dashboard reaches Claude by itself. While a session is open, keep `dashboard.py watch '<share link>'`
