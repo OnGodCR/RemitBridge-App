@@ -101,10 +101,19 @@ class Dashboard(unittest.TestCase):
 
     def test_claude_reads_what_he_did(self):
         i = '2027-01-02-1'; d.change(i, lambda e: e.__setitem__('made', '1')); ask = lambda: json.loads(self.call('GET', '/news')[1]); self.assertEqual(ask(), [])
-        d.mark(i, 'change', d.find(i)['v'], 'Slower'); self.assertEqual(ask(), [{'id': i, 'did': 'change', 'text': 'Slower'}]); self.assertEqual(d.told(ask()), f'He wants a change to {i}: Slower')
+        d.mark(i, 'change', d.find(i)['v'], 'Slower'); self.assertEqual([(n['id'], n['did'], n['text']) for n in ask()], [(i, 'change', 'Slower')]); self.assertEqual(d.told(ask()), f'He wants a change to {i}: Slower')
         sync = lambda **k: json.loads(self.call('POST', '/sync', {'files': {}, 'numbers': [], **k})[1])['new']
         self.assertEqual(sync(), []); self.assertIsNone(d.find(i)['seen']); self.assertEqual(len(sync(read=True)), 1); self.assertTrue(d.find(i)['seen']); self.assertEqual((ask(), sync(read=True)), ([], []))
         d.mark(i, 'undo'); self.assertEqual(ask()[0]['did'], 'undo'); self.assertIsNone(d.find(i)['seen'])
+
+    def test_he_can_ask_about_anything(self):
+        i = '2027-01-01-2'; news = lambda: d.news(d.kept('marks', dict)); post = lambda **k: self.call('POST', '/mark', k)[0].status; old = d.find(i)['script']
+        self.assertEqual([post(id=x, what='ask', text='Shorter') for x in (i, 'a', '2027-01-02-1', 'all')], [200] * 4); self.assertEqual([post(id=i, what='ask', text=' '), post(id='nope', what='ask', text='x'), post(id='all', what='filmed')], [400] * 3)
+        self.assertEqual(d.find(i)['state'], 'needs'); self.assertEqual(d.build()['talk'][0]['text'], 'Shorter'); d.mark(i, 'script', None, 'Mine'); self.assertEqual(len(news()), 5)  # one thing never hides another
+        new = news(); d.mark(i, 'ask', None, 'And funnier'); d.keep('marks', dict, lambda m: d.seen(m, new)); self.assertEqual([n['text'] for n in news()], ['And funnier']); self.assertIsNone(d.find(i)['seen'])
+        self.assertEqual(self.call('POST', '/sync', {'files': {}, 'numbers': [], 'read': True, 'reply': {'id': i, 'text': 'Done'}})[0].status, 200); p = d.find(i)
+        self.assertEqual([(t['who'], t['text']) for t in p['talk']], [('you', 'Shorter'), ('you', 'And funnier'), ('claude', 'Done')]); self.assertEqual(p['script'], 'Mine'); self.assertTrue(p['seen'])
+        d.reply(i, 'New one', True); self.assertEqual(d.find(i)['script'], old); self.assertEqual(d.kept('marks', dict)[i]['before']['text'], 'Mine'); self.assertRaises(d.Wrong, d.reply, 'nope', 'x')
 
     def test_watch_waits_for_him(self):
         answers = [b'[]', OSError('asleep'), b'[{"id": "a", "did": "script", "text": ""}]']; out = io.StringIO()

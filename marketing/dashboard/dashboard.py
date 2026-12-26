@@ -7,6 +7,8 @@ it there, and runs a copy here for trying changes.
   dashboard.py                       a copy on this Mac (http://127.0.0.1:8090)
   dashboard.py live <share link>     send new videos, pictures and readings up, bring his clicks down, and say what is waiting
   dashboard.py watch <share link>    wait until he clicks, writes or edits something there, then stop and say what. Run it in the background
+  dashboard.py reply <share link> <id> "<words>" [rewrote]    answer what he asked, under his note. "rewrote" once a script he had edited is
+                                     changed in the plan and live, so the new one shows. The id "all" is his general feedback
   dashboard.py script <id>           the script as it is now, with his own edits in it
   dashboard.py ok <id>               may this go up? Fails unless he approved it as it is now. Always run it before posting
   dashboard.py made <id>             a post is finished, or finished again, so ask him to approve it
@@ -106,7 +108,8 @@ def build(today=None):
     for i, p in out.items():
         m = marks.get(i, {}); long = out.get(p.get('of')); ok, note = m.get('ok', {}), m.get('note', {}); mine = m.get('script')
         if mine and mine['text'] != p.get('script'): p['script'], p['edited'] = mine['text'], mine['at']  # his words win until the plan has them too
-        if m.get('at'): p['seen'] = m['read'] if m.get('read', 0) >= m['at'] else None  # when Claude read his last click, or that it hasn't
+        if m.get('talk'): p['talk'] = m['talk']
+        if m.get('at'): p['seen'] = None if m.get('unread') else m.get('read')  # when Claude read his last click, or that it hasn't
         if m.get('skipped'): p['state'] = 'skipped'
         elif p['links']: p['state'] = 'posted'
         elif p.get('made'):
@@ -119,7 +122,8 @@ def build(today=None):
         else: p['state'] = 'idea'
         p['late'] = p['state'] not in ('posted', 'skipped') and p['date'] < today
         p['face'] = p.get('face', 'film' in p or 'of' in p)
-    return {'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'insights': insights(out, numbers), 'platforms': list(PLATFORMS), 'connected': on, 'docs': load(HERE / 'docs.json', [])}
+    every = marks.get('all', {})
+    return {'talk': every.get('talk', []), 'seen': None if every.get('unread') else every.get('read'), 'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'insights': insights(out, numbers), 'platforms': list(PLATFORMS), 'connected': on, 'docs': load(HERE / 'docs.json', [])}
 
 
 PARTS = [(5, 'Early morning', '5 to 8 am'), (8, 'Morning', '8 to 11 am'), (11, 'Midday', '11 am to 2 pm'), (14, 'Afternoon', '2 to 5 pm'), (17, 'Evening', '5 to 9 pm'), (21, 'Late night', '9 pm to 5 am')]
@@ -165,30 +169,48 @@ def find(i):
 
 def news(marks):
     """What he did that Claude hasn't read yet."""
-    return [{'id': i, 'did': m['did'], 'text': m.get('note', {}).get('text', '') if m['did'] == 'change' else ''} for i, m in marks.items() if m.get('at', 0) > m.get('read', 0)]
+    return [{'id': i, **n} for i, m in marks.items() for n in m.get('unread', [])]
+
+
+def seen(marks, new):
+    """Only what was in that answer. Something he sent a second later still counts as unread."""
+    for i in {n['id'] for n in new}:
+        m = marks[i]; m['unread'] = [n for n in m.get('unread', []) if {'id': i, **n} not in new]; m['read'] = time.time()
+
+
+def reply(i, text, rewrote=False):
+    """Claude's answer. It goes in the private store, because this repository is public."""
+    if i != 'all': find(i)
+    if not str(text).strip(): raise Wrong('Say something.')
+    def edit(marks):
+        m = marks.setdefault(i, {}); m['talk'] = [*m.get('talk', []), {'who': 'claude', 'at': datetime.now().astimezone().isoformat(timespec='minutes'), 'text': str(text).strip()[:2000]}][-40:]
+        if rewrote and 'script' in m: m['before'] = m.pop('script')  # kept, in case he wants his own words back
+    keep('marks', dict, edit)
 
 
 def mark(i, what, v=None, text=''):
     """What Angad clicks. An approval has to name the version he was looking at."""
-    p = find(i); at = datetime.now().astimezone().isoformat(timespec='minutes')
+    p = {} if (i, what) == ('all', 'ask') else find(i); at = datetime.now().astimezone().isoformat(timespec='minutes')
     if what in ('approve', 'change') and p['state'] not in ('review', 'changes', 'approved'): raise Wrong("There is nothing to approve yet. This one isn't made, or it's already up.")
     if what in ('approve', 'change') and v != p['v']: raise Wrong('This post changed while you were looking. Reload the page and look again.')
     if what == 'script' and (p['links'] or not p.get('script')): raise Wrong('This one has no script to change, or it is already up.')
     text = str(text).replace('\r\n', '\n').strip()
-    if what == 'change' and not text: raise Wrong('Say what to change first.')
+    if what in ('change', 'ask') and not text: raise Wrong('Write something first.')
     if what == 'script' and not text: raise Wrong('The script is empty. Write something, or cancel to keep the old one.')
     if len(text) > (15_000 if what == 'script' else 2000): raise Wrong('That is too long to save.')
     def edit(marks):
         m = marks.setdefault(i, {})
         if what == 'approve': m['ok'] = {'v': v, 'at': at}; m.pop('note', None)
         elif what == 'change': m['note'] = {'v': v, 'at': at, 'text': text}; m.pop('ok', None)
+        elif what == 'ask': pass
         elif what == 'undo': m.pop('ok', None); m.pop('note', None)
         elif what == 'script': m['script'] = {'at': at, 'text': text}
         elif what == 'unscript': m.pop('script', None)
         elif what == 'filmed': m['filmed'] = at
         elif what == 'unfilmed': m.pop('filmed', None)
         else: raise Wrong('The page asked for something this dashboard does not do.')
-        m['did'], m['at'] = what, time.time()
+        said = text if what in ('change', 'ask') else ''; m['at'] = time.time(); m['unread'] = [*m.get('unread', []), {'did': what, 'text': said, 'at': m['at']}][-40:]
+        if said: m['talk'] = [*m.get('talk', []), {'who': 'you', 'at': at, 'text': said}][-40:]
     keep('marks', dict, edit)
 
 
@@ -347,8 +369,9 @@ class Page(BaseHTTPRequestHandler):
                 if body['files']: keep('files', dict, lambda f: [f.setdefault(k, {}).update(body['files'].get(k, {})) for k in ('media', 'thumbs')])
                 have = kept('numbers', list); add = [r for r in body['numbers'] if r not in have]
                 if add: keep('numbers', list, lambda old: old.__setitem__(slice(None), thin([*old, *add])))
+                if body.get('reply'): reply(body['reply']['id'], body['reply']['text'], body['reply'].get('rewrote'))
                 new = news(kept('marks', dict)) if body.get('read') else []
-                if new: keep('marks', dict, lambda m: [m[n['id']].__setitem__('read', time.time()) for n in new if n['id'] in m])
+                if new: keep('marks', dict, lambda m: seen(m, new))
                 return self.answer({'new': new, 'marks': kept('marks', dict), 'numbers': kept('numbers', list), 'files': kept('files', dict)})
             self.give(b'', status=404)
         except (Wrong, pull.Failed) as e: self.answer({'error': str(e)}, 400)
@@ -376,7 +399,7 @@ def visit(link):
     go(link); return go
 
 
-DID = {'approve': 'approved', 'undo': 'took back his OK for', 'change': 'wants a change to', 'filmed': 'filmed', 'unfilmed': "hasn't filmed", 'script': 'rewrote the script of', 'unscript': "put Claude's script back for"}
+DID = {'approve': 'approved', 'undo': 'took back his OK for', 'change': 'wants a change to', 'ask': 'wrote about', 'filmed': 'filmed', 'unfilmed': "hasn't filmed", 'script': 'rewrote the script of', 'unscript': "put Claude's script back for"}
 def told(new, title=lambda i: ''): return '\n'.join(f"He {DID[n['did']]} {n['id']} {title(n['id'])}".rstrip() + (f": {n['text']}" if n['text'] else '') for n in new)
 
 
@@ -428,6 +451,7 @@ if __name__ == '__main__':
         if not a or a == ['--quiet']: serve(show=not a)
         elif a[0] == 'live' and len(a) == 2: live(a[1])
         elif a[0] == 'watch' and len(a) == 2: watch(a[1])
+        elif a[0] == 'reply' and len(a) in (4, 5): visit(a[1])('/sync', json.dumps({'files': {}, 'numbers': [], 'reply': {'id': a[2], 'text': a[3], 'rewrote': a[4:] == ['rewrote']}}).encode()); print('He can see it under', a[2])
         elif a[0] == 'script' and len(a) == 2: print(find(a[1]).get('script', 'It has no script.'))
         elif a[0] == 'ok' and len(a) == 2: print('Yes. Angad approved', allowed(a[1])['title'])
         elif a[0] == 'made' and len(a) == 2: change(a[1], lambda e: e.update({'made': datetime.now().astimezone().isoformat(timespec='seconds')} | ({'count': n} if a[1].endswith('-3') and (n := len(list((DATA / 'thumbs').glob(f'{a[1]}*.jpg')))) else {}))); print(f'{a[1]} now waits for his OK')

@@ -2986,3 +2986,5 @@ script for videos i may be recording myself in, i should be able to add that dir
 to claude does it actually send to you?"). It didn't: a note was only saved, and Claude saw it at the next check. A website can't wake Claude up, so a watcher in the open
 session looks every ten minutes, and the page says "Claude hasn't read it yet" until it has. Ten minutes, because the free storage plan limits reads by the month.
 His rewrite replaces Claude's script straight away, with no approval, because it's his voice. Needs you, Posted and Long videos went into Home, Results and Scripts.
+Later the same day ("i should be able to ask you to edit the script and send you feedback too"): every post has a box to ask Claude for something, Home has one for
+feedback that isn't about one post, and Claude's answer shows under his note. The notes and answers stay in the private store, because the repository is public.

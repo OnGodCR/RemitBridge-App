@@ -36,6 +36,9 @@ Links to the old tabs still work.
 - **Hearing from him:** nothing he does on the dashboard reaches Claude by itself. While a session is open, keep `dashboard.py watch '<share link>'`
   running in the background: it looks every ten minutes and stops with what he approved, wrote or edited. Then run `live`, act on it, and start
   `watch` again. With no session open, it waits in the store until the next `live`. The page tells him whether Claude has read it.
+- **When he asks for something:** every post has a box for it, Home has one for anything else, and "Ask for a change" is on finished posts. Do it, then answer
+  in a sentence or two with `dashboard.py reply '<share link>' <id> "..."`, which shows under his note (`all` for the one on Home). If he had rewritten that
+  script himself, start from his words, and add `rewrote` once the new one is in the plan and live, or his older version keeps showing.
 - **When he rewrites a script:** his words are used at once. `dashboard.py script <id>` prints them. Put them in `../calendar/scripts.md` or `long.md`
   and in the Google Doc, word for word, and rebuild the plan; once they match, the "You changed this" line goes away. Never write over his version.
 - **Before writing any script, caption or carousel:** read `../hooks.md`, the master guide on how posts should open (D248).

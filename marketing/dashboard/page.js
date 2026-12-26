@@ -127,7 +127,7 @@ function home() {
   const days = homeDays(), late = D.posts.filter((p) => p.late), more = later(), ask = D.posts.filter((p) => p.state === 'review').length, film = toFilm().filter((p) => p.film <= D.today).length, name = (d, i) => ['Today', 'Tomorrow'][i] || (i === 2 ? fmt(d, { weekday: 'long' }) : 'First day of posting');
   const says = [ask && `${many(ask, 'post')} to approve`, film && `${many(film, 'video')} to film today`].filter(Boolean).join(' and ');
   const list = (title, says, ps) => ps.length ? `<section class="oneday"><header><h2>${title}</h2><span class="soft">${says}</span></header>${ps.map((p) => slip(p)).join('')}</section>` : '';
-  return `${lead('Home', says ? `${says}. Nothing goes up until you say yes.` : 'Nothing is waiting for you.')}${list('Not up yet', 'Their day has passed', late)}${days.map((d, i) => dayOf(d, name(d, i))).join('')}${list('Ready early', 'Approve these whenever you like', more)}`;
+  return `${lead('Home', says ? `${says}. Nothing goes up until you say yes.` : 'Nothing is waiting for you.')}${list('Not up yet', 'Their day has passed', late)}${days.map((d, i) => dayOf(d, name(d, i))).join('')}${list('Ready early', 'Approve these whenever you like', more)}${talk({ id: 'all', talk: D.talk, seen: D.seen ?? null }, 'Tell Claude anything', 'Feedback that isn\'t about one post')}`;
 }
 
 // ---- the lists of posts ----
@@ -155,22 +155,30 @@ const teleprompter = (p) => `${p.title}\n\n${p.script}`;
 
 // ---- one post ----
 const TAKE = ['Hold the phone upright, about an arm away, and face a window.', 'Clap once at the start, so Claude can find the cut. One or two takes is plenty.'];
+const noteForm = (p) => `<form class="note" hidden><label for="note">What should change?</label><textarea id="note" name="text" rows="3" maxlength="2000" required>${p.state === 'changes' ? esc(p.note) : ''}</textarea>${p.state === 'approved' ? '<p class="soft">Sending this takes back your OK until you see the new version.</p>' : ''}<button class="btn main">Send it to Claude</button></form>`;
 function needs(p) {
   if (p.state === 'editing') return `<section class="ask"><h2>You filmed this one</h2><p>Claude adds the captions and the outro next. Nothing else is needed from you.</p>${button('mark', "Undo, I haven't filmed it", 'data-what="unfilmed"')}</section>`;
   if (p.state === 'review' || p.state === 'changes') return `<section class="ask"><h2>${p.state === 'review' ? 'Is this good to go?' : 'You asked for a change'}</h2>${p.note ? `<p class="said">${p.state === 'review' ? 'It was changed after you said: ' : ''}${esc(p.note)}</p>` : ''}<p>${p.state === 'review' ? `${p.video ? 'Watch it and read the caption' : p.slides?.length > 1 ? 'Look at every slide and read the caption' : 'Read the caption'}. It goes up ${full(p.date)}, and only if you approve it.` : `${seen(p)} It comes back here for your OK once it is redone.`}</p>
     <div class="row">${button('mark', 'Approve it', 'data-what="approve"', p.state === 'review' ? 'main' : '')}${button('ask', p.state === 'review' ? 'Ask for a change' : 'Change what you asked for')}</div>
-    <form class="note" hidden><label for="note">What should change?</label><textarea id="note" name="text" rows="3" maxlength="2000" required>${p.state === 'changes' ? esc(p.note) : ''}</textarea><button class="btn main">Send it to Claude</button></form></section>`;
-  if (p.state === 'approved') return `<section class="ask"><h2>You approved this</h2><p>It goes up ${full(p.date)}. ${seen(p)} If the video or the caption changes before then, it asks you again.</p>${button('mark', 'Take back my OK', 'data-what="undo"')}</section>`;
+    ${noteForm(p)}</section>`;
+  if (p.state === 'approved') return `<section class="ask"><h2>You approved this</h2><p>It goes up ${full(p.date)}. ${seen(p)} If the video or the caption changes before then, it asks you again.</p><div class="row">${button('ask', 'Ask for a change')}${button('mark', 'Take back my OK', 'data-what="undo"')}</div>${noteForm(p)}</section>`;
   if (p.state !== 'needs') return '';
   const steps = p.parts ? [p.script ? `Film the whole script below, about ${long(seconds(p.script))}. Stop for a second between parts.` : p.date > '2027-03-01' ? 'Wait for the script. This one is about how the three months went, so it gets written near the end.' : `Wait for the script. Claude writes it before ${full(p.film)}, and it shows up right here.`, 'Film it sideways this time, in 4K if your phone has it, and sit in the middle of the picture. The clips get cut out of the middle.', 'Face a window, and put the phone somewhere it won\'t move.']
     : [`Film yourself saying the script below. It takes about ${long(seconds(p.script))}.`, ...TAKE];
   return `<section class="ask"><h2>What I need from you, by ${full(p.film)}</h2><ol>${steps.map((s) => `<li>${esc(s)}</li>`).join('')}<li>Put the video in your Google Drive and name it <code>${esc(p.id)}</code></li></ol>${button('mark', 'I filmed it', 'data-what="filmed"' + (p.script ? '' : ' disabled'), 'main')}</section>`;
 }
 const draft = { key: (p) => `script ${p.id}`, get: (p) => { try { return localStorage.getItem(draft.key(p)); } catch { return null; } }, set: (p, v) => { try { v == null ? localStorage.removeItem(draft.key(p)) : localStorage.setItem(draft.key(p), v); } catch { /* private window */ } } };
+// His notes to Claude on a post, and the answers. A finished post already asks "Ask for a change" at the top, so there it only shows what was said.
+const asking = (p) => `ask ${p.id}`, stored = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch { return ''; } };
+const said = (p) => (p.talk || []).length ? `<ol class="talk">${p.talk.map((t) => `<li class="${t.who}"><b>${t.who === 'you' ? 'You' : 'Claude'} <span class="soft">${moment(t.at)}</span></b><p>${esc(t.text)}</p></li>`).join('')}</ol>${p.talk.at(-1).who === 'you' ? `<p class="soft waiting">${seen(p)}</p>` : ''}` : '';
+function talk(p, title, hint) {
+  const form = !['review', 'changes', 'approved'].includes(p.state); if (!form && !p.talk) return '';
+  return `<section id="talk-box"><h2>${form ? title : 'What you and Claude said'}</h2>${said(p)}${form ? `<form class="tell" data-id="${esc(p.id)}"><label for="tell" hidden>${title}</label><textarea id="tell" name="text" rows="3" maxlength="2000" required placeholder="${hint}">${esc(stored(asking(p)))}</textarea><button class="btn main">Send it to Claude</button></form>` : ''}</section>`;
+}
 function scriptOf(p) {
   if (!p.script) return ''; const mine = 'film' in p && !Object.keys(p.links).length, open = mine && (writing === p.id || draft.get(p) != null);
   if (open) { const words = draft.get(p) ?? p.script; return `<section><form class="edit"><div class="head"><h2><label for="script">Change your script</label></h2><span class="soft" id="talk">About ${long(seconds(words))}</span></div><textarea id="script" name="text" maxlength="15000" required>${esc(words)}</textarea><div class="row"><button class="btn main">Save the script</button>${button('cancel', 'Cancel', 'type="button"')}</div></form></section>`; }
-  return `<section><div class="head"><h2>Your script</h2><div class="row">${mine ? button('write', 'Edit it') : ''}${button('copy', 'Copy for the teleprompter', 'data-what="script"')}</div></div>${p.edited ? `<p class="mine soft">You changed this ${moment(p.edited)}. ${seen(p)} <button class="link" data-act="mark" data-what="unscript">Go back to Claude's version</button></p>` : ''}<div class="script">${esc(p.script)}</div></section>`;
+  return `<section><div class="head"><h2>Your script</h2><div class="row">${mine ? button('write', 'Edit it') + button('tell', 'Ask Claude to change it') : ''}${button('copy', 'Copy for the teleprompter', 'data-what="script"')}</div></div>${p.edited ? `<p class="mine soft">You changed this ${moment(p.edited)}. ${seen(p)} <button class="link" data-act="mark" data-what="unscript">Go back to Claude's version</button></p>` : ''}<div class="script">${esc(p.script)}</div></section>`;
 }
 function steps(p) {
   const film = 'film' in p, at = { needs: 0, waiting: 0, idea: 1, editing: 1, changes: 1, review: 2, approved: 3, posted: 4 }[p.state];
@@ -207,6 +215,7 @@ function onePost(id) {
     <div class="about"><header><h1>${esc(p.title)}</h1><p>${full(p.date)}${done || !p.time ? '' : ` at ${clock(mins(p))}`}. ${SLOTS[p.slot]}${SLOTS[p.slot] === kind(p) ? '' : `, ${esc(kind(p).toLowerCase())}`}${/[?!.]$/.test(kind(p)) ? '' : '.'}</p></header>
     ${done ? results(p) : steps(p) + needs(p)}
     ${scriptOf(p)}
+    ${p.script && !done ? talk(p, 'Ask Claude to change the script', 'Like: make the start funnier, or cut it to 30 seconds') : talk(p, 'Send Claude feedback', done ? 'What worked, what didn\'t, what you want more of' : 'Anything you want this one to do, say or look like')}
     ${p.part ? `<section><h2>What you say in this clip</h2><div class="script">${esc(p.part)}</div></section>` : ''}
     ${p.voice ? `<section><div class="head"><h2>What the voice says</h2>${button('copy', 'Copy', 'data-what="voice"')}</div><div class="script">${esc(p.voice)}</div></section>` : ''}
     <section><div class="head"><h2>Caption</h2>${p.caption ? button('copy', 'Copy', 'data-what="caption"') : ''}</div>${p.caption ? `<p class="caption">${esc(p.caption)}</p>` : '<p class="soft">Not written yet. Claude writes it with the post.</p>'}</section>
@@ -285,11 +294,12 @@ function draw(keep) {
 }
 addEventListener('scroll', () => { $('.top').classList.toggle('on', scrollY > 8); if (location.hash === was) spots[was] = scrollY; }, { passive: true });
 history.scrollRestoration = 'manual'; addEventListener('hashchange', () => { $('#tip').hidden = true; const turned = /^#\/calendar\//.test(location.hash) && /^#\/calendar/.test(was); if (where()[0] !== 'post' && from.tab !== where()[0]) find = { slot: 'all', q: '' }; writing = ''; draw(turned); main.focus({ preventScroll: true }); });
-main.addEventListener('input', (e) => { if (e.target.id === 'q') { find.q = e.target.value; const at = e.target.selectionStart; draw(true); const q = $('#q'); q.focus(); q.setSelectionRange(at, at); } if (e.target.id === 'script') { draft.set(by[where()[1]], e.target.value); $('#talk').textContent = `About ${long(seconds(e.target.value))}`; } });
+main.addEventListener('input', (e) => { if (e.target.id === 'q') { find.q = e.target.value; const at = e.target.selectionStart; draw(true); const q = $('#q'); q.focus(); q.setSelectionRange(at, at); } if (e.target.id === 'tell') stored(`ask ${e.target.form.dataset.id}`, e.target.value); if (e.target.id === 'script') { draft.set(by[where()[1]], e.target.value); $('#talk').textContent = `About ${long(seconds(e.target.value))}`; } });
 main.addEventListener('click', async (e) => {
   const slot = e.target.closest('[data-slot]'); if (slot) { find.slot = slot.dataset.slot; draw(true); return $(`[data-slot="${find.slot}"]`).focus(); }
   const b = e.target.closest('[data-act]'); if (!b) return; const p = by[b.dataset.id || location.hash.split('/')[2]], act = b.dataset.act;
   if (act === 'clear') { find = { slot: 'all', q: '' }; return draw(); }
+  if (act === 'tell') { $('#talk-box').scrollIntoView({ block: 'center' }); return $('#tell').focus({ preventScroll: true }); }
   if (act === 'rest') { rest = true; return draw(true); }
   if (act === 'write') { writing = p.id; draw(true); return $('#script').focus({ preventScroll: true }); }
   if (act === 'cancel') { if (draft.get(p) != null && draft.get(p) !== p.script && !confirm('Throw away what you changed?')) return; draft.set(p, null); writing = ''; return draw(true); }
@@ -308,6 +318,10 @@ main.addEventListener('submit', async (e) => {
     const p = by[where()[1]], b = $('button', e.target); b.disabled = true;
     try { take(await send('/mark', { id: p.id, what: 'script', text: e.target.text.value })); draft.set(p, null); writing = ''; draw(true); say('Saved. This is your script now'); } catch (err) { b.disabled = false; say(err.message); } return;
   }
+  if (e.target.matches('.tell')) {
+    const id = e.target.dataset.id, b = $('button', e.target); b.disabled = true;
+    try { take(await send('/mark', { id, what: 'ask', text: e.target.text.value })); stored(`ask ${id}`, ''); draw(true); say('Sent. The answer shows up right here'); } catch (err) { b.disabled = false; say(err.message); } return;
+  }
   if (e.target.matches('.note')) {
     const p = by[location.hash.split('/')[2]], b = $('button', e.target); b.disabled = true;
     try { take(await send('/mark', { id: p.id, what: 'change', v: p.v, text: e.target.text.value })); draw(true); say('Sent. This page says when Claude has read it'); } catch (err) { b.disabled = false; say(err.message); } return;
@@ -320,4 +334,4 @@ main.addEventListener('pointermove', (e) => { const t = e.target.closest?.('[dat
 main.addEventListener('pointerleave', () => { $('#tip').hidden = true; });
 main.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
 fetch('/data').then((r) => r.json().then((j) => { if (!r.ok) throw new Error(j.error); take(j); draw();
-  const old = D.platforms.some((x) => D.connected[x] && !(Date.now() - new Date(latest(x)?.at) < 12 * 36e5)); if (old) send('/pull', { hours: 12 }).then((n) => { take(n.data); if (!$('.note:not([hidden]), .edit, details[open]')) draw(true); const bad = Object.values(n.said).filter((v) => /stops working|said no/.test(v)); if (bad.length) say(bad.join(' ')); }).catch(() => {}); })).catch((e) => { main.innerHTML = `<div class="empty"><h2>The dashboard couldn't load</h2><p class="soft">${esc(e.message)}</p></div>`; });
+  const old = D.platforms.some((x) => D.connected[x] && !(Date.now() - new Date(latest(x)?.at) < 12 * 36e5)); if (old) send('/pull', { hours: 12 }).then((n) => { take(n.data); if (!$('.note:not([hidden]), .edit, details[open]') && document.activeElement?.tagName !== 'TEXTAREA') draw(true); const bad = Object.values(n.said).filter((v) => /stops working|said no/.test(v)); if (bad.length) say(bad.join(' ')); }).catch(() => {}); })).catch((e) => { main.innerHTML = `<div class="empty"><h2>The dashboard couldn't load</h2><p class="soft">${esc(e.message)}</p></div>`; });
