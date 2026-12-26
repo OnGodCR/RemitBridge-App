@@ -12,6 +12,8 @@ The model is Wealthsimple's TLDR posts and The Financial Diet's lists, looked at
 - Every slide is one big sentence, one small sentence and one picture. Nothing else: no table, list, label or source line. Angad cut the first try down because it
   had "too much going on" (2026-12-25).
 - Five slides is enough. The big sentence fits on two lines.
+- It sounds like Angad talking to a friend: "Okay so", "like", "super normal stuff", a small sentence that runs on a little. His note on the first words was
+  "a little too clauded", which meant neat, clipped facts ("It's called a remittance."). Read it out loud before drawing it.
 - One plain paper background, the same on every inside slide. The first and the last are a strong color.
 - The first slide says something that doesn't add up.
 - The picture does the explaining. Six gold coins for a $6 fee, then four red ones on top for the exchange rate.
