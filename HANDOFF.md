@@ -14,7 +14,7 @@ accept, so somebody presses Post at the time. Instagram is the same; YouTube and
 No more carousels until he approves the example, which is December 26's in the new informational style (D258). The $905 billion one for December 25 is redrawn in it too. **Tonight and tomorrow (written 7:45 pm, December 25):** the 4 pm video is up on all four platforms. The $905 billion carousel, December 26's AI video and
 December 26's carousel wait for his OK. His day one and day two scripts are rewritten the way other high schoolers build theirs (D260). The lab's story film is
 approved and goes up at 9 pm. The AI videos for December 27, 29, 30 and 31 have their voice (take 8 in `dilemmas/work`), and no pictures yet.
-**REMIT comments** answer on Facebook; Instagram waits for him to connect the account (D261).
+**REMIT comments** get a DM on Facebook and Instagram (D261). Nobody has tried it with a real comment yet.
 The dashboard now has five tabs, and Angad can rewrite any script he films on it (D259). Keep `dashboard.py watch` running while a session is open, or his notes
 wait until the next `live`.
 

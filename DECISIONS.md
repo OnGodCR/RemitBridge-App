@@ -3000,8 +3000,8 @@ section of the post.
 
 **D261. REMIT comments get the links from Meta's own automation** (Angad, 2026-12-25: "everytime someone comments REMIT they should get something sent in DMs (app link,
 website link, etc)"). It's in Meta Business Suite, Inbox, Automations, "REMIT sends the links": the keyword REMIT, a DM with both store links, app.remitbridgelabs.org and
-www.remitbridgelabs.org, and no public reply under the comment, because he didn't ask for one. It's on for Facebook. Instagram is ticked but does nothing until he connects
-@remitbridgelabs to the Page, which takes his Instagram login ("Connect Instagram" on the Business Suite home page). Not tried with a real comment yet, so no video or
+www.remitbridgelabs.org, and no public reply under the comment, because he didn't ask for one. It's on for Facebook and Instagram: Angad connected
+@remitbridgelabs to the Page the same evening, which the Instagram half needs. Not tried with a real comment yet, so no video or
 caption says "comment REMIT" (D227). A function of our own was written first and thrown away: Meta only pushes comments to apps it has reviewed, so it would have had to look
 every minute, and the built-in one covers Facebook as well. TikTok and YouTube have nothing like it.
 
