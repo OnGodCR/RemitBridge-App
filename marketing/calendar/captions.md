@@ -6,7 +6,7 @@ The eight finished paper videos have their captions in `../dashboard/posts.json`
 2026-12-25-2: I'm going through every post on my blog this month and this is the first one. Do you call it a remittance or do you just say you're sending money home? #remittance #immigrantfamily #sendingmoney
 2026-12-25-3: Okay so $905 billion got sent home in 2024, which is kind of a crazy number for something we all just call sending money. The numbers are from the World Bank, 2024 for the big one and 2025 for the $13, and I wrote a longer version on remitbridgelabs.org if you want it. #remittance #immigrantfamily #migrantworkers
 2026-12-26-1: If you won something, they pay you. Send this to whoever in your family answers every text. #scamalert #moneytips #immigrantparents
-2026-12-26-2: 2 companies, the same $6 fee, and one still cost more. I did not guess the right one. Which would you have picked, the bank or the shop? #sendingmoney #mexico #exchangerate
+2026-12-26-2: 2 companies, the same $6 fee, and one still cost more. Which would you have picked, the bank or the shop? #sendingmoney #mexico #exchangerate
 2026-12-26-3: Same $200, same $6 fee, 2 places, and one of them cost $9.95 and the other one was $8.24, because of the exchange rate. The cheaper one was the bank. These are real World Bank numbers from August 2025, for sending from the US to Mexico. Which one would you have picked? #sendingmoney #mexico #remittance
 2026-12-26-4: Everybody asks what the catch is so here is the whole answer. It's free on the App Store and Google Play. #appdev #studentdeveloper #sendingmoney
 2026-12-27-1: She's asking a lot more than that. What does yours say instead? #immigrantparents #brownparents #familyabroad
