@@ -28,7 +28,8 @@ The next app version carries the new privacy date, so signed-in people will be a
 ## 2026-12-25: smaller Android code, version 1.1.1 (D257)
 
 Code shrinking is on for Android release builds (`expo-build-properties` in `mobile/app.json`). The store build is 1.1.1 (15), 753c013c on EAS; Angad tried the
-phone build of the same code the same day ("It all works"), and the Google Play release is open, waiting for the file. Tests, typecheck and lint passed after shrinking was turned on; the last two keep rules came after that. Google asks for at least 25% of the code renamed: 1.1.0 had 1%, this file has 93% of its classes renamed. If Android
+phone build of the same code the same day ("It all works"), and it was sent to Google Play for
+review that evening (full rollout, no warnings, 41.1 MB to download, 11.3 MB less than 1.1.0). It goes live on its own once approved. Tests, typecheck and lint passed after shrinking was turned on; the last two keep rules came after that. Google asks for at least 25% of the code renamed: 1.1.0 had 1%, this file has 93% of its classes renamed. If Android
 crashes after 1.1.1, look here first: receipt scan and its black boxes, Google sign-in, RemitTok, saved items, rate alerts. Turning shrinking off is the two `true` values.
 Waiting for a later version: 12 small Expo package updates (`npx expo install --check`).
 
