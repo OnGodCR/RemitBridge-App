@@ -11,12 +11,13 @@ The plan runs December 25 to March 24. `calendar/plan.py` holds the dates, the t
 3 (carousel) or 4 (misc), so moving the plan renames them everywhere, including pictures and videos in `dashboard/data`. The dashboard has a month, week and day calendar, the scripts,
 and "When you post" in Results. **TikTok can't be scheduled from the computer** without letting it keep the videos on its servers, which Angad hasn't been asked to
 accept, so somebody presses Post at the time. Instagram is the same; YouTube and Facebook schedule fine. The lab's story film is `film/story` in the website repo.
-No more carousels until he approves the example, which is December 26's in the new informational style (D258). The $905 billion one for December 25 is redrawn in it too. **Tonight and tomorrow (written 8:35 pm, December 25):** the 4 pm video is up on all four
-platforms. The $905 billion carousel is up on Facebook, and Instagram waits on Angad adding a song from his phone (the slides and caption are in Drive). Every caption was cut to two
-sentences (D267), so all ten finished posts wait for his OK again, the lab's story film first (9 pm). December 26's AI video ends on the scam check (D264). Days one and two were rewritten
+No more carousels until he approves the example, which is December 26's in the new informational style (D258). The $905 billion one for December 25 is redrawn in it too. **Tonight and tomorrow (written 9 pm, December 25):** the 4 pm video and the lab's story film are up on all four
+platforms, the film on TikTok without the brand label as a test (D270). The $905 billion carousel is up on Facebook, and Instagram waits on Angad adding a song from his phone (the slides and caption are in Drive). Every caption was cut to two
+sentences (D267), so the nine finished posts left wait for his OK again. December 26's AI video ends on the scam check (D264). Days one and two were rewritten
 again, less about him (D263). The AI videos for December 27, 29, 30 and 31 have their voice (take 8 in `dilemmas/work`), and no pictures yet.
 **REMIT comments** get one line and one link on Facebook and Instagram, about the post they're on (D263, D266). Swap Meta's message each time a post goes up: the steps are in
-`marketing/dashboard/README.md`. Nobody has tried it with a real comment yet. The Google Doc of captions still has the old, longer ones.
+`marketing/dashboard/README.md`. Tested with a real comment on Instagram on December 25: the DM came in about ten seconds. Facebook's hasn't been tried, because a comment there would show his own account. The Google Doc of captions has the old, longer ones and says so.
+**How his own videos look** is a plan he hasn't said yes to: real paper in his hands (D271, `marketing/filming.md`).
 The dashboard now has six tabs (Claude has the repeating jobs and the song list, D265), and Angad can rewrite any script he films on it (D259). Keep `dashboard.py watch` running while a session is open, or his notes
 wait until the next `live`.
 

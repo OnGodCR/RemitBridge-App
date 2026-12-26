@@ -24,7 +24,7 @@ NOT_IN_GIT = {'story'}  # his family's photos are in it, and the repo is public 
 
 def line(caption):
     """The caption he approved, without what only makes sense on a platform: hashtags, the link, "on the App Store"."""
-    text = re.sub(r'#\w+', '', caption or '')
+    text = re.sub(r'Comment REMIT\b[^.!?]*[.!?]?', '', re.sub(r'#\w+', '', caption or ''))  # nobody can comment in the app
     text = re.sub(r"((It's|The app is) free:\s*)?https?://\S+", '', text)
     text = re.sub(r'RemitBridge, on the App Store and Google Play\.?', '', text)
     text = re.sub(r'[^.?!]*\bin the comments\b[.?!]?', '', text)  # there are none here

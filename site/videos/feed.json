@@ -1,6 +1,24 @@
 {
  "videos": [
   {
+   "id": "2026-12-25-4",
+   "title": "The story of RemitBridge Labs",
+   "line": "This is how RemitBridge started and then somehow turned into a lab.",
+   "date": "2026-12-25",
+   "seconds": 150,
+   "tall": false,
+   "learn": false,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/2026-12-25-4.mp4?v=b6015b90",
+   "poster": "https://app.remitbridgelabs.org/videos/2026-12-25-4.jpg?v=23e7d4bc",
+   "links": {
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723472738966342925",
+    "instagram": "https://www.instagram.com/reel/DhZjMq2B6Ei/",
+    "facebook": "https://www.facebook.com/reel/1900009071129397/",
+    "youtube": "https://www.youtube.com/watch?v=lIZFzteh6fk"
+   }
+  },
+  {
    "id": "2026-12-25-1",
    "title": "Zero fees or five dollars",
    "line": "Don't scroll before the countdown is done, just guess. A or B? The rates are made up for the example but this really happens.",

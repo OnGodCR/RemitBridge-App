@@ -4,7 +4,7 @@ One line per video: its id, then the title. **One short sentence, no hashtags, n
 there should be no period, nothing. It should be very crisp"). `plan.py` stops if one is longer than 60 characters or ends in punctuation. Carousels don't go on YouTube.
 
 2026-12-25-2: Day one of making international banking easy
-2026-12-25-4: This is how RemitBridge started
+2026-12-25-4: The Story Behind RemitBridge Labs
 2026-12-26-1: You never have to pay to get a prize
 2026-12-26-2: Two places charged $6 and only one cost almost $10
 2026-12-26-4: What's the catch with my app

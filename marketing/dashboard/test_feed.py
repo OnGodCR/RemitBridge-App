@@ -33,6 +33,9 @@ class Feed(unittest.TestCase):
         self.posts(story={'title': 'S', 'date': '2027-01-01', 'links': UP}); v = feed.make()[0]
         self.assertIsNone(v['video']); self.assertFalse((feed.OUT / 'story.mp4').exists())
 
+    def test_no_comment_remit_in_the_app(self):
+        self.assertEqual(feed.line("So who wins? Comment REMIT to get the lab's website. #fintech"), 'So who wins?')
+
     def test_a_video_that_came_down_leaves(self):
         p = {'title': 'T', 'date': '2027-01-01', 'links': UP}; self.posts(a=p, b=p); feed.make(); self.posts(a=p); feed.make()
         self.assertEqual(sorted(f.name for f in feed.OUT.iterdir()), ['a.jpg', 'a.mp4', 'feed.json'])

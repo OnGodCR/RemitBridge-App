@@ -513,6 +513,8 @@ It's the two hundred. Because if you really won something, they pay you. You don
 And also, you never entered anything. So I don't even know what you would have won.
 
 So if your mom gets one of these, just tell her, if you have to pay for it, it's not a prize.
+
+So our app has this scam check. It's like 8 quick questions, and one of them is literally, do you have to pay first to get a prize? It's called RemitBridge, it's free, and it's on the App Store and Google Play.
 Opens: a message on a phone
 
 ## "You have ten minutes"
