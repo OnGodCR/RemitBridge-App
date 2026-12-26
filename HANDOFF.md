@@ -27,15 +27,15 @@ The next app version carries the new privacy date, so signed-in people will be a
 
 ## 2026-12-25: smaller Android code, version 1.1.1 (D257)
 
-Code shrinking is on for Android release builds (`expo-build-properties` in `mobile/app.json`). The store build is 1.1.1 (15), 753c013c on EAS; **hold it until Angad has tried the
-phone build of the same code** (their call, later the same day). Tests, typecheck and lint passed after shrinking was turned on; the last two keep rules came after that. **Nobody has opened a shrunk build on a phone yet.** If Android
+Code shrinking is on for Android release builds (`expo-build-properties` in `mobile/app.json`). The store build is 1.1.1 (15), 753c013c on EAS; Angad tried the
+phone build of the same code the same day ("It all works"), and the Google Play release is open, waiting for the file. Tests, typecheck and lint passed after shrinking was turned on; the last two keep rules came after that. Google asks for at least 25% of the code renamed: 1.1.0 had 1%, this file has 93% of its classes renamed. If Android
 crashes after 1.1.1, look here first: receipt scan and its black boxes, Google sign-in, RemitTok, saved items, rate alerts. Turning shrinking off is the two `true` values.
 Waiting for a later version: 12 small Expo package updates (`npx expo install --check`).
 
 ## 2026-12-25: version 1.1.0 sent to the stores (D250)
 
 **Apple:** 1.1.0 (15) submitted, "Waiting for Review", up to 48 hours. It releases on its own once approved. **Google Play:** 14 (1.1.0)
-sent for review the same day, full rollout to every country already on the list; reviews usually take up to 7 days, and it also goes live on its own. Angad had to
+sent for review the same day, full rollout, and **live since 3:40 PM that day**. Angad had to
 drag the .aab in (145 MB; Claude's browser tools stop at 10 MB). Its one warning, no deobfuscation file, is the optional one 1.0.0 had.
 Both builds are from commit 9493484 and were opened to check that RemitTok is inside. 256 of 256 tests pass. RemitTok has not been tried on a real phone.
 **The App Store pictures were half old:** the approved set (D217) was only in the large-iPhone slot, and the medium one, which most iPhones use, still had
