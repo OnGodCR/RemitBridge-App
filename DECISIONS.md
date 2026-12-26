@@ -3036,3 +3036,18 @@ D248. `captions.md` holds one sentence a post and `plan.py` adds the second, and
 finished posts back in front of him for an OK, because an OK covers the words he saw. Sources used to go in the caption (D258): now the one sentence names who a number is
 from. TikTok and YouTube can't send DMs, so their second sentence says where to find it. We don't know that captions are why views are low. Nothing any platform
 told us says so.
+
+**D268. YouTube gets one crisp title and nothing else** (Angad, 2026-12-25: "it should only be one sentence, and there should be no period, nothing", "I wouldn't add anything else on
+YouTube"). No hashtags, no link, no description. `marketing/calendar/youtube.md` holds a title for every video and `plan.py` refuses one with a period, a hashtag or a link.
+Changes D267 for YouTube. TikTok keeps its hashtags and the website. The title isn't part of his OK, so tell him if one changes after he gave it.
+
+**D269. A blog carousel shows the post itself, right before the app slide** (Angad, 2026-12-25: "a picture of the cover of the blog post, the title, and a link to the blog post", "only for the
+carousel posts that advertise blog posts"). `render.mjs` adds the slide by itself. You can't tap a link on a slide, so it's short enough to type: app.remitbridgelabs.org/blog/1.
+
+**D270. No "Your brand" label on TikTok for now** (Angad, 2026-12-25: "try to not include the promotional content thing again, and let's just try to push it out that way"). Changes D228. The
+story film that night is the first one without it, and TikTok's own content check found nothing wrong. The risk, which he's been told: TikTok asks for the label on posts about
+your own product, and says a post without it may be left out of For You. If TikTok sends a notice, the label goes back on that day.
+
+**D271. His videos: real paper in his hands (a plan, not approved yet)** (Angad, 2026-12-25: "I don't want to do the animations that we did for our earlier clips", "I want to keep it
+consistent so that we can build a consistent brand"). He writes on paper and tears, folds or flips it while he talks, and the same paper moves by itself in our stop motion. The plan and day
+one piece by piece are in `marketing/filming.md`. Slides on a laptop he holds up stay for videos about reading a real screen.

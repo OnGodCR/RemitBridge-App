@@ -85,7 +85,7 @@ Claude posts everything. Your Mac has to be on, with Chrome signed in.
 - TikTok can be scheduled about 10 days ahead, for videos. Picture posts may have to go up on the day.
 - Instagram on a computer has no scheduling that Claude can use yet, so those go up on the day.
 - Facebook has its own Page now, and its posts can be scheduled.
-- TikTok posts carry the "Your brand" label.
+- TikTok posts go up without the "Your brand" label for now, as a test (D270).
 - Every post with your face gets angad.buildz as a collaborator. On TikTok it has to be added before posting, because it can't be added later.
 
 ## 9. Other marketing you can start now
