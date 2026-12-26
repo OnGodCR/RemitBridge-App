@@ -27,7 +27,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Give Facebook a new key by March 25** (due 2027-03-18): Facebook stops sharing the numbers after 90 days. The dashboard says so in the last week, and the steps are on its Analytics page.
 - [ ] **Say yes or no to applying for ElevenLabs' free year for nonprofits.** January is covered without it.
 - [ ] **TikTok account check** on your phone: Profile, the menu, TikTok Studio, Account check under More tools. Tell Claude if anything has a warning sign.
-- [ ] **Say if the paper look is right for your videos** (due 2026-12-26): "How your videos get filmed and edited" in the dashboard's Docs.
+- [x] **Say if the paper look is right for your videos**: yes, 2026-12-25 (D271).
 - [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.
 - [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza goes through its web form.
 - [ ] **Send the 10 pilot emails** (due 2027-01-04): read them first and skip any you don't want.

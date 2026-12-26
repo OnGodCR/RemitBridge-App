@@ -18,7 +18,21 @@ Opens: a question
 # Blog posts, December 25 to January 21
 
 ## Blog post 1
-Day one of making international banking easy, for anybody who's into fintech. And I'm in high school, so I'm gonna keep it simple. Okay so today's word is remittance. And I know, it sounds like something off a tax form, but it's literally just sending money home to your family in another country. And it's huge, like, in 2024 people sent 905 billion dollars like that. Billion, with a B. But here's the part that nobody really explains. Say you send 200 dollars. On average, about 13 of it is gone before it gets there. And some of that you'll see, because that's the fee. But the rest is in the exchange rate, so they give you one that's a little bit worse, and they keep the difference, and a lot of the time they don't really tell you. So when an app says zero fees, that's kind of only half the answer. Tomorrow's day two, and it's 2 places that both charge you 6 dollars, and one of them ends up costing almost 10. So follow if you wanna see how that happens. And I wrote a whole post about today's one, so comment REMIT and I'll send it to you.
+This is day one of making international banking easy for anybody who's into fintech.
+
+ Clear disclaimer: I'm in high school, so I'm gonna keep it simple so anybody can follow along, even if you have never heard about fintech before. 
+
+Also another side note: I wrote a whole blog post about today's one, so comment REMIT and I'll send it to you if you're interested in a more in-depth explanation.
+
+Okay so today's word is remittance. And I know, it sounds like something off a tax form, but it's literally just sending money home to your family in another country. 
+
+Even though you may have never heard of this, you have to trust me when I say that this this is a HUGE industry. In 2024 alone, people sent 905 billion dollars like that. That's Billion, with a B. 
+
+But here's the part that nobody really explains. Say you send 200 dollars. On average, about 13 of it is gone before it gets there. And some of that you'll see, because that's the fee. But the rest is in the exchange rate, so they give you one that's a little bit worse, and they pocket the difference, and a lot of the time they don't really tell you. So when an app says zero fees, that's kind of only half the answer. 
+
+That mostly covers remittances!
+
+Tomorrow's day two, and I'll be covering where a $200 transfer of such a remittance actually goes, so follow along if you wanna see more.
 Opens: the day, then today's word
 Facts: $905 billion in 2024, World Bank, in blog post 1. The $13 is the World Bank's average cost of sending $200, about 6.5%, 2025.
 

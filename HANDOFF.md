@@ -17,7 +17,7 @@ sentences (D267), so the nine finished posts left needed his OK again; he gave i
 again, less about him (D263). The AI videos for December 27, 29, 30 and 31 have their voice (take 8 in `dilemmas/work`), and no pictures yet.
 **REMIT comments** get one line and one link on Facebook and Instagram, about the post they're on (D263, D266). Swap Meta's message each time a post goes up: the steps are in
 `marketing/dashboard/README.md`. Tested with a real comment on Instagram on December 25: the DM came in about ten seconds. Facebook's hasn't been tried, because a comment there would show his own account. The Google Doc of captions has the old, longer ones and says so.
-**How his own videos look** is a plan he hasn't said yes to: real paper in his hands (D271, `marketing/filming.md`).
+**How his own videos look:** real paper in his hands (D271, `marketing/filming.md`, days one and two piece by piece). He approved it on December 25 after a mockup, and rewrote day one's script himself.
 The dashboard now has six tabs (Claude has the repeating jobs and the song list, D265), and Angad can rewrite any script he films on it (D259). Keep `dashboard.py watch` running while a session is open, or his notes
 wait until the next `live`.
 

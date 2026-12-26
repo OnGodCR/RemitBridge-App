@@ -3048,6 +3048,6 @@ carousel posts that advertise blog posts"). `render.mjs` adds the slide by itsel
 story film that night is the first one without it, and TikTok's own content check found nothing wrong. The risk, which he's been told: TikTok asks for the label on posts about
 your own product, and says a post without it may be left out of For You. If TikTok sends a notice, the label goes back on that day.
 
-**D271. His videos: real paper in his hands (a plan, not approved yet)** (Angad, 2026-12-25: "I don't want to do the animations that we did for our earlier clips", "I want to keep it
+**D271. His videos: real paper in his hands** (Angad, 2026-12-25: "I don't want to do the animations that we did for our earlier clips", "I want to keep it
 consistent so that we can build a consistent brand"). He writes on paper and tears, folds or flips it while he talks, and the same paper moves by itself in our stop motion. The plan and day
-one piece by piece are in `marketing/filming.md`. Slides on a laptop he holds up stay for videos about reading a real screen.
+one piece by piece are in `marketing/filming.md`. He approved it the same evening, after a mockup with a paper person in his place ("I like this idea"). Slides on a laptop he holds up stay for videos about reading a real screen.

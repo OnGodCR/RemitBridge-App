@@ -1,6 +1,6 @@
 # How Angad's videos get filmed and edited
 
-For every video with his face, and the blog series first (days 1 to 29). **Not approved yet**: he's trying it on day one (Angad, 2026-12-25: "this is something for all of the
+For every video with his face, and the blog series first (days 1 to 29). **He approved the look on December 25**, after a paper mockup of three moments (Angad: "I like this idea"; also 2026-12-25: "this is something for all of the
 blog post videos I'm going to be making. I want to keep it consistent so that we can build a consistent brand").
 
 ## The idea: real paper, in his hands
@@ -27,19 +27,41 @@ Claude does the rest: picks the takes, cuts the pauses, adds the captions, the s
 
 ## Day one, piece by piece
 
-Paper to make: a big **1**, **REMITTANCE**, a long strip that says **$200** (no real bills and nothing that looks like one), **ZERO FEES** folded so the inside says **exchange rate**,
-two cards that both say **$6**, and **REMIT**.
+He rewrote this script himself, so the lines here are his. Paper to make: a big **1**, **REMIT**, **REMITTANCE**, a long strip that says **$200** (no real bills and nothing that
+looks like one), and **ZERO FEES** folded so the inside says **exchange rate**.
 
-1. "Day one of making international banking easy." He puts the 1 right up to the camera, then pulls it away.
-2. "Today's word is remittance." Holds up the word.
-3. "It's sending money home to your family." Stop motion: a paper phone, a paper house, coins going across.
-4. "905 billion dollars." Stop motion: the number fills the screen, with "World Bank, 2024" under it.
-5. "Say you send 200 dollars." Holds the strip by both ends.
-6. "About 13 of it is gone." **Tears the end off and drops it.** Nothing else on the screen, so you hear the tear.
-7. "Some of that is the fee. The rest is in the exchange rate." From above: the torn piece in two, with fee written on one. He flips the other one and it says rate.
-8. "When an app says zero fees, that's only half the answer." Holds up ZERO FEES and unfolds it.
-9. "Tomorrow, 2 places that both charge 6 dollars." The two $6 cards, one in each hand.
-10. "Comment REMIT and I'll send it to you." Holds up the word.
+1. "This is day one of making international banking easy." He puts the 1 right up to the camera, then pulls it away.
+2. "Comment REMIT and I'll send it to you." Holds up the word. It comes near the start now.
+3. "Today's word is remittance." Holds up the word.
+4. "It's literally just sending money home to your family." Stop motion: a paper phone, a paper house, coins going across.
+5. "905 billion dollars." Stop motion: the number fills the screen, with "World Bank, 2024" under it.
+6. "Say you send 200 dollars." Holds the strip by both ends.
+7. "About 13 of it is gone." **Tears the end off and drops it.** Nothing else on the screen, so you hear the tear.
+8. "Some of that you'll see, because that's the fee. The rest is in the exchange rate." Stop motion: the torn piece splits in two, fee and rate.
+9. "When an app says zero fees, that's kind of only half the answer." Holds up ZERO FEES and unfolds it.
+10. "Tomorrow's day two, and I'll be covering where a $200 transfer actually goes." Holds up what's left of the $200.
+
+## Day two, piece by piece
+
+**The trick: two cards that look exactly the same, until he lets go.** Both say $6. Behind each one is a folded strip he keeps hidden with his thumb. He lets go, and one strip falls
+out almost twice as long as the other. That's the extra money the exchange rate took.
+
+One sheet of printer paper makes both. Cut two strips about 4 inches wide, one 11 inches long and one 7 and a half. On each one the top 3 inches is the card, and says **$6**. Under it,
+upright, so it reads right when it hangs: **+ $3.95 exchange rate** on the long one, **+ $2.24 exchange rate** on the short one. Fold that part up behind the card. On the back of the short
+one's card, write **BANK**. The hanging parts are to scale, two inches for a dollar, so don't guess them. He also needs a big **2** and **REMIT**.
+
+1. "Day two of making international banking easy." The 2 right up to the camera, then away.
+2. "Both of these places said it's a 6 dollar fee, and one of them cost almost 10." One card in each hand, side by side. Looks from one to the other.
+3. "200 dollars, from the US to Mexico, from the World Bank." Our caption strip carries the source and the date, August 2025. He keeps holding the cards.
+4. "You'd think it's the same thing and you just pick whichever one." Swaps his hands, or shuffles them like cards.
+5. "One of them gives you a worse exchange rate." Stops moving. Holds them up again.
+6. "So one ended up costing about 8 dollars." **Lets the short one drop open.** "And the other one was almost 10." **Lets the long one drop.** The music stops for both.
+7. "The cheaper one was the bank." Turns the short one around, and it says BANK.
+8. "It got there in under an hour, and the other one took until the next day." Stop motion: two paper clocks.
+9. "The fee doesn't really tell you much." Folds both back up, so all you see is $6 again.
+10. "Comment REMIT and I'll send you the whole post." Holds up the word.
+
+$2.24 and $3.95 are the $8.24 and $9.95 in blog post 2 minus the $6 fee.
 
 ## Why not the other ways
 

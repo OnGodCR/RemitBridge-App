@@ -79,7 +79,7 @@ class Dashboard(unittest.TestCase):
         for p in plan: self.assertTrue(p['reply']['dm'].startswith("Here's ") and len(p['reply']['dm']) <= 220 and p['reply']['dm'].count('http') == 1, p['title'])  # the first was "way too long", and "2 links can get confusing"
         for p in plan:
             if 'read' in p: self.assertIn(p['read'], p['reply']['dm'])
-            if p.get('film'): self.assertIn('REMIT', p['script'].split('\n\n')[-1], p['title'])
+            if p.get('film'): self.assertIn('REMIT', p['script'], p['title'])  # anywhere: he says it near the start of day one
 
     def test_captions_are_two_sentences(self):
         for p in d.build('2026-12-25')['posts']:
