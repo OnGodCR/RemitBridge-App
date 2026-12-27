@@ -269,18 +269,19 @@ def web_read(new, at=None):
     """Check a reading of the websites and save it. New days join the old ones, because Vercel forgets a day after a month and this doesn't."""
     whole = lambda v: isinstance(v, int) and not isinstance(v, bool) and v >= 0
     pair = lambda v: isinstance(v, list) and len(v) == 2 and all(map(whole, v))
-    if not isinstance(new, dict) or not new or set(new) - {'sites', 'people'}: raise Wrong('A website reading has "sites" and "people", nothing else.')
+    if not isinstance(new, dict) or not new or set(new) - {'sites', 'people', 'facts'}: raise Wrong('A website reading has "sites", "people" and "facts", nothing else.')
     for s, x in new.get('sites', {}).items():
         if s not in pull.SITES or not (whole(x.get('visitors')) and whole(x.get('pageviews')) and re.fullmatch(r'\d{4}-\d\d-\d\d', x.get('since', ''))): raise Wrong(f'{s}: check the name, the first day and the totals.')
         if not all(re.fullmatch(r'\d{4}-\d\d-\d\d', d) and pair(v) for d, v in x.get('days', {}).items()): raise Wrong(f'{s}: a day is [visitors, page views].')
         if not all(isinstance(r, list) and len(r) == 3 and isinstance(r[0], str) and pair(r[1:]) for k in pull.LISTS for r in x.get(k, [])): raise Wrong(f'{s}: a line in a list is [name, visitors, page views].')
-    if not all(whole(v) for v in new.get('people', {}).values()): raise Wrong('People are whole numbers.')
+    if not all(whole(v) for k in ('people', 'facts') for v in new.get(k, {}).values()): raise Wrong('People and facts are whole numbers.')
     at = at or datetime.now().astimezone().isoformat(timespec='minutes')
     def edit(web):
         for s, x in new.get('sites', {}).items():
             old = web.setdefault('sites', {}).get(s, {}); seen = {**{r[0]: at[:10] for r in x.get('countries', []) if len(r[0]) == 2}, **old.get('seen', {})}
             web['sites'][s] = {**old, **x, 'days': dict(sorted({**old.get('days', {}), **x.get('days', {})}.items())), 'seen': seen}; web['at'] = at  # every country so far, with when it was first read
-        if new.get('people'): web['people'] = {**new['people'], 'at': at}
+        for k in ('people', 'facts'):
+            if new.get(k): web[k] = {**web.get(k, {}), **new[k], 'at': at}
     keep('web', dict, edit)
 
 
@@ -294,7 +295,10 @@ def thin(readings, now=None):
 
 def pull_all(hours=0, only=None):
     """Ask each connected platform for its numbers. With hours, skip one that was read more recently than that. Returns {platform: message}."""
-    said = {}; numbers = kept('numbers', list)
+    said = {}; numbers = kept('numbers', list); read_at = kept('web', dict).get('facts', {}).get('at')
+    if not only and not (hours and read_at and (datetime.now().astimezone() - datetime.fromisoformat(read_at)).total_seconds() < hours * 3600):
+        try: web_read({'facts': pull.facts()})
+        except (pull.Failed, Wrong) as e: said['facts'] = str(e)
     for platform, on in pull.connected().items():
         last = ({'at': at} if (at := kept('web', dict).get('at')) else None) if platform == 'website' else next((r for r in reversed(numbers) if r['platform'] == platform), None)
         if not on or (only and platform != only) or (hours and last and (datetime.now().astimezone() - datetime.fromisoformat(last['at'])).total_seconds() < hours * 3600): continue

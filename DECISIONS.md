@@ -3076,3 +3076,8 @@ from outside needs a new door into the database. Repeat visitors on another day 
 **D276. The song list is songs people know** (Angad, 2026-12-26: "I want to use songs that are like actually trending. Some of these like I've never heard of"). Changes D265's list: 35 songs from the Hot 100, Spotify's US
 chart and three Reels lists, no unknown instrumentals. This runs into D245: Instagram's help page says its library is for "personal, non-commercial use" and that some business accounts can't open it. He
 hasn't decided what to do about that yet, so no carousel gets one of these until he does.
+
+**D277. One page with every impact number, for applications** (Angad, 2026-12-26: "literally just one page", "that I could potentially use on like scholarship applications or like college applications").
+Analytics opens on Overall: price checks published, countries, views and visitors, then what was built, who it reached, and three texts to copy (one fits a 150-character activities list). Every number is
+counted, dated and true, because an application can be checked: app use counts only from October 23, when the app went public, since 119 phones and 459 comparisons on record include our testing before it (27
+and 80 after). App accounts are left out of the texts while they're small. Social and Website open with one plain sentence, show the top five of everything, and fold the rest away.

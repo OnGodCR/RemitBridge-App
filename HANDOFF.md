@@ -7,7 +7,7 @@ resume. Update it at the end of every working session.
 
 ## 2026-12-26: website numbers on the dashboard (D275, D276)
 
-The posts dashboard has five tabs, and Analytics, Website shows both websites and the app's account count. It starts from a reading Claude took by hand on December 26. **It updates by itself only once Angad
+The posts dashboard has five tabs. Analytics opens on Overall, one page of impact numbers with text for applications (D277); its prices, countries, companies and articles update by themselves. Website shows both websites. It starts from a reading Claude took by hand on December 26. **It updates by itself only once Angad
 connects a Vercel token there.** The song list is all well-known songs now, and he still has to decide whether to use them, because of Instagram's rule on business use.
 
 ## 2026-12-26: visits to the app site (D274)

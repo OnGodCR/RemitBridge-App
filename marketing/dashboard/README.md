@@ -13,7 +13,8 @@ Five places (Angad, 2026-12-26: "there's a lot of tabs right now"). Don't add a 
   made shows its blog post's own picture, or a plain drawing of what kind of post it is: never a pretend thumbnail.
 - **Scripts:** what to film, by filming day, plus the 13 long videos and what he has filmed. **He can rewrite any script he records** ("Edit it"), and
   go back to Claude's version. A half-written one stays in his browser until he saves or cancels.
-- **Analytics:** Social (every platform together, and when posts do best), Website (both websites, D275) and Posts (every post that is up).
+- **Analytics:** Overall (every impact number on one page, with text to paste into applications, D277), Social, Website (both websites, D275) and Posts (every post that is up).
+  Each opens with one plain sentence, and the rest folds away. Keep it that way: he wants to get it at a glance.
 - **Claude:** Docs is every Google Doc Claude has written for Angad (`docs.json`), Jobs is the jobs Claude does over and over, with when each was last done (`jobs.json`), and Songs is 30 to 50 to pick from (`songs.json`), so he can
   see it's happening (D265).
 
@@ -101,7 +102,9 @@ local copy, the Mac's Keychain), and never into git or the chat.
 - **The websites (D275):** a Vercel access token, connected under Analytics, Website. Vercel's free plan gives totals since the start but the days, pages, countries,
   sources and devices only for the last 31 days, so every reading adds its days and countries to the ones already kept (`web` in the store). Without the token,
   `dashboard.py web '<share link>' < reading.json` puts up a reading Claude took through its Vercel connection.
-- **App accounts:** counted by hand in Supabase (a total, never names) and sent the same way, as `{"people": {"accounts": 9}}`. The page shows the date.
+- **Overall (D277):** `facts()` counts published prices, routes and companies with the app's public key, and blog posts from the website's sitemap. No key of his is needed.
+- **App accounts, phones and comparisons:** counted by hand in Supabase (totals, never names) and sent the same way, as `{"people": {"accounts": 9, "phones": 27, "comparisons": 80}}`.
+  Phones and comparisons count only iPhone and Android installs first seen since October 23, when the app went public, without admins or internal installs. The page shows the date.
 
 All four work with their real keys (2026-12-25: all 9 posts read on each). A platform is
 read the moment it connects, and `#/results/instagram` (or any platform's name) opens straight to the box for its key. Also not confirmed: whether Vercel's

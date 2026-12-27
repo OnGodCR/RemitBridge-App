@@ -14,6 +14,7 @@ IG, FB, TT = 'https://graph.instagram.com', 'https://graph.facebook.com/v27.0', 
 ASKS = {'youtube': ['key'], 'instagram': ['token'], 'facebook': ['token'], 'tiktok': ['key', 'secret'], 'website': ['token']}
 VERCEL, TEAM = 'https://api.vercel.com/v1/query/web-analytics/visits', 'team_gaDcxoRAA9vxUwM41Q1I2rO1'
 SITES = {'main': 'prj_epLaetvsPG5Tu7FGWjTKQ3oyyuit', 'app': 'prj_NAydfKbdmZSOQdRnLAz7D9mkOuLP'}  # remitbridgelabs.org and app.remitbridgelabs.org
+APP, APP_KEY = 'https://gmzljjdnwndvqciqicbx.supabase.co/rest/v1', 'sb_publishable_nL6FCgvhgd7_PkvVG_yNIQ_n6tctgr5'  # the app's public key, the same one site/p.html carries: it reads only what anyone can
 COUNTED = {'app': '2026-12-26'}  # Vercel says the day the project was made, but this one's pages had no counter until then
 LISTS = {'countries': 'country', 'pages': 'requestPath', 'from': 'referrerHostname', 'devices': 'deviceType'}
 
@@ -153,6 +154,23 @@ def website(token=None, now=None):
             'days': {r['timestamp'][:10]: [int(r['visitors']), int(r['pageviews'])] for r in got[s, 'day']['data']},
             **{k: [[r[by], int(r['visitors']), int(r['pageviews'])] for r in got[s, by]['data']] for k, by in LISTS.items()}} for s in SITES}
     except (KeyError, TypeError): raise Failed('Vercel answered in a way this dashboard does not know.') from None
+
+
+def blog_posts():
+    try:
+        with urlopen(Request('https://www.remitbridgelabs.org/sitemap.xml', headers={'User-Agent': 'RemitBridge dashboard'}), timeout=30) as r: return len(set(re.findall(r'<loc>[^<]*/blog/[^<]+', r.read().decode())))
+    except (HTTPError, URLError, TimeoutError): raise Failed("The website's list of pages didn't answer.") from None
+
+
+def facts():
+    """What anybody can count without a key of his: prices published in the app, the routes and companies in Compare, and blog posts."""
+    def rows(path): return ask("The app's database", f'{APP}/{path}', headers={'apikey': APP_KEY})
+    try:
+        shown = []
+        while len(page := rows(f'compare_quotes?select=route_id,provider_id&order=route_id,provider_id&limit=1000&offset={len(shown)}')) == 1000: shown += page  # it hands over 1,000 at a time
+        shown += page
+        return {'prices': int(rows('quotes?select=count')[0]['count']), 'routes': len({r['route_id'] for r in shown}), 'companies': len({r['provider_id'] for r in shown}), 'articles': blog_posts()}
+    except (KeyError, IndexError, TypeError, AttributeError): raise Failed("The app's database answered in a way this dashboard does not know.") from None
 
 
 PULL = {'tiktok': tiktok, 'youtube': youtube, 'instagram': instagram, 'facebook': facebook}
