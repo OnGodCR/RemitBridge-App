@@ -8,7 +8,7 @@ Word times come from ../dilemmas/words.py, run on the clips. `plan` prints the t
 import importlib, json, re, subprocess, sys
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS, SR = 1080, 1920, 30000/1001, 48000
 here = Path(__file__).parent; day = importlib.import_module(sys.argv[1]); final = 'final' in sys.argv; work = here/'work'/day.WORK; tmp = work/'tmp'; tmp.mkdir(exist_ok=True)
@@ -43,7 +43,7 @@ total = t
 for c, d in zip(captions, captions[1:]): c[1] = d[0] if d[0]-c[1] < 14 else c[1]+6  # hold the line until the next one, over small gaps
 captions[-1][1] = min(total, captions[-1][1]+12)
 
-# --- What goes over him. Footage cuts into the picture; photos and words are drawn on top.
+# --- What goes over him. Footage cuts into the picture; photos, insets (a still picture in part of the frame) and words are drawn on top.
 spot = lambda p: at[p[0]] + fr(p[1])
 over = sorted(((spot(s), min(total, spot(e)), kind, what) for s, e, kind, what in day.STILLS), key=lambda x: x[0])
 def footage(path):
@@ -86,8 +86,10 @@ if 'listen' in sys.argv: run('ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar'
 # --- One see-through picture for every moment something on top changes.
 def write(d, y, text, size, i=1, x=None, anchor='mm', spacing=1.16):
     for line in text.split('\n'): d.append((x if x is not None else W/2, y, line, font(size, i), anchor)); y += size*spacing
-def page(items, photo=None):
-    im = photo.copy().convert('RGBA') if photo else Image.new('RGBA', (W, H)); shade = Image.new('RGBA', (W, H)); s = ImageDraw.Draw(shade)
+def page(items, photo=None, insets=()):
+    im = photo.copy().convert('RGBA') if photo else Image.new('RGBA', (W, H))
+    for x, y, pic, soft in insets: im.alpha_composite(soft); im.alpha_composite(pic, (x, y))
+    shade = Image.new('RGBA', (W, H)); s = ImageDraw.Draw(shade)
     for x, y, l, f, an in items: s.text((x, y+2), l, font=f, fill=(0, 0, 0, 200), anchor=an, stroke_width=4, stroke_fill=(0, 0, 0, 165))
     im = Image.alpha_composite(im, shade.filter(ImageFilter.GaussianBlur(8))); g = ImageDraw.Draw(im)
     for x, y, l, f, an in items: g.text((x, y), l, font=f, fill='white', anchor=an)
@@ -95,19 +97,25 @@ def page(items, photo=None):
 def fill(path, cx=.5, cy=.5, zoom=1):
     im = Image.open(here/path if (here/path).exists() else work/path).convert('RGB'); k = max(W/im.width, H/im.height)*zoom; im = im.resize((round(im.width*k), round(im.height*k)), Image.LANCZOS)
     x, y = round((im.width-W)*cx), round((im.height-H)*cy); return im.crop((x, y, x+W, y+H))
-loaded = {id(w): fill(**w) for _, _, k, w in over if k == 'photo'}
+def small(path, box, crop=None, radius=26):  # box: x, y, width, height on the screen. crop: left, top, right, bottom in the picture's own pixels.
+    x, y, w, h = box; im = Image.open(here/path if (here/path).exists() else work/path).convert('RGBA'); im = im.crop(crop) if crop else im; k = max(w/im.width, h/im.height)
+    im = im.resize((round(im.width*k), round(im.height*k)), Image.LANCZOS); l, t = (im.width-w)//2, (im.height-h)//2; im = im.crop((l, t, l+w, t+h))
+    big = Image.new('L', (w*4, h*4)); ImageDraw.Draw(big).rounded_rectangle((0, 0, w*4-1, h*4-1), radius*4, fill=255); im.putalpha(ImageChops.multiply(im.getchannel('A'), big.resize((w, h), Image.LANCZOS)))
+    soft = Image.new('L', (W, H)); soft.paste(im.getchannel('A').point(lambda v: v*.45), (x, y+6)); shade = Image.new('RGBA', (W, H)); shade.putalpha(soft.filter(ImageFilter.GaussianBlur(14))); return x, y, im, shade
+loaded = {id(w): fill(**w) if k == 'photo' else small(**w) for _, _, k, w in over if k in ('photo', 'inset')}
 marks = sorted({0, total, *(x for c in captions for x in c[:2]), *(x for s in over for x in s[:2])}); marks = [m for m in marks if 0 <= m <= total]; listing = []
 for k, (s, e) in enumerate(zip(marks, marks[1:])):
-    items, photo, quiet = [], None, False
+    items, photo, quiet, insets = [], None, False, []
     for a, b, kind, what in over:
         if a <= s < b:
             if kind == 'photo': photo = loaded[id(what)]
+            elif kind == 'inset': insets.append(loaded[id(what)])
             elif kind == 'words':
                 for line in what: write(items, *line)
             else: quiet = quiet or what.get('quiet')  # a page of text: no caption on top of it
     for a, b, text, (y, size) in captions:
         if a <= s < b and not quiet: write(items, y, text, size)
-    page(items, photo).save(tmp/f'top{k:03}.png', compress_level=1); listing.append(f"file 'top{k:03}.png'\nduration {(e-s)/FPS:.6f}")
+    page(items, photo, insets).save(tmp/f'top{k:03}.png', compress_level=1); listing.append(f"file 'top{k:03}.png'\nduration {(e-s)/FPS:.6f}")
 (tmp/'top.txt').write_text('\n'.join(listing)+f"\nfile 'top{len(marks)-2:03}.png'\n")
 
 # --- Picture.
