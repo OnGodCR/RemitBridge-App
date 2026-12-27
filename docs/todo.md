@@ -26,7 +26,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] **Connect the platforms to the dashboard**: all four are connected and reading (2026-12-25).
 - [ ] **Give Facebook a new key by March 25** (due 2027-03-18): Facebook stops sharing the numbers after 90 days. The dashboard says so in the last week, and the steps are on its Analytics page.
 - [ ] **Connect Vercel on the dashboard**: Analytics, Website, at the bottom, about 2 minutes. Until then the website numbers stay at December 26's.
-- [ ] **Tell Claude the app's downloads**: sign in to App Store Connect and Google Play Console, and the number goes on the Overall page (D277).
+- [ ] **App Store downloads**: sign in to App Store Connect in Claude's browser, and Claude reads the number (D277). Google Play is read: 1 new Android user by December 25.
 - [ ] **Decide about famous songs** (D276): Instagram says its music is for personal use, so choose between using them anyway and keeping to the ones cleared for businesses.
 - [ ] **Say yes or no to counting app accounts automatically**: Claude writes a small database function that only gives totals, and you run it.
 - [ ] **Say yes or no to applying for ElevenLabs' free year for nonprofits.** January is covered without it.

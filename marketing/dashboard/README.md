@@ -103,8 +103,8 @@ local copy, the Mac's Keychain), and never into git or the chat.
   sources and devices only for the last 31 days, so every reading adds its days and countries to the ones already kept (`web` in the store). Without the token,
   `dashboard.py web '<share link>' < reading.json` puts up a reading Claude took through its Vercel connection.
 - **Overall (D277):** `facts()` counts published prices, routes and companies with the app's public key, and blog posts from the website's sitemap. No key of his is needed.
-- **App accounts, phones and comparisons:** counted by hand in Supabase (totals, never names) and sent the same way, as `{"people": {"accounts": 9, "phones": 27, "comparisons": 80}}`.
-  Phones and comparisons count only iPhone and Android installs first seen since October 23, when the app went public, without admins or internal installs. The page shows the date.
+- **App accounts:** counted by hand in Supabase (a total, never names) and sent the same way, as `{"people": {"accounts": 9}}`. Not shown on Overall.
+  Never put the `events` table's installs on Overall: they include the stores' test phones. Use the stores' own numbers.
 
 All four work with their real keys (2026-12-25: all 9 posts read on each). A platform is
 read the moment it connects, and `#/results/instagram` (or any platform's name) opens straight to the box for its key. Also not confirmed: whether Vercel's
