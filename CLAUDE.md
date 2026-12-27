@@ -290,7 +290,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       store builds with the store answers changed for user comments, his mother's Hindi for the new rows, and someone checking Account, Admin, Comments. The website has the same (its own database and counts), live since 2026-12-26. **Don't submit this to the App Store or Google Play until Angad says so** (2026-12-26).
 
 - [ ] **Version 1.2.0 (D284, D288, D289, 2026-12-27):** the new look, RemitTok comments, and the email sign-in fix. Angad said yes to both stores. The guest sessions migration and the new
-      sign-in email are live. **1.2.0 (17) was sent to Apple 2026-12-27** (goes live by itself once approved; never submit 16). Google Play's content rating is redone for comments and saved. Left: Angad drags the AAB into the production draft, then send all of Play's changes together.
+      sign-in email are live. **1.2.0 (17) was sent to Apple 2026-12-27** (goes live by itself once approved; never submit 16). Sent to Google Play the same day, with the new pictures and content rating. Left: both approvals, then a try of the email sign-in on a real phone.
 
 - [ ] **Permission requests:** all 8 sent 2026-09-28; Wise said yes, the rest only
       auto-replies (Xoom's media desk, Xe ticket 26724746). Follow-ups sent 2026-10-04 to
