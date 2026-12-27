@@ -40,7 +40,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Ask people who already use the app for a rating**: one at a time, never for anything in return. The message is in "Emails and posts to send".
 - [x] **Do YouTube's one-time verification**: it makes links in descriptions clickable. The phone part is done, so custom thumbnails already work. Done 2026-12-24.
 - [ ] **Message one Facebook group admin**: start with Indians in Seattle. The drafts are in "Facebook group posts".
-- [ ] **Turn on RemitTok likes and comments** (D281): run the database file Claude gave you, then tell Claude so it can check it.
+- [ ] **Turn on RemitTok likes and comments** (D281): there are two database files, one for the app and one for the website. Run both, then tell Claude so it can check them.
 - [ ] **Check RemitTok comments** in the app: Account, Admin, Comments. Two reports hide a comment until you decide.
 - [ ] **Reply to comments**: a few minutes whenever a video goes up.
 
