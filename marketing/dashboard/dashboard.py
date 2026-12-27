@@ -77,7 +77,7 @@ if LIVE:  # no Keychain there
     pull.recall = lambda p: kept('keys', dict).get(p)
     pull.remember = lambda p, v: keep('keys', dict, lambda k: k.__setitem__(p, v)) and None
     pull.forget = lambda p: keep('keys', dict, lambda k: k.pop(p, None)) and None
-    pull.connected = lambda: (lambda k: {p: bool(k.get(p) and ('secret' not in k[p] or k[p].get('refresh'))) for p in pull.ASKS})(kept('keys', dict))
+    pull.connected = lambda: (lambda k: {p: bool(k.get(p) and ('secret' not in k[p] or k[p].get('refresh'))) for p in pull.ASKS} | {'google': bool(pull.PASS)})(kept('keys', dict))
 
 
 # ---- the posts ----
@@ -99,7 +99,7 @@ def files():
 
 
 def build(today=None):
-    with ThreadPoolExecutor(5) as pool: marks, numbers, web, have, on = [f.result() for f in (pool.submit(kept, 'marks', dict), pool.submit(kept, 'numbers', list), pool.submit(kept, 'web', dict), pool.submit(files), pool.submit(lambda: pull.connected()))]
+    with ThreadPoolExecutor(6) as pool: marks, numbers, web, have, on, ends = [f.result() for f in (pool.submit(kept, 'marks', dict), pool.submit(kept, 'numbers', list), pool.submit(kept, 'web', dict), pool.submit(files), pool.submit(lambda: pull.connected()), pool.submit(lambda: pull.instagram_ends()))]
     today = today or datetime.now(PACIFIC).date().isoformat(); done = load(POSTS, {}); planned = {p['id']: p for p in load(CALENDAR, [])}; out = {}
     for i in {**planned, **done}:
         p = {**planned.get(i, {}), **done.get(i, {}), 'id': i}; p['links'] = p.get('links', {}); p['need'] = targets(p); p['v'] = version(p)
@@ -124,7 +124,7 @@ def build(today=None):
         p['late'] = p['state'] not in ('posted', 'skipped') and p['date'] < today
         p['face'] = p.get('face', 'film' in p or 'of' in p)
     every = marks.get('all', {})
-    return {'talk': every.get('talk', []), 'seen': None if every.get('unread') else every.get('read'), 'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'insights': insights(out, numbers), 'platforms': list(PLATFORMS), 'connected': on, 'web': web, 'docs': load(HERE / 'docs.json', []), 'jobs': load(HERE / 'jobs.json', []), 'songs': load(HERE / 'songs.json', {})}
+    return {'talk': every.get('talk', []), 'seen': None if every.get('unread') else every.get('read'), 'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'insights': insights(out, numbers), 'platforms': list(PLATFORMS), 'connected': on, 'ends': {'instagram': ends}, 'web': web, 'docs': load(HERE / 'docs.json', []), 'jobs': load(HERE / 'jobs.json', []), 'songs': load(HERE / 'songs.json', {})}
 
 
 PARTS = [(5, 'Early morning', '5 to 8 am'), (8, 'Morning', '8 to 11 am'), (11, 'Midday', '11 am to 2 pm'), (14, 'Afternoon', '2 to 5 pm'), (17, 'Evening', '5 to 9 pm'), (21, 'Late night', '9 pm to 5 am')]
@@ -269,15 +269,17 @@ def web_read(new, at=None):
     """Check a reading of the websites and save it. New days join the old ones, because Vercel forgets a day after a month and this doesn't."""
     whole = lambda v: isinstance(v, int) and not isinstance(v, bool) and v >= 0
     pair = lambda v: isinstance(v, list) and len(v) == 2 and all(map(whole, v))
-    if not isinstance(new, dict) or not new or set(new) - {'sites', 'people', 'facts', 'stores'}: raise Wrong('A website reading has "sites", "people", "facts" and "stores", nothing else.')
+    if not isinstance(new, dict) or not new or set(new) - {'sites', 'people', 'facts', 'stores', 'growth'}: raise Wrong('A website reading has "sites", "people", "facts", "stores" and "growth", nothing else.')
     for s, x in new.get('sites', {}).items():
         if s not in pull.SITES or not (whole(x.get('visitors')) and whole(x.get('pageviews')) and re.fullmatch(r'\d{4}-\d\d-\d\d', x.get('since', ''))): raise Wrong(f'{s}: check the name, the first day and the totals.')
         if not all(re.fullmatch(r'\d{4}-\d\d-\d\d', d) and pair(v) for d, v in x.get('days', {}).items()): raise Wrong(f'{s}: a day is [visitors, page views].')
         if not all(isinstance(r, list) and len(r) == 3 and isinstance(r[0], str) and pair(r[1:]) for k in pull.LISTS for r in x.get(k, [])): raise Wrong(f'{s}: a line in a list is [name, visitors, page views].')
     if not all(whole(v) for k in ('people', 'facts') for v in new.get(k, {}).values()): raise Wrong('People and facts are whole numbers.')
     if not all(s in pull.STORES and isinstance(x, dict) and all(re.fullmatch(r'\d{4}-\d\d-\d\d', day) and whole(n) for day, n in x.items()) for s, x in new.get('stores', {}).items()): raise Wrong('A store reading is {"apple": {day: downloads}}, and the same for google.')
+    if not all(re.fullmatch(r'\d{4}-\d\d-\d\d', day) and whole(n) for day, n in new.get('growth', {}).items()): raise Wrong('Growth is {day: prices so far}.')
     at = at or datetime.now().astimezone().isoformat(timespec='minutes')
     def edit(web):
+        if new.get('growth'): web['growth'] = dict(sorted({**web.get('growth', {}), **new['growth']}.items()))
         for s, x in new.get('stores', {}).items(): web.setdefault('stores', {})[s] = {'at': at, 'days': dict(sorted({**web.get('stores', {}).get(s, {}).get('days', {}), **x}.items()))}
         for s, x in new.get('sites', {}).items():
             old = web.setdefault('sites', {}).get(s, {}); seen = {**{r[0]: at[:10] for r in x.get('countries', []) if len(r[0]) == 2}, **old.get('seen', {})}
@@ -297,10 +299,11 @@ def thin(readings, now=None):
 
 def pull_all(hours=0, only=None):
     """Ask each connected platform for its numbers. With hours, skip one that was read more recently than that. Returns {platform: message}."""
-    said = {}; numbers = kept('numbers', list); read_at = kept('web', dict).get('facts', {}).get('at')
+    said = {}; numbers = kept('numbers', list); web = kept('web', dict); read_at = web.get('facts', {}).get('at')
     if not only and not (hours and read_at and (datetime.now().astimezone() - datetime.fromisoformat(read_at)).total_seconds() < hours * 3600):
-        try: web_read({'facts': pull.facts()})
-        except (pull.Failed, Wrong) as e: said['facts'] = str(e)
+        for k, get in (('facts', pull.facts), ('growth', lambda: pull.growth(web.get('growth', ())))):
+            try: web_read({k: get()})
+            except (pull.Failed, Wrong) as e: said[k] = str(e)
     for platform, on in pull.connected().items():
         web = kept('web', dict) if platform == 'website' or platform in pull.STORES else {}; store = web.get('stores', {}).get(platform, {})
         last = ({'at': at} if (at := web.get('at') if platform == 'website' else store.get('at')) else None) if web or platform in pull.STORES or platform == 'website' else next((r for r in reversed(numbers) if r['platform'] == platform), None)
@@ -311,6 +314,7 @@ def pull_all(hours=0, only=None):
             if platform in pull.STORES: web_read({'stores': {platform: pull.google() if platform == 'google' else pull.apple(have=store.get('days', ()))}}); said[platform] = 'ok'; continue
             notes = read(platform, pull.PULL[platform](links))
             if platform == 'facebook' and (ends := pull.facebook_ends(pull.recall(platform)['token'])) and ends < datetime.now().timestamp() + 7 * 86400: notes.append(f"Facebook's key stops working on {datetime.fromtimestamp(ends, PACIFIC):%B %-d}. Connect it again with a new one.")
+            if platform == 'instagram' and (ends := pull.instagram_ends()) and ends < datetime.now().timestamp() + 14 * 86400: notes.append(f"Instagram's key hasn't renewed and stops working on {datetime.fromtimestamp(ends, PACIFIC):%B %-d}. Connect it again with a new one.")
             said[platform] = ' '.join(notes) or 'ok'
         except (pull.Failed, Wrong) as e: said[platform] = str(e)
     return said
@@ -364,11 +368,13 @@ class Page(BaseHTTPRequestHandler):
         self.give(body, 'video/mp4', 206, 'private, max-age=86400', [('Accept-Ranges', 'bytes'), ('Content-Range', f'bytes {a}-{a + len(body) - 1}/{size}')])
 
     def do_GET(self):
+        pull.PASS = self.headers.get('x-vercel-oidc-token') or pull.PASS
         if not self.mine(): return self.give(b'', status=403)
         url = urlsplit(self.path); path = unquote(url.path)
         try:
             if path == '/': return self.give((HERE / 'index.html').read_bytes(), 'text/html; charset=utf-8')
             if path in ('/page.js', '/page.css'): return self.give((HERE / path[1:]).read_bytes(), 'text/javascript; charset=utf-8' if path.endswith('js') else 'text/css; charset=utf-8')
+            if m := re.fullmatch(r'/(favicon\.(ico|svg)|apple-touch-icon\.png)', path): return self.give((HERE.parents[1] / 'site' / m[1]).read_bytes(), {'ico': 'image/x-icon', 'svg': 'image/svg+xml'}.get(m[2], 'image/png'), cache='max-age=86400')  # live, vercel.json puts them beside the page
             if path == '/data': return self.answer(build())
             if path.rstrip('/') == '/tiktok/callback':
                 q = {k: v[0] for k, v in parse_qs(url.query).items()}
@@ -390,6 +396,7 @@ class Page(BaseHTTPRequestHandler):
     do_HEAD = do_GET
 
     def do_POST(self):
+        pull.PASS = self.headers.get('x-vercel-oidc-token') or pull.PASS
         if not self.mine() or self.headers.get('X-Dashboard') != '1': return self.give(b'', status=403)
         try:
             size = int(self.headers.get('Content-Length', 0)); url = urlsplit(self.path)

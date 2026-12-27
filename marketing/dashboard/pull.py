@@ -11,11 +11,14 @@ from urllib.request import Request, urlopen
 
 SERVICE, CHANNEL, PAGE = 'RemitBridge dashboard', 'UC1X4PqWoOw5WNRM4CamW90g', 'RemitBridge Labs'
 IG, FB, TT = 'https://graph.instagram.com', 'https://graph.facebook.com/v27.0', 'https://open.tiktokapis.com/v2'
-ASKS = {'youtube': ['key'], 'instagram': ['token'], 'facebook': ['token'], 'tiktok': ['key', 'secret'], 'website': ['token'], 'apple': ['issuer', 'id', 'vendor', 'key'], 'google': ['bucket', 'key']}
+ASKS = {'youtube': ['key'], 'instagram': ['token'], 'facebook': ['token'], 'tiktok': ['key', 'secret'], 'website': ['token'], 'apple': ['issuer', 'id', 'vendor', 'key']}
 VERCEL, TEAM = 'https://api.vercel.com/v1/query/web-analytics/visits', 'team_gaDcxoRAA9vxUwM41Q1I2rO1'
 SITES = {'main': 'prj_epLaetvsPG5Tu7FGWjTKQ3oyyuit', 'app': 'prj_NAydfKbdmZSOQdRnLAz7D9mkOuLP'}  # remitbridgelabs.org and app.remitbridgelabs.org
 APP, APP_KEY = 'https://gmzljjdnwndvqciqicbx.supabase.co/rest/v1', 'sb_publishable_nL6FCgvhgd7_PkvVG_yNIQ_n6tctgr5'  # the app's public key, the same one site/p.html carries: it reads only what anyone can
 STORES = {'apple': '2026-11-09', 'google': '2026-10-23'}  # the day each store opened the app to everybody
+TRUST = '//iam.googleapis.com/projects/526944791895/locations/global/workloadIdentityPools/vercel/providers/vercel'  # set up 2026-12-26. None of these are secret: only the live dashboard can use them
+READER, BUCKET = 'remitbridge-dashboard@remittances-benchmarking.iam.gserviceaccount.com', 'pubsite_prod_7108998295782716759'
+PASS = ''  # what Vercel hands the live dashboard with each visit, to prove who it is. It lasts two hours and is never kept
 APPLE_APP, PACKAGE = '6828251107', 'org.remitbridgelabs.app'
 FIRST = {'1', '1F', '1T'}  # Apple's codes for a first download. 3 is the same person getting it again, 7 is an update
 COUNTED = {'app': '2026-12-26'}  # Vercel says the day the project was made, but this one's pages had no counter until then
@@ -45,7 +48,7 @@ def forget(platform):
 
 def connected():
     ok = lambda v: bool(v) and (v.get('refresh') if 'secret' in v else True)
-    return {p: bool(ok(recall(p))) for p in ASKS}
+    return {**{p: bool(ok(recall(p))) for p in ASKS}, 'google': bool(PASS)}
 
 
 # ---- talking to a platform ----
@@ -89,8 +92,9 @@ def youtube(links, key=None):
 def instagram(links, token=None):
     if not token:
         have = need('instagram'); token = have['token']
-        if time.time() - have['since'] > 7 * 86400:  # a key lasts 60 days, and each renewal starts them again
-            token = ask('Instagram', f'{IG}/refresh_access_token', {'grant_type': 'ig_refresh_token', 'access_token': token})['access_token']; remember('instagram', {'token': token, 'since': time.time()})
+        if time.time() - have['since'] > (7 if 'ends' in have else 1.05) * 86400:  # a key lasts 60 days and each renewal starts them again. Instagram wants it a day old first, so a new one is tried then, not months later
+            try: got = ask('Instagram', f'{IG}/refresh_access_token', {'grant_type': 'ig_refresh_token', 'access_token': token}); token = got['access_token']; remember('instagram', {'token': token, 'since': time.time(), 'ends': time.time() + got.get('expires_in', 60 * 86400)}); print('Instagram renewed its key', flush=True)
+            except (Failed, KeyError) as e: print('Instagram did not renew its key, and it is tried again next time:', e if isinstance(e, Failed) else 'no key in the answer', flush=True)  # the old one still works until it ends
     ids = {re.search(r'/(?:reel|p)/([\w-]+)', l)[1]: i for i, l in links.items()}; posts = {}; after = {}
     me = ask('Instagram', f'{IG}/v27.0/me', {'fields': 'followers_count', 'access_token': token})
     while True:
@@ -105,6 +109,11 @@ def instagram(links, token=None):
         if not cursor or 'next' not in page['paging'] or len(posts) == len(ids): break
         after = {'after': cursor}
     return {'followers': int(me['followers_count']), 'posts': posts}
+
+
+def instagram_ends():
+    """When Instagram's key stops if nothing renews it, in seconds since 1970."""
+    k = recall('instagram'); return k and (k.get('ends') or k['since'] + 60 * 86400)
 
 
 def facebook(links, token=None):
@@ -161,18 +170,16 @@ def website(token=None, now=None):
 
 
 # ---- downloads, from the two stores ----
-def signed(kind, head, claims, pem):
-    """A pass signed with his private key, which itself never leaves here. Apple wants ES256 and Google RS256."""
+def signed(head, claims, pem):
+    """A pass signed with his private key, which itself never leaves here."""
     from cryptography.exceptions import UnsupportedAlgorithm  # only this needs it, so the rest of the page runs without
     from cryptography.hazmat.primitives import hashes, serialization
-    from cryptography.hazmat.primitives.asymmetric import ec, padding, rsa, utils
-    b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b'='); body = b'.'.join(b64(json.dumps(x).encode()) for x in ({'alg': kind, 'typ': 'JWT', **head}, claims))
+    from cryptography.hazmat.primitives.asymmetric import ec, utils
+    b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b'='); body = b'.'.join(b64(json.dumps(x).encode()) for x in ({'alg': 'ES256', 'typ': 'JWT', **head}, claims))
     try: key = serialization.load_pem_private_key(pem.encode(), None)
     except (ValueError, TypeError, UnsupportedAlgorithm): raise Failed("That file isn't a whole key. Pick the one you downloaded, without changing it.") from None
-    if not isinstance(key, ec.EllipticCurvePrivateKey if kind == 'ES256' else rsa.RSAPrivateKey): raise Failed('That key is for something else. Pick the file from this store.')
-    if kind == 'ES256': r, s = utils.decode_dss_signature(key.sign(body, ec.ECDSA(hashes.SHA256()))); sig = r.to_bytes(32, 'big') + s.to_bytes(32, 'big')
-    else: sig = key.sign(body, padding.PKCS1v15(), hashes.SHA256())
-    return (body + b'.' + b64(sig)).decode()
+    if not isinstance(key, ec.EllipticCurvePrivateKey): raise Failed('That key is for something else. Pick the .p8 file from Apple.')
+    r, s = utils.decode_dss_signature(key.sign(body, ec.ECDSA(hashes.SHA256()))); return (body + b'.' + b64(r.to_bytes(32, 'big') + s.to_bytes(32, 'big'))).decode()
 
 
 def columns(text, name, *want):
@@ -185,7 +192,7 @@ def columns(text, name, *want):
 def apple(k=None, have=(), today=None):
     """First downloads for each day, from Apple's daily sales reports. It asks again for the last few days, because a report can come late."""
     k = k or need('apple'); today = today or datetime.now(timezone(timedelta(hours=-8))).date(); now = int(time.time())
-    h = {'Authorization': 'Bearer ' + signed('ES256', {'kid': k['id']}, {'iss': k['issuer'], 'iat': now, 'exp': now + 600, 'aud': 'appstoreconnect-v1'}, k['key'])}; start = date.fromisoformat(STORES['apple'])
+    h = {'Authorization': 'Bearer ' + signed({'kid': k['id']}, {'iss': k['issuer'], 'iat': now, 'exp': now + 600, 'aud': 'appstoreconnect-v1'}, k['key'])}; start = date.fromisoformat(STORES['apple'])
     def one(day):
         try: raw = ask('Apple', 'https://api.appstoreconnect.apple.com/v1/salesReports', {'filter[frequency]': 'DAILY', 'filter[reportType]': 'SALES', 'filter[reportSubType]': 'SUMMARY', 'filter[vendorNumber]': k['vendor'], 'filter[reportDate]': day}, {**h, 'Accept': 'application/a-gzip'}, raw=True)
         except Failed as e:
@@ -199,13 +206,15 @@ def apple(k=None, have=(), today=None):
     return {d: n or 0 for d, n in got.items() if n is not None or d < late}
 
 
-def google(k=None):
-    """People who installed it for each day, from the files Google Play leaves in Cloud Storage. They run a few days behind."""
-    k = k or need('google'); now = int(time.time()); at = 'https://oauth2.googleapis.com/token'
-    h = {'Authorization': 'Bearer ' + ask('Google', at, form={'grant_type': 'urn:ietf:params:oauth:grant-type:jwt-bearer', 'assertion': signed('RS256', {}, {'iss': k['email'], 'scope': 'https://www.googleapis.com/auth/devstorage.read_only', 'aud': at, 'iat': now, 'exp': now + 600}, k['key'])})['access_token']}
-    base = f"https://storage.googleapis.com/storage/v1/b/{k['bucket']}/o"; found = ask('Google Play', base, {'prefix': f'stats/installs/installs_{PACKAGE}_'}, h).get('items', [])
+def google():
+    """People who installed it for each day, from the files Google Play leaves in Cloud Storage. They run a few days behind. No key: Vercel vouches for the live
+    dashboard, Google trusts exactly that one, and lends it an account that can only read reports."""
+    if not PASS: raise Failed('Google Play is only read on the live dashboard.')
+    lent = ask('Google', 'https://sts.googleapis.com/v1/token', body={'grantType': 'urn:ietf:params:oauth:grant-type:token-exchange', 'audience': TRUST, 'scope': 'https://www.googleapis.com/auth/cloud-platform', 'requestedTokenType': 'urn:ietf:params:oauth:token-type:access_token', 'subjectToken': PASS, 'subjectTokenType': 'urn:ietf:params:oauth:token-type:jwt'})['access_token']
+    key = ask('Google', f'https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/{READER}:generateAccessToken', headers={'Authorization': f'Bearer {lent}'}, body={'scope': ['https://www.googleapis.com/auth/devstorage.read_only'], 'lifetime': '600s'})['accessToken']
+    h = {'Authorization': f'Bearer {key}'}; base = f'https://storage.googleapis.com/storage/v1/b/{BUCKET}/o'; found = ask('Google Play', base, {'prefix': f'stats/installs/installs_{PACKAGE}_'}, h).get('items', [])
     files = [f['name'] for f in found if f['name'].endswith('_overview.csv')]
-    if not files: raise Failed('Google Play has no install report for RemitBridge there yet. Check the Cloud Storage address, or try again in a few days.')
+    if not files: raise Failed('Google Play has no install report for RemitBridge there yet.')
     days = {}
     for f in files:
         raw = ask('Google Play', f"{base}/{quote(f, safe='')}", {'alt': 'media'}, h, raw=True); text = raw.decode('utf-16' if raw[:2] in (b'\xff\xfe', b'\xfe\xff') else 'utf-8-sig')
@@ -217,14 +226,9 @@ def google(k=None):
 def store_keys(platform, keys):
     """What he typed and the key file, checked before anything is asked."""
     v = {n: str(keys.get(n, '')).strip() for n in ASKS[platform]}
-    if platform == 'google':
-        try: f = json.loads(v['key']); v = {'bucket': re.sub(r'^gs://|/.*$', '', v['bucket']), 'email': f['client_email'], 'key': f['private_key']}
-        except (ValueError, KeyError, TypeError): raise Failed("That isn't the key file from Google Cloud. It ends in .json.") from None
-        if not re.fullmatch(r'pubsite_prod_[\w]+', v['bucket']): raise Failed('The Cloud Storage address starts with gs://pubsite_prod.')
-    else:
-        if not re.fullmatch(r'[0-9a-f-]{36}', v['issuer']): raise Failed("The issuer ID is 36 characters, with dashes. It's above the list of keys.")
-        if not re.fullmatch(r'[A-Z0-9]{8,14}', v['id']): raise Failed('The key ID is about 10 capital letters and numbers.')
-        if not re.fullmatch(r'\d{6,12}', v['vendor']): raise Failed('The vendor number is only digits.')
+    if not re.fullmatch(r'[0-9a-f-]{36}', v['issuer']): raise Failed("The issuer ID is 36 characters, with dashes. It's above the list of keys.")
+    if not re.fullmatch(r'[A-Z0-9]{8,14}', v['id']): raise Failed('The key ID is about 10 capital letters and numbers.')
+    if not re.fullmatch(r'\d{6,12}', v['vendor']): raise Failed('The vendor number is only digits.')
     return v
 
 
@@ -245,6 +249,15 @@ def facts():
     except (KeyError, IndexError, TypeError, AttributeError): raise Failed("The app's database answered in a way this dashboard does not know.") from None
 
 
+def growth(have=(), today=None):
+    """How many prices had been published by the end of each day, counting from the first. Only the days not counted yet are asked for."""
+    today = today or datetime.now(timezone.utc).date(); start = date(2026, 9, 30); days = [f'{start + timedelta(n)}' for n in range((today - start).days)]; days = [d for d in days if d not in have]
+    def one(d): return int(ask("The app's database", f"{APP}/quotes", {'select': 'count', 'captured_at': f'lt.{date.fromisoformat(d) + timedelta(1)}'}, {'apikey': APP_KEY})[0]['count'])
+    try:
+        with ThreadPoolExecutor(8) as pool: return dict(zip(days, pool.map(one, days)))
+    except (KeyError, IndexError, TypeError): raise Failed("The app's database answered in a way this dashboard does not know.") from None
+
+
 PULL = {'tiktok': tiktok, 'youtube': youtube, 'instagram': instagram, 'facebook': facebook}
 
 
@@ -252,8 +265,8 @@ PULL = {'tiktok': tiktok, 'youtube': youtube, 'instagram': instagram, 'facebook'
 def connect(platform, keys, home):
     """Try the key once, and keep it only if it works. TikTok has a sign-in page of its own: this returns where to go."""
     if platform not in ASKS: raise Failed('Pick one of the platforms on the page.')
-    if platform in STORES:
-        k = store_keys(platform, keys); google(k) if platform == 'google' else apple(k, have={f'{date.fromisoformat(STORES[platform]) + timedelta(n)}' for n in range(5000)})  # Apple: only the last few days, to try the key
+    if platform == 'apple':
+        k = store_keys(platform, keys); apple(k, have={f'{date.fromisoformat(STORES[platform]) + timedelta(n)}' for n in range(5000)})  # Apple: only the last few days, to try the key
         return remember(platform, k)
     k = {n: str(keys.get(n, '')).strip() for n in ASKS[platform]}
     if not all(re.fullmatch(r'[\w.|~+/=-]{8,600}', v) for v in k.values()): raise Failed("That doesn't look like a whole key. Copy it again and paste all of it.")

@@ -92,7 +92,7 @@ Refresh button. It can only read. Angad connects each platform once, under Analy
 local copy, the Mac's Keychain), and never into git or the chat.
 
 - **YouTube:** an API key. Views, likes, comments, subscribers.
-- **Instagram:** a token from the RemitBridge Meta app. No review is needed for our own account. It lasts 60 days and renews itself.
+- **Instagram:** a token from the RemitBridge Meta app. No review is needed for our own account. It lasts 60 days. The dashboard renews it when it's a day old and every week after that; if that ever fails, it keeps reading with the old one and warns 14 days before it ends.
 - **Facebook:** a Page token. It has no end date when it comes from an extended one, and connecting refuses one that wasn't extended. Its access
   to the numbers still ends after 90 days (2027-03-25 for the one in use), and the dashboard says so in the last week.
   The Meta app uses Facebook Login for Business, which leaves out Page permissions asked for one by one: both tokens made that way had only the
@@ -103,9 +103,11 @@ local copy, the Mac's Keychain), and never into git or the chat.
   sources and devices only for the last 31 days, so every reading adds its days and countries to the ones already kept (`web` in the store). Without the token,
   `dashboard.py web '<share link>' < reading.json` puts up a reading Claude took through its Vercel connection.
 - **Downloads (D279):** Apple's Sales Reports API, a day at a time, with a team key that has only the Sales role (issuer ID, key ID, vendor number and the .p8 file). First downloads only: codes 1, 1F and 1T.
-  Google has no API for downloads, so `google()` reads the monthly install files in Play's Cloud Storage with a service account that may only view app information. They run 3 to 7 days behind. Signing
-  the passes needs `cryptography` (`requirements.txt`). Not confirmed until both are connected: the `_overview.csv` name, which Google's help page doesn't show, and that Apple answers 404 for a day with no downloads.
-- **Overall (D277):** `facts()` counts published prices, routes and companies with the app's public key, and blog posts from the website's sitemap. No key of his is needed.
+  Google has no API for downloads, so `google()` reads the monthly install files in Play's Cloud Storage, 3 to 7 days behind. There is no key (D280): Vercel sends the live dashboard a pass with each
+  visit (`x-vercel-oidc-token`), Google swaps it for ten minutes as `remitbridge-dashboard`, and that account may only view app information. Google Cloud project `remittances-benchmarking`, workload identity
+  pool and provider `vercel`, which accept only `remitbridge-posts` in production. Renaming the Vercel team or project breaks it. It can't run on this Mac. Signing Apple's pass needs `cryptography`
+  (`requirements.txt`).
+- **Overall (D277):** `facts()` counts published prices, routes and companies with the app's public key, and blog posts from the website's sitemap. No key of his is needed. `growth()` counts the prices published by the end of each day, for the main graph, and only asks for days it doesn't have.
 - **App accounts:** counted by hand in Supabase (a total, never names) and sent the same way, as `{"people": {"accounts": 9}}`. Not shown on Overall.
   Never put the `events` table's installs on Overall: they include the stores' test phones. Use the stores' own numbers.
 

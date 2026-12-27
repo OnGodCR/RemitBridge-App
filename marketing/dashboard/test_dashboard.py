@@ -34,7 +34,8 @@ def platform(name, url, params=None, headers=None, form=None, body=None, raw=Fal
         KEYS['days'] = KEYS.get('days', []) + [p['filter[reportDate]']]; KEYS['bearer'] = headers['Authorization']
         if p['filter[reportDate]'] != '2026-11-10': no = pull.Failed('Apple said no (404).'); no.code = 404; raise no
         return gzip.compress(('Units\tProduct Type Identifier\tApple Identifier\n' + ''.join(f'{u}\t{t}\t{a}\n' for u, t, a in ((3, '1F', '6828251107'), (2, '1', '6828251107'), (9, '7F', '6828251107'), (4, '3F', '6828251107'), (5, '1F', '1')))).encode())
-    if 'oauth2.googleapis' in url: KEYS['pass'] = form['assertion']; return {'access_token': 'g'}
+    if 'sts.googleapis' in url: KEYS['pass'] = body['subjectToken']; return {'access_token': 'lent'}
+    if 'iamcredentials' in url: assert headers['Authorization'] == 'Bearer lent' and body['scope'] == ['https://www.googleapis.com/auth/devstorage.read_only']; return {'accessToken': 'g'}
     if raw: return ('Date,Package Name,Daily User Installs\n2026-10-20,x,7\n2026-11-05,x,1\n2026-11-06,x,0\n' if KEYS.get('good', True) else 'Date,Other\n').encode('utf-16')
     if 'storage.googleapis' in url: return {'items': [{'name': 'stats/installs/installs_org.remitbridgelabs.app_202611_overview.csv'}, {'name': 'stats/installs/installs_org.remitbridgelabs.app_202611_country.csv'}]}
     if url.endswith('/debug_token'): return {'data': {'expires_at': ENDS.get(p['input_token'], 0), 'data_access_expires_at': 0}}
@@ -232,21 +233,44 @@ class Dashboard(unittest.TestCase):
         with mock.patch.object(pull, 'ask', lambda *a, **k: {'data': 1}): said = d.pull_all(); self.assertIn('does not know', said['website']); self.assertIn('does not know', said['facts'])
         self.assertEqual(d.build()['web']['sites']['main']['visitors'], 40)
 
+    def test_instagram_renews_itself(self):
+        day = 86400; now = time.time(); asked = []
+        def ask(name, url, *a, **k): asked.append(url); return platform(name, url, *a, **k)
+        def no(name, url, *a, **k):
+            if 'refresh' in url: raise pull.Failed('Instagram said no (400).')
+            return platform(name, url, *a, **k)
+        for age, ends, renews in ((.5, None, False), (1.5, None, True), (3, now + 57 * day, False), (8, now + 52 * day, True)):
+            KEYS['instagram'] = {'token': 'old', 'since': now - age * day, **({'ends': ends} if ends else {})}; asked.clear()
+            with mock.patch.object(pull, 'ask', ask): pull.instagram({})
+            self.assertEqual((any('refresh' in u for u in asked), KEYS['instagram']['token']), (renews, 'renewed-token' if renews else 'old'))
+        self.assertGreater(pull.instagram_ends(), now + 59 * day)
+        KEYS['instagram'] = {'token': 'old', 'since': now - 50 * day}  # it won't renew, but it still works: keep reading, and warn him in time
+        with mock.patch.object(pull, 'ask', no): said = d.pull_all(only='instagram')
+        self.assertIn('stops working on', said['instagram']); self.assertEqual(KEYS['instagram']['token'], 'old'); self.assertEqual(d.build()['readings'][-1]['followers'], 7)
+
+    def test_growth(self):
+        from datetime import date
+        self.assertEqual(pull.growth(have={'2026-09-30'}, today=date(2026, 10, 3)), {'2026-10-01': 500, '2026-10-02': 500}); d.web_read({'growth': {'2026-10-01': 5}}); self.assertEqual(d.build()['web']['growth'], {'2026-10-01': 5})
+        self.assertRaises(d.Wrong, d.web_read, {'growth': {'2026-10-01': -5}})
+
+    def test_favicon(self):
+        for f, kind in (('favicon.ico', 'image/x-icon'), ('favicon.svg', 'image/svg+xml'), ('apple-touch-icon.png', 'image/png')): res, out = self.call('GET', f'/{f}'); self.assertEqual((res.status, res.getheader('Content-Type')), (200, kind)); self.assertIn(f, (HERE / 'vercel.json').read_text())
+
     def test_downloads(self):
         from cryptography.hazmat.primitives import hashes, serialization as s
-        from cryptography.hazmat.primitives.asymmetric import ec, padding, rsa, utils
+        from cryptography.hazmat.primitives.asymmetric import ec, rsa, utils
         from datetime import date
         pem = lambda k: k.private_bytes(s.Encoding.PEM, s.PrivateFormat.PKCS8, s.NoEncryption()).decode(); a, g = ec.generate_private_key(ec.SECP256R1()), rsa.generate_private_key(65537, 2048)
-        un = lambda x: base64.urlsafe_b64decode(x + '=' * (-len(x) % 4)); mine = {'issuer': '0' * 36, 'id': 'ABCDE12345', 'vendor': '12345678', 'key': pem(a)}; file = {'client_email': 'x@y.iam.gserviceaccount.com', 'private_key': pem(g)}
+        un = lambda x: base64.urlsafe_b64decode(x + '=' * (-len(x) % 4)); mine = {'issuer': '0' * 36, 'id': 'ABCDE12345', 'vendor': '12345678', 'key': pem(a)}
         pull.connect('apple', mine, 'http://h'); self.assertLess(len(KEYS['days']), 6); h, c, sig = KEYS['bearer'].split(' ')[1].split('.'); sig = un(sig)
         a.public_key().verify(utils.encode_dss_signature(int.from_bytes(sig[:32], 'big'), int.from_bytes(sig[32:], 'big')), f'{h}.{c}'.encode(), ec.ECDSA(hashes.SHA256())); self.assertEqual(json.loads(un(h)), {'alg': 'ES256', 'typ': 'JWT', 'kid': 'ABCDE12345'}); self.assertEqual(json.loads(un(c))['aud'], 'appstoreconnect-v1')
         self.assertEqual(pull.apple(today=date(2026, 11, 16)), {'2026-11-09': 0, '2026-11-10': 5, '2026-11-11': 0})  # only first downloads of this app, and the last days wait for their report
         KEYS['days'] = []; pull.apple(have={'2026-11-09', '2026-11-10', '2026-11-11'}, today=date(2026, 11, 16)); self.assertEqual(sorted(KEYS['days']), ['2026-11-12', '2026-11-13', '2026-11-14', '2026-11-15'])
-        pull.connect('google', {'bucket': 'gs://pubsite_prod_rev_1/', 'key': json.dumps(file)}, 'http://h'); h, c, sig = KEYS['pass'].split('.'); g.public_key().verify(un(sig), f'{h}.{c}'.encode(), padding.PKCS1v15(), hashes.SHA256())
-        self.assertEqual(KEYS['google']['bucket'], 'pubsite_prod_rev_1'); self.assertEqual(pull.google(), {'2026-11-05': 1, '2026-11-06': 0})
+        self.assertFalse(pull.connected()['google']); self.assertRaisesRegex(pull.Failed, 'only read on the live', pull.google)
+        self.addCleanup(setattr, pull, 'PASS', ''); self.call('GET', '/news', headers={'x-vercel-oidc-token': 'from-vercel'}); self.assertEqual(pull.google(), {'2026-11-05': 1, '2026-11-06': 0}); self.assertEqual(KEYS['pass'], 'from-vercel')
         KEYS['good'] = False; self.assertRaisesRegex(pull.Failed, 'nothing was counted', pull.google); KEYS['good'] = True
-        for p, k in (('apple', {**mine, 'key': pem(g)}), ('apple', {**mine, 'key': 'x'}), ('apple', {**mine, 'vendor': 'x'}), ('google', {'bucket': 'gs://pubsite_prod_1', 'key': '{}'}), ('google', {'bucket': 'gs://other', 'key': json.dumps(file)})): self.assertRaises(pull.Failed, pull.connect, p, k, 'http://h')
-        self.assertEqual({k: d.pull_all()[k] for k in ('apple', 'google')}, {'apple': 'ok', 'google': 'ok'}); page = d.build(); self.assertTrue(page['connected']['google']); self.assertEqual(sum(page['web']['stores']['apple']['days'].values()), 5); self.assertNotIn('PRIVATE', json.dumps(page))
+        for p, k in (('apple', {**mine, 'key': pem(g)}), ('apple', {**mine, 'key': 'x'}), ('apple', {**mine, 'vendor': 'x'})): self.assertRaises(pull.Failed, pull.connect, p, k, 'http://h')
+        self.assertEqual({k: d.pull_all()[k] for k in ('apple', 'google')}, {'apple': 'ok', 'google': 'ok'}); page = d.build(); self.assertTrue(page['connected']['google']); self.assertEqual(sum(page['web']['stores']['apple']['days'].values()), 5); self.assertNotIn('PRIVATE', json.dumps(page)); self.assertNotIn('from-vercel', json.dumps(page))
         self.assertEqual(d.pull_all(hours=12), {}); self.assertRaises(d.Wrong, d.web_read, {'stores': {'apple': {'2026-11-10': -1}}})
 
     def test_readings_are_checked(self):

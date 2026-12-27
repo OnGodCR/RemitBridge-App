@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "mkdir -p public && cp index.html page.js page.css public/ && cp -R ../../site/fonts public/fonts",
+  "buildCommand": "mkdir -p public && cp index.html page.js page.css public/ && cp ../../site/favicon.ico ../../site/favicon.svg ../../site/apple-touch-icon.png public/ && cp -R ../../site/fonts public/fonts",
   "outputDirectory": "public",
   "ignoreCommand": "git diff --quiet HEAD^ HEAD -- .",
   "functions": { "api/index.py": { "maxDuration": 60, "excludeFiles": "{data,public}/**" } },

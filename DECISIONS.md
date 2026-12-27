@@ -3090,3 +3090,8 @@ angad.buildz, so day one went up there without him. Instagram can still add him 
 **D279. Downloads come from the stores themselves** (Angad, 2026-12-26: "I would like for you to add downloads as well"). Analytics has an App page with first downloads from the App Store and Google Play, read
 once a day. Overall shows them only when both stores are connected, so one store never looks like the whole number. Each store gets a key that can only read reports, and Angad puts the key files in
 himself. The page says downloads and never users.
+
+**D280. Overall is a board of graphs, and Google Play needs no key** (Angad, 2026-12-26: "add more graphs", "a more dashboard-like feel"; yes to Google trusting the live dashboard). Four tiles, then graphs of price
+checks, visitors, views, followers and downloads; the texts for applications moved to the bottom. Changes D279: Overall shows downloads as soon as one store is read, always with that store's name. Google Cloud
+blocks key files in our project, so Google trusts exactly one thing, the live `remitbridge-posts` site, for ten minutes at a time and only to read reports. Instagram's key now renews when it's a day old
+and weekly after that, because it stopped working once and had to be pasted again. The dashboard has the app's icon in the browser tab.
