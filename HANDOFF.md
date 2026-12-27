@@ -8,8 +8,8 @@ resume. Update it at the end of every working session.
 ## 2026-12-27: email sign-in fixed, and guest sessions counted (D288, D289)
 
 The missing code was a typo (`gmail.con`), and the app now asks about those. The code screen and email are redrawn. Seen in a web render in light and dark; pasting and autofill haven't been tried on a phone.
-1.2.0 (16) was built before this, so **don't submit build 16**: use the next one. Two things aren't live yet: the email (paste `supabase/templates/code.html` and the subject `{{ .Token }} is your RemitBridge code` into Supabase, Authentication, Emails, for both Confirm signup and Magic link) and
-the migration `20261227000000_guest_sessions.sql` (until it's pushed, the two guest rows read 0). Store status: Apple's text and pictures for 1.2.0 are in, not submitted; Google Play's listing is saved, with the content rating's terms box left for Angad.
+1.2.0 (16) was built before this, so **don't submit build 16**: use the next one. The guest sessions migration is live (2026-12-27). Not live yet: the email (paste `supabase/templates/code.html` and the subject `{{ .Token }} is your RemitBridge code` into Supabase, Authentication, Emails, for both Confirm signup and Magic link).
+Store status: Apple's text and pictures for 1.2.0 are in, not submitted; Google Play's listing is saved, with the content rating's terms box left for Angad.
 
 ## 2026-12-27: carousels for January to March (D286, D287)
 

@@ -289,7 +289,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **RemitTok likes, comments and 2x (D281, 2026-12-26):** built and tested in the app; never make up a like or comment. The migration is live and the smoke test is 93/93 (2026-12-26). Left: a try on both phones, new
       store builds with the store answers changed for user comments, his mother's Hindi for the new rows, and someone checking Account, Admin, Comments. The website has the same (its own database and counts), live since 2026-12-26. **Don't submit this to the App Store or Google Play until Angad says so** (2026-12-26).
 
-- [ ] **Version 1.2.0 (D284, D288, D289, 2026-12-27):** the new look, RemitTok comments, and the email sign-in fix. Angad said yes to both stores. Left: the sign-in email in Supabase, the guest sessions migration, the new
+- [ ] **Version 1.2.0 (D284, D288, D289, 2026-12-27):** the new look, RemitTok comments, and the email sign-in fix. Angad said yes to both stores. The guest sessions migration is live. Left: the sign-in email in Supabase, the new
       builds (not 16), the age and content rating answers for comments, then submitting both.
 
 - [ ] **Permission requests:** all 8 sent 2026-09-28; Wise said yes, the rest only

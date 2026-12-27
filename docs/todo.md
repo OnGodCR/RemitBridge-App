@@ -47,7 +47,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 ## Version 1.2.0
 
 - [ ] **Put the new sign-in email in Supabase** (D289): Authentication, Emails, for both Confirm signup and Magic link. Claude can paste it in once you sign in to Supabase in the built-in browser.
-- [ ] **Push the guest sessions migration** (D288): `cd ~/Documents/GitHub/RemitBridge-App && supabase db push`.
+- [x] **Push the guest sessions migration** (D288): live 2026-12-27.
 - [ ] Claude: new builds of 1.2.0 (not 16), then both stores' answers about comments, then send them in. The content rating's terms and Apple's sign-in are yours.
 - [ ] Hindi: 7 new rows on the sign-in screens (`docs/translation-review/hi.md`, marked NEW 2026-12-27).
 
