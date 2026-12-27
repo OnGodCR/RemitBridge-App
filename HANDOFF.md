@@ -9,7 +9,7 @@ resume. Update it at the end of every working session.
 
 A power outage took out the 8 am, noon and 4 pm times, so Angad said to post what was due. **Up:** day one, now ending on a line he recorded as a voice memo, and the prize video on all four platforms, and the $200 carousel on
 Instagram, Facebook and TikTok. Links are in `posts.json`, and both videos are in RemitTok. **Waiting for his OK on the dashboard:** day two (7 pm), "What's the catch?" with more pictures, "Did you eat?" with its new
-NRI line (8 am December 27), and the AI videos for January 2, 3 and 5. Upload pieces for the first two are ready in the session's scratch folder. Stories 17 and 18 (January 6 and 7) are still being drawn.
+NRI line (8 am December 27), and the AI videos for January 2, 3, 5, 6 and 7. Upload pieces for the first two are ready in the session's scratch folder. Next to make: the AI video for January 9.
 The REMIT message sends blog post 1 until the next post goes up. Meta Business Suite takes at most 10 pictures, and December 28's carousel has 11.
 
 ## 2026-12-26: website numbers on the dashboard (D275, D276)
