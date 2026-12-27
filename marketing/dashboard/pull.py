@@ -3,14 +3,19 @@
 On this Mac the keys live in the Keychain, under "RemitBridge dashboard". On the live site they live in its private storage. Never in git. Checked against the platforms' own pages on
 2026-12-24. What each one allows, and how to get its key, is in README.md."""
 import hashlib, json, re, secrets, subprocess, time
-from datetime import datetime
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 SERVICE, CHANNEL, PAGE = 'RemitBridge dashboard', 'UC1X4PqWoOw5WNRM4CamW90g', 'RemitBridge Labs'
 IG, FB, TT = 'https://graph.instagram.com', 'https://graph.facebook.com/v27.0', 'https://open.tiktokapis.com/v2'
-ASKS = {'youtube': ['key'], 'instagram': ['token'], 'facebook': ['token'], 'tiktok': ['key', 'secret']}
+ASKS = {'youtube': ['key'], 'instagram': ['token'], 'facebook': ['token'], 'tiktok': ['key', 'secret'], 'website': ['token']}
+VERCEL, TEAM = 'https://api.vercel.com/v1/query/web-analytics/visits', 'team_gaDcxoRAA9vxUwM41Q1I2rO1'
+SITES = {'main': 'prj_epLaetvsPG5Tu7FGWjTKQ3oyyuit', 'app': 'prj_NAydfKbdmZSOQdRnLAz7D9mkOuLP'}  # remitbridgelabs.org and app.remitbridgelabs.org
+COUNTED = {'app': '2026-12-26'}  # Vercel says the day the project was made, but this one's pages had no counter until then
+LISTS = {'countries': 'country', 'pages': 'requestPath', 'from': 'referrerHostname', 'devices': 'deviceType'}
 
 
 class Failed(Exception):
@@ -35,7 +40,7 @@ def forget(platform):
 
 def connected():
     ok = lambda v: bool(v) and (v.get('refresh') if 'secret' in v else True)
-    return {p: bool(ok(recall(p))) for p in ('tiktok', 'youtube', 'instagram', 'facebook')}
+    return {p: bool(ok(recall(p))) for p in ASKS}
 
 
 # ---- talking to a platform ----
@@ -136,16 +141,31 @@ def tiktok(links, token=None):
     return {'followers': int(me['follower_count']), 'posts': posts}
 
 
+def website(token=None, now=None):
+    """Both websites, from Vercel Web Analytics. The free plan gives lifetime totals, but the days and the lists only for the last 31 days."""
+    h = {'Authorization': f"Bearer {token or need('website')['token']}"}; now = now or datetime.now(timezone.utc)
+    window = {'since': f'{now - timedelta(days=29):%Y-%m-%d}T00:00:00.000Z', 'until': f'{now:%Y-%m-%dT%H:%M:%S}.000Z'}
+    def get(site, by=None): return ask('Vercel', f"{VERCEL}/{'aggregate' if by else 'count'}", {'projectId': SITES[site], 'teamId': TEAM, **({'by': by, 'limit': 100, **window} if by else {})}, h)
+    asks = [(s, by) for s in SITES for by in (None, 'day', *LISTS.values())]
+    with ThreadPoolExecutor(6) as pool: got = dict(zip(asks, pool.map(lambda a: get(*a), asks)))
+    try:
+        return {s: {'since': COUNTED.get(s) or got[s, None]['query']['since'][:10], **numbers(visitors=got[s, None]['data']['visitors'], pageviews=got[s, None]['data']['pageviews']),
+            'days': {r['timestamp'][:10]: [int(r['visitors']), int(r['pageviews'])] for r in got[s, 'day']['data']},
+            **{k: [[r[by], int(r['visitors']), int(r['pageviews'])] for r in got[s, by]['data']] for k, by in LISTS.items()}} for s in SITES}
+    except (KeyError, TypeError): raise Failed('Vercel answered in a way this dashboard does not know.') from None
+
+
 PULL = {'tiktok': tiktok, 'youtube': youtube, 'instagram': instagram, 'facebook': facebook}
 
 
 # ---- connecting ----
 def connect(platform, keys, home):
     """Try the key once, and keep it only if it works. TikTok has a sign-in page of its own: this returns where to go."""
-    if platform not in ASKS: raise Failed('Pick one of the four platforms.')
+    if platform not in ASKS: raise Failed('Pick one of the platforms on the page.')
     k = {n: str(keys.get(n, '')).strip() for n in ASKS[platform]}
     if not all(re.fullmatch(r'[\w.|~+/=-]{8,600}', v) for v in k.values()): raise Failed("That doesn't look like a whole key. Copy it again and paste all of it.")
     if platform == 'youtube': youtube({}, k['key']); remember(platform, k)
+    elif platform == 'website': website(k['token']); remember(platform, k)
     elif platform == 'instagram': instagram({}, k['token']); remember(platform, {**k, 'since': time.time()})
     elif platform == 'facebook':  # a personal token: swap it for the Page's own, which doesn't run out
         pages = ask('Facebook', f'{FB}/me/accounts', {'fields': 'name,access_token', 'access_token': k['token']}).get('data', [])

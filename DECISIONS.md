@@ -3067,3 +3067,12 @@ The five carousels after December 26's got made the same night, at his word, so 
 **D274. The app site counts visits with Vercel Web Analytics** (Angad, 2026-12-26). It was left out before only because it had to be turned on in Vercel's dashboard, which he has now done.
 `site/build.mjs` puts the script on every page through `<!--HEAD-->`, and the privacy policy says so (dated December 26). Partner links still keep their own count. The unsubscribe page
 removes the code in its link before analytics sees the address, because that code can unsubscribe someone. The app carries the same policy, so its next version asks signed-in people to accept again.
+
+**D275. Website numbers on the dashboard, and five tabs** (Angad, 2026-12-26: "add a website analytics tab", for "impact metrics"; "there's a lot of tabs right now"). Analytics holds Social,
+Website and Posts, and Claude holds Docs, Jobs and Songs. Website shows visitors, page views, countries and app accounts for both sites, with a button that copies them. It's read once a
+day, which is Claude's pick, because the timer already runs then and visits are few. The dashboard needs its own Vercel token, made by Angad. App accounts stay a hand count for now, because counting them
+from outside needs a new door into the database. Repeat visitors on another day count again, and the page says so.
+
+**D276. The song list is songs people know** (Angad, 2026-12-26: "I want to use songs that are like actually trending. Some of these like I've never heard of"). Changes D265's list: 35 songs from the Hot 100, Spotify's US
+chart and three Reels lists, no unknown instrumentals. This runs into D245: Instagram's help page says its library is for "personal, non-commercial use" and that some business accounts can't open it. He
+hasn't decided what to do about that yet, so no carousel gets one of these until he does.

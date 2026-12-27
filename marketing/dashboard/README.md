@@ -5,7 +5,7 @@ Every post from December 25, 2026 to March 24, 2027, plus what is already up: it
 **Open it:** https://remitbridge-posts.vercel.app, on any computer or phone. It is private: Vercel asks Angad to sign in with his own Vercel
 account first. `open.command` opens the same address.
 
-Six places (Angad, 2026-12-25: "its not very easy to navigate so making it cleaner would help"; it had seven). On a phone they sit at the bottom.
+Five places (Angad, 2026-12-26: "there's a lot of tabs right now"). Don't add a sixth: a new page goes inside one of these. On a phone they sit at the bottom.
 
 - **Home:** everything waiting for his OK: today and the next two days, then posts made early. A post whose day passed stays at the top.
 - **Calendar:** a month, a week and a day view, laid out like Google Calendar. Red needs him, yellow is approved and waiting for its time, green is
@@ -13,9 +13,8 @@ Six places (Angad, 2026-12-25: "its not very easy to navigate so making it clean
   made shows its blog post's own picture, or a plain drawing of what kind of post it is: never a pretend thumbnail.
 - **Scripts:** what to film, by filming day, plus the 13 long videos and what he has filmed. **He can rewrite any script he records** ("Edit it"), and
   go back to Claude's version. A half-written one stays in his browser until he saves or cancels.
-- **Results:** the numbers for every platform together, when posts do best, and every post that is up.
-- **Docs:** every Google Doc Claude has written for Angad, with a link to each (`docs.json`).
-- **Claude:** the jobs Claude does over and over, with when each was last done (`jobs.json`), and 30 to 50 songs to pick from (`songs.json`), so he can
+- **Analytics:** Social (every platform together, and when posts do best), Website (both websites, D275) and Posts (every post that is up).
+- **Claude:** Docs is every Google Doc Claude has written for Angad (`docs.json`), Jobs is the jobs Claude does over and over, with when each was last done (`jobs.json`), and Songs is 30 to 50 to pick from (`songs.json`), so he can
   see it's happening (D265).
 
 Links to the old tabs still work.
@@ -88,7 +87,7 @@ what one request can carry.
 ## The numbers
 
 `pull.py` asks each platform through its own free, official API, once a day, when the page is opened with numbers over 12 hours old, or with the
-Refresh button. It can only read. Angad connects each platform once, under Results, where the steps are. Keys go into the private store (on a
+Refresh button. It can only read. Angad connects each platform once, under Analytics, where the steps are. Keys go into the private store (on a
 local copy, the Mac's Keychain), and never into git or the chat.
 
 - **YouTube:** an API key. Views, likes, comments, subscribers.
@@ -99,6 +98,10 @@ local copy, the Mac's Keychain), and never into git or the chat.
   WhatsApp ones. They come through a login configuration, "RemitBridge posts" (1677500560512166: `pages_show_list`, `pages_read_engagement` and
   `read_insights`, a user token), picked in the Graph API Explorer under Configurations.
 - **TikTok:** a sandbox app, which needs no review. It does return video numbers.
+- **The websites (D275):** a Vercel access token, connected under Analytics, Website. Vercel's free plan gives totals since the start but the days, pages, countries,
+  sources and devices only for the last 31 days, so every reading adds its days and countries to the ones already kept (`web` in the store). Without the token,
+  `dashboard.py web '<share link>' < reading.json` puts up a reading Claude took through its Vercel connection.
+- **App accounts:** counted by hand in Supabase (a total, never names) and sent the same way, as `{"people": {"accounts": 9}}`. The page shows the date.
 
 All four work with their real keys (2026-12-25: all 9 posts read on each). A platform is
 read the moment it connects, and `#/results/instagram` (or any platform's name) opens straight to the box for its key. Also not confirmed: whether Vercel's

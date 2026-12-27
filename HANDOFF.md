@@ -5,6 +5,11 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-26 (see the sections just below; the older status after them is kept for history)
 
+## 2026-12-26: website numbers on the dashboard (D275, D276)
+
+The posts dashboard has five tabs, and Analytics, Website shows both websites and the app's account count. It starts from a reading Claude took by hand on December 26. **It updates by itself only once Angad
+connects a Vercel token there.** The song list is all well-known songs now, and he still has to decide whether to use them, because of Instagram's rule on business use.
+
 ## 2026-12-26: visits to the app site (D274)
 
 app.remitbridgelabs.org counts visits with Vercel Web Analytics: the numbers are in Vercel, project remitbridge-app-site, Analytics. `site/build.mjs` adds the script to every page.

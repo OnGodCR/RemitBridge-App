@@ -13,8 +13,9 @@ it there, and runs a copy here for trying changes.
   dashboard.py ok <id>               may this go up? Fails unless he approved it as it is now. Always run it before posting
   dashboard.py made <id>             a post is finished, or finished again, so ask him to approve it
   dashboard.py posted <id> <platform> <link> [himself]      a post went up. "himself" when Angad posted it
+  dashboard.py web <share link> < reading.json    put a website reading done by hand, or the app's accounts, on the live site
   dashboard.py pull                  get the numbers from every platform connected on this Mac
-  dashboard.py read <platform> < reading.json               save numbers that were read by hand
+  dashboard.py read <platform> < reading.json               save numbers that were read by hand. The platform "website" takes {"sites": ..., "people": ...}
 
 Claude's side is in git: calendar.json is the plan (../calendar/plan.py makes it), posts.json is what got made and where it's up, and
 docs.json is the list of Google Docs, jobs.json is what Claude does over and over, and songs.json is the songs to pick from. Angad's
@@ -76,7 +77,7 @@ if LIVE:  # no Keychain there
     pull.recall = lambda p: kept('keys', dict).get(p)
     pull.remember = lambda p, v: keep('keys', dict, lambda k: k.__setitem__(p, v)) and None
     pull.forget = lambda p: keep('keys', dict, lambda k: k.pop(p, None)) and None
-    pull.connected = lambda: (lambda k: {p: bool(k.get(p) and ('secret' not in k[p] or k[p].get('refresh'))) for p in PLATFORMS})(kept('keys', dict))
+    pull.connected = lambda: (lambda k: {p: bool(k.get(p) and ('secret' not in k[p] or k[p].get('refresh'))) for p in pull.ASKS})(kept('keys', dict))
 
 
 # ---- the posts ----
@@ -98,7 +99,7 @@ def files():
 
 
 def build(today=None):
-    with ThreadPoolExecutor(4) as pool: marks, numbers, have, on = [f.result() for f in (pool.submit(kept, 'marks', dict), pool.submit(kept, 'numbers', list), pool.submit(files), pool.submit(lambda: pull.connected()))]
+    with ThreadPoolExecutor(5) as pool: marks, numbers, web, have, on = [f.result() for f in (pool.submit(kept, 'marks', dict), pool.submit(kept, 'numbers', list), pool.submit(kept, 'web', dict), pool.submit(files), pool.submit(lambda: pull.connected()))]
     today = today or datetime.now(PACIFIC).date().isoformat(); done = load(POSTS, {}); planned = {p['id']: p for p in load(CALENDAR, [])}; out = {}
     for i in {**planned, **done}:
         p = {**planned.get(i, {}), **done.get(i, {}), 'id': i}; p['links'] = p.get('links', {}); p['need'] = targets(p); p['v'] = version(p)
@@ -123,7 +124,7 @@ def build(today=None):
         p['late'] = p['state'] not in ('posted', 'skipped') and p['date'] < today
         p['face'] = p.get('face', 'film' in p or 'of' in p)
     every = marks.get('all', {})
-    return {'talk': every.get('talk', []), 'seen': None if every.get('unread') else every.get('read'), 'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'insights': insights(out, numbers), 'platforms': list(PLATFORMS), 'connected': on, 'docs': load(HERE / 'docs.json', []), 'jobs': load(HERE / 'jobs.json', []), 'songs': load(HERE / 'songs.json', {})}
+    return {'talk': every.get('talk', []), 'seen': None if every.get('unread') else every.get('read'), 'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'insights': insights(out, numbers), 'platforms': list(PLATFORMS), 'connected': on, 'web': web, 'docs': load(HERE / 'docs.json', []), 'jobs': load(HERE / 'jobs.json', []), 'songs': load(HERE / 'songs.json', {})}
 
 
 PARTS = [(5, 'Early morning', '5 to 8 am'), (8, 'Morning', '8 to 11 am'), (11, 'Midday', '11 am to 2 pm'), (14, 'Afternoon', '2 to 5 pm'), (17, 'Evening', '5 to 9 pm'), (21, 'Late night', '9 pm to 5 am')]
@@ -264,6 +265,25 @@ def read(platform, reading, at=None):
     keep('numbers', list, lambda old: old.__setitem__(slice(None), thin([*old, new]))); return notes
 
 
+def web_read(new, at=None):
+    """Check a reading of the websites and save it. New days join the old ones, because Vercel forgets a day after a month and this doesn't."""
+    whole = lambda v: isinstance(v, int) and not isinstance(v, bool) and v >= 0
+    pair = lambda v: isinstance(v, list) and len(v) == 2 and all(map(whole, v))
+    if not isinstance(new, dict) or not new or set(new) - {'sites', 'people'}: raise Wrong('A website reading has "sites" and "people", nothing else.')
+    for s, x in new.get('sites', {}).items():
+        if s not in pull.SITES or not (whole(x.get('visitors')) and whole(x.get('pageviews')) and re.fullmatch(r'\d{4}-\d\d-\d\d', x.get('since', ''))): raise Wrong(f'{s}: check the name, the first day and the totals.')
+        if not all(re.fullmatch(r'\d{4}-\d\d-\d\d', d) and pair(v) for d, v in x.get('days', {}).items()): raise Wrong(f'{s}: a day is [visitors, page views].')
+        if not all(isinstance(r, list) and len(r) == 3 and isinstance(r[0], str) and pair(r[1:]) for k in pull.LISTS for r in x.get(k, [])): raise Wrong(f'{s}: a line in a list is [name, visitors, page views].')
+    if not all(whole(v) for v in new.get('people', {}).values()): raise Wrong('People are whole numbers.')
+    at = at or datetime.now().astimezone().isoformat(timespec='minutes')
+    def edit(web):
+        for s, x in new.get('sites', {}).items():
+            old = web.setdefault('sites', {}).get(s, {}); seen = {**{r[0]: at[:10] for r in x.get('countries', []) if len(r[0]) == 2}, **old.get('seen', {})}
+            web['sites'][s] = {**old, **x, 'days': dict(sorted({**old.get('days', {}), **x.get('days', {})}.items())), 'seen': seen}; web['at'] = at  # every country so far, with when it was first read
+        if new.get('people'): web['people'] = {**new['people'], 'at': at}
+    keep('web', dict, edit)
+
+
 def thin(readings, now=None):
     """One reading a day for each platform, and one a week once they're over two weeks old, so the page stays quick."""
     now = now or datetime.now().astimezone(); out = {}
@@ -276,10 +296,11 @@ def pull_all(hours=0, only=None):
     """Ask each connected platform for its numbers. With hours, skip one that was read more recently than that. Returns {platform: message}."""
     said = {}; numbers = kept('numbers', list)
     for platform, on in pull.connected().items():
-        last = next((r for r in reversed(numbers) if r['platform'] == platform), None)
+        last = ({'at': at} if (at := kept('web', dict).get('at')) else None) if platform == 'website' else next((r for r in reversed(numbers) if r['platform'] == platform), None)
         if not on or (only and platform != only) or (hours and last and (datetime.now().astimezone() - datetime.fromisoformat(last['at'])).total_seconds() < hours * 3600): continue
         links = {i: p['links'][platform] for i, p in load(POSTS, {}).items() if platform in p.get('links', {})}
         try:
+            if platform == 'website': web_read({'sites': pull.website()}); said[platform] = 'ok'; continue
             notes = read(platform, pull.PULL[platform](links))
             if platform == 'facebook' and (ends := pull.facebook_ends(pull.recall(platform)['token'])) and ends < datetime.now().timestamp() + 7 * 86400: notes.append(f"Facebook's key stops working on {datetime.fromtimestamp(ends, PACIFIC):%B %-d}. Connect it again with a new one.")
             said[platform] = ' '.join(notes) or 'ok'
@@ -379,6 +400,7 @@ class Page(BaseHTTPRequestHandler):
                 if body['files']: keep('files', dict, lambda f: [f.setdefault(k, {}).update(body['files'].get(k, {})) for k in ('media', 'thumbs')])
                 have = kept('numbers', list); add = [r for r in body['numbers'] if r not in have]
                 if add: keep('numbers', list, lambda old: old.__setitem__(slice(None), thin([*old, *add])))
+                if body.get('web'): web_read(body['web']['new'], body['web']['at'])
                 if body.get('reply'): reply(body['reply']['id'], body['reply']['text'], body['reply'].get('rewrote'))
                 new = news(kept('marks', dict)) if body.get('read') else []
                 if new: keep('marks', dict, lambda m: seen(m, new))
@@ -469,6 +491,8 @@ if __name__ == '__main__':
         elif a[0] == 'posted' and len(a) in (4, 5): posted(*a[1:]); print(f'{a[1]} is up on {a[2]}')
         elif a == ['insights']: tell()
         elif a == ['pull']: print('\n'.join(f'{k}: {v}' for k, v in pull_all().items()) or 'Nothing is connected on this Mac.')
+        elif a[0] == 'web' and len(a) == 2: new = json.load(sys.stdin); web_read(new); visit(a[1])('/sync', json.dumps({'files': {}, 'numbers': [], 'web': {'new': new, 'at': datetime.now().astimezone().isoformat(timespec='minutes')}}).encode()); print('The Website tab has it')
+        elif a == ['read', 'website']: web_read(json.load(sys.stdin)); print('Saved')
         elif a[0] == 'read' and len(a) == 2: print('\n'.join(read(a[1], json.load(sys.stdin))) or 'Saved')
         else: raise SystemExit(__doc__)
     except (Wrong, pull.Failed) as e: raise SystemExit(str(e))

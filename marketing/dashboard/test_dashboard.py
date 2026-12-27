@@ -27,13 +27,14 @@ def platform(name, url, params=None, headers=None, form=None, body=None):
     if 'oauth/token' in url: KEYS['form'] = form; return {'access_token': 'at', 'refresh_token': 'second-refresh'}
     if 'user/info' in url: return {'data': {'user': {'follower_count': 5}}}
     if 'video/list' in url: return {'data': {'videos': [{'id': '111', 'view_count': 30, 'like_count': 6, 'comment_count': 1, 'share_count': 0}], 'has_more': False}}
+    if 'web-analytics' in url: return {'query': {'since': '2026-08-13T00:00:00.000Z'}, 'data': {'visitors': 40, 'pageviews': 90}} if url.endswith('/count') else {'data': [{'timestamp': '2026-12-26T00:00:00.000Z', 'visitors': 3, 'pageviews': 8}] if p['by'] == 'day' else [{p['by']: 'US', 'visitors': 3, 'pageviews': 8}]}
     if url.endswith('/debug_token'): return {'data': {'expires_at': ENDS.get(p['input_token'], 0), 'data_access_expires_at': 0}}
     raise AssertionError(url)
 
 
 class Dashboard(unittest.TestCase):
     def setUp(self):
-        d.POSTS.write_text(json.dumps(UP)); [(TMP / f'{n}.json').unlink(missing_ok=True) for n in ('marks', 'numbers', 'files')]; KEYS.clear()
+        d.POSTS.write_text(json.dumps(UP)); [(TMP / f'{n}.json').unlink(missing_ok=True) for n in ('marks', 'numbers', 'files', 'web')]; KEYS.clear()
         for target, new in (('ask', platform), ('recall', KEYS.get), ('remember', KEYS.__setitem__), ('forget', lambda p: KEYS.pop(p, None))): m = mock.patch.object(pull, target, new); m.start(); self.addCleanup(m.stop)
 
     def call(self, method, path, body=None, headers=None):
@@ -211,6 +212,15 @@ class Dashboard(unittest.TestCase):
             if name == 'Facebook': raise pull.Failed('Facebook said no (190).')
             return platform(name, *a, **k)
         with mock.patch.object(pull, 'ask', broken): self.assertEqual(d.pull_all(), {'youtube': 'ok', 'facebook': 'Facebook said no (190).'})
+
+    def test_websites(self):
+        pull.connect('website', {'token': 'vercel-token-1'}, 'http://h'); d.web_read({'sites': {'main': {'since': '2026-08-13', 'visitors': 30, 'pageviews': 70, 'days': {'2026-11-01': [2, 5]}, 'countries': [['DE', 1, 1]]}}, 'people': {'accounts': 9}})
+        self.assertEqual(d.pull_all(), {'website': 'ok'}); w = d.build()['web']; m = w['sites']['main']
+        self.assertEqual((m['visitors'], m['days'], sorted(m['seen'])), (40, {'2026-11-01': [2, 5], '2026-12-26': [3, 8]}, ['DE', 'US']))  # old days and countries stay
+        self.assertEqual(w['people']['accounts'], 9); self.assertEqual(d.pull_all(hours=12), {}); self.assertNotIn('vercel-token-1', json.dumps(d.build()))
+        for bad in ({}, {'x': 1}, {'sites': {'other': {}}}, {'sites': {'main': {'since': '2026-08-13', 'visitors': -1, 'pageviews': 1}}}, {'people': {'accounts': 1.5}}, {'sites': {'main': {'since': '2026-08-13', 'visitors': 1, 'pageviews': 1, 'days': {'2026-12-26': [1]}}}}): self.assertRaises(d.Wrong, d.web_read, bad)
+        with mock.patch.object(pull, 'ask', lambda *a, **k: {'data': 1}): self.assertIn('does not know', d.pull_all()['website'])
+        self.assertEqual(d.build()['web']['sites']['main']['visitors'], 40)
 
     def test_readings_are_checked(self):
         for bad in ({'views': 3}, {'posts': {'a': {'views': -1}}}, {'posts': {'a': {'views': 1.5}}}, {'posts': {'a': {'smiles': 1}}}, {'posts': {'b': {'views': 1}}}, {'followers': True}): self.assertRaises(d.Wrong, d.read, 'tiktok', bad)
