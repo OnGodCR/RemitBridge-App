@@ -72,12 +72,12 @@ It never sends or holds your money, and there's no send button. There are no aff
 RemitBridge is made by RemitBridge Labs, a nonprofit corporation. Prices change, so check the final amount with the provider before you send.
 ```
 
-**What's New** (1.1.0):
+**What's New** (1.2.0):
 
 ```
-You can now watch our videos in the app. Swipe through short ones on fees, exchange rates and what your family really gets, or sit down with a full one. The button is at the top, next to Account, and the learning videos are in Learn too.
+The whole app has a cleaner look. Everything is where you left it, it's just easier on the eyes, and the best price stands out right away.
 
-The app may also ask for a rating once in a while, after you have looked at a few prices.
+RemitTok got better too. Hold a video to play it at double speed, like the ones that helped, and leave a comment if you have a question or a story of your own.
 ```
 
 ### App Privacy ("nutrition label")

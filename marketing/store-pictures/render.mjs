@@ -24,7 +24,7 @@ i{position:absolute;font-style:normal;letter-spacing:-.015em;white-space:nowrap}
 h1{position:absolute;left:0;right:0;text-align:center;line-height:1.08;letter-spacing:-.03em;font-weight:800;z-index:3}
 .r{position:absolute;display:block}
 .ghost{position:absolute;color:#fff;opacity:.2;line-height:1}
-.panel{position:absolute;overflow:hidden;border-radius:${W * 0.058}px;background:#f9fafb;box-shadow:0 0 0 ${W * 0.0045}px #bfe3d5}
+.panel{position:absolute;overflow:hidden;border-radius:${W * 0.058}px;background:#fff;box-shadow:0 0 0 ${W * 0.0045}px #bfe3d5}
 .panel img{display:block}
 .fade{position:absolute;left:0;right:0;bottom:0;height:${H * 0.12}px;background:linear-gradient(rgba(255,255,255,0),#fff);z-index:4}`;
 const browser = await chromium.launch({ channel: 'chrome' });

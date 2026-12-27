@@ -5,8 +5,8 @@
  *   node marketing/store-pictures/capture.mjs <group> <width> <height> <scale> <out folder>
  *
  * Groups: tabs, games, remmy, quote. Phone is 440 956 3, tablet 820 1093 2.5. They can run at the
- * same time. The remmy group asks the real assistant one question. The web render pushes "USD"
- * out of the amount box on phones; it was painted over by hand on 2026-12-23.
+ * same time. The remmy group asks the real assistant one question. The phone screens
+ * were last captured 2026-12-26, in the new look (D284).
  */
 // Setup: system Chrome through playwright-core, the web render of the app with two
 // native-only calls patched out at load, and analytics writes blocked so captures leave no
