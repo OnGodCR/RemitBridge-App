@@ -275,39 +275,44 @@ So don't think, "I'm a bank person," or, "I'm an app person." Just put them next
 
 
 ## Cash pickup
-You can send money home even if your family doesn't have a bank account. It's called cash pickup. So they go to a counter, they show an ID and a number, and they walk out with cash.
+If your family back home doesn't have a bank account, you can still send them money, and it's called cash pickup. So you pay for it on your phone over here, and then your mom goes to a store or a counter near her house. She shows them her ID, and a number that you give her, and they hand her the cash.
 
-And it's great if somebody doesn't have a bank account, or if the bank's an hour away. But it can cost more, and they've got to get there, and they've got to carry it home.
+And it's really good if she doesn't have a bank account, or if the bank's an hour away. But it can cost you more than sending it to a bank. And she has to go get it, and wait in the line, and then she's got to carry all that cash home.
 
-So before you pick it, just ask them. Which one's easier for you?
+So before you pick cash pickup, just call your mom, and ask her which one's easier. Because you're not the one who has to take the bus.
+
 
 ## Bank deposit
-When you send money home, it can go right into your family's bank account. That's called a bank deposit. Nobody stands in a line, nobody carries anything.
+When you send money home, you can make it go straight into your mom's bank account, and that's called a bank deposit. So she doesn't have to go anywhere. She doesn't wait in a line, she doesn't carry cash home on the bus, and the money's just there, in her account.
 
-You need their account number, and you need to get it right. So have them send it to you as a picture, and then read it back to them. I know. It takes a minute. Do it anyway.
+But there's one thing you've got to be careful with, and that's her account number. Because if you type one number wrong, the money could get sent back to you, or it could go to somebody else, and then you're on the phone for a week.
+
+So have your mom send you a picture of it. And then read it back to her, one number at a time. And yeah, it's going to take a while, because she's going to ask you if you've eaten. Do it anyway.
+
 
 ## Correspondent bank
-When your bank sends money to another country, there can be a bank in the middle that nobody told you about. And, okay, say your bank here has never met your mom's bank over there. They don't know each other.
+If you send money home from your bank, there can be another bank in the middle that nobody told you about. And that bank can take some of your money. It's called a correspondent bank.
 
-So they find somebody they both know. That's another bank in the middle, and it passes the money along. That's the correspondent bank.
+So here's why it's there. Let's say your bank is here in the US, and your mom's bank is a small one back home. Those two banks have never worked together. So your bank can't just hand the money over. It has to find another bank that knows both of them, and that one passes the money along. It's kind of like when you give your aunt's gift to your cousin, because he's the one who's flying there.
 
-And sometimes there's two of them. And each one can take a little bit on the way.
+And sometimes there's two of those banks in the middle, and each one can keep a little bit. So before you send it, ask your bank if anybody else is going to take a fee.
+
 
 ## Settlement
-You send money home, and your phone goes, ding, done. But the banks haven't actually moved any money yet. They just both wrote it down.
+You send money home, and your phone says it's done, but your mom says there's nothing in her account. And you're both right. Because the banks haven't actually moved the money yet. And when they do, that's called settlement.
 
-When the money really moves, that's called settlement. After that, nobody owes anybody anything. And banks do a lot of that during business hours.
+So it's like when you owe your friend for lunch. You said, "I'll pay you back," and you wrote it down, and you both know that you owe him. But he can't go and buy anything with that. The settlement is when you actually give him the money.
 
-So that's part of why Friday night can turn into Monday.
+And banks usually do that part during the day, when they're open. So if you send money home from your bank on a Friday night, it might not settle until Monday. And that's why your phone says it's done, and your mom's still waiting.
 Facts: 2 to 5 pm cutoffs and about 72 hours over a weekend, in blog post 10.
 
 ## SWIFT
-If you send money home through your bank, you might see the word SWIFT. And people think it's what moves the money. And, well, kind of. It sends messages.
+If you've ever sent money home from your bank, you've probably seen this word, SWIFT. And it sounds like it's the thing that carries your money. But SWIFT only sends a message.
 
-It's like a really secure text, from one bank to another, that says, "Hey, please pay this person." And then the banks go and move the money themselves, in their own way.
+So let's say you're sending money from your bank here to your mom's bank back home. Your bank uses SWIFT to send her bank a really secure text, and it says, "Hey, please give this person two hundred dollars." And that's the end of SWIFT's job. The actual money goes separately, from one bank to the next one, and that part takes longer.
 
-So if somebody asks where your wire is, SWIFT is the text. The money's got its own trip.
-Facts: SWIFT carries the instruction, in blog post 7.
+So that's why your bank can tell you, "We sent it," and your mom still doesn't have it. The message got there. So if it's taking too long, ask your bank for the SWIFT confirmation, and your mom's bank can use it to look for the money.
+Facts: SWIFT carries the instruction, in blog post 7. The bank's copy of the payment message is how a receiving bank traces a wire.
 
 # Guess
 
@@ -384,43 +389,43 @@ I made that screen up, but go open your own app, and do the same thing. Look up 
 Facts: made-up rates. (0.60 / 19.50 = 3.08%; 400 x 3.08% = $12.31.)
 
 ## First-time rate, or the normal one?
-You send your mom in India five hundred dollars with a new app, and the rate's ninety-six. Next month, it's the same app, and the same five hundred. But the rate's ninety-three. How much less does your mom get? Go.
+You just found a new app for sending money home, and the exchange rate's really good. So you send five hundred dollars to your mom in India, and she gets ninety-six rupees for every dollar. And then next month, you use the same app, and you send the same five hundred. But now it's ninety-three rupees for every dollar. So how many rupees less does your mom get? Go.
 
-It's fifteen hundred rupees less. It's the same app! You didn't do anything wrong, the welcome deal just ran out.
+It's fifteen hundred rupees less! And you didn't do anything wrong. That first exchange rate was a welcome deal, and you only get it one time.
 
-Made-up rates, by the way. So check again on the second one, too.
+I made those numbers up, but a lot of apps do this. So before you send the second one, look at the exchange rate again, because your mom's definitely going to notice.
 Facts: made-up rates. (500 x 3 = 1,500.)
 
 ## What's missing from this receipt?
-You sent three hundred dollars home, and here's your receipt. There's the fee, there's the date, there's a little thank you with a smiley face. So what's missing? Three seconds.
+You just sent three hundred dollars home to your family, and the app gives you this receipt. So it's got the date on it. It's got the fee, that's four dollars. It says thank you, with a smiley face. But the most important number isn't on there. So what's missing? Go.
 
-It doesn't say what your family gets! And that's the one thing you wanted to know.
+It doesn't say how much money your family gets! And that's the whole reason you sent it. You know what you paid, but you don't know how many pesos, or rupees, or whatever they use, your mom's going to have.
 
-And in the US, for most transfers, they've got to tell you that before you pay. So if you can't find it, ask.
+And in the US, for most transfers, the company has to show you that number before you pay. That's a real rule. So if you can't find it, stop, and look for it before you press send.
 Facts: US Remittance Transfer Rule, 12 CFR 1005.31. It covers most transfers over $15 from companies that send a lot of them.
 
 ## Cash pickup, or bank deposit?
-You're sending your mom in Mexico two hundred dollars, and she can get it as cash or in the bank. For cash pickup, the rate's eighteen twenty. For the bank, it's eighteen sixty. So your mom's got a bank account, but she likes the cash. How much is that costing her? Three seconds.
+You're sending two hundred dollars home to your mom in Mexico, and the app asks you how she wants to get it. She can pick it up as cash, or it can go in her bank account. And the exchange rate's different for each one! If it's cash, she gets eighteen pesos and twenty cents for every dollar. If it's the bank, she gets eighteen sixty. So if you pick cash, how many pesos does your mom lose? Go.
 
-It's eighty pesos. Every time.
+It's eighty pesos. And that's every single time you send it. It's the same app, and the same two hundred dollars, and all you did was tap a different button.
 
-And I made that up, and sometimes there's no difference at all. But you've got to tap both of them to find out. So tap both.
+Now, I made those numbers up, and sometimes there's no difference at all. But you won't know until you tap both of them, and look at how much money your mom gets. So tap both.
 Facts: made-up rates. (200 x 0.40 = 80.)
 
 ## Which ad is telling you everything?
-You want to send money home, and you see three ads. One says, "Zero fees!" One says, "Best rate in town!" And one says, "Send two hundred dollars, and they get three thousand seven hundred pesos." Which one's actually telling you something? Go.
+You want to send two hundred dollars home to your family in Mexico, and you see three ads. The first one says, "Zero fees!" The second one says, "Best exchange rate in town!" And the third one says, "Send two hundred dollars, and your family gets three thousand, seven hundred pesos." Only one of those ads tells you everything you need to know. Which one? Go.
 
-It's the last one. Because it's got both numbers in it, what you pay and what they get. The other two are leaving something out.
+It's the third one! Because it's got both of the numbers you need. It tells you what you pay, and it tells you what your family gets. The first one didn't tell you the exchange rate, and the second one didn't tell you the fee. So they could both be taking your money in the part they left out.
 
-So if an ad won't tell you what arrives, that tells you something too.
+I made those numbers up. But next time you see an ad for sending money home, look for how much your family gets. And if it's not there, go and find it before you pay.
 Facts: made-up amounts.
 
 ## Same fee, two companies. Who sends more?
-So this one's real. You're sending two hundred dollars home, from the US to Mexico. There's two companies, and they both charged a six dollar fee. Who got more money there? The bank, or the money transfer shop?
+So this one's real. You're sending two hundred dollars home, from the US to Mexico, and you're looking at two places. One's a bank, and one's a money transfer shop. And they both charge you the same fee, it's six dollars. But one of them gets more money to your family. Which one? Go.
 
-It was the bank! It cost about eight dollars in total, and the shop was almost ten. It was all in the exchange rate.
+It's the bank! Sending it from the bank cost about eight dollars in total, and the shop cost almost ten. And the fee was the same, so where did the rest of it go? It was in the exchange rate. The shop gave you fewer pesos for every dollar, and nobody tells you that part.
 
-And that's one route, in August 2025. On yours, it could be the other way around. So check.
+And that's from the World Bank, for one route, in August 2025. So on yours, it could be the other way around. So before you send money home, look at how many pesos your family gets, and pick that one.
 Facts: $8.24 and $9.95 on $200, World Bank Remittance Prices Worldwide, August 2025, in blog post 2.
 
 # True or false
@@ -493,34 +498,36 @@ But don't stop looking it up! Because now you know what the real one is. So you 
 Facts: made-up rates, 95 and 93 rupees.
 
 ## A transfer sent Friday evening can wait until Monday
-You send money home with a bank wire on Friday evening, and it might not move until Monday. True or false?
+It's Friday evening, and you send money home to your family from your bank, with a bank wire. And that money might not even start moving until Monday. True or false?
 
-True! The banks have a cutoff in the afternoon, and after that, it's the weekend. So your money's just sitting there. Having a better weekend than you, probably.
+True! So your bank has a time every afternoon when it stops sending wires. It's usually somewhere between two and five. And if you send it after that, on a Friday, then it's the weekend, and the bank's closed. So your money just sits there for about three days, and your mom keeps checking her account.
 
-Some apps are faster. But if it's a bank wire, send it before Friday.
+Some apps don't stop for the weekend, so they can be faster. But if you're using a bank wire, send it by Thursday, and then nobody's calling you on Sunday, asking where it is.
 Facts: 2 to 5 pm cutoffs and about 72 hours, in blog post 10.
 
 ## You can cancel most transfers from the US within 30 minutes
-You're sending money home, and you mess up. You've got thirty minutes to cancel it. True or false?
+You're sending money home to your mom, and you press send, and then you see it. You sent it to the wrong person. But if you're in the US, you usually have thirty minutes to cancel it, and get all your money back. True or false?
 
-True, for most transfers from the US. You get your money back, and the fee too. But only if nobody's picked it up yet, and it hasn't landed.
+True! For most transfers from the US, that's a real rule. And you get the fee back, too, so it's like you never sent it. But it only works if nobody's picked up the cash yet, and if the money isn't already in their bank account. So you've got to be fast.
 
-So check the name right after you send. Like, right after. Before you put the phone down.
+So right after you send money home, like, before you put your phone down, look at the name and the amount one more time. Because you've only got thirty minutes, and it's way harder to fix it tomorrow.
 Facts: US Remittance Transfer Rule, 12 CFR 1005.34, in blog post 29.
 
 ## How you pay can change the price
-You're sending money home, with the same app and the same amount. And the price changes depending on how you pay. True or false?
+Let's say you're sending two hundred dollars home to your mom. It's the same app, and it's the same two hundred dollars. But if you pay with a credit card, it can cost you more than if you pay from your bank account. True or false?
 
-True! Your bank account's often the cheap one. A credit card can cost more, and sometimes your card company adds its own charge on top. So you get charged twice, for being in a hurry.
+True! With a lot of apps, paying from your bank account is the cheap one, and it's just a little slower. If you pay with a credit card, the app can charge you a bigger fee. And then your card company might charge you, too, because to them, it's like you took out cash. So you can get charged two times for the same transfer.
 
-So before you send, tap the other option, and just look.
+So before you send money home, tap the other ways to pay, and look at how the price changes. You're allowed to look. It's free.
+
 
 ## The person receiving it never pays anything
-You're sending money home. And once you've paid the fee, your family gets all of it. True or false?
+You're sending two hundred dollars home to your mom, and you already paid the fee. So your mom gets all of it, and she doesn't have to pay anything on her side. True or false?
 
-False. Sometimes there's a charge on their side. Their bank takes a bit, or the pickup place does. And they might not even tell you, because they don't want you to feel bad.
+False! Sometimes she does. Her bank might take some of it when the money comes in, or the place where she picks up the cash might charge her. And the sad part is, she might not even tell you. Because she knows you worked for that money, and she doesn't want you to feel bad.
 
-So ask them. "How much did you actually get?" It's a good question.
+So after you send it, call her, and ask her, "Mom, how much money did you actually get?" And if it's less than what the app told you, now you know, and you can try a different way next month.
+
 
 # Spot the scam
 
@@ -607,32 +614,36 @@ And they go after people who just moved here, because you don't know anybody yet
 
 
 ## "It has to be crypto"
-Somebody you've never met wants you to send them money, and they say this. "You can pay any way you want, as long as it's crypto."
+If somebody tells you to send them money, and it has to be crypto, that's how you know it's a scam. And if you send money to other countries a lot, you're going to hear this one. So maybe it's a landlord, or somebody who's selling you something, and they go, "Sorry, I can only take crypto."
 
-So, okay, why does it have to be crypto? Because once it's sent, you can't get it back. There's no bank to call. And they know that.
+So why does it have to be crypto? Because once you send crypto, it's really hard to get it back. If you pay with a card, you can call your bank. But with crypto, there's nobody to call. And they know that, so that's why they want it.
 
-And crypto can be a fine way to send money, if you picked it. But if a stranger's telling you it's the only way, that's your answer.
+And look, some people send crypto home to their own family, and that's fine, they picked it. But if somebody you've never met says it's the only way you can pay them, don't pay them.
+
 
 ## The boss who texts for money
-If your boss ever texts you for money, wait a second. It goes like this. "Hey, I'm in a meeting, can't talk. Can you send four hundred dollars to this person? I'll pay you back today."
+If your boss texts you and asks you to send somebody money, it's probably a scam. And they love doing this to people who just started a job, or who just moved here, because you don't want to say no to your boss. So the text goes, "Hey, I'm in a meeting, I can't talk. Can you send four hundred dollars to this person? I'll pay you back today."
 
-And you want to help, because, well, it's your boss. But look at the number. It's a new one. And he can't talk. It's funny how they can never talk.
+And you want to help him, because you need this job. But look at the phone number. It's one you've never seen before. And he can't talk, so you can't hear his voice, and that's on purpose.
 
-So walk over there. Or call the number you already have. And if it's real, he'll understand.
+So go find your boss, or call the number that you already had for him. And if it was really him, he's going to be glad you checked. And if it wasn't, that's four hundred dollars you can still send home to your mom.
+
 
 ## The job that sends you a check first
-This is how a fake job gets you to send a stranger twelve hundred dollars. So you got the job! And they mail you a check for two thousand dollars, for your equipment. And you just need to send twelve hundred of it to their supplier.
+If you just moved here and you're looking for a job, watch out for this one, because it can take twelve hundred dollars from you. So you apply for a job online, and you get it, and it's really easy. And they mail you a check for two thousand dollars, so you can buy a laptop. And they go, "Just put it in your bank, and send twelve hundred of it to the guy who sells the laptops."
 
-So here's the trick. The check's fake. It looks fine at your bank for a few days, so you send the twelve hundred. And then it bounces, and the money you sent was yours.
+And here's the trick. The check's fake. But your bank doesn't know that yet, so for a few days, it looks like you have the money. So you send the twelve hundred. And then the check bounces, and the bank takes all of it back. And the twelve hundred you sent, that was your own money.
 
-So if a job sends you money and wants some of it back, that's not a job.
+So if a new job gives you a check, and then asks you to send some of it to somebody else, don't. A real job pays you, and then it's yours.
+
 
 ## One more fee to release your money
-This scam gets you to keep paying for money that isn't there. "Your money's ready. There's just a small fee to release it." So you pay. And then there's a customs fee. And then there's an insurance fee.
+If somebody tells you that you've got money waiting, and you just need to pay a fee to get it, that's a scam. And they do this a lot to people who send and get money from other countries, because it sounds kind of real. So they go, "There's a package of money here for you. You just need to pay fifty dollars to release it." So you pay the fifty.
 
-So when does it stop? It stops when you stop. There's no money at the end of this one, there's just one more fee.
+And then they call you back, and now there's a customs fee. So you pay that. And then there's an insurance fee. And there's always going to be one more, because there was never any money. The fees are the whole scam.
 
-And I know it's hard, because you've already paid so much. But what you've paid is gone, and the next one's still yours. Keep it.
+And I know it's hard to stop, because you already paid so much, and you want it back. But the next fifty dollars is still yours. So keep it, and tell somebody in your family what happened.
+
 
 # Things parents say
 
@@ -711,29 +722,33 @@ So if you can't go home this year, that's okay. Just call her a little longer to
 
 
 ## You look thin
-You live in another country, so your mom only sees you on video calls. And every time, she goes, "You look thin." And you've gained ten pounds. You have the pictures. And it doesn't matter.
+If you moved away from home, your mom's only ever seeing you on a video call. And every time you pick up, she goes, "You look thin." And you've gained ten pounds since you moved here. You have pictures. And it doesn't matter, she's looking right at you, and you look thin.
 
-Because she can't cook for you from over there, right? So this is what she's got. She's got a phone, and she's got, "You look thin."
+And I think it's because she can't cook for you anymore. She used to just put food in front of you, and now you're in another country, and you're telling her that you had cereal for dinner. So she can't do anything about it, and saying "you look thin" is all she's got.
 
-So go, "Yeah, I miss your food." And then watch what happens to her face.
+So next time, don't argue with her. Just go, "Yeah, Mom, I miss your food." And then watch her face.
+
 
 ## Don't send anything this month
-You send your mom money every month, and then one day she goes, "Don't send anything this month." So what happened? Because she's never said that before.
+You send money home to your mom every single month. And then one day she calls you, and she goes, "Don't send anything this month." And that's weird, right? Because she's never said that before.
 
-And it turns out she heard you were sick. Somebody told her you missed work. So now she's the one who's trying to take care of you. By saying no.
+So you ask your sister. And it turns out that somebody told your mom you were sick, and that you missed a week of work. So she worked it out, and she figured you don't have a lot of money right now. And she's all the way over there, so this is the only way she can take care of you. She can tell you to keep your money.
 
-And you're going to send it anyway, and she's going to be mad. And that's just, like, how you two say I love you.
+And you're going to send it anyway. And she's going to be so mad. But I think that's just how you two say "I love you."
+
 
 ## Call me when you get there
-You live in another country now, and your mom still says this. "Call me when you get there." And you're thirty-four. And you're going to the store.
+If you live far away from your mom, she still tells you this every time. "Call me when you get there." And you're thirty-four years old. And you're going to the grocery store.
 
-But a long time ago, you got on a plane, and she stood there until she couldn't see it anymore. And then she waited for a call. And I think she's kind of been waiting for that call ever since.
+But think about it from her side. A long time ago, you got on a plane, and you moved to another country. And she stood there at the airport until she couldn't see you anymore. And then she went home, and she sat next to the phone, and she waited for you to call and say that you made it. And that was probably the longest day of her life.
 
-So just text her. "Here." It takes one second.
+So I think part of her's still sitting there, next to that phone. So when you get to the store, just text her, "I'm here, Mom." It takes you, like, one second.
+
 
 ## Keep the receipt
-If you send money home, your mom's right about one thing. "Keep the receipt." For everything. For a sandwich. There's a drawer in that house with receipts from 1998.
+If you send money home, there's one thing your mom's completely right about. "Keep the receipt." And she says it about everything. She's got a drawer back home, with a receipt in it from 1998, for a fan. And she doesn't even have the fan anymore.
 
-But okay, with sending money? She's right. If it's late, or it's short, that receipt's got the number on it, and that's how you get it fixed.
+But with sending money, she's right. Because let's say the money's late, or your mom gets less than she was supposed to. The company's going to ask you for the number on that receipt, and it also says what day the money was supposed to get there, and how much. So that's how you prove it, and that's how you get it fixed.
 
-So keep the receipt. And don't tell her I said she was right, because we're never going to hear the end of it.
+So take a screenshot of it, every time you send. And please don't tell her I said she was right.
+
