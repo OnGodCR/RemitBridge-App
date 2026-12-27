@@ -146,10 +146,12 @@ Remmy: tap the assistant, allow the AI disclosure, and ask "open account setting
 
 Signing in: on the Account tab choose Continue with email and enter the review address given in the sign-in details; a password field appears in place of the code. Use the password given there.
 
-RemitTok (new in 1.2.0): short videos made by RemitBridge Labs only; people can't upload any. Anyone signed in can like a video or leave a comment. Every comment is filtered before it is posted, and has Report and Hide this person in its menu. Two reports hide a comment until we look at it, and we can delete comments and stop an account from commenting. The rules are in our terms, and people can reach us at hello@remitbridgelabs.org.
-
 Account deletion: Account > Delete account.
 Contact: hello@remitbridgelabs.org
+
+RemitTok: a feed of our own short videos about fees, exchange rates and scams. Tap the video button at the top of Compare and swipe up for the next one. Every video is made by RemitBridge Labs, and people can't upload any.
+
+New in 1.2.0: signed-in people can like a video or leave a comment (user-generated content). To test it, sign in with the review account and open the comments on any video. Every comment is filtered before it is posted, and its menu has Report and Hide this person. Two reports hide a comment until we look at it, and we can delete comments and stop an account from commenting. The rules are in our terms: https://app.remitbridgelabs.org/terms
 ```
 
 Export compliance: answered in the app's config (`usesNonExemptEncryption: false`), so App
