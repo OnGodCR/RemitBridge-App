@@ -21,8 +21,9 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Film 19 short videos** (due 2026-12-31).
 - [ ] **Film the second long video** (due 2027-01-02): sideways, about five minutes. After that, one every Saturday.
 - [x] **Press OK on the 9 finished posts**: all nine, 2026-12-25. They go up on their days, starting with December 26 at 8 am.
-- [ ] **OK 8 videos on the dashboard**: day two and "What's the catch?" first (both are for today), then "Did you eat?" (tomorrow, 8 am) and January 2, 3, 5, 6 and 7.
-- [ ] **Accept two collaborator invites as angad.buildz** for day one: the one waiting on Instagram, and YouTube's, which only works from the link Claude sent.
+- [x] **OK the finished videos on the dashboard**: all of them, 2026-12-26.
+- [ ] **Accept the collaborator invites as angad.buildz**: day one's is waiting on Instagram, and one YouTube link, the one Claude sent, covers day one, "What's the catch?" and day two.
+- [ ] **Sign back in to Instagram in Chrome** as remitbridgelabs, so Claude can invite angad.buildz to "What's the catch?" and day two.
 - [x] **Connect the platforms to the dashboard**: all four are connected and reading (2026-12-25).
 - [ ] **Give Facebook a new key by March 25** (due 2027-03-18): Facebook stops sharing the numbers after 90 days. The dashboard says so in the last week, and the steps are on its Analytics page.
 - [ ] **Connect Vercel on the dashboard**: Analytics, Website, at the bottom, about 2 minutes. Until then the website numbers stay at December 26's.

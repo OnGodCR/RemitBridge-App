@@ -7,10 +7,10 @@ resume. Update it at the end of every working session.
 
 ## 2026-12-26, evening: what's up and what waits (D278)
 
-A power outage took out the 8 am, noon and 4 pm times, so Angad said to post what was due. **Up:** day one, now ending on a line he recorded as a voice memo, and the prize video on all four platforms, and the $200 carousel on
-Instagram, Facebook and TikTok. Links are in `posts.json`, and both videos are in RemitTok. **Waiting for his OK on the dashboard:** day two (7 pm), "What's the catch?" with more pictures, "Did you eat?" with its new
-NRI line (8 am December 27), and the AI videos for January 2, 3, 5, 6 and 7. Upload pieces for the first two are ready in the session's scratch folder. Next to make: the AI video for January 9.
-The REMIT message sends blog post 1 until the next post goes up. Meta Business Suite takes at most 10 pictures, and December 28's carousel has 11.
+A power outage took out the 8 am, noon and 4 pm times, so everything went up in the evening instead. **All of December 26 is up:** the prize video, day one, the $200 carousel (not on YouTube), "What's the catch?" and day two.
+Links are in `posts.json`, and the videos are in RemitTok. Day two was cut again before it went up, because four of his seven clips, his real hook among them, had been missed in Drive: **list every clip in Drive before cutting.**
+**Next:** "Did you eat?" at 8 am December 27 (approved), the carousel at noon (approved), then day three at 4 pm and "Who do you send money to?" at 7 pm, which he still has to film. **Nothing waits for his OK:** he approved every finished post on December 26, through January 7's AI video and five later ones. Next to make: the AI video for January 9.
+The REMIT message in Meta follows the newest post, so change it with each one. Meta Business Suite takes at most 10 pictures, and December 28's carousel has 11. Instagram got signed out in his Chrome, so invites to angad.buildz wait for him to sign back in.
 
 ## 2026-12-26: website numbers on the dashboard (D275, D276)
 
@@ -25,8 +25,7 @@ app.remitbridgelabs.org counts visits with Vercel Web Analytics: the numbers are
 ## 2026-12-26: his own videos (D273)
 
 Day one, day two and "What's the catch?" are cut from his takes by `marketing/my-videos/cut.py`, with real stock footage over him. Finished files and footage stay on his Mac (`work/`, git-ignored).
-The dashboard shows a 1080p copy of a video of his until it's posted, then the small one. Each needs his OK there before it goes up. Day one goes up as soon as he says yes, the catch
-video at 4 pm and day two at 7 pm on December 26. The carousels for December 27 to 31 are made; December 28's has 11 slides, which Meta Business Suite may not take.
+The dashboard shows a 1080p copy of a video of his until it's posted, then the small one. Each needs his OK there before it goes up. The carousels for December 27 to 31 are made; December 28's has 11 slides, which Meta Business Suite may not take.
 This Mac has well under 1 GB free, so finished copies share disk space (`cp -c`) and old renders get deleted. Stop-motion paper in his videos (D271, below) is over.
 
 ## 2026-12-25: posting started, a week early (D252 to D256)
