@@ -430,7 +430,8 @@ class Page(BaseHTTPRequestHandler):
             if url.path == '/sync':  # from "dashboard.py live": the files it just sent, and readings done by hand
                 if body['files']: keep('files', dict, lambda f: [f.setdefault(k, {}).update(body['files'].get(k, {})) for k in ('thumbs', 'drive')])
                 for name, was in body.get('start', {}).items():  # only ever into an empty place, so it can't undo a click
-                    if name in ('marks', 'web') and was: keep(name, dict, lambda now: now or now.update(was))
+                    if name == 'marks' and was: keep(name, dict, lambda now: now or now.update(was))
+                    elif name == 'web' and was: keep(name, dict, lambda now: [now.setdefault(k, v) for k, v in was.items()])  # the page may have read some of these by itself already
                 have = kept('numbers', list); add = [r for r in body['numbers'] if r not in have]
                 if add: keep('numbers', list, lambda old: old.__setitem__(slice(None), thin([*old, *add])))
                 if body.get('web'): web_read(body['web']['new'], body['web']['at'])
