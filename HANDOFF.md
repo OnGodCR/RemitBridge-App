@@ -5,10 +5,10 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-26 (see the sections just below; the older status after them is kept for history)
 
-## 2026-12-26: a cleaner look for the app, waiting for Angad (D284)
+## 2026-12-26: a cleaner look for the app, going out as 1.2.0 (D284)
 
-Branch `classy-ui`, in its own folder next to this one (`RemitBridge-App-classy-ui`, a partial copy without marketing or the engine). Not merged, not built for the stores. Only looks changed. Checked in a web render at phone size: light, dark,
-Hindi on a narrow phone, and onboarding. Not seen yet: a real phone or the simulator, the largest text sizes, and the receipt steps after a photo is taken. If yes, merge into `main`, then redo the store pictures. If no, delete the branch and the folder.
+Angad said yes, so the look modelled on the two websites is in `main`, and 1.2.0 carries it together with RemitTok's likes, comments and 2x (D281). Checked in a web render at phone size: light, dark, Hindi on a narrow phone, onboarding, the receipt steps with a made-up receipt, and text at
+double size. Not seen on a real phone yet. The store pictures still show the old look and need redoing.
 
 ## 2026-12-26, night: AI videos through January 18 (D282, D283)
 
