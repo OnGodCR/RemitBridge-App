@@ -10,7 +10,7 @@ resume. Update it at the end of every working session.
 A power outage took out the 8 am, noon and 4 pm times, so everything went up in the evening instead. **All of December 26 is up:** the prize video, day one, the $200 carousel (not on YouTube), "What's the catch?" and day two.
 Links are in `posts.json`, and the videos are in RemitTok. Day two was cut again before it went up, because four of his seven clips, his real hook among them, had been missed in Drive: **list every clip in Drive before cutting.**
 **Next:** "Did you eat?" at 8 am December 27 (approved), the carousel at noon (approved), then day three at 4 pm and "Who do you send money to?" at 7 pm, which he still has to film. **Nothing waits for his OK:** he approved every finished post on December 26, through January 7's AI video and five later ones. Next to make: the AI video for January 9.
-The REMIT message in Meta follows the newest post, so change it with each one. Meta Business Suite takes at most 10 pictures, and December 28's carousel has 11. Instagram got signed out in his Chrome, so invites to angad.buildz wait for him to sign back in.
+The REMIT message in Meta follows the newest post, so change it with each one. Meta Business Suite takes at most 10 pictures, and December 28's carousel has 11. Instagram is signed out in his Chrome but signed in as remitbridgelabs in Claude's built-in browser, so invites to angad.buildz go from there (the reel's menu, Manage post, Edit, Add collaborators).
 
 ## 2026-12-26: website numbers on the dashboard (D275, D276)
 
