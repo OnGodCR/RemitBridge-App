@@ -5,6 +5,11 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-26 (see the sections just below; the older status after them is kept for history)
 
+## 2026-12-26: visits to the app site (D274)
+
+app.remitbridgelabs.org counts visits with Vercel Web Analytics: the numbers are in Vercel, project remitbridge-app-site, Analytics. `site/build.mjs` adds the script to every page.
+**Vercel only builds when the last commit of a push changes `site/`** (`ignoreCommand` in `site/vercel.json`), so push a site change on its own or last.
+
 ## 2026-12-26: his own videos (D273)
 
 Day one, day two and "What's the catch?" are cut from his takes by `marketing/my-videos/cut.py`, with real stock footage over him. Finished files and footage stay on his Mac (`work/`, git-ignored).

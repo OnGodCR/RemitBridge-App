@@ -10,7 +10,7 @@ this date.
 | 2 | Terms of service | Done | `site/terms.html`, inside the app, accepted by every account (D188). |
 | 3 | Refund policy | Not needed | The app is free: no purchases, subscriptions or ads, so there is nothing to refund. The terms say it is free. |
 | 4 | Cookie policy | Not needed; covered | The site sets no cookies. The privacy policy now says so, and describes the one thing the site does keep: a random ID in the browser on partner links. The app has no cookies. |
-| 5 | Cookie consent banner | Not needed | No cookies and no third-party trackers. The partner-link visit count is first-party and disclosed. The app is US only. |
+| 5 | Cookie consent banner | Not needed | No cookies and no advertising trackers. Since 2026-12-26 the site counts visits with Vercel Web Analytics, which sets no cookies (D274). The partner-link visit count is first-party and disclosed. The app is US only. |
 | 6 | Form consents | Done | Newsletter off by default (D169); receipt research off by default; a one-time AI permission before Remmy or the model (D175); route-request email optional, used once, then deleted; terms and privacy accepted with an unticked switch (D188). |
 | 7 | No unnecessary data | Done | Accounts optional; a random install ID, not hardware or advertising IDs; WhatsApp numbers hashed; receipts covered on the phone before upload; birth year never stored, only pass or block. |
 | 8 | Audit third-party SDKs | Done; fixed today | Every service that receives data is named in the privacy policy (Supabase, Resend, Apple, Google, Expo, Groq, Cloudflare, Meta, GitHub, Vercel, Frankfurter); Google's ML Kit added today. The security audit found no ad or analytics SDKs. Play's install-referrer library is linked by expo-application but never called. |

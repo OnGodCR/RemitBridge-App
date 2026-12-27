@@ -6,6 +6,11 @@
 <meta name="robots" content="noindex">
 <title>Unsubscribe | RemitBridge</title>
 <meta name="description" content="Stop the RemitBridge newsletter.">
+<script>
+// The link's ?t= code can unsubscribe someone, so analytics gets this page's address without it (D274).
+window.va = function () { (window.vaq = window.vaq || []).push(arguments); };
+window.va('beforeSend', function (event) { return Object.assign({}, event, { url: event.url.split(/[?#]/)[0] }); });
+</script>
 <!--HEAD-->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">

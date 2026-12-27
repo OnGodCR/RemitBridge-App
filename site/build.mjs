@@ -8,7 +8,8 @@
 //   node build.mjs check  only checks the config and the pages, writes nothing
 //
 // In a page:
-//   <!--HEAD-->                  Meta's domain verification tag, when the value is set
+//   <!--HEAD-->                  Meta's domain verification tag, when the value is set, the
+//                                share tags, and Vercel Web Analytics (D274)
 //   <!--FOOTER-->                the footer: links, the © line, the email and the address
 //   {{LEGAL_NAME}}               RemitBridge Labs
 //   {{LEGAL_ENTITY}}             RemitBridge Labs, a Washington nonprofit corporation (the
@@ -57,13 +58,16 @@ export function copyrightLine(c) {
   return `© 2026 ${legalEntity(c)}`;
 }
 
+/** Vercel Web Analytics on every page (D274). Vercel serves the script itself, at this path. */
+const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
+
 export function render(html, c, pagePath = '/') {
   const email = escape(c.CONTACT_EMAIL);
   const address = c.MAILING_ADDRESS.trim();
   const verify = c.META_DOMAIN_VERIFICATION
     ? `<meta name="facebook-domain-verification" content="${c.META_DOMAIN_VERIFICATION}">`
     : '';
-  const head = [verify, shareTags(html, pagePath)].filter(Boolean).join('\n');
+  const head = [verify, shareTags(html, pagePath), ANALYTICS].filter(Boolean).join('\n');
   const footer = [
     '<footer><div class="wrap">',
     '<nav><a href="/">Home</a><a href="/about">About</a><a href="/lab">Full lab</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/licenses">Licenses</a><a href="/support">Contact</a><a href="https://www.remitbridgelabs.org">remitbridgelabs.org</a></nav>',

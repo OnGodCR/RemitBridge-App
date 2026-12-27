@@ -3063,3 +3063,7 @@ video or real photos every few seconds. Paper in his hands is welcome and never 
 finish my word"), and nothing gets denoised, zoomed far or squeezed ("this video has been compressed down"). The stock footage never goes in this public repo, and who made each clip is written
 down next to it on his Mac. The AI videos stay cut paper. Day two goes up at 7 pm and "What's the catch?" at 4 pm on December 26; no post moves to another day ("dont move any posts").
 The five carousels after December 26's got made the same night, at his word, so the hold from D256 is over.
+
+**D274. The app site counts visits with Vercel Web Analytics** (Angad, 2026-12-26). It was left out before only because it had to be turned on in Vercel's dashboard, which he has now done.
+`site/build.mjs` puts the script on every page through `<!--HEAD-->`, and the privacy policy says so (dated December 26). Partner links still keep their own count. The unsubscribe page
+removes the code in its link before analytics sees the address, because that code can unsubscribe someone. The app carries the same policy, so its next version asks signed-in people to accept again.

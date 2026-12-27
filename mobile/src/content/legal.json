@@ -1,5 +1,5 @@
 {
-  "version": "terms December 23, 2026; privacy December 24, 2026",
+  "version": "terms December 23, 2026; privacy December 26, 2026",
   "terms": {
     "title": "Terms of use",
     "updated": "Last updated December 23, 2026",
@@ -311,7 +311,7 @@
   },
   "privacy": {
     "title": "Privacy policy",
-    "updated": "Last updated December 24, 2026",
+    "updated": "Last updated December 26, 2026",
     "blocks": [
       {
         "kind": "paragraph",
@@ -413,7 +413,7 @@
         "kind": "paragraph",
         "spans": [
           {
-            "text": "This site sets no cookies and loads no third-party trackers. Only partner links (pages at /p/ followed by a partner's name) count a visit: they keep a random ID in your browser's storage and record the visit and the partner's name, so we know which partners send people to RemitBridge."
+            "text": "This site sets no cookies and has no advertising trackers. It counts visits with Vercel Web Analytics, from Vercel, the company that hosts the site. For each visit it records the page, the site you came from, your country, and the kind of device, system and browser you use, so we know how many people visit and which pages they read. Partner links (pages at /p/ followed by a partner's name) also count the visit for that partner: they keep a random ID in your browser's storage and record the visit and the partner's name, so we know which partners send people to RemitBridge."
           }
         ]
       },
@@ -979,7 +979,7 @@
             "bold": true
           },
           {
-            "text": " hosts this site."
+            "text": " hosts this site and counts visits to it (Vercel Web Analytics)."
           }
         ]
       },
