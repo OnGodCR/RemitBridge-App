@@ -9,6 +9,7 @@ const MOVED = { scheduled: ['calendar'], ideas: ['calendar'], day: ['calendar', 
 const ICONS = { home: '<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>', calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/>', scripts: '<path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 9h6M9 12.5h6M9 16h3.5"/>', results: '<path d="M4 19.5h16M6 16l4-5 3.5 3L19 7"/>', claude: '<path d="M19.5 11a7.6 7.6 0 0 0-13.6-3.600M4.500 13a7.6 7.600 0 0 0 13.6 3.6"/><path d="M5.500 3.500v4h4M18.500 20.500v-4h-4"/>' };
 // What a color means everywhere: red waits on Angad, yellow is ready for its time, green is up, and plain is still Claude's to make
 const MARKS = { ask: ['Needs you', ['review', 'needs']], ready: ['Ready to go up', ['approved']], done: ['Posted', ['posted']], none: ["Claude's making it", ['idea', 'editing', 'waiting', 'changes', 'skipped']] };
+const nth = (p) => p.slot === 'camera' && p.blog ? p.blog - (p.blog > 25) : 0, sort = (p) => nth(p) ? `Day ${nth(p)}, you explain` : SLOTS[p.slot];  // his series: the carousel about the same blog post has the same title. Post 25 has no day of its own
 const KINDS = { ai: 'AI.', camera: 'You.', carousel: 'Carousel.', misc: 'Misc.' };  // short enough for a square on the calendar
 const markOf = (p) => p.state === 'needs' && !p.script ? 'none' : Object.keys(MARKS).find((k) => MARKS[k][1].includes(p.state));
 const SIGNS = { ask: '<path d="M8 3.6v5.2"/><path d="M8 12.2v.01"/>', ready: '<circle cx="8" cy="8" r="5.6"/><path d="M8 5v3.2l2 1.3"/>', done: '<path d="M3.4 8.4l3 3 6.2-6.6"/>', none: '<circle cx="8" cy="8" r="5.6" stroke-dasharray="2.2 2.4"/>' };
@@ -42,7 +43,7 @@ const thumb = (p) => { const src = p.picture || p.cover; return `<span class="th
 const state = (p) => `<b class="${p.late ? 'late' : ['review', 'needs'].includes(p.state) ? 'you' : ''}">${p.late ? 'Late. ' : ''}${esc(STATES[p.state])}</b>`;
 const kind = (p) => p.series === 'Blog post' && p.blog ? `Blog post ${p.blog}` : p.series;
 function card(p) {
-  const foot = p.state === 'posted' ? `<b>${many(views(p), 'view')}</b><span>${fmt(p.date, { month: 'short', day: 'numeric' })}</span>` : p.state === 'idea' || p.state === 'waiting' ? `<span>${SLOTS[p.slot]}</span><span>${short(p.date)}</span>` : p.state === 'needs' && !p.late ? `<b class="you">${p.script ? long(seconds(p.script)) : 'Script coming'}</b><span>Up ${fmt(p.date, { month: 'short', day: 'numeric' })}</span>` : `${state(p)}<span>${fmt(p.date, { month: 'short', day: 'numeric' })}</span>`;
+  const foot = p.state === 'posted' ? `<b>${many(views(p), 'view')}</b><span>${fmt(p.date, { month: 'short', day: 'numeric' })}</span>` : p.state === 'idea' || p.state === 'waiting' ? `<span>${sort(p)}</span><span>${short(p.date)}</span>` : p.state === 'needs' && !p.late ? `<b class="you">${p.script ? long(seconds(p.script)) : 'Script coming'}</b><span>Up ${fmt(p.date, { month: 'short', day: 'numeric' })}</span>` : `${state(p)}<span>${fmt(p.date, { month: 'short', day: 'numeric' })}</span>`;
   return `<a class="post" href="#/post/${esc(p.id)}">${picture(p)}<div class="words"><h3>${esc(p.title)}</h3><p>${esc(p.caption || p.about)}</p><div class="foot">${foot}</div></div></a>`;
 }
 const button = (act, label, more = '', cls = '') => `<button class="btn ${cls}" data-act="${act}" ${more}>${label}</button>`;
@@ -67,7 +68,7 @@ const inOrder = (ps) => ps.slice().sort((a, b) => (mins(a) ?? 0) - (mins(b) ?? 0
 const VIEWS = { month: 'Month', week: 'Week', day: 'Day' }, WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const monday = (d) => plus(d, -day(d).getDay());  // weeks start on Sunday, as his calendar does
 const go = (view, d) => `#/calendar/${view}/${d}`;
-const label = (p) => `${clock(mins(p))} ${SLOTS[p.slot]}, ${MARKS[markOf(p)][0]}: ${p.title}`;
+const label = (p) => `${clock(mins(p))} ${sort(p)}, ${MARKS[markOf(p)][0]}: ${p.title}`;
 function turn(n) {  // the date the arrows lead to
   if (shown.view !== 'month') return plus(shown.date, n * (shown.view === 'week' ? 7 : 1));
   const x = day(shown.date.slice(0, 7) + '-01'); x.setMonth(x.getMonth() + n); const m = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}`; return D.today.startsWith(m) ? D.today : m + '-01';
@@ -95,7 +96,7 @@ function weekView(dates, days) {
     const groups = []; for (const p of inOrder(days[d] || [])) { const m = Math.max(from * 60, mins(p) ?? 720), g = groups.at(-1); if (g && m - g.m < 45) g.ps.push(p); else groups.push({ m, ps: [p] }); }  // posts minutes apart share a place, and one from the night goes at the top with its real time
     return `<div class="col${d === D.today ? ' today' : ''}"><h3><a href="${go('day', d)}" aria-label="${full(d)}"><small>${WEEKDAYS[day(d).getDay()]}</small><span>${+d.slice(8)}</span></a></h3><div class="lane">${groups.map((g, i) => {
       const [p, ...rest] = g.ps, tall = Math.min(TALL, (groups[i + 1]?.m ?? to * 60 + 30) - g.m - 6), y = `--y:${(g.m - from * 60) / 60};--t:${tall / 60}`;
-      return `<div class="at" style="${y}"><a class="ev is-${markOf(p)}${tall < 120 ? ' low' : ''}" href="#/post/${esc(p.id)}" aria-label="${esc(label(p))}">${thumb(p)}<span class="what"><b>${clock(mins(p) ?? g.m)}${sign(p)}</b><em>${KINDS[p.slot]}</em> ${esc(p.title)}</span></a>${rest.length ? `<a class="more" href="${go('day', d)}">${rest.length} more</a>` : ''}</div>`;
+      return `<div class="at" style="${y}"><a class="ev is-${markOf(p)}${tall < 120 ? ' low' : ''}" href="#/post/${esc(p.id)}" aria-label="${esc(label(p))}">${thumb(p)}<span class="what"><b>${clock(mins(p) ?? g.m)}${sign(p)}</b><em>${(nth(p) ? `Day ${nth(p)}.` : KINDS[p.slot])}</em> ${esc(p.title)}</span></a>${rest.length ? `<a class="more" href="${go('day', d)}">${rest.length} more</a>` : ''}</div>`;
     }).join('')}${d === D.today && now >= from * 60 && now <= to * 60 + 30 ? `<i class="nowline" style="--y:${(now - from * 60) / 60}"></i>` : ''}</div></div>`;
   };
   return `<div class="week"><div class="grid-w" style="--n:${to - from + .5}"><div class="hours" aria-hidden="true">${Array.from({ length: to - from }, (_, i) => `<span style="--y:${i + 1}">${clock((from + i + 1) * 60)}</span>`).join('')}</div>${dates.map(column).join('')}</div></div>`;
@@ -115,7 +116,7 @@ const homePosts = () => [...D.posts.filter((p) => p.late), ...homeDays().flatMap
 function slip(p, timed) {
   const act = p.state === 'review' ? `${button('mark', 'Approve it', `data-what="approve" data-id="${esc(p.id)}"`, 'main')}<a class="btn" href="#/post/${esc(p.id)}">${p.video ? 'Watch it' : 'See it'}</a>` : p.state === 'needs' ? `<a class="btn" href="#/post/${esc(p.id)}">See the script</a>` : p.state === 'approved' ? button('mark', 'Take back my OK', `data-what="undo" data-id="${esc(p.id)}"`) : '';
   const where = p.state === 'posted' ? `Up, with ${many(views(p), 'view')}` : p.state === 'needs' ? `You film it, by ${short(p.film)}` : p.state === 'approved' ? 'Approved, ready to go up' : STATES[p.state];
-  return `<article class="slip is-${markOf(p)}"><a href="#/post/${esc(p.id)}">${thumb(p)}<div><p>${[!timed && !homeDays().includes(p.date) && short(p.date), !timed && clock(mins(p)), SLOTS[p.slot]].filter(Boolean).join(', ')}</p><h3>${esc(p.title)}</h3><b>${sign(p)}${p.late ? `Was meant for ${short(p.date)}. ` : ''}${esc(where)}</b></div></a>${act ? `<div class="row">${act}</div>` : ''}</article>`;
+  return `<article class="slip is-${markOf(p)}"><a href="#/post/${esc(p.id)}">${thumb(p)}<div><p>${[!timed && !homeDays().includes(p.date) && short(p.date), !timed && clock(mins(p)), sort(p)].filter(Boolean).join(', ')}</p><h3>${esc(p.title)}</h3><b>${sign(p)}${p.late ? `Was meant for ${short(p.date)}. ` : ''}${esc(where)}</b></div></a>${act ? `<div class="row">${act}</div>` : ''}</article>`;
 }
 function dayOf(d, name) {
   const ps = onDay(d), ok = ps.filter((p) => p.state === 'review').length, film = D.posts.filter((p) => p.state === 'needs' && p.film === d);
@@ -212,7 +213,7 @@ function onePost(id) {
   const other = [parent && ['The long video it comes from', parent], ...clips.map((c) => ['Clip', c]), ...(twin || []).map((t) => [SLOTS[t.slot] + ' about the same post', t])].filter(Boolean);
   return `<a class="back" href="${esc(from.at || '#/' + tab)}">${arrow('M10 3 5 8l5 5')}${TABS[tab]}</a><article class="one${wide ? ' flat' : ''}">
     <div class="media">${p.video ? `<video controls playsinline preload="metadata"${p.picture ? ` poster="${esc(p.picture)}"` : ''} src="${esc(p.video)}"></video>` : p.slides?.length > 1 ? `<div class="slides" tabindex="0" role="group" aria-label="${p.slides.length} slides, scroll sideways">${p.slides.map((s, i) => `<img src="${esc(s)}" alt="Slide ${i + 1}"${i > 1 ? ' loading="lazy"' : ''}>`).join('')}</div><p class="soft">${p.slides.length} slides. Scroll sideways to see them all.</p>` : picture(p, false)}${real ? '' : '<p class="soft">No picture yet, because this post isn\'t made yet.</p>'}</div>
-    <div class="about"><header><h1>${esc(p.title)}</h1><p>${full(p.date)}${done || !p.time ? '' : ` at ${clock(mins(p))}`}. ${SLOTS[p.slot]}${SLOTS[p.slot] === kind(p) ? '' : `, ${esc(kind(p).toLowerCase())}`}${/[?!.]$/.test(kind(p)) ? '' : '.'}</p></header>
+    <div class="about"><header><h1>${esc(p.title)}</h1><p>${full(p.date)}${done || !p.time ? '' : ` at ${clock(mins(p))}`}. ${sort(p)}${SLOTS[p.slot] === kind(p) ? '' : `, ${esc(kind(p).toLowerCase())}`}${/[?!.]$/.test(kind(p)) ? '' : '.'}</p></header>
     ${done ? results(p) : steps(p) + needs(p)}
     ${scriptOf(p)}
     ${p.script && !done ? talk(p, 'Ask Claude to change the script', 'Like: make the start funnier, or cut it to 30 seconds') : talk(p, 'Send Claude feedback', done ? 'What worked, what didn\'t, what you want more of' : 'Anything you want this one to do, say or look like')}
