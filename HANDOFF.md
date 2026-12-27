@@ -5,7 +5,7 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-27 (see the sections just below; the older status after them is kept for history)
 
-## 2026-12-27: email sign-in fixed, and guest sessions counted (D287, D288)
+## 2026-12-27: email sign-in fixed, and guest sessions counted (D288, D289)
 
 The missing code was a typo (`gmail.con`), and the app now asks about those. The code screen and email are redrawn. Seen in a web render in light and dark; pasting and autofill haven't been tried on a phone.
 1.2.0 (16) was built before this, so **don't submit build 16**: use the next one. Two things aren't live yet: the email (paste `supabase/templates/code.html` and the subject `{{ .Token }} is your RemitBridge code` into Supabase, Authentication, Emails, for both Confirm signup and Magic link) and

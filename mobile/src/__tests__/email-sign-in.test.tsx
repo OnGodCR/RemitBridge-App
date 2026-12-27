@@ -1,5 +1,5 @@
 /**
- * Email sign-in, screen by screen (D287): a mistyped address is questioned before a code goes
+ * Email sign-in, screen by screen (D289): a mistyped address is questioned before a code goes
  * to it, and a copied code can be pasted.
  */
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
