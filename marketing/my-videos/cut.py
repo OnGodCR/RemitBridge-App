@@ -16,7 +16,7 @@ FONT = '/System/Library/Fonts/HelveticaNeue.ttc'  # 0 regular, 1 bold, 10 medium
 font = lambda size, i=1: ImageFont.truetype(FONT, size, index=i)
 run = lambda *a: subprocess.run([str(x) for x in a], check=True)
 fr = lambda t: round(t*FPS)
-MIRROR_BACK = 'hflip'  # the front camera films a mirror
+MIRROR_BACK = 'hflip,' if getattr(day, 'MIRRORED', True) else ''  # his phone's front camera films a mirror; a teleprompter app doesn't
 GRADE = "curves=all='0/0 0.12/0.115 0.25/0.27 0.5/0.57 0.75/0.83 1/1',eq=saturation=1.08,colorbalance=rm=.015:bm=-.02"
 SOUND = 'adeclip=w=55:o=75,highpass=f=75,afftdn=nr=8:nf=-42,equalizer=f=280:t=q:w=1:g=-1.5,acompressor=threshold=-20dB:ratio=2.2:attack=12:release=160,loudnorm=I=-14:TP=-1.5:LRA=8'
 
@@ -127,7 +127,7 @@ for k, (s, e, kind, f, a, look, hide) in enumerate(shots):
         parts += ['-ss', f'{max(0, (a-.5)/FPS):.5f}', '-t', f'{(n+3)/FPS:.5f}', '-i', f]; blur = ''
         if hide: X, Y, w2, h2 = hide; blur = f',split[p{k}][q{k}];[q{k}]crop={w2}:{h2}:{X}:{Y},gblur=sigma=9[r{k}];[p{k}][r{k}]overlay={X}:{Y}'
         size = '' if zoom == 1 else f',crop={w}:{h}:{x}:{y},scale={W}:{H}:flags=lanczos'
-        chain.append(f'[{k}:v]trim=end_frame={n},setpts=PTS-STARTPTS,{MIRROR_BACK}{blur}{size},{GRADE},setsar=1,format=yuv420p[v{k}]')
+        chain.append(f'[{k}:v]trim=end_frame={n},setpts=PTS-STARTPTS,{MIRROR_BACK}scale={W}:{H}:flags=lanczos{blur}{size},{GRADE},setsar=1,format=yuv420p[v{k}]')
     else:
         cx, z = look.get('cx', .5), look.get('zoom', 1); parts += ['-ss', a, '-t', f'{n/FPS*look.get("speed", 1)+.5:.3f}', '-i', f]
         chain.append(f'[{k}:v]setpts=(PTS-STARTPTS)/{look.get("speed", 1)},fps=30000/1001,scale={round(W*z)}:{round(H*z)}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-{W})*{cx}:(ih-{H})*{look.get("cy", .5)},tpad=stop_mode=clone:stop_duration=1,trim=end_frame={n},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[v{k}]')

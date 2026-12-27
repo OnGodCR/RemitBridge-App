@@ -157,3 +157,24 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-03-01-3: Ask your mom these 5 questions before you pick cash pickup or a bank deposit. #cashpickup #sendmoneyhome #remittances
 2027-03-02-3: Why can sending $200 to one country cost more than sending it to another one? #sendmoneyhome #moneyexplained #remittances
 2027-03-03-3: If SWIFT only sends a message, who actually moves the money to your mom’s bank? #swift #moneyexplained #remittances
+2027-03-04-3: Check who your mom’s new landlord really is before you send them money from the US. #remittance #scamalert #sendmoneyhome
+2027-03-05-3: If you’re sending money home for Eid, the banks close and the lines get long, so do it early. #eid #ramadan #sendmoneyhome
+2027-03-06-3: A US rule usually gives you 30 minutes to cancel when you send money home, and you get the fee back too. #remittance #knowyourrights #sendmoneyhome
+2027-03-07-3: Your app says the money you sent home is “sent”, but does your mom actually have it? #remittance #sendmoneyhome #immigrantfamily
+2027-03-08-3: Two apps can send the same $300 home and your mom gets a different amount from each one. #remittance #sendmoneyhome #moneytips
+2027-03-09-3: A payout is just how your mom gets the money you send home, and some ways cost more. #remittance #sendmoneyhome #moneytips
+2027-03-10-3: The app says money gets home in 2 minutes, so why is somebody’s mom still waiting 3 days? #remittance #fintech #sendmoneyhome
+2027-03-11-3: If you send money home right before a long weekend, it might just sit there for days. #remittance #sendmoneyhome #moneytips
+2027-03-12-3: Banks in Mexico close for 2 days before Easter, so send money home to your family early. #mexico #semanasanta #sendmoneyhome
+2027-03-13-3: A US rule usually gives you 180 days to report a mistake when you send money home. #remittance #knowyourrights #sendmoneyhome
+2027-03-14-3: Google shows one exchange rate and your app shows a lower one, so which one does your mom get? #exchangerate #remittance #sendmoneyhome
+2027-03-15-3: The US has a rule about sending money home, and it gives you 5 rights most people don’t know about. #knowyourrights #remittance #sendmoneyhome
+2027-03-16-3: You sent money home and it says “compliance check”, so here’s what they’re actually looking at. #remittance #fintech #sendmoneyhome
+2027-03-17-3: The World Bank says 1.3 billion adults have no account, so how do you send money home to them? #financialinclusion #remittance #fintech
+2027-03-18-3: If you found a better app for sending money home, do these 5 things before you delete the old one. #remittance #sendmoneyhome #moneytips
+2027-03-19-3: If you’re sending money home to India for Holi, check these before you hit send. #holi #india #sendmoneyhome
+2027-03-20-3: The IRS has a 1% tax on sending money home with cash, but you don’t pay it from your bank account. #remittancetax #remittance #sendmoneyhome
+2027-03-21-3: Is it cheaper to send your mom $400 one time or $100 four times? #remittance #sendmoneyhome #moneytips
+2027-03-22-3: If you send money home every month, you can set up these 5 things once and stop stressing about it. #remittance #sendmoneyhome #immigrantfamily
+2027-03-23-3: The fee for sending money home isn’t the whole price, and the rest of it is hiding in the exchange rate. #remittance #exchangerate #sendmoneyhome
+2027-03-24-3: The FTC says people in the US lost $12.5 billion to fraud in 2024, so show this to your mom. #scamalert #remittance #sendmoneyhome
