@@ -1,6 +1,24 @@
 {
  "videos": [
   {
+   "id": "2026-12-27-1",
+   "title": "Did you eat?",
+   "line": "She's asking a lot more than that, so what does yours say instead?",
+   "date": "2026-12-27",
+   "seconds": 39,
+   "tall": true,
+   "learn": false,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/2026-12-27-1.mp4?v=bfb2eb9d",
+   "poster": "https://app.remitbridgelabs.org/videos/2026-12-27-1.jpg?v=c534935a",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DhdVTsmhsYj/",
+    "facebook": "https://www.facebook.com/reel/2779632572471490",
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7724017727932763406",
+    "youtube": "https://www.youtube.com/shorts/RHWmY-tJgSA"
+   }
+  },
+  {
    "id": "2026-12-26-4",
    "title": "Is it free? What's the catch?",
    "line": "Everybody asks me what the catch is, so here's the whole answer.",
