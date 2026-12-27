@@ -6,7 +6,7 @@ from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent; TMP = Path(tempfile.mkdtemp()); (TMP / 'media').mkdir()
 os.environ |= {'DASHBOARD_DATA': str(TMP), 'DASHBOARD_POSTS': str(TMP / 'posts.json'), 'PORT': '8193'}
-sys.path.insert(0, str(HERE)); import blob, dashboard as d, pull
+sys.path.insert(0, str(HERE)); import dashboard as d, pull, store
 
 UP = {'a': {'title': 'A', 'date': '2026-12-24', 'slot': 'misc', 'series': 'Clip', 'about': 'x', 'links': {'tiktok': 'https://www.tiktok.com/@r/video/111', 'youtube': 'https://youtube.com/shorts/abcdefghijk', 'instagram': 'https://www.instagram.com/reel/IG1/', 'facebook': 'https://www.facebook.com/reel/333'}}}
 KEYS, ENDS = {}, {}
@@ -60,7 +60,7 @@ class Dashboard(unittest.TestCase):
 
     def test_calendar(self):
         posts = d.build('2026-12-25')['posts']; plan = [p for p in posts if p['id'] != 'a']; self.assertEqual(len(plan), 360)
-        self.assertTrue(all(p.get('script') for p in plan if p['slot'] == 'camera')); made = json.loads((HERE / 'posts.json').read_text()); self.assertEqual([p['title'] for p in plan if p['slot'] == 'ai' and not p.get('voice') and p['id'] not in made], []); by = {p['id']: p for p in plan}
+        self.assertTrue(all(p.get('script') for p in plan if p['slot'] == 'camera')); made = json.loads((HERE / 'posts.json').read_text()); self.assertEqual([p['title'] for p in plan if p['slot'] == 'ai' and not (p.get('voice') or p.get('script')) and p['id'] not in made], []); by = {p['id']: p for p in plan}
         self.assertEqual({by[p['of']]['series'] for p in plan if 'of' in p}, {'Long video'}); self.assertEqual(sum(p['late'] for p in d.build('2026-12-27')['posts']), 8)
 
     def test_dated_posts_land_on_their_day(self):
@@ -167,28 +167,33 @@ class Dashboard(unittest.TestCase):
         (TMP / 'thumbs').mkdir(exist_ok=True); i = '2027-01-02-1'; (TMP / f'thumbs/{i}.jpg').write_bytes(b'x'); self.assertIsNone(d.find(i)['picture']); d.change(i, lambda e: e.__setitem__('made', '1')); self.assertIn(i, d.find(i)['picture'])
 
     def test_live_storage(self):
-        box = {}; tag = lambda n: str(hash(box[n]))
-        def get(name, part=''):
-            if name not in box: return None, None
-            m = part and part[6:].split('-'); return (box[name][int(m[0]):int(m[1]) + 1] if m else box[name]), tag(name)
-        def put(name, data, kind='', match=None, new=False):
-            if (new and name in box) or (match and match != tag(name)): raise blob.Changed
-            box[name] = data
-        film = bytes(range(256)) * 40
-        with mock.patch.object(d, 'LIVE', True), mock.patch.object(d, 'PART', 4000), mock.patch.object(blob, 'get', get), mock.patch.object(blob, 'put', put):
-            up = lambda name, raw: self.raw('/upload?name=' + name, raw).status
-            self.assertEqual([up(f'media/a/7/{n}', film[n * 4000:(n + 1) * 4000]) for n in range(3)], [200] * 3); self.assertEqual([up(n, b'x') for n in ('marks.json', 'media/../keys', 'thumbs/a/b')], [400] * 3); self.assertEqual(up('thumbs/a', b'x' * 4001), 400)
-            r, out = self.call('POST', '/sync', {'files': {'media': {'a': {'v': 7, 'size': len(film)}}}, 'numbers': [{'at': '2026-12-24T20:00-08:00', 'platform': 'tiktok', 'followers': 1, 'posts': {'a': {'views': 3}}}]}); self.assertEqual(r.status, 200)
-            self.assertEqual(d.find('a')['video'], f'/media/a.mp4?v=7&size={len(film)}'); at, whole = 0, b''
-            while at < len(film): r, out = self.call('GET', d.find('a')['video'], headers={'Range': f'bytes={at}-'}); self.assertEqual((r.status, r.headers['Content-Range']), (206, f'bytes {at}-{at + len(out) - 1}/{len(film)}')); whole += out; at += len(out)
-            self.assertEqual(whole, film); r, out = self.call('GET', d.find('a')['video'], headers={'Range': 'bytes=3990-4010'}); self.assertEqual(out, film[3990:4000])
-            self.assertEqual(self.call('POST', '/mark', {'id': '2027-01-01-2', 'what': 'filmed'})[0].status, 200); self.assertIn('2027-01-01-2', json.loads(box['marks.json'])); self.assertEqual(len(d.build()['readings']), 1)
-            box['n.json'] = b'[]'; tries = []
-            def busy(name, *a, **k):  # another click lands between the read and the save
-                tries.append(1)
-                if len(tries) == 1: box[name] = b'[1]'
-                return put(name, *a, **k)
-            with mock.patch.object(blob, 'put', busy): self.assertEqual(blob.edit('n.json', list, lambda v: v.append(2)), [1, 2])
+        box, sent = {}, []
+        def ask(*c):  # what the database does with the two commands it is ever sent
+            sent.append(c)
+            if c[0] == 'GET': return box.get(c[1])
+            _, script, one, name, text, want = c; assert (script, one) == (store.SAVE, '1'); now = box.get(name)
+            if want == 'new' and now is not None or want not in ('', 'new') and (now is None or hashlib.sha1(now.encode()).hexdigest() != want): return 0
+            box[name] = text; return 1
+        with mock.patch.object(d, 'LIVE', True), mock.patch.object(d, 'PART', 4000), mock.patch.object(store, 'ask', ask):
+            up = lambda name, raw: self.raw('/upload?name=' + name, raw).status; i, ready = '2027-01-01-2', '2027-01-02-1'
+            self.assertEqual([up(n, b'x') for n in ('marks.json', 'media/a/7/0', 'media/../keys', 'thumbs/a/b')], [400] * 4); self.assertEqual((up('thumbs/a', b'\xff\x00pic'), up('thumbs/a', b'x' * (d.PART + 1))), (200, 400))
+            start = {'marks': {i: {'filmed': 'then'}}, 'web': {}}; d.change(ready, lambda e: e.__setitem__('made', '1'))
+            r, out = self.call('POST', '/sync', {'files': {'thumbs': {'a': {'v': 7}}, 'drive': {ready: 'https://drive.google.com/x', 'a': 'https://drive.google.com/a'}}, 'numbers': [{'at': '2026-12-24T20:00-08:00', 'platform': 'tiktok', 'followers': 1, 'posts': {'a': {'views': 3}}}], 'start': start}); self.assertEqual(r.status, 200)
+            self.assertEqual(self.call('GET', d.find('a')['picture'])[1], b'\xff\x00pic'); self.assertEqual((d.find('a')['video'], d.find('a')['watch']), (None, None))  # it's up, so its links are enough
+            self.assertEqual((d.find(ready)['video'], d.find(ready)['watch']), (None, 'https://drive.google.com/x')); self.assertEqual(self.call('GET', '/media/a.mp4')[0].status, 404)
+            self.assertEqual(d.find(i)['state'], 'editing'); self.call('POST', '/mark', {'id': i, 'what': 'unfilmed'}); self.call('POST', '/sync', {'files': {}, 'numbers': [], 'start': start}); self.assertEqual(d.find(i)['state'], 'needs')  # an old copy never undoes a click
+            box['n.json'] = '[]'; real, tries = ask, []
+            def busy(*c):  # another click lands between the read and the save
+                if c[0] == 'EVAL' and not tries: tries.append(1); box['n.json'] = '[1]'
+                return real(*c)
+            with mock.patch.object(store, 'ask', busy): self.assertEqual(store.edit('n.json', list, lambda v: v.append(2)), [1, 2])
+            self.assertEqual({c[0] for c in sent}, {'GET', 'EVAL'})
+
+    def test_he_reads_an_ai_script_before_it_is_recorded(self):
+        early, i = '2027-02-25-1', '2027-02-26-1'; self.assertNotEqual(d.find(early)['state'], 'script'); self.assertTrue(d.voice(early))  # recorded before he asked for this
+        p = d.find(i); self.assertEqual(p['state'], 'script'); self.assertRaises(d.Wrong, d.voice, i); self.assertRaises(d.Wrong, d.mark, i, 'read', 'old'); d.mark(i, 'read', p['w']); self.assertEqual((d.find(i)['state'], d.voice(i)), ('idea', p['script']))
+        d.mark(i, 'script', None, 'My own words'); self.assertEqual(d.find(i)['state'], 'script'); d.mark(i, 'read', d.find(i)['w']); self.assertEqual(d.voice(i), 'My own words')  # his OK covers only the words he read
+        d.mark(i, 'unread'); self.assertRaises(d.Wrong, d.voice, i); d.change(i, lambda e: e.__setitem__('made', '1')); self.assertEqual(d.find(i)['state'], 'review'); self.assertRaises(d.Wrong, d.voice, '2027-01-01-3')
 
     def test_readings_are_thinned(self):
         now = d.datetime.fromisoformat('2027-03-01T12:00-08:00'); every = [{'at': f'2027-0{m}-{day:02}T0{h}:00-08:00', 'platform': 'tiktok', 'posts': {}} for m, n in ((1, 31), (2, 28)) for day in range(1, n + 1) for h in (1, 9)]

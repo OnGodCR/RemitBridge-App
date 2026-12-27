@@ -81,9 +81,15 @@ The browser tools take 10 MB a file, so a bigger video goes up in pieces and is 
 ## Where it runs
 
 Vercel project `remitbridge-posts` (free plan), built from this folder on each push to `main` that touches it. `api/index.py` runs the same server as
-on the Mac. Vercel Authentication covers every address of the project. Marks, numbers, platform keys, pictures and 720p copies of the videos sit in
-a private Blob store, reached through `blob.py`; the full-quality videos stay in Drive. Videos are stored in 4 MB pieces because Vercel limits
-what one request can carry.
+on the Mac. Vercel Authentication covers every address of the project. Marks, numbers, platform keys and small pictures sit in a
+free Upstash Redis database, reached through `store.py` (250 MB and 500,000 commands a month, automatic upgrades off, so it can't cost anything).
+
+**No videos on the live site.** Copies of every video filled Vercel's free gigabyte on December 27, 2026, and Vercel locked that store for 30 days. A
+video that's up links to where it's posted, and one that isn't links to its file in Google Drive: put `{"<id>": "<Drive link>"}` in `data/drive.json`
+(not in git), then run `dashboard.py live`.
+
+**AI scripts from February 26, 2027 on wait for his OK before anything is recorded** (under Scripts, AI scripts), so there is only one take.
+`dashboard.py voice <id>` prints the words to record, and refuses until he has said yes.
 
 ## The numbers
 

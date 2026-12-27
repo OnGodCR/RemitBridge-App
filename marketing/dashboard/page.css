@@ -127,3 +127,4 @@ main:has(.board) { max-width: 72rem } .board { display: grid; grid-template-colu
 @media (max-width: 60rem) { .tile, .card { grid-column: span 6 } .card.two { grid-column: 1 / -1 } .facts { grid-template-columns: repeat(3, 1fr) } }
 @media (max-width: 44rem) { .board { gap: .75rem } .card { grid-column: 1 / -1; padding: 1.25rem } .tile { padding: 1rem } .tile b { font-size: 1.75rem } .tile h2, .tile p { font-size: .8125rem } .plot { height: 10rem } .facts { grid-template-columns: repeat(2, 1fr); padding: 1.25rem } }
 @media (max-width: 30rem) { .lead .pick a { flex: 1 1 auto; padding-inline: .375rem; font-size: .875rem; text-align: center } }
+.media .watch { margin-top: 1rem; width: 100%; justify-content: center }
