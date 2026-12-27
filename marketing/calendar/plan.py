@@ -271,8 +271,6 @@ def build():
         days.append((d, [dict(id=f'{d}-{k + 1}', date=d.isoformat(), time=MOVED.get(f'{d}-{k + 1}') or (TIMES if days else FIRST)[r['slot']], **r, **({'caption': CAPTIONS.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in CAPTIONS else {}), **({'youtube': YOUTUBE.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in YOUTUBE else {})) for k, r in enumerate(rows)])); d += timedelta(1)
     for _, rows in days:
         for r in rows:
-            if r['id'] in NEWS: r.update(NEWS[r['id']]); [r.pop(k, None) for k in ('script', 'facts', 'parts', 'film')]
-            if r.get('of') in NEWS: r.pop('of'); r['about'] = 'This was part of the long video you dropped, so it needs a new plan: film this part on its own, or something else.'
             if r['title'] in AGAIN: r['blog'] = AGAIN[r['title']]  # so its cover slide gets drawn
     for k, src in dict(story=STORY, word=WORD, guess=GUESS, tf=TF, scam=SCAM, parent=PARENT).items(): assert n[k] == len(src), (k, n[k], len(src))
     for w in range(7): assert s[w] == len(STILL[w][1]), (w, s[w], len(STILL[w][1]))
@@ -286,9 +284,6 @@ def build():
             if 'caption' in r: r['caption'], r['elsewhere'] = caption(r['caption'], r['reply'])
             if 'film' in r: r['script'] = ending(r.get('script', ''), say); turn += 1
     return days
-
-# "Scrap this whole video idea, way too long": a news carousel takes the long video's place (Angad, 2026-12-27).
-NEWS = {'2026-12-28-4': dict(slot='carousel', series='Fintech news', title='Western Union made its own digital dollar', about='News in the big photo style: Western Union and MoneyGram both launched their own dollar coins in 2026, and what that means for the money you send home.')}
 
 SLOTS = {'ai': 'AI video', 'camera': 'You explain', 'carousel': 'Carousel', 'misc': 'Misc'}
 INTRO = ["December 25, 2026 to March 24, 2027. Four posts a day: an AI video, a video of Angad explaining something, a carousel, and one more.",

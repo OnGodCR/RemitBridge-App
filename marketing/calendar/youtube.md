@@ -13,6 +13,7 @@ there should be no period, nothing. It should be very crisp"). `plan.py` stops i
 2026-12-27-4: I built this for my grandparents in India
 2026-12-28-1: Dad says stop sending him money
 2026-12-28-2: Why some countries cost way more to send money to
+2026-12-28-4: What it really costs to send money home
 2026-12-29-1: You've sent a remittance and didn't know it
 2026-12-29-2: Why families send a little money all the time
 2026-12-29-4: The fee is the part they want you to look at

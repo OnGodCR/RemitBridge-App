@@ -16,7 +16,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2026-12-27-4: Mine is my grandparents in India, so who is it for you? #immigrantfamily #familyabroad #india
 2026-12-28-2: What country do you send to, because the same $200 can cost you 1.5% or over 16%? #sendingmoney #remittance #exchangerate
 2026-12-28-3: These are World Bank prices from 2025, and a lot of it is just how many companies are fighting over you. #remittance #sendingmoney #immigrantfamily
-2026-12-28-4: Western Union and MoneyGram both made their own digital dollar in 2026, but the IMF found that crypto wasn't the cheapest way on about 1 in 3 of the routes it could compare. #fintech #stablecoin #remittance
+2026-12-28-4: This is everything a transfer costs, including the parts they don't put on the front page. #sendingmoney #moneytips #remittance
 2026-12-29-1: You've probably sent one of these and never used the word. #remittance #wordoftheday #sendingmoney
 2026-12-29-2: How many times a year do you send money home, because in one study to Mexico it was around 16? #sendingmoney #mexico #immigrantfamily
 2026-12-29-3: People sent money from the US to Mexico about 16 times a year in 2023, and it makes a lot of sense even with all the extra fees. #remittance #sendingmoney #immigrantfamily

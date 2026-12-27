@@ -36,7 +36,7 @@ Made by `calendar/plan.py`. Change it there, never here.
   - AI video. What would you do?: Dad says stop sending
   - You explain. Blog post 4: Why the same transfer can cost more on one corridor than another
   - Carousel. Blog post 4: Why the same transfer can cost more on one corridor than another
-  - Carousel. Fintech news: Western Union made its own digital dollar
+  - Misc. Long video: What it really costs to send money home
 - **Tuesday, December 29**
   - AI video. Word of the week: Remittance
   - You explain. Blog post 5: Why families often send small amounts frequently

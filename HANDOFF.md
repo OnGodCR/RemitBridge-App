@@ -14,7 +14,7 @@ the migration `20261227000000_guest_sessions.sql` (until it's pushed, the two gu
 ## 2026-12-27: carousels for January to March (D286, D287)
 
 Angad wants all 83 carousels from January 1 to March 24 made before anything else. Words are in `marketing/stills/posts/*.mjs`, pictures in `marketing/dilemmas/story4NN.js` (400 plus the day of the year), and `marketing/stills/sheet.sh <id>` lays a finished one out on one page to check.
-Each goes to the dashboard for his OK. December 28's 7 pm post is now a fintech news carousel. **December 29 to January 2 at 7 pm have nothing to post:** they were clips of the long video he dropped, and he has to say what replaces them.
+Each goes to the dashboard for his OK. December 28's long video stays, not filmed yet, and he wants its script done differently later. A finished fintech news carousel (`news-western-union`) has no day yet.
 After the carousels: new voices and new pictures for the 7 AI videos he hasn't approved (January 9, 10, 12, 13, 14, 16, 17), then the other 65. The disk is nearly full, mostly from memory swap, so check `df -h` before drawing: a full disk cuts files off.
 
 ## 2026-12-26: a cleaner look for the app, going out as 1.2.0 (D284)
