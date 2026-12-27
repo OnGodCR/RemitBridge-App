@@ -325,7 +325,7 @@ People can now post comments others read, so earlier answers are out of date.
 - **Apple, age rating:** done 2026-12-27: user-generated content yes, social media no (comments sit under our own videos and don't spread through a feed), shared location no, dating no. Still 13+. Apple says it won't sell the app in Afghanistan and Morocco with these answers.
 - **Apple, App Privacy, Other User Content:** checked 2026-12-27, already declared as linked, no tracking, App Functionality, so nothing to change. It covers RemitTok comments and likes, linked to the account, no tracking, App Functionality.
 - **Apple, review notes:** comments are filtered before posting; every comment has Report and Hide this person; two reports hide a comment; admins delete comments and stop accounts; contact is on the support page and in the terms.
-- **Google Play, content rating (IARC):** answer yes to people interacting or sharing content.
+- **Google Play, content rating (IARC):** done 2026-12-27 (Angad agreed to the terms): people interact yes; block, report and moderation yes; online content yes; everything else no. Everyone / PEGI 3, with "Users Interact".
 - **Google Play, Data safety, Other user-generated content:** collected, linked, optional, App functionality. Comments are public.
 - **Google Play, user-generated content policy:** terms are agreed to at sign-in, and reporting and blocking are in the app.
 - **DMCA agent (D164):** this question matters now, because people post public content.
