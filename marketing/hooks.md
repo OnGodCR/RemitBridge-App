@@ -114,3 +114,13 @@ Every view count below was read that day and has moved since. A hit has some luc
    a) I watched the pictures and read the words on screen. I didn't listen to the sound, so there's nothing here about voices or music.
    b) Instagram hides most view counts, so some of its numbers are likes.
    c) I could only see what these accounts left up. Flops that got deleted don't show.
+
+15) AI video trends worth using (looked up December 27, 2026)
+   _Angad asked which trends really work. Most trend lists come from companies selling AI video tools, so I only kept what a second kind of source backed up._
+   a) **"In this town..."** A town has one strange rule, and one person has to live with it. It took off in November 2026. [One guide](https://inthistown.io/what-is-in-this-town) says the opening always stays familiar and one small change makes the new joke, and that you can follow the good ones with the sound off. That is the test for ours: can you see the rule?
+   b) **"Everybody does this, except me."** The same trend's funny version, from a [basketball clip](https://inthistown.io/what-is-in-this-town) posted on November 13. Everyone in town does one thing, and one person very seriously does another.
+   c) **A series with the same people in it.** [Fruit Love Island](https://en.wikipedia.org/wiki/Fruit_Love_Island) passed 3 million followers in nine days, and viewers voted on what happened next. A lot of people also called it AI slop, so we take the idea of a series and not the look.
+   d) **Pick a side.** Still the closest to ours, in part 3.
+   e) What I skipped: AI dances, snowy selfies and Santa clips. They were everywhere in December, but they have nothing to do with sending money home.
+   f) How ours work: the first sentence says "in this town" and "send money home" together, so nobody wonders what it's about. The rule is the real money problem with a costume on. Mina is in all of them. The last part says how it works in real life. They stay cut paper, not blocks that look like Roblox.
+   g) The first eight are on March 3, 7, 9, 11, 16, 17, 18 and 20. If they beat the others in our own numbers, we make more.
