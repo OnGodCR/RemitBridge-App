@@ -10,6 +10,12 @@ resume. Update it at the end of every working session.
 Branch `classy-ui`, in its own folder next to this one (`RemitBridge-App-classy-ui`, a partial copy without marketing or the engine). Not merged, not built for the stores. Only looks changed. Checked in a web render at phone size: light, dark,
 Hindi on a narrow phone, and onboarding. Not seen yet: a real phone or the simulator, the largest text sizes, and the receipt steps after a photo is taken. If yes, merge into `main`, then redo the store pictures. If no, delete the branch and the folder.
 
+## 2026-12-26, night: AI videos through January 18 (D282, D283)
+
+Seven new ones are finished and wait for his OK on the dashboard: January 9, 10, 12, 13, 14, 16 and 17 (stories 19 to 25 in `marketing/dilemmas`). With the ones he already approved, every 8 am AI video through January 18 is made. **The next 65, January 19 to March 24, wait for a voice:**
+he applied for ElevenLabs' student plan and will say when it's on. Then record the scripts in date order and make them from the real voice, starting at story 26. Don't draw them before the voice is there (his call).
+Nobody has listened to the seven new ones' music, only measured it. This Mac runs out of disk while two videos render, and a render can freeze when it does: check for 1 GB free first, and if `work/silentN.mp4` stays at 48 bytes, stop it and start again.
+
 ## 2026-12-26: likes, comments and 2x on RemitTok (D281)
 
 Built and tested in the app. The database side is live (2026-12-26, smoke test 93/93); people get it with the next store builds. The five migrations Angad had run by hand in the SQL editor
@@ -22,7 +28,7 @@ The website has the same since ffaf011: 2x, likes and comments are live on remit
 
 A power outage took out the 8 am, noon and 4 pm times, so everything went up in the evening instead. **All of December 26 is up:** the prize video, day one, the $200 carousel (not on YouTube), "What's the catch?" and day two.
 Links are in `posts.json`, and the videos are in RemitTok. Day two was cut again before it went up, because four of his seven clips, his real hook among them, had been missed in Drive: **list every clip in Drive before cutting.**
-**Next:** "Did you eat?" at 8 am December 27 (approved), the carousel at noon (approved), then day three at 4 pm and "Who do you send money to?" at 7 pm, which he still has to film. **Nothing waits for his OK:** he approved every finished post on December 26, through January 7's AI video and five later ones. Next to make: the AI video for January 9.
+**Next:** "Did you eat?" at 8 am December 27 (approved), the carousel at noon (approved), then day three at 4 pm and "Who do you send money to?" at 7 pm, which he still has to film. He approved every post that was finished by the evening of December 26, through January 8's AI video and three later ones.
 The REMIT message in Meta follows the newest post, so change it with each one. Meta Business Suite takes at most 10 pictures, and December 28's carousel has 11. Instagram is signed out in his Chrome but signed in as remitbridgelabs in Claude's built-in browser, so invites to angad.buildz go from there (the reel's menu, Manage post, Edit, Add collaborators).
 
 ## 2026-12-26: website numbers on the dashboard (D275, D276)

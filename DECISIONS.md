@@ -3107,7 +3107,11 @@ for the United States is tax exempt under 501(c)(3). RemitBridge Labs is a Washi
 year, so the form wasn't sent. Apply once the IRS approves it. His dad's account stays out of it: ElevenLabs' use policy forbids using another person's account and
 making extra accounts to stretch free plans, and D244 already ruled that out. The free credits come back on January 24, and cover all but about 16 of the 65 videos still without a voice (January 19 to 23, a week in late February, the last days of March).
 
-**D284. The app looks like the two websites: clean and classy** (Angad, 2026-12-26: "a much more classy UI, something like remitbridgelabs.org or the app website", with the navigation unchanged). **On the
-branch `classy-ui` until he says yes or no.** Replaces the look of D47, D109 and D112: the solid green header, the chunky edges that sink when pressed and the green left edges are gone. Instead there's mint light
+**D283. The voice for the other 65 AI videos comes from ElevenLabs' student offer** (Angad, 2026-12-26). It's three free months of the Creator plan, and he applied for it himself. It was still being checked that
+night, with 272 free credits left. Drawing the videos before the voice is ready, on placeholder timing, was turned down the same evening: "its better if you work with the voices actually". So nothing past January 18
+gets made until the real voice is recorded.
+
+**D284. The app looks like the two websites: clean and classy** (Angad, 2026-12-26: "a much more classy UI, something like remitbridgelabs.org or the app website", with the navigation unchanged). **He said yes
+the same day** ("perfect way better, upload to both google play and app store for an update"). Replaces the look of D47, D109 and D112: the solid green header, the chunky edges that sink when pressed and the green left edges are gone. Instead there's mint light
 fading into white, larger and lighter headings, white cards with soft shadows, round lit-green buttons, and the top price on Compare in deep green. Screens, order, words and features are the same. The colors come from the
 website's own list, and dark mode follows. White text on green measures at least 4.5 to 1.
