@@ -94,7 +94,9 @@ const styles = StyleSheet.create({
   band: {
     overflow: 'hidden',
     paddingHorizontal: Spacing.three,
-    paddingBottom: Spacing.four,
+    paddingBottom: Spacing.four + 1,
+    // Tucked a point under the page, or the mint backdrop shows as a hairline between them.
+    marginBottom: -1,
     gap: Spacing.three,
   },
   light: { position: 'absolute', left: 0, right: 0, bottom: 0 },
