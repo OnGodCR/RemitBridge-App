@@ -234,37 +234,45 @@ Opens: a problem
 Facts: made-up rates, 95 and 93 rupees.
 
 ## Amount received
-If you send money home, only one number on that screen really matters. It's called the amount received.
+If you send money back home, there's a bunch of numbers on that screen, and only one of them tells you what your family gets. It's called the amount received.
 
-It's how much your family actually gets, in their money, after everything's been taken out. The fee, the rate, all of it. It's already in there.
+So let's say you're sending two hundred dollars to your mom in India. The app shows you the fee, and the exchange rate, and the total, and it's a lot. But the amount received is how many rupees your mom actually gets, after the fee and the exchange rate already took their part.
 
-So when you're comparing two apps, skip the rest. Just look at that number, and pick the bigger one.
+So one app says your mom gets eighteen thousand rupees, and another app says eighteen thousand two hundred. And that's it, you're done. The second one gets your mom more money. You don't even have to do the math, because that number already did it for you.
 Opens: something that doesn't add up
+Facts: made-up amounts.
 
 ## Total cost
-When you send money home, you don't just pay the fee. So the word you want is total cost. And, um, it's exactly what it sounds like, but people mix it up with the fee.
+When you ask somebody how much it costs to send money home, they tell you the fee. But the fee's only one part of it. The word you want is total cost.
 
-The fee is one part. The exchange rate takes another part. And sometimes there's a charge on the other side, when somebody goes to pick it up. You add all of that up, and that's the total cost.
+So let's say you're sending two hundred dollars to your mom. There's the fee, and that's three dollars. Then there's the exchange rate, and the app gives you one that's a little worse than the real one, so that's, like, another four dollars gone. And then your mom goes to pick up the money, and sometimes the place over there takes a dollar, too.
 
-So the next time somebody says it cost them three dollars, ask them which part.
+So you thought it cost you three dollars, and it really cost you eight. And that eight, all of it together, that's the total cost. So when your friend says he only pays three dollars, ask him about the other two parts.
+Facts: made-up costs. (3 + 4 + 1 = 8.)
 
 ## Fixed fee
-Some apps charge you the same fee to send money home, no matter how much you send. That's called a fixed fee. Let's say it's five dollars.
+Some apps charge you the exact same fee, no matter how much money you send home. That's called a fixed fee. And it can be really good for you, or really bad for you, and it depends on how much you're sending.
 
-If you send five hundred, five dollars is nothing. But if you send fifty? That's ten percent! It's the same five dollars.
+So let's say the fixed fee is five dollars. You send your dad a thousand dollars, and you pay five. Great, that's nothing. But then your friend sends her dad forty dollars, on the same app, and she pays five dollars, too. So she's paying the same fee as you, and she's sending way less money.
 
-So if the fee's fixed, try sending one bigger amount, if you can.
-Facts: 5 is 1% of 500 and 10% of 50.
+So if you're sending a lot, a fixed fee is usually your friend. And if you're sending a little, look for a fee that gets smaller when you send less. That one's called a percentage fee.
+Facts: made-up fee.
 
 ## Route
-When you send money home, where it's going changes what it costs you. And in our app, that's called a route. It's just where the money starts and where it ends up. Like, the US to India, that's a route. The US to Mexico, that's another one.
+Your friend tells you, "Use this app to send money home, it's the best one." But your friend sends money to Mexico, and you send money to India. So it might be a really bad app for you. And that's because of something called a route.
 
-And it matters, because the same company can be great on one route and kind of bad on another. So when a friend tells you what they use, ask where they're sending it.
+So a route is just where your money starts, and where it ends up. The US to Mexico is one route, and the US to India is a different one. And the same company can take a little bit of your money on one route, and a lot more on the other one. It's kind of like flights. The cheapest airline to one city isn't the cheapest one to every city.
+
+So when somebody tells you which app they use, ask them which country they're sending the money to. And then go check your own route.
+
 
 ## Provider
-Whoever you use to send money home, there's one word for all of them. It's provider. So that could be an app, it could be a bank, or it could be the counter at the back of the grocery store.
+There's a lot of different ways to send money home to your family. There's apps, there's your bank, and there's the counter at the back of the grocery store. And there's one word for all of them. It's provider.
 
-And we use the same word because, um, they're all doing the same job. So you can just put them next to each other, and see who gets more money there.
+So why do you need a word for that? Because they look really different, but they're all doing the same job. They take your dollars here, and they give your family pesos, or rupees, over there. And they all take some of your money for doing it.
+
+So don't think, "I'm a bank person," or, "I'm an app person." Just put them next to each other, like you're buying a phone. You give each provider the same two hundred dollars, and you look at which one gets your family the most money. That's the one you want, this time.
+
 
 ## Cash pickup
 You can send money home even if your family doesn't have a bank account. It's called cash pickup. So they go to a counter, they show an ID and a number, and they walk out with cash.
@@ -335,44 +343,44 @@ Opens: something that doesn't add up
 Facts: made-up rates. (0.60 / 20 = 3%; 297 x 3% = $8.91.)
 
 ## Sent Friday night. When does it land?
-Your mom back home needs money by Sunday. And it's Friday, it's nine at night, and you just sent her a bank wire. When does it get there? Tonight, Saturday, or Monday? Three seconds.
+Your mom back home needs money by Sunday. And it's Friday, it's nine at night, and you just sent it to her from your bank, with a bank wire. So when does your mom get the money? Is it tonight, is it Saturday, or is it Monday? Go.
 
-A lot of the time, it's Monday. Or even later. Because the banks close, and your money just sits there, all weekend.
+A lot of the time, it's Monday. Or even later. Because the bank stops sending wires in the afternoon, and then it's the weekend, and they're closed. So your money just sits there for about three days, and nobody's touching it.
 
-So if it's a bank wire and somebody needs it by Sunday, send it on Thursday.
+So if your family needs it by Sunday, and you're using a bank wire, send it on Thursday. Or check if an app can get it there faster, because some of them don't stop for the weekend.
 Opens: a problem
 Facts: 2 to 5 pm cutoffs and about 72 hours over a weekend, in blog post 10.
 
 ## One $600 transfer, or six of $100?
-You're sending six hundred dollars home, and the app takes a four dollar fee every time. You can send it all at once, or a hundred, six times. How much do you save by doing it once? Three seconds.
+You want to send six hundred dollars home to your family. And this app takes a four dollar fee, every single time you send. So you can send all six hundred at once, or you can send a hundred dollars, six different times. How much money do you save if you do it all at once? Go.
 
-It's twenty dollars! It's four, or it's twenty-four.
+It's twenty dollars! Because if you send it once, you pay that four dollar fee one time. And if you split it up, you pay it six times, so that's twenty-four dollars in fees, for the same six hundred.
 
-But, you know, that's if you've got the six hundred. A lot of people don't, and that's kind of the whole problem.
+But, you know, that's only if you've got the six hundred. A lot of people get paid every two weeks, and they send what they have. So if that's you, look for an app with a really small fee, because you're going to be paying it a lot.
 Facts: made-up fee. (6 x 4 = 24.)
 
 ## Three rates on three signs. Which one is the real one?
-You're sending money home to India, and there's three signs with three different rates. This one says ninety-six, first transfer only. This one says ninety-three fifty. And your phone, when you search it, says ninety-five. Which one's the real rate? Go.
+Let's say you're sending money home to your family in India, and you see three different exchange rates for the same dollar. The first sign says ninety-six rupees, but only on your first transfer. The second sign says ninety-three fifty. And when you search it on your phone, it says ninety-five. So which one's the real exchange rate? Go.
 
-It's ninety-five, the one from your search. The ninety-six is a welcome deal, so it goes away. And the ninety-three fifty is what they'll give you after that.
+It's ninety-five, the one from your search. That's what a dollar's really worth right now. The ninety-six is a welcome deal, so you get it one time, and then it's gone. And the ninety-three fifty is what they'll give you after that, so they keep a rupee and a half for every dollar you send.
 
-And I made these up, but you'll see signs just like them.
+I made these numbers up, but go look at your app after this. You'll probably find signs just like them.
 Facts: made-up rates.
 
 ## How many banks touched it?
-You send money to your mom in another country, from your small bank to her small bank. How many banks touch it on the way? One, two, or four? Three seconds.
+You send two hundred dollars to your mom in another country. It goes from your small bank here, to her small bank over there. So how many banks touch your money on the way? Is it one, is it two, or is it four? Go.
 
-It can be four! There's yours, and hers, and then two big ones in the middle that know each other.
+It can be four! There's your bank, and there's your mom's bank. But those two have never met, so they can't just hand each other money. So your bank gives it to a really big bank, and that one gives it to another big bank, and then that one gives it to your mom's.
 
-And any of them can take a little on the way. So that's why sometimes it shows up short, and nobody can tell you why.
+And any of those banks can take a little bit of the money on the way. So that's how you send two hundred dollars, and your mom gets less than that, and nobody at your bank can tell you exactly where it went.
 Facts: the correspondent chain, in blog posts 2 and 7.
 
 ## Find the cost that's hiding on this screen
-You're sending four hundred dollars home to Mexico, and there's a cost hiding on this screen. The fee's zero. The rate's eighteen ninety. It says you're all set. So where's the cost? Three seconds.
+You're about to send four hundred dollars home to your family in Mexico. And your app says the fee is zero dollars, the exchange rate is eighteen ninety, and you're all set. But there's a cost hiding on that screen. Can you find it? Go.
 
-It's the rate! The real one's nineteen fifty. So that's about twelve dollars, gone, and the screen says zero.
+It's the exchange rate! Because if you look it up, the real one is nineteen fifty. So for every dollar you send, your family should be getting nineteen and a half pesos, and this app's only giving them eighteen ninety. On four hundred dollars, that's about twelve dollars gone. And the app says the fee was zero!
 
-It's a made-up screen, but go open yours. And search the rate first.
+I made that screen up, but go open your own app, and do the same thing. Look up the real exchange rate first, and then look at theirs.
 Facts: made-up rates. (0.60 / 19.50 = 3.08%; 400 x 3.08% = $12.31.)
 
 ## First-time rate, or the normal one?
@@ -444,43 +452,45 @@ The word you want to see is "delivered." That's when your mom actually has the m
 Opens: a message on a phone
 
 ## A flat fee hurts a small transfer more
-When you send money home, a five dollar fee hurts more if you're sending less. True or false?
+Let's say an app charges you five dollars every time you send money home to your family. That five dollars hurts you more when you're sending a small amount. True or false?
 
-True! If you send five hundred, it's one percent. If you send fifty, it's ten. And it's the same five dollars.
+True! Okay, so if you send your mom five hundred dollars, that five dollar fee is one percent. That's not bad. But if you send her fifty dollars, it's the same five dollar fee, and now it's ten percent. So it's like paying one extra dollar for every ten that you send.
 
-And the people sending fifty are usually the ones who can't send five hundred. So, yeah. That one kind of bugs me.
+And the people who are sending fifty dollars are usually the ones who can't send five hundred. So, yeah, that one kind of bugs me. But if you can wait, and send it all together, you only pay that fee once.
 Opens: something that doesn't add up
 Facts: 5 is 1% of 500 and 10% of 50.
 
 ## SWIFT is what moves the money
-Your bank's sending money to your family in another country. And SWIFT is the thing that moves it. True or false?
+If you've ever sent money home from your bank, you've maybe seen this word, SWIFT. And SWIFT is the thing that moves your money to your family's bank. True or false?
 
-False! It sends the message. It's one bank texting another bank, "Hey, please pay this person." And then the money moves separately, through the banks.
+False! And, I mean, almost everybody gets this wrong. SWIFT just sends a message. So your bank basically texts your mom's bank, and it says, "Hey, please give this person two hundred dollars." And that's all SWIFT does. It's a really, really secure text.
 
-So the text can get there in a second, and the money's still putting its shoes on.
+And then the actual money has to go separately, from bank to bank, and that part's slower. So that's why your bank can say, "We sent it," and your mom's looking at her account, and there's nothing there. The text got there. The money's still putting its shoes on.
 Facts: in blog post 7.
 
 ## The first-time rate is the rate you keep
-You sent money home with a new app, and the rate was great. So that's your rate now. True or false?
+You send money home with a new app, and the exchange rate is amazing. Like, your mom got more money than she ever has. So that's your exchange rate now, every single time. True or false?
 
-False, usually. It's a welcome deal. And they do say it, it's just in the really small writing.
+False, usually. It's a welcome deal. They give you a really good exchange rate on your first transfer, so that you'll download the app. And then on the second one, you get the normal one. And they do tell you that, it's just in the really small writing at the bottom.
 
-So on your second transfer, look again. Because you're comparing it with a price that's not there anymore.
+So take the deal the first time, it's a good deal! But before you send the second one, check the exchange rate again, and check one other app, too. Because your mom's going to go, "Why is it less money this time?" And you're going to want to know.
+
 
 ## A bank is always the cheapest way
-True or false? Your bank's the cheapest way to send money home.
+True or false? If you want to send money home to your family, your own bank is always the cheapest way to do it.
 
-False. I mean, sometimes it is! I found one route where the bank actually won. But a regular bank wire can start at twenty-five dollars, before you even get to the rate.
+It's false. And I get why you'd think that, because it's your bank, and they already have your money. But sending a wire to another country can cost you twenty-five dollars or more at a regular bank, before you even get to the exchange rate. So if you're sending your mom two hundred dollars, that's already a lot of money gone.
 
-So it depends on the bank, and where it's going. And you only find out by checking.
+But okay, here's the weird part. I found one route where the bank actually was the cheapest. So I can't tell you to never use your bank, either. You just have to look at how much money your family gets from your bank, and how much they get from an app, and pick the bigger one.
 Facts: $25 to $40 for a standard Wells Fargo international wire, and the route where the bank won, in blog post 2.
 
 ## The rate on Google is the rate you'll get
-You look up the exchange rate on Google before you send money home. And that's the rate you'll get. True or false?
+You want to send money home, so you look up the exchange rate on Google. It says one dollar is ninety-five rupees. So that's what your family's going to get for every dollar. True or false?
 
-False, most of the time. That one's the middle rate, and it's what banks use with each other. You'll usually get one that's a bit lower.
+False, most of the time. The one on Google's called the mid-market rate, and it's kind of the real price, the one that banks use with each other. But when you send money through an app, they usually give your family a little less than that, like ninety-three. And they keep the difference.
 
-But it's still really useful, because now you know how much lower. So search it first, and then open the app.
+But don't stop looking it up! Because now you know what the real one is. So you open your app, you see ninety-three, and you go, "Oh, okay, that's two rupees on every dollar." And then you check if another app gives your mom more.
+Facts: made-up rates, 95 and 93 rupees.
 
 ## A transfer sent Friday evening can wait until Monday
 You send money home with a bank wire on Friday evening, and it might not move until Monday. True or false?
@@ -555,41 +565,46 @@ So don't answer it, not even to say wrong number. You can still be nice to every
 Opens: a message on a phone
 
 ## The support number that isn't support
-You're sending money home, and the transfer's stuck. So you look up the company's phone number, and you call the first one you see. And he's super helpful. And then he goes, "Just read me the code we sent you, okay?"
+If your money's stuck on the way to your family, that's when this scam gets you. So you send money home, and it's not showing up, and your mom keeps asking. And you're stressed, so you look up the company's phone number, and you just call the first one you see.
 
-And that's it, that's the scam. That code is how somebody gets into your account. Real support never needs it.
+And the guy who picks up is super helpful. And then he goes, "Okay, I just need you to read me the code we texted you."
 
-So get the number from inside the app. And that code, that's just for you.
+And that's the scam. He doesn't work there. He put up a fake phone number, and he waited for somebody like you to call it. And that code is how he gets into your account, and then he can take your money.
+
+So get the phone number from inside the app. And if anybody ever asks you for that code, hang up. The real company's never going to need it.
 Opens: a message on a phone
 
 ## "Pay with gift cards"
-If somebody calls your parents and says this, it's a scam. "You owe us money. Go to the store, buy five hundred dollars in gift cards, and read me the numbers."
+If your parents ever get this phone call, I need them to hang up. So somebody calls, and he says he's from the tax office, and he goes, "You owe us money, and you're going to be in big trouble. Go to the store right now, buy five hundred dollars in gift cards, and read me the numbers on the back."
 
-Okay, this one's easy, because, I mean, who takes gift cards? The tax office doesn't. The police don't. Nobody real does.
+And if you're new to this country, that's really scary, because, like, how are you supposed to know how the tax office works here? So here's how. The tax office doesn't take gift cards. The police don't, either. Nobody real does. And once you read him those numbers, he's got your money, and it's really hard to get it back.
 
-So the second you hear gift card, you can hang up. You don't even have to say bye.
+So send this to your parents. The second somebody says gift card, hang up. You don't even have to say bye.
 Facts: the US Federal Trade Commission says only scammers ask to be paid in gift cards.
 
 ## The rate that's too good
-Somebody in the group chat says he'll send your money home for free. "No fee, and my rate's better than the banks. Message me." And your cousin's friend used him.
+If somebody in your family's group chat says he'll send your money home for free, this one's for you. He goes, "No fee, and my exchange rate's better than the banks. Just message me." And your cousin's friend used him, so it must be okay, right?
 
-So what's wrong with it? It's that the rate's better than the real one. Nobody can buy dollars at one price, and then give you more than that for free. So where's his money coming from?
+Okay, but think about it. Say one dollar's really worth ninety-five rupees, and this guy says he'll give your family ninety-nine. So he's losing four rupees on every dollar you send him. Why would anybody do that? He wouldn't. He's going to take your money, and stop answering.
 
-Send it through a company with a license. And, well, a receipt.
+So if an exchange rate's better than the one on Google, don't be happy about it, be worried. Send your money with a company that has a license, and that gives you a receipt. That way, if something goes wrong, there's somebody you can call.
+Facts: made-up rates.
 
 ## "Grandma, it's me"
-This is the phone call that gets grandparents to send money to a scammer. "Grandma, it's me. I got in trouble. Please don't tell Mom." And it sounds just like him. And now a computer can copy a voice, so it might sound exactly like him.
+If your parents or your grandparents ever get this phone call, they could lose a lot of money. So it goes, "Grandma, it's me. I got in trouble, and I need you to send money right now. Please don't tell Mom." And it sounds just like you. Because now a computer can copy your voice, from a video you posted.
 
-So here's the thing that gives it away. "Don't tell Mom." They need you to be alone with it.
+And she loves you, so of course she's going to send it. But here's what gives it away. "Don't tell Mom." Because if she calls your mom, then your mom says, "What are you talking about? He's right here."
 
-So call him back, on his real number. Or pick a word, just for your family, and ask for the word.
+So do this tonight. Call your grandma, and pick one secret word, just for your family. And if somebody calls her and asks for money, she asks for the word. And if they don't know it, she hangs up.
+
 
 ## The apartment nobody can show you
-If you just moved to this country, watch out for this scam. So you found an apartment! It's perfect, it's cheap, and the owner says, "I'm out of the country, so I can't show it to you. But if you send the deposit, I'll mail you the keys."
+If you just moved to this country, and you're looking for an apartment, please watch this first. So you find one online, and it's perfect, and it's really cheap. And the owner says, "I'm out of the country right now, so I can't show it to you. But if you send me the deposit, I'll mail you the keys."
 
-And yeah, that's the scam. He can't show it to you because it isn't his. He copied the pictures.
+And that's a scam. There's no keys. He can't show you the apartment because it isn't his. He copied the pictures from somebody else's page, and he made the rent cheap, so that you'd hurry.
 
-So somebody's got to walk in there first. You, or a friend. And then you talk about money.
+And they go after people who just moved here, because you don't know anybody yet who can go and look. So don't send anybody money for an apartment until you, or a friend, has stood inside of it. If he keeps saying no to that, that's your answer.
+
 
 ## "It has to be crypto"
 Somebody you've never met wants you to send them money, and they say this. "You can pay any way you want, as long as it's crypto."
@@ -656,40 +671,44 @@ But here's what she doesn't tell you. She calls your cousin's mom, too, and she 
 Opens: something that doesn't add up
 
 ## How much did that cost you?
-You just sent money to your dad back home, and he only wants to know one thing. "How much did that cost you?" And you say, "It was free, Dad." And he goes, "Nothing's free. How much?"
+You just sent money home to your parents, and your dad only wants to know one thing. "How much did that cost you?" And you say, "It was free, Dad. It says zero fees." And he goes, "Nothing's free. How much?"
 
-And honestly? He's right. He's been right this whole time. There's the fee, and then there's the rate, and he's going to want both of them.
+And honestly? He's right. Because the app did say zero fees, but it also gave you a worse exchange rate. So it still took some of your money, and it just didn't tell you. And your dad's never even seen this app! He's just been buying vegetables for forty years, and he knows when somebody's making money off him.
 
-This man never needed an app. He's the app.
+So next time, look at how much money he's actually getting, before you send it. Because he's going to ask you for that number. And then he's going to check it.
 Opens: a question
 
 ## I saved the money you sent
-You send your mom money every month, and then she tells you this. "I saved the money you sent." And you're like, Mom. No. That was for you! That was for the shoes.
+You send money home to your mom every month. And then one day she tells you, "I saved the money you sent." And you're like, Mom. No. That money was for you! That was so you could buy new shoes.
 
-And she goes, "It's in the drawer. It's for when you come." So you sent it to her, and she's saving it for you.
+And she goes, "My shoes are fine. It's in the drawer. It's for when you come home." So you worked an extra Saturday to send your mom that money, and she's been keeping it in a drawer, so that she can give it back to you.
 
-And I don't know what you do about that. I think you've just got to go and buy the shoes.
+And honestly, I don't know what you do about that. You can't win. I think you just have to call the shoe store over there, and pay them yourself.
+
 
 ## Don't tell your father
-Your mom calls from back home, and she needs you to send a little money. And then she goes, "Don't tell your father." It's for his birthday. Or it's for the doctor. Or she broke something.
+Your mom calls you from back home, and she needs you to send a little money. And then she whispers, "Don't tell your father." So you're like, okay, why? And it's because it's for his birthday. Or she broke the washing machine. Or she went to the doctor, and she doesn't want him to worry.
 
-And then you call your dad, and he goes, "Don't tell your mother." And it's the same thing. They're both hiding the same thing.
+So you send her the money. And then your dad calls you, like, an hour later, from the other room. And he goes, "Can you send a little money? And don't tell your mother." And it's about the washing machine.
 
-And now it's you. You're the only one in the whole family who knows everything.
+So now you've paid for one washing machine twice, and you can't tell either of them. And everybody back home thinks they're really good at keeping secrets.
+
 
 ## Did it arrive?
-You just sent money to your mom back home, and now everybody's waiting. "Did it arrive?" That's you, by the way. You're the one asking, this time.
+You just sent money to your mom back home, and now you can't stop texting her. "Did it arrive?" And she goes, "I don't know, I didn't get a message." And you look at your phone, and the app says it's done. So you text her again. "What about now?"
 
-And she goes, "I don't know, I didn't get a message." And you're looking at your phone, and it says it's done. And then it's quiet for an hour. And then she sends you one picture, and it's groceries.
+And then she doesn't answer for an hour. And you're sitting there like, okay, did I type the wrong number? Did I just send three hundred dollars to some guy?
 
-And that's how you know. That's the receipt.
+And then she sends you one picture. It's groceries, it's all on the table, there's a mango. She doesn't write anything with it. And that's how you know that the money got there. Honestly, that picture's better than any receipt.
+
 
 ## When are you coming home?
-You moved to another country, and your mom asks you this on every call. "When are you coming home?" And you say, "Soon." You said soon last year.
+If you moved to another country, your mom asks you this every single time you call. "When are you coming home?" And you go, "Soon, Mom." And you said soon last year. And the year before that.
 
-And she knows. She knows what the flights cost, and she knows about your job. She's just, um, she's leaving the door open. That's what that question is.
+And she's not mad about it. She knows how much the flights cost, and she knows you can't just leave your job, and she knows you send money home every month so that everybody's okay. She's just, um, she's telling you that your room's still there. That's what she's really asking.
 
-So if you can't go this year, call her a little longer today. That's all. That's the video.
+So if you can't go home this year, that's okay. Just call her a little longer today, and let her show you the whole house again. That's it. That's the whole video. Go call your mom.
+
 
 ## You look thin
 You live in another country, so your mom only sees you on video calls. And every time, she goes, "You look thin." And you've gained ten pounds. You have the pictures. And it doesn't matter.

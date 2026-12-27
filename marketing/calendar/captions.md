@@ -13,7 +13,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2026-12-27-1: She's asking a lot more than that, so what does yours say instead? #immigrantparents #brownparents #familyabroad
 2026-12-27-2: The ad tells you about 1 cost and there are at least 4, so which one surprised you? #sendingmoney #moneytips #exchangerate
 2026-12-27-3: The $8.24 and $9.95 are from August 2025, so check these 4 costs against the last transfer you sent. #sendingmoney #moneytips #remittance
-2026-12-27-4: Mine is my grandparents in India, so who is it for you? #immigrantfamily #familyabroad #india
+2026-12-27-4: Who is it for you, and when did you last call them? #immigrantfamily #familyabroad #sendingmoney
 2026-12-28-2: What country do you send to, because the same $200 can cost you 1.5% or over 16%? #sendingmoney #remittance #exchangerate
 2026-12-28-3: These are World Bank prices from 2025, and a lot of it is just how many companies are fighting over you. #remittance #sendingmoney #immigrantfamily
 2026-12-28-4: This is everything a transfer costs, including the parts they don't put on the front page. #sendingmoney #moneytips #remittance
@@ -71,11 +71,11 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-01-11-4: Which one do you use, a wire, an app, a counter, a friend with an envelope or crypto? #sendingmoney #moneytips #remittance
 2027-01-12-1: Nobody calls it a fee, so you have to go looking for it. #exchangerate #wordoftheday #moneytips
 2027-01-12-2: Everybody uses $200 as the example, me too, but the real average to Mexico is $488. #remittance #fintech #mexico
-2027-01-12-3: A network for sending money home needs a lot less traffic than people say. #fintech #blockchain #remittance
+2027-01-12-3: How many people can send money home at the same time before the app breaks? #fintech #blockchain #remittance
 2027-01-12-4: A wire is great if you're buying your parents a house, and not so great for $200. #banking #sendingmoney #moneytips
 2027-01-13-1: The rates in this one are made up, so now do it with your last receipt. #guess #exchangerate #sendingmoney
 2027-01-13-2: 99 people waited 2 minutes and 1 waited 3 days, so what's the average even telling you? #statistics #sendingmoney #fintech
-2027-01-13-3: The average delivery time doesn't tell you what you want to know. #sendingmoney #statistics #moneytips
+2027-01-13-3: The average time doesn’t tell you when your family actually gets the money. #sendingmoney #statistics #moneytips
 2027-01-13-4: If your family has a bank account and you're not in a rush, I'd start here. #sendingmoney #moneytips #remittance
 2027-01-14-1: It could just be sitting at a bank waiting for Monday. #sendingmoney #banking #familyabroad
 2027-01-14-2: I added up a crypto transfer line by line, and the network fee wasn't even the interesting part. #crypto #stablecoin #sendingmoney
@@ -97,7 +97,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-01-18-4: After this you can read any of these apps. #sendingmoney #moneytips #remittance
 2027-01-19-1: If you only learn one of these words, learn this one. #wordoftheday #sendingmoney #moneytips
 2027-01-19-2: A bus burns about the same fuel with 2 people on it or 40, and payment networks are kind of like that. #energy #blockchain #fintech
-2027-01-19-3: Be careful with "energy per transaction", because it can trick you. #energy #blockchain #fintech
+2027-01-19-3: Does sending money home faster waste more electricity? #energy #blockchain #fintech
 2027-01-19-4: Start at the bottom of the screen, because that number already has everything in it. #sendingmoney #moneytips #exchangerate
 2027-01-20-1: Did you say tonight, because bank wires don't care about your weekend plans? #guess #banking #sendingmoney
 2027-01-20-2: The cheap way is on your phone, and a lot of people still can't use it. #digitaldivide #remittance #immigrantfamily
@@ -105,7 +105,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-01-20-4: The crossed out price is the one you'll be living with. #zerofees #moneytips #sendingmoney
 2027-01-21-1: The people sending $50 are usually the ones who can't send $500. #moneytips #sendingmoney #immigrantfamily
 2027-01-21-2: Who do you know that would fall for this one? #scamalert #moneytips #onlinesafety
-2027-01-21-3: Save these 3 signs for your parents. #scamalert #immigrantparents #moneytips
+2027-01-21-3: These are 4 signs somebody’s trying to scam you out of the money you send home. #scamalert #immigrantparents #moneytips
 2027-01-21-4: Everybody skips this line because it looks like math, and yes, my rates are made up. #exchangerate #sendingmoney #moneytips
 2027-01-22-1: He didn't say which March, so would you pick A or B? #wouldyourather #familyproblems #cousins
 2027-01-22-2: You can ignore basically everything else on that screen. #sendingmoney #moneytips #exchangerate
