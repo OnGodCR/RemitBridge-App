@@ -1,11 +1,14 @@
 // Story 10: "Did you eat?" (2026-12-27, things parents say). Everything she's really worried about is in the pot, and she keeps
 // pushing the lid back down. The one thing that gets out is the same old speech bubble, taped together from being used so much.
-// Her kitchen could be anybody's: no garland, no bindi, no drape, and food that a lot of families would call theirs.
+// She's a South Asian mom, and the second sentence says so (Angad, 2026-12-26): a bindi and a dupatta over the apron, and every aunty you know on the phone.
+// Shots after the opening still use take 8's word numbers (89 to 169); n(i) counts the new opening from 0.
 export function tell(k) {
-  const { THREE, C, TAU, p, mix, rnd, rect, disc, oval, poly, cut, print, group, at, X, wall, table, windowPane, tag, phoneBack, L, w, e, talk, ding, shot, inHand, US, EAR, SHRUG, END, FPS } = k;
+  const { THREE, C, TAU, p, mix, rnd, rect, disc, oval, poly, cut, print, group, at, X, wall, table, windowPane, toran, tag, phoneBack, suitcase, L, ding, shot, inHand, US, EAR, SHRUG, END, FPS } = k;
+  const old = (i) => (i >= 89 ? i - 68 : i - 86), w = (i) => k.w(old(i)), talk = (a, b) => k.talk(old(a), old(b)), n = k.w;
   const RED = '#a83c2e', DARK = '#8a2f23', CREAM = '#f1dfb4', TAPE = '#e6d49a', SKIN = '#b07a52';
   WHO();
-  function WHO() { k.WHO.ma = { skin: SKIN, hair: '#4b443e', style: 'bun', top: C.green, earrings: true, seed: 14 }; k.WHO.grown = { skin: '#b9835a', style: 'short', top: C.snow, collar: C.mint2, stache: '#1c2a26', seed: 1 }; }
+  function WHO() { k.WHO.ma = { skin: SKIN, hair: '#4b443e', style: 'bun', top: C.green, drape: '#c8793a', bindi: true, earrings: true, seed: 14 };
+    k.WHO.aunty = { skin: '#bd8860', style: 'braid', top: '#8c5a7a', drape: C.mint2, bindi: true, earrings: true, seed: 32 }; k.WHO.nani = { skin: '#a8734c', hair: '#cfd3cd', style: 'bun', top: RED, drape: '#efe3c6', bindi: true, earrings: true, glasses: true, seed: 33 }; k.WHO.grown = { skin: '#b9835a', style: 'short', top: C.snow, collar: C.mint2, stache: '#1c2a26', seed: 1 }; }
   const F = (t) => Math.floor(t * FPS + 1e-6) / FPS, WAIT = { rs: 34, re: 122 };
 
   // ---- her kitchen ----
@@ -34,9 +37,23 @@ export function tell(k) {
   const hop = (t, ts, h = 0.35) => ts.reduce((a, q) => { const u = (F(t) - q) / 0.34; return u >= 0 && u < 1 ? Math.max(a, h * Math.sin(u * Math.PI)) : a; }, 0);
 
   // 1. She asks before you've even said hello.
-  shot(0, w(89), (s) => { KITCHEN(s); s.still(photoOfYou(), -3.15, 1.7, -0.5, 0.05);
-    s.who('ma', 0.15, -2.05, 1.42, 0.2, [[-1, { ...EAR, lx: -0.15, wide: 0.5, lift: 0.7, mouth: 'smile', ls: 12, le: 10 }], [w(88), { lift: 1, wide: 0.8, tilt: -4 }]], talk(86, 88), both(apron, inHand(1, phoneBack(), 0.1)));
-    s.put(ASK(0.6), [[0, { x: -0.1, y: 5.0, z: 0.9, rz: 0.02 }], [w(88), {}], [w(88) + 0.09, { s: 1.07, rz: -0.02 }], [w(88) + 0.25, { s: 1 }]]); });
+  const EYES = (s, name, x, y, z, k, t) => s.who(name, x, y, k, z, [[-1, { ...EAR, ls: 12, le: 10, lx: 0, wide: 0.4, lift: 0.5, mouth: 'smile' }], [t + 0.5, { tilt: x > 0 ? 5 : -5, lift: 1, mouth: 'talk' }]], undefined, inHand(1, phoneBack(), 0.1));
+  shot(0, n(3), (s) => { KITCHEN(s); s.still(photoOfYou(), -3.15, 1.7, -0.5, 0.05);
+    s.who('ma', 0.15, -2.05, 1.42, 0.2, [[-1, { ...EAR, lx: -0.15, wide: 0.5, lift: 0.7, mouth: 'smile', ls: 12, le: 10 }], [n(2), { lift: 1, wide: 0.8, tilt: -4 }]], talk(86, 88), both(apron, inHand(1, phoneBack(), 0.1)));
+    s.put(ASK(0.6), [[0, { x: -0.1, y: 5.0, z: 0.9, rz: 0.02 }], [n(2), {}], [n(2) + 0.09, { s: 1.07, rz: -0.02 }], [n(2) + 0.25, { s: 1 }]]); });
+  // 1b. You, the NRI, a suitcase away.
+  shot(n(3), n(7), (s) => { US(s); s.who('you', 0.5, -1.35, 1.4, 0.2, [[0, { ...EAR, lx: 0.2, mouth: 'smile' }], [n(6), { lx: -0.6, ly: 0.7, wide: 0.5, lift: 0.8, mouth: 'flat' }], [n(6) + 0.6, { lx: 0.1, ly: 0, wide: 0, mouth: 'side', tilt: 5 }]], undefined, inHand(1, phoneBack(), 0.1));
+    s.still(suitcase(), -3.0, -1.75, 1.3, 0.05, 0.95); s.put(L('NRI', 1.9, RED, { seed: 201, th: 0.2 }), [[n(6), { x: -0.2, y: 3.9, z: 1.8, rz: 0.2, s: 1.3 }], [n(6) + 0.17, { z: 0.4, rz: -0.04, s: 1 }, 'drop']]); ding(n(6) + 0.1, 'thump', 1.1); });
+  // 1c. Every South Asian mom you know. One more on each word, all on the phone, all looking at you.
+  shot(n(7), n(13), (s) => { s.still(wall(CREAM, 'block'), 0, 0, -0.6); s.still(toran(), 0, 7.0, -0.4); s.still(table('#8a5a2c'), 0, 0, 0);
+    [['ma', 0, -1.5, 0.9, 1.12, n(7) - 0.1], ['aunty', -2.6, 0.75, 0.25, 0.95, n(8)], ['nani', 2.5, 0.75, 0.25, 0.95, n(9)]].forEach(([name, x, y, z, kk, t]) => { const m = EYES(s, name, 0, 0, 0, kk, n(10)), g = new THREE.Group(); s.box.remove(m); g.add(m); if (name === 'ma') s.still(g, x, y, z); else { s.put(g, [[t - 0.05, { x: x * 2.4, y: y - 1, z, rz: x > 0 ? -0.2 : 0.2 }], [t + 0.2, { x, y, rz: 0 }]]); ding(t, 'slide', 0.8); } }); });
+  // 1d. A thousand times: they land on you faster than you can answer.
+  shot(n(13), w(89), (s) => { US(s); const last = n(20) + 0.3;
+    s.who('you', 0, -1.75, 1.25, 0.1, [[0, { ...EAR, ls: 12, le: 8, lx: 0, mouth: 'smile' }], [n(14), { ly: 0.8, wide: 0.5, mouth: 'flat' }], [n(15), { lx: -0.8, tilt: -4 }], [n(16), { lx: 0.8, tilt: 5, wide: 0.7 }], [n(17), { lx: 0, ly: 0.5, tiltB: -1, mouth: 'o', wide: 1, ls: 60, le: 90 }], [last, { shut: 1, wide: 0, tiltB: -1, mouth: 'flat', nod: -1 }], [last + 0.35, { shut: 0, ly: 0.2, mouth: 'side' }]], undefined, inHand(1, phoneBack(), 0.1));
+    const pile = [[n(14), -2.4, 5.0, 0.42, 0.05, 0.5], [n(15), 2.3, 4.3, 0.42, -0.06, 0.55], [n(16), -2.6, 2.6, 0.42, -0.05, 0.6], [n(17), 2.75, 1.9, 0.42, 0.08, 0.65]], T0 = n(17) + 0.17, step = (last - T0) / 10;
+    [[0.1, 5.6, 0.42, -0.04], [-2.9, 0.5, 0.4, 0.09], [2.9, -0.2, 0.4, -0.08], [-1.5, 3.9, 0.38, -0.1], [1.6, 3.2, 0.38, 0.1], [-1.9, -0.9, 0.42, -0.06], [2.0, -1.4, 0.42, 0.06], [-0.4, 4.6, 0.36, 0.05], [0.1, -1.55, 0.44, -0.03]].forEach(([x, y, kk, r], i) => pile.push([T0 + i * step, x, y, kk, r, 0.95 + i * 0.09]));
+    pile.push([last, 0, 2.05, 0.56, 0.05, 1.9]); // the one that lands on his head
+    pile.forEach(([t, x, y, kk, r, z], i) => { s.pop(ASK(i % 2 ? 1.0 : -1.0), t, { x, y, z, rz: r, s: kk }); }); ding(last + 0.12, 'thump', 1.2); });
   // 2. You.
   shot(w(89), w(91), (s) => { US(s); s.who('you', -0.2, -1.2, 1.45, 0.2, [[0, { ...EAR, lx: 0.1, mouth: 'flat' }], [w(90) - 0.15, { lx: -0.9, lift: 0.7, mouth: 'side', tilt: -4 }]], undefined, inHand(1, phoneBack(), 0.1)); });
   // 3. There is something in the pot.
@@ -115,5 +132,5 @@ export function tell(k) {
     s.pop(group(say(4.5, 1.7, 0.9, 152), at(L('cereal', 0.94, C.ink, { seed: 153, th: 0.07 }), 0, -0.3, 0.1)), w(162) + 0.05, { x: 1.45, y: 4.85, z: 2.1, rz: -0.03 });
     s.put(group(at(pot(), 0, 0), at(lid(), 0, 0.1, 0.1)), [[w(165), { x: -6.5, y: -0.55, z: 1.5, s: 0.46 }], [w(166) + 0.2, { x: 0.95 }]]); ding(w(165), 'slide', 1.2); ding(w(166) + 0.17, 'thump', 1.2);
     s.pop(heap(), w(167) + 0.05, { x: 2.95, y: -1.35, z: 1.5, s: 0.8 }); ding(w(167) + 0.2, 'clink'); s.pop(stack(), w(169), { x: -1.3, y: -1.75, z: 1.5, s: 0.85 }); ding(w(169) + 0.15, 'thump', 0.8); });
-  return { pickAt: END + 2, badge: '', quiet: [[0, w(89) - 0.06]] };
+  return { pickAt: END + 2, badge: '', quiet: [[0, n(3) - 0.08]] };
 }

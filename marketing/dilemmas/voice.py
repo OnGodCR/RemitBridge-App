@@ -7,13 +7,18 @@ SR = 48000; LEAD = .12; COUNT = 3.0
 S = {1: (2, 0, 141, 141, 2.9), 2: (1, 142, 256, 289, 2.6), 3: (2, 290, 412, 412, 2.9),
      4: (4, 0, 147, 147, 2.9), 5: (4, 148, 271, 271, 2.9), 6: (4, 272, 404, 404, 2.9), 7: (4, 405, 535, 535, 2.9), 8: (4, 536, 633, 660, 2.6),
      9: (8, 0, 85, 85, -2.45),  # no countdown: it stops a moment after the last word
-     10: (8, 86, 169, 169, -2.45), 11: (8, 170, 241, 241, -2.45),  # Did you eat?, and what a remittance is
+     10: (110, 0, 101, 101, -2.45), 11: (8, 170, 241, 241, -2.45),  # Did you eat? (take 110: a new opening joined to words 96 to 169 of take 8), and what a remittance is
      12: (8, 242, 284, 326, .6), 13: (8, 327, 335, 385, .6),  # $0 fee or $3.99 fee?, and zero fees means it's free: both count down
+     14: (14, 0, 66, 66, -2.45), 15: (14, 67, 134, 134, -2.45), 16: (14, 135, 221, 221, -2.45),  # You have ten minutes, Is the rate good today?, Mid-market rate
+     17: (14, 222, 238, 273, .6), 18: (14, 274, 292, 338, .6),  # A $5 fee on $50, and Every company uses the same rate: both count down
      95: (11, 73, 111, 111, -2.2), 96: (11, 29, 72, 72, -2.2), 97: (11, 0, 28, 28, -2.2),  # endings: type in a receipt, let the app compare, the word list
      98: (9, 0, 42, 42, -2.2),  # the ending about the app's scam check, for scam videos
      99: (5, 21, 44, 44, -2.35)}  # 99 is the outro: no countdown, so the page ends a second after the last word
 FIX = {'300': '$300', '10': 'ten', 'India.': 'India,', '$97': '97', 'OK,': 'Okay,', 'OK.': 'Okay...', 'posted,': 'posted', 'deal,': 'deal.'}
-FIXN = {9: {'200.': '$200.'}, 12: {'$399': '$3.99'}, 97: {'apps': "app's"}, 98: {'Remit': 'RemitBridge,', 'Bridge,': ''}}  # only in one story
+FIXN = {10: {17: 'like,'}, 14: {29: 'hurry,', 41: 'stop.', 42: 'And', 45: 'bank,'}, 15: {109: 'deal,', 121: 'never,', 130: 'Yeah,', 131: 'Dad,'},  # a number is one word of the take, spelled like the script
+        16: {145: 'up,', 162: 'And,', 173: 'them,', 174: 'and'}, 17: {'10': '10', '10%.': '10%!', 241: 'And,', 259: "you'd"},
+        18: {292: 'mean.', 293: 'False!', 302: 'was,', 303: 'like,', 305: 'rate,'},
+        9: {'200.': '$200.'}, 12: {'$399': '$3.99'}, 97: {'apps': "app's"}, 98: {'Remit': 'RemitBridge,', 'Bridge,': ''}}  # only in one story
 out = {}
 for n, (k, a, c, z, tail) in S.items():
     x = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f'work/take{k}.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).copy()
@@ -31,8 +36,8 @@ for n, (k, a, c, z, tail) in S.items():
     if z > c: shift = count+COUNT+.15-L(W[c+1][0], 0); y += [np.zeros(int((shift)*SR), np.float32), piece(e1, quiet(z))]
     words = []
     for i in range(a, z+1):
-        s = shift if i > c else 0; w = FIXN.get(n, {}).get(W[i][2]) or FIX.get(W[i][2], W[i][2])
-        if w.startswith(',000'): words[-1][1] = L(W[i][1], s); words[-1][2] += w; continue
+        s = shift if i > c else 0; w = FIXN.get(n, {}).get(i) or FIXN.get(n, {}).get(W[i][2]) or FIX.get(W[i][2], W[i][2])
+        if w.startswith((',000', '-market', '%')): words[-1][1] = L(W[i][1], s); words[-1][2] += w; continue
         words.append([max(0, L(W[i][0], s)), L(W[i][1], s), w, i])
     end = (words[-1][1]+.3) if z > c else count+COUNT; dur = round(end+tail, 2)
     v = np.concatenate(y); v = np.r_[v, np.zeros(max(0, int(dur*SR)-len(v)), np.float32)][:int(dur*SR)]; v *= .8/np.abs(v).max()

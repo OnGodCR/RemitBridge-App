@@ -615,7 +615,7 @@ And I know it's hard, because you've already paid so much. But what you've paid 
 # Things parents say
 
 ## Did you eat?
-"Did you eat?" Okay, so what does she actually mean?
+"Did you eat?" If you're an NRI, every South Asian mom you know has asked you this, like, a thousand times. Okay, so what does she actually mean?
 
 She means, are you okay? Are you sad? Is it cold over there? Did that person ever text you back? And she's not gonna ask any of that. She's gonna ask if you ate. And you could be, like, 35, with a job and a whole mortgage, and she's still gonna ask.
 
