@@ -1,15 +1,18 @@
-# Story 21: a shop bell of a tune. Two notes, one low and one a step up, are the markup: the shirt gets them, then the money gets the same two,
-# only the second one comes back a little flat. The gold piece has its own three notes, and they come back when the tin is opened.
-_word = word; word = lambda i: _word(i+cue['words'][0][3]+(1 if i > 62 else 0))  # from this story's first word; "exchange-rate" is two numbers
+# Story 21: a light tune while the money leaves you, one low note when the note gets to mom with a hole in it. The gold piece has its own three
+# notes, sneaking ones: they come when it hides, when the word lands, every time a dollar goes across, and when the tin is opened. The two rates
+# are two notes, one a step under the other.
+_word = word; word = lambda i: _word(i+cue['words'][0][3])  # from this story's first word
 gold = lambda t, g=.13: [put(mus, marimba(q, .8), t+i*.08, g) for i, q in enumerate((67, 72, 76))]
-pair = lambda a, b, lo, hi: (put(mus, marimba(lo, .9), word(a), .17), put(mus, marimba(hi, .9), word(b), .17))
-pulse(.05, word(7)-.1, ['Am'], .8); chord(word(3), 'Am', .6); band(word(7), word(15)-.05, ['Dm', 'E'], pick=.8, mar=.5, bs=.5)
-boom(word(16)+.05, 1.2); chord(word(16)+.05, 'C', 1.); gold(word(16)+.2)
-band(word(17), word(32)-.05, ['C', 'F'], pick=.95, mar=.7, bs=.7, dr=.45); pair(26, 31, 60, 67); gold(word(31)+.42)
-[put(mus, marimba(q, .5), word(i), .13) for i, q in ((33, 64), (34, 67), (36, 71))]; pulse(word(32), word(37)-.05, ['G'], .7); chord(word(37)+.05, 'C', .9)
-band(word(38), word(52)-.05, ['C', 'F'], pick=.95, mar=.7, bs=.7, dr=.45); pair(41, 47, 60, 67); put(mus, marimba(66, .9), word(51), .19)
-pulse(word(52), word(59), ['Am', 'F'], .8); gold(word(56), .11); boom(word(59)+.35, .8)
-chord(word(60), 'F', .7); chord(word(62), 'G', .8); boom(word(63)+.05, 1.2); chord(word(63)+.05, 'C', 1.1); gold(word(63)+.2)
-band(word(64), word(70)-.1, ['Dm', 'G'], pick=.8, mar=.8, bs=.6); [put(mus, marimba(q, .6), word(69)+i*.15, .14) for i, q in enumerate((64, 63))]
-pulse(word(70), word(78)-.05, ['E'], .9, True); chord(word(78), 'C', 1.); gold(word(78)+.1, .15)
+rate = lambda i, q, g=.18: put(mus, marimba(q, .9), word(i)+.05, g)
+band(.05, 1.15, ['C'], pick=.8, tune=.5); boom(1.2, 1.); pulse(1.3, word(11), ['Am'], .7); chord(word(11)+.05, 'Am', .8); chord(word(15), 'E', .6)
+band(word(16), word(28)-.05, ['Dm', 'G'], pick=.8, mar=.5, bs=.5); boom(word(21)+.1, .9); gold(word(25), .1)
+pulse(word(28), word(33)-.05, ['Am'], .7); gold(word(31)+.05, .12); pulse(word(33), word(38)-.3, ['E'], .8, True); boom(word(38)+.1, 1.3); chord(word(38)+.1, 'C', 1.); gold(word(38)+.25)
+band(word(39), word(60)-.05, ['C', 'F'], pick=.95, mar=.7, bs=.7, dr=.35); rate(55, 79); [put(mus, marimba(q, .5), word(56)+i*.1, .1) for i, q in enumerate((72, 74, 76, 79))]
+pulse(word(60), word(67)-.05, ['Am', 'F'], .8); boom(word(67)+.1, .9); rate(67, 77)
+band(word(68), word(75)-.05, ['Dm', 'G'], pick=.7, bs=.6, dr=.3); [gold(word(i)+.1, .09) for i in (69, 71, 73)]
+pulse(word(76), word(80)-.05, ['E'], .8); gold(word(78)+.1, .14); boom(e79 := word(79)+.4, .9)
+band(word(80), word(89)-.05, ['Am', 'Dm'], pick=.7, bs=.5, mar=.5); pulse(word(89), word(96)-.05, ['E'], .6); gold(word(91)+.1, .11)
+chord(word(97)+.05, 'F', .9); boom(word(97)+.1, .8); band(word(98), word(119)-.05, ['F', 'G', 'C'], pick=.95, tune=.5, mar=.7, bs=.7); rate(107, 79); rate(115, 77)
+build(word(119), word(126)-.05, ['Am', 'F', 'G']); boom(word(123)+.15, .9); boom(word(126)+.1, 1.3); chord(word(126)+.05, 'C', 1.1); gold(word(126)+.2)
+pulse(word(127), word(129), ['F'], .7); chord(word(129)+.05, 'F', .8); gold(word(129)+.15, .15); chord(word(131), 'G', .8); chord(word(133), 'C', 1.1)
 LEVEL = 0.013; mus *= LEVEL
