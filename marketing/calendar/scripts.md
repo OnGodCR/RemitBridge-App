@@ -12,7 +12,7 @@ My app's free, so what's the catch? People ask me that, and I get it, because us
 Opens: a question
 
 ## Who do you send money to?
-Who do you send money to? I'm really asking, so you can just put it in the comments. Like is it your mom, your grandparents, a cousin who's in school? For my family it's my grandparents in India. And I feel like people never really talk about it, it's just this thing that happens every month in the background. So yeah, who is it for you, and what country?
+If you send money home to your family, who do you send it to? Like is it your mom, your dad, a cousin who's still in school? I'm really asking. Because I talk about fees and exchange rates in like every video, but there's a real person on the other end of all that. And usually somebody here is skipping something for themselves so they can send it, and then they just say it was no big deal. And I think it is a big deal. So yeah, tell me who it is for you, and what country they're in. I really wanna know.
 Opens: a question
 
 # Blog posts, December 25 to January 21
@@ -44,7 +44,25 @@ Opens: the day, then something that doesn't add up
 Facts: $6 fee, $8.24 and $9.95, World Bank Remittance Prices Worldwide, August 2025, in blog post 2.
 
 ## Blog post 3
-Day three of making international banking easy, for anybody who's into fintech. The ad told you about one cost. And there's at least four different ones in a transfer, so, yeah, that's kind of the problem. There's the flat fee, that's the one you see. There can be a percentage on top. There's the exchange rate, which they don't really call a cost. And then sometimes there's a charge on the other end when your family goes to pick it up. So the number in the ad is real, it's just not finished. I wrote out all four, with examples.
+Really quickly: Imagine you're sending $200 abroad, and the app tells you it'll only cost $5. But what if I told you that the $5 could be just one of four different costs you're actually paying?
+
+This is day three of making international banking easy for anybody who's into fintech.
+
+Also, I wrote a whole blog post about today's one, so comment REMIT and I'll send it to you if you're interested in a more in-depth explanation.
+
+Okay so there are four different types of costs that can come with an international transfer.
+
+The first one is the flat fee. This is the one you're probably most familiar with because it's usually the one these companies advertise.
+
+The second one is a percentage-based fee. So depending on how much money you're sending, you could be paying an additional amount on top of that flat fee.
+
+The third one, which we've talked about over the past two days, is the exchange rate markup. They give you a slightly worse exchange rate and pocket the difference.
+
+And the fourth one is probably the easiest to overlook. Sometimes, when your family actually goes to receive the money, they could be charged an additional fee on their end.
+
+So when a company advertises a $5 transfer fee, they're not necessarily lying to you. They're just not giving you the full picture.
+
+Tomorrow's day four, and I'll be covering why sending the exact same amount of money to two different countries can cost you drastically different amounts. So follow along if you wanna see more.
 Opens: the day, then something that doesn't add up
 
 ## Blog post 4

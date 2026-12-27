@@ -91,7 +91,7 @@ Made by `calendar/plan.py`. Change it there, never here.
   - AI video. True or false: Every company uses the same rate
   - You explain. Blog post 14: Sharding explained through a remittance network
   - Carousel. Blog post 14: Sharding explained through a remittance network
-  - Misc. Clip 10: Why it takes days
+  - Misc. Clip: Why it takes days
 - **Friday, January 8**
   - AI video. What would you do?: The first-time deal
   - You explain. Blog post 15: Could sidechains become specialized remittance rails?
