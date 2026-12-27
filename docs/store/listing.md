@@ -146,6 +146,8 @@ Remmy: tap the assistant, allow the AI disclosure, and ask "open account setting
 
 Signing in: on the Account tab choose Continue with email and enter the review address given in the sign-in details; a password field appears in place of the code. Use the password given there.
 
+RemitTok (new in 1.2.0): short videos made by RemitBridge Labs only; people can't upload any. Anyone signed in can like a video or leave a comment. Every comment is filtered before it is posted, and has Report and Hide this person in its menu. Two reports hide a comment until we look at it, and we can delete comments and stop an account from commenting. The rules are in our terms, and people can reach us at hello@remitbridgelabs.org.
+
 Account deletion: Account > Delete account.
 Contact: hello@remitbridgelabs.org
 ```
@@ -318,8 +320,8 @@ Primary policy references:
 
 People can now post comments others read, so earlier answers are out of date.
 
-- **Apple, age rating:** answer yes to user-generated content. Check the rating it gives before submitting.
-- **Apple, App Privacy, Other User Content:** add RemitTok comments and likes, linked to the account, no tracking, App Functionality.
+- **Apple, age rating:** done 2026-12-27: user-generated content yes, social media no (comments sit under our own videos and don't spread through a feed), shared location no, dating no. Still 13+. Apple says it won't sell the app in Afghanistan and Morocco with these answers.
+- **Apple, App Privacy, Other User Content:** checked 2026-12-27, already declared as linked, no tracking, App Functionality, so nothing to change. It covers RemitTok comments and likes, linked to the account, no tracking, App Functionality.
 - **Apple, review notes:** comments are filtered before posting; every comment has Report and Hide this person; two reports hide a comment; admins delete comments and stop accounts; contact is on the support page and in the terms.
 - **Google Play, content rating (IARC):** answer yes to people interacting or sharing content.
 - **Google Play, Data safety, Other user-generated content:** collected, linked, optional, App functionality. Comments are public.

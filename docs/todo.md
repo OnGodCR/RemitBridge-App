@@ -46,9 +46,11 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 ## Version 1.2.0
 
-- [ ] **Put the new sign-in email in Supabase** (D289): Authentication, Emails, for both Confirm signup and Magic link. Claude can paste it in once you sign in to Supabase in the built-in browser.
+- [x] **The new sign-in email is live in Supabase** (D289), 2026-12-27, and a real code arrived in our inbox.
 - [x] **Push the guest sessions migration** (D288): live 2026-12-27.
-- [ ] Claude: new builds of 1.2.0 (not 16), then both stores' answers about comments, then send them in. The content rating's terms and Apple's sign-in are yours.
+- [x] Claude: new builds, 1.2.0 (17), 2026-12-27. Apple's age rating answers are saved.
+- [ ] **You: sign in to App Store Connect in Chrome.** Claude then adds the review note and build 17, and sends it to Apple.
+- [ ] **You, Google Play:** agree to the content rating terms, and drag `RemitBridge-1.2.0-17-play.aab` from Downloads into the production release. Claude does the rest.
 - [ ] Hindi: 7 new rows on the sign-in screens (`docs/translation-review/hi.md`, marked NEW 2026-12-27).
 
 ## Making January to March (D241, 2026-12-24)
