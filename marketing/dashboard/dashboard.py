@@ -15,7 +15,7 @@ it there, and runs a copy here for trying changes.
   dashboard.py posted <id> <platform> <link> [himself]      a post went up. "himself" when Angad posted it
   dashboard.py web <share link> < reading.json    put a website reading done by hand, or the app's accounts, on the live site
   dashboard.py pull                  get the numbers from every platform connected on this Mac
-  dashboard.py read <platform> < reading.json               save numbers that were read by hand. The platform "website" takes {"sites": ..., "people": ...}
+  dashboard.py read <platform> < reading.json               save numbers that were read by hand. The platform "website" takes {"sites": ..., "people": ..., "stores": ...}
 
 Claude's side is in git: calendar.json is the plan (../calendar/plan.py makes it), posts.json is what got made and where it's up, and
 docs.json is the list of Google Docs, jobs.json is what Claude does over and over, and songs.json is the songs to pick from. Angad's
@@ -269,14 +269,16 @@ def web_read(new, at=None):
     """Check a reading of the websites and save it. New days join the old ones, because Vercel forgets a day after a month and this doesn't."""
     whole = lambda v: isinstance(v, int) and not isinstance(v, bool) and v >= 0
     pair = lambda v: isinstance(v, list) and len(v) == 2 and all(map(whole, v))
-    if not isinstance(new, dict) or not new or set(new) - {'sites', 'people', 'facts'}: raise Wrong('A website reading has "sites", "people" and "facts", nothing else.')
+    if not isinstance(new, dict) or not new or set(new) - {'sites', 'people', 'facts', 'stores'}: raise Wrong('A website reading has "sites", "people", "facts" and "stores", nothing else.')
     for s, x in new.get('sites', {}).items():
         if s not in pull.SITES or not (whole(x.get('visitors')) and whole(x.get('pageviews')) and re.fullmatch(r'\d{4}-\d\d-\d\d', x.get('since', ''))): raise Wrong(f'{s}: check the name, the first day and the totals.')
         if not all(re.fullmatch(r'\d{4}-\d\d-\d\d', d) and pair(v) for d, v in x.get('days', {}).items()): raise Wrong(f'{s}: a day is [visitors, page views].')
         if not all(isinstance(r, list) and len(r) == 3 and isinstance(r[0], str) and pair(r[1:]) for k in pull.LISTS for r in x.get(k, [])): raise Wrong(f'{s}: a line in a list is [name, visitors, page views].')
     if not all(whole(v) for k in ('people', 'facts') for v in new.get(k, {}).values()): raise Wrong('People and facts are whole numbers.')
+    if not all(s in pull.STORES and isinstance(x, dict) and all(re.fullmatch(r'\d{4}-\d\d-\d\d', day) and whole(n) for day, n in x.items()) for s, x in new.get('stores', {}).items()): raise Wrong('A store reading is {"apple": {day: downloads}}, and the same for google.')
     at = at or datetime.now().astimezone().isoformat(timespec='minutes')
     def edit(web):
+        for s, x in new.get('stores', {}).items(): web.setdefault('stores', {})[s] = {'at': at, 'days': dict(sorted({**web.get('stores', {}).get(s, {}).get('days', {}), **x}.items()))}
         for s, x in new.get('sites', {}).items():
             old = web.setdefault('sites', {}).get(s, {}); seen = {**{r[0]: at[:10] for r in x.get('countries', []) if len(r[0]) == 2}, **old.get('seen', {})}
             web['sites'][s] = {**old, **x, 'days': dict(sorted({**old.get('days', {}), **x.get('days', {})}.items())), 'seen': seen}; web['at'] = at  # every country so far, with when it was first read
@@ -300,11 +302,13 @@ def pull_all(hours=0, only=None):
         try: web_read({'facts': pull.facts()})
         except (pull.Failed, Wrong) as e: said['facts'] = str(e)
     for platform, on in pull.connected().items():
-        last = ({'at': at} if (at := kept('web', dict).get('at')) else None) if platform == 'website' else next((r for r in reversed(numbers) if r['platform'] == platform), None)
+        web = kept('web', dict) if platform == 'website' or platform in pull.STORES else {}; store = web.get('stores', {}).get(platform, {})
+        last = ({'at': at} if (at := web.get('at') if platform == 'website' else store.get('at')) else None) if web or platform in pull.STORES or platform == 'website' else next((r for r in reversed(numbers) if r['platform'] == platform), None)
         if not on or (only and platform != only) or (hours and last and (datetime.now().astimezone() - datetime.fromisoformat(last['at'])).total_seconds() < hours * 3600): continue
         links = {i: p['links'][platform] for i, p in load(POSTS, {}).items() if platform in p.get('links', {})}
         try:
             if platform == 'website': web_read({'sites': pull.website()}); said[platform] = 'ok'; continue
+            if platform in pull.STORES: web_read({'stores': {platform: pull.google() if platform == 'google' else pull.apple(have=store.get('days', ()))}}); said[platform] = 'ok'; continue
             notes = read(platform, pull.PULL[platform](links))
             if platform == 'facebook' and (ends := pull.facebook_ends(pull.recall(platform)['token'])) and ends < datetime.now().timestamp() + 7 * 86400: notes.append(f"Facebook's key stops working on {datetime.fromtimestamp(ends, PACIFIC):%B %-d}. Connect it again with a new one.")
             said[platform] = ' '.join(notes) or 'ok'

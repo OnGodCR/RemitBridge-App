@@ -3086,3 +3086,7 @@ December 25 and 26, while new versions were in store review, 3 iPhones came befo
 faster"). Meta Business Suite posts to Facebook and Instagram at once, and TikTok and YouTube each get their own Chrome tab. A big video goes up in 9.5 MB pieces that the page joins and checks, so nothing is
 squeezed (`marketing/dashboard/README.md`). His OK on the dashboard still comes first: a video he asked to change isn't approved again until he has seen the new version. TikTok's web page can't add
 angad.buildz, so day one went up there without him. Instagram can still add him afterwards, and YouTube needs him to open an invite link.
+
+**D279. Downloads come from the stores themselves** (Angad, 2026-12-26: "I would like for you to add downloads as well"). Analytics has an App page with first downloads from the App Store and Google Play, read
+once a day. Overall shows them only when both stores are connected, so one store never looks like the whole number. Each store gets a key that can only read reports, and Angad puts the key files in
+himself. The page says downloads and never users.

@@ -2,25 +2,29 @@
 
 On this Mac the keys live in the Keychain, under "RemitBridge dashboard". On the live site they live in its private storage. Never in git. Checked against the platforms' own pages on
 2026-12-24. What each one allows, and how to get its key, is in README.md."""
-import hashlib, json, re, secrets, subprocess, time
+import base64, csv, gzip, hashlib, io, json, re, secrets, subprocess, time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 SERVICE, CHANNEL, PAGE = 'RemitBridge dashboard', 'UC1X4PqWoOw5WNRM4CamW90g', 'RemitBridge Labs'
 IG, FB, TT = 'https://graph.instagram.com', 'https://graph.facebook.com/v27.0', 'https://open.tiktokapis.com/v2'
-ASKS = {'youtube': ['key'], 'instagram': ['token'], 'facebook': ['token'], 'tiktok': ['key', 'secret'], 'website': ['token']}
+ASKS = {'youtube': ['key'], 'instagram': ['token'], 'facebook': ['token'], 'tiktok': ['key', 'secret'], 'website': ['token'], 'apple': ['issuer', 'id', 'vendor', 'key'], 'google': ['bucket', 'key']}
 VERCEL, TEAM = 'https://api.vercel.com/v1/query/web-analytics/visits', 'team_gaDcxoRAA9vxUwM41Q1I2rO1'
 SITES = {'main': 'prj_epLaetvsPG5Tu7FGWjTKQ3oyyuit', 'app': 'prj_NAydfKbdmZSOQdRnLAz7D9mkOuLP'}  # remitbridgelabs.org and app.remitbridgelabs.org
 APP, APP_KEY = 'https://gmzljjdnwndvqciqicbx.supabase.co/rest/v1', 'sb_publishable_nL6FCgvhgd7_PkvVG_yNIQ_n6tctgr5'  # the app's public key, the same one site/p.html carries: it reads only what anyone can
+STORES = {'apple': '2026-11-09', 'google': '2026-10-23'}  # the day each store opened the app to everybody
+APPLE_APP, PACKAGE = '6828251107', 'org.remitbridgelabs.app'
+FIRST = {'1', '1F', '1T'}  # Apple's codes for a first download. 3 is the same person getting it again, 7 is an update
 COUNTED = {'app': '2026-12-26'}  # Vercel says the day the project was made, but this one's pages had no counter until then
 LISTS = {'countries': 'country', 'pages': 'requestPath', 'from': 'referrerHostname', 'devices': 'deviceType'}
 
 
 class Failed(Exception):
     """A platform said no. The message is fit to show, and never has a key in it."""
+    code = None
 
 
 # ---- the Keychain ----
@@ -45,17 +49,17 @@ def connected():
 
 
 # ---- talking to a platform ----
-def ask(name, url, params=None, headers=None, form=None, body=None):
+def ask(name, url, params=None, headers=None, form=None, body=None, raw=False):
     if params: url += '?' + urlencode(params)
     data = urlencode(form).encode() if form else json.dumps(body).encode() if body is not None else None
     req = Request(url, data=data, headers={'User-Agent': 'RemitBridge dashboard', **({'Content-Type': 'application/json'} if body is not None else {}), **(headers or {})})
     try:
-        with urlopen(req, timeout=30) as r: out = json.load(r)
+        with urlopen(req, timeout=30) as r: out = r.read() if raw else json.load(r)
     except HTTPError as e:
-        try: err = json.load(e).get('error', {})
-        except ValueError: err = {}
+        try: err = json.load(e); err = {'message': err['errors'][0].get('detail')} if err.get('errors') else err.get('error', {})  # Apple sends a list
+        except (ValueError, AttributeError, LookupError, TypeError): err = {}
         why = (err.get('message') if isinstance(err, dict) else str(err)) or ''
-        raise Failed(f'{name} said no ({e.code}). {re.sub(r"[A-Za-z0-9_-]{25,}", "[hidden]", why)[:200]}'.strip()) from None
+        no = Failed(f'{name} said no ({e.code}). {re.sub(r"[A-Za-z0-9_-]{25,}", "[hidden]", why)[:200]}'.strip()); no.code = e.code; raise no from None
     except (URLError, TimeoutError, ValueError): raise Failed(f"{name} didn't answer. Check the internet and try again.") from None
     if name == 'TikTok' and (out.get('error') if isinstance(out.get('error'), str) else out.get('error', {}).get('code', 'ok') != 'ok'): raise Failed(f"TikTok said no. {out.get('error_description') or out['error']}"[:250])
     return out
@@ -156,6 +160,74 @@ def website(token=None, now=None):
     except (KeyError, TypeError): raise Failed('Vercel answered in a way this dashboard does not know.') from None
 
 
+# ---- downloads, from the two stores ----
+def signed(kind, head, claims, pem):
+    """A pass signed with his private key, which itself never leaves here. Apple wants ES256 and Google RS256."""
+    from cryptography.exceptions import UnsupportedAlgorithm  # only this needs it, so the rest of the page runs without
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ec, padding, rsa, utils
+    b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b'='); body = b'.'.join(b64(json.dumps(x).encode()) for x in ({'alg': kind, 'typ': 'JWT', **head}, claims))
+    try: key = serialization.load_pem_private_key(pem.encode(), None)
+    except (ValueError, TypeError, UnsupportedAlgorithm): raise Failed("That file isn't a whole key. Pick the one you downloaded, without changing it.") from None
+    if not isinstance(key, ec.EllipticCurvePrivateKey if kind == 'ES256' else rsa.RSAPrivateKey): raise Failed('That key is for something else. Pick the file from this store.')
+    if kind == 'ES256': r, s = utils.decode_dss_signature(key.sign(body, ec.ECDSA(hashes.SHA256()))); sig = r.to_bytes(32, 'big') + s.to_bytes(32, 'big')
+    else: sig = key.sign(body, padding.PKCS1v15(), hashes.SHA256())
+    return (body + b'.' + b64(sig)).decode()
+
+
+def columns(text, name, *want):
+    """A report as rows, but only if it still has the columns this reads. A changed report must fail, never count as 0."""
+    rows = csv.DictReader(io.StringIO(text), delimiter='\t' if name == 'Apple' else ',')
+    if missing := [w for w in want if w not in (rows.fieldnames or [])]: raise Failed(f"{name}'s report has no {missing[0]} column any more, so nothing was counted.")
+    return list(rows)
+
+
+def apple(k=None, have=(), today=None):
+    """First downloads for each day, from Apple's daily sales reports. It asks again for the last few days, because a report can come late."""
+    k = k or need('apple'); today = today or datetime.now(timezone(timedelta(hours=-8))).date(); now = int(time.time())
+    h = {'Authorization': 'Bearer ' + signed('ES256', {'kid': k['id']}, {'iss': k['issuer'], 'iat': now, 'exp': now + 600, 'aud': 'appstoreconnect-v1'}, k['key'])}; start = date.fromisoformat(STORES['apple'])
+    def one(day):
+        try: raw = ask('Apple', 'https://api.appstoreconnect.apple.com/v1/salesReports', {'filter[frequency]': 'DAILY', 'filter[reportType]': 'SALES', 'filter[reportSubType]': 'SUMMARY', 'filter[vendorNumber]': k['vendor'], 'filter[reportDate]': day}, {**h, 'Accept': 'application/a-gzip'}, raw=True)
+        except Failed as e:
+            if e.code == 404: return None  # no report: nobody downloaded anything, or it isn't out yet
+            raise
+        try: text = gzip.decompress(raw).decode('utf-8-sig')
+        except (OSError, EOFError, ValueError): raise Failed('Apple answered in a way this dashboard does not know.') from None
+        return sum(int(float(r['Units'])) for r in columns(text, 'Apple', 'Units', 'Product Type Identifier', 'Apple Identifier') if r['Apple Identifier'].strip() == APPLE_APP and r['Product Type Identifier'].strip() in FIRST)
+    days = [f'{start + timedelta(n)}' for n in range((today - start).days)]; late = f'{today - timedelta(4)}'; days = [d for d in days if d not in have or d >= late]
+    with ThreadPoolExecutor(6) as pool: got = dict(zip(days, pool.map(one, days)))
+    return {d: n or 0 for d, n in got.items() if n is not None or d < late}
+
+
+def google(k=None):
+    """People who installed it for each day, from the files Google Play leaves in Cloud Storage. They run a few days behind."""
+    k = k or need('google'); now = int(time.time()); at = 'https://oauth2.googleapis.com/token'
+    h = {'Authorization': 'Bearer ' + ask('Google', at, form={'grant_type': 'urn:ietf:params:oauth:grant-type:jwt-bearer', 'assertion': signed('RS256', {}, {'iss': k['email'], 'scope': 'https://www.googleapis.com/auth/devstorage.read_only', 'aud': at, 'iat': now, 'exp': now + 600}, k['key'])})['access_token']}
+    base = f"https://storage.googleapis.com/storage/v1/b/{k['bucket']}/o"; found = ask('Google Play', base, {'prefix': f'stats/installs/installs_{PACKAGE}_'}, h).get('items', [])
+    files = [f['name'] for f in found if f['name'].endswith('_overview.csv')]
+    if not files: raise Failed('Google Play has no install report for RemitBridge there yet. Check the Cloud Storage address, or try again in a few days.')
+    days = {}
+    for f in files:
+        raw = ask('Google Play', f"{base}/{quote(f, safe='')}", {'alt': 'media'}, h, raw=True); text = raw.decode('utf-16' if raw[:2] in (b'\xff\xfe', b'\xfe\xff') else 'utf-8-sig')
+        for r in columns(text, 'Google Play', 'Date', 'Daily User Installs'):
+            if r['Date'] >= STORES['google']: days[r['Date']] = int(r['Daily User Installs'])
+    return days
+
+
+def store_keys(platform, keys):
+    """What he typed and the key file, checked before anything is asked."""
+    v = {n: str(keys.get(n, '')).strip() for n in ASKS[platform]}
+    if platform == 'google':
+        try: f = json.loads(v['key']); v = {'bucket': re.sub(r'^gs://|/.*$', '', v['bucket']), 'email': f['client_email'], 'key': f['private_key']}
+        except (ValueError, KeyError, TypeError): raise Failed("That isn't the key file from Google Cloud. It ends in .json.") from None
+        if not re.fullmatch(r'pubsite_prod_[\w]+', v['bucket']): raise Failed('The Cloud Storage address starts with gs://pubsite_prod.')
+    else:
+        if not re.fullmatch(r'[0-9a-f-]{36}', v['issuer']): raise Failed("The issuer ID is 36 characters, with dashes. It's above the list of keys.")
+        if not re.fullmatch(r'[A-Z0-9]{8,14}', v['id']): raise Failed('The key ID is about 10 capital letters and numbers.')
+        if not re.fullmatch(r'\d{6,12}', v['vendor']): raise Failed('The vendor number is only digits.')
+    return v
+
+
 def blog_posts():
     try:
         with urlopen(Request('https://www.remitbridgelabs.org/sitemap.xml', headers={'User-Agent': 'RemitBridge dashboard'}), timeout=30) as r: return len(set(re.findall(r'<loc>[^<]*/blog/[^<]+', r.read().decode())))
@@ -180,6 +252,9 @@ PULL = {'tiktok': tiktok, 'youtube': youtube, 'instagram': instagram, 'facebook'
 def connect(platform, keys, home):
     """Try the key once, and keep it only if it works. TikTok has a sign-in page of its own: this returns where to go."""
     if platform not in ASKS: raise Failed('Pick one of the platforms on the page.')
+    if platform in STORES:
+        k = store_keys(platform, keys); google(k) if platform == 'google' else apple(k, have={f'{date.fromisoformat(STORES[platform]) + timedelta(n)}' for n in range(5000)})  # Apple: only the last few days, to try the key
+        return remember(platform, k)
     k = {n: str(keys.get(n, '')).strip() for n in ASKS[platform]}
     if not all(re.fullmatch(r'[\w.|~+/=-]{8,600}', v) for v in k.values()): raise Failed("That doesn't look like a whole key. Copy it again and paste all of it.")
     if platform == 'youtube': youtube({}, k['key']); remember(platform, k)

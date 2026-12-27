@@ -1,7 +1,7 @@
 [
  {"kind": "auto", "title": "Find new songs", "when": "The 1st and 15th of every month", "days": [1, 15], "last": "songs", "about": "Looks for songs that are really trending and that people would recognize, takes out the ones that are over, and keeps the list between 30 and 50. It runs when the Claude app is open on your Mac."},
  {"kind": "auto", "title": "Read the numbers", "when": "Every morning at about 5", "last": "numbers", "about": "Views, likes, comments and followers from all four platforms, straight into Analytics."},
- {"kind": "auto", "title": "Read the website and impact numbers", "when": "Every morning at about 5", "last": "facts", "about": "Prices, countries, companies and articles, for the Overall page. Website visitors too, once Vercel is connected."},
+ {"kind": "auto", "title": "Read the website and impact numbers", "when": "Every morning at about 5", "last": "facts", "about": "Prices, countries, companies and articles, for the Overall page. Website visitors and app downloads too, once those are connected."},
  {"kind": "auto", "title": "Watch this page for you", "when": "While Claude is working with you", "about": "When you approve something, write a note or change a script here, Claude sees it within about ten minutes and starts on it."},
  {"kind": "post", "title": "Check that you said yes", "when": "Before every post", "about": "If you haven't approved it, or it changed after you did, it doesn't go up."},
  {"kind": "post", "title": "Switch the REMIT reply", "when": "When a post goes up", "about": "Puts that post's own reply into Instagram and Facebook. Meta keeps one reply for every post, so a comment on an older post gets the newest reply."},

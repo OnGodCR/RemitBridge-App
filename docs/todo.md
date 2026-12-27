@@ -26,7 +26,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] **Connect the platforms to the dashboard**: all four are connected and reading (2026-12-25).
 - [ ] **Give Facebook a new key by March 25** (due 2027-03-18): Facebook stops sharing the numbers after 90 days. The dashboard says so in the last week, and the steps are on its Analytics page.
 - [ ] **Connect Vercel on the dashboard**: Analytics, Website, at the bottom, about 2 minutes. Until then the website numbers stay at December 26's.
-- [ ] **App Store downloads**: sign in to App Store Connect in Claude's browser, and Claude reads the number (D277). Google Play is read: 1 new Android user by December 25.
+- [ ] **App downloads on the dashboard** (D279): sign in to App Store Connect in Claude's browser as the account's owner. Then pick each store's key file under Analytics, App.
 - [ ] **Decide about famous songs** (D276): Instagram says its music is for personal use, so choose between using them anyway and keeping to the ones cleared for businesses.
 - [ ] **Say yes or no to counting app accounts automatically**: Claude writes a small database function that only gives totals, and you run it.
 - [ ] **Say yes or no to applying for ElevenLabs' free year for nonprofits.** January is covered without it.
@@ -62,6 +62,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] Claude: the plan starts December 25, with a calendar, posting times and timing insights, 2026-12-25 (D252, D253)
 - [x] Claude: the carousels for the rest of December, 2026-12-26 (D273); they wait for Angad's OK on the dashboard
 - [x] Claude: website numbers and five tabs on the dashboard, 2026-12-26 (D275)
+- [x] Claude: a place for downloads from both stores, 2026-12-26 (D279)
 - [x] Claude: one page of impact numbers for applications, and simpler analytics, 2026-12-26 (D277)
 - [ ] Claude: January's carousels (due 2026-12-30)
 - [ ] Claude: pick a song from the dashboard's list for each of the first week's carousels (D245, D265) (due 2026-12-31)

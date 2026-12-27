@@ -1,5 +1,5 @@
 """python3 -m unittest marketing/dashboard/test_dashboard.py. Fake platforms and a throwaway folder: nothing real is read or changed."""
-import io, hashlib, http.client, json, os, re, sys, tempfile, threading, time, unittest
+import base64, gzip, io, hashlib, http.client, json, os, re, sys, tempfile, threading, time, unittest
 from pathlib import Path
 from unittest import mock
 from urllib.parse import parse_qs, urlsplit
@@ -12,7 +12,7 @@ UP = {'a': {'title': 'A', 'date': '2026-12-24', 'slot': 'misc', 'series': 'Clip'
 KEYS, ENDS = {}, {}
 
 
-def platform(name, url, params=None, headers=None, form=None, body=None):
+def platform(name, url, params=None, headers=None, form=None, body=None, raw=False):
     """What each platform answers, in the shape its own pages describe."""
     p = params or {}
     if 'youtube/v3/videos' in url: return {'items': [{'id': 'abcdefghijk', 'statistics': {'viewCount': '12', 'commentCount': '1'}}]}  # likes hidden
@@ -30,6 +30,13 @@ def platform(name, url, params=None, headers=None, form=None, body=None):
     if 'rest/v1/quotes' in url: return [{'count': 500}]
     if 'rest/v1/compare_quotes' in url: return [{'route_id': r, 'provider_id': 'wise'} for r in ('us-in', 'us-mx', 'us-in')]
     if 'web-analytics' in url: return {'query': {'since': '2026-08-13T00:00:00.000Z'}, 'data': {'visitors': 40, 'pageviews': 90}} if url.endswith('/count') else {'data': [{'timestamp': '2026-12-26T00:00:00.000Z', 'visitors': 3, 'pageviews': 8}] if p['by'] == 'day' else [{p['by']: 'US', 'visitors': 3, 'pageviews': 8}]}
+    if 'salesReports' in url:
+        KEYS['days'] = KEYS.get('days', []) + [p['filter[reportDate]']]; KEYS['bearer'] = headers['Authorization']
+        if p['filter[reportDate]'] != '2026-11-10': no = pull.Failed('Apple said no (404).'); no.code = 404; raise no
+        return gzip.compress(('Units\tProduct Type Identifier\tApple Identifier\n' + ''.join(f'{u}\t{t}\t{a}\n' for u, t, a in ((3, '1F', '6828251107'), (2, '1', '6828251107'), (9, '7F', '6828251107'), (4, '3F', '6828251107'), (5, '1F', '1')))).encode())
+    if 'oauth2.googleapis' in url: KEYS['pass'] = form['assertion']; return {'access_token': 'g'}
+    if raw: return ('Date,Package Name,Daily User Installs\n2026-10-20,x,7\n2026-11-05,x,1\n2026-11-06,x,0\n' if KEYS.get('good', True) else 'Date,Other\n').encode('utf-16')
+    if 'storage.googleapis' in url: return {'items': [{'name': 'stats/installs/installs_org.remitbridgelabs.app_202611_overview.csv'}, {'name': 'stats/installs/installs_org.remitbridgelabs.app_202611_country.csv'}]}
     if url.endswith('/debug_token'): return {'data': {'expires_at': ENDS.get(p['input_token'], 0), 'data_access_expires_at': 0}}
     raise AssertionError(url)
 
@@ -224,6 +231,23 @@ class Dashboard(unittest.TestCase):
         for bad in ({}, {'x': 1}, {'facts': {'prices': -1}}, {'sites': {'other': {}}}, {'sites': {'main': {'since': '2026-08-13', 'visitors': -1, 'pageviews': 1}}}, {'people': {'accounts': 1.5}}, {'sites': {'main': {'since': '2026-08-13', 'visitors': 1, 'pageviews': 1, 'days': {'2026-12-26': [1]}}}}): self.assertRaises(d.Wrong, d.web_read, bad)
         with mock.patch.object(pull, 'ask', lambda *a, **k: {'data': 1}): said = d.pull_all(); self.assertIn('does not know', said['website']); self.assertIn('does not know', said['facts'])
         self.assertEqual(d.build()['web']['sites']['main']['visitors'], 40)
+
+    def test_downloads(self):
+        from cryptography.hazmat.primitives import hashes, serialization as s
+        from cryptography.hazmat.primitives.asymmetric import ec, padding, rsa, utils
+        from datetime import date
+        pem = lambda k: k.private_bytes(s.Encoding.PEM, s.PrivateFormat.PKCS8, s.NoEncryption()).decode(); a, g = ec.generate_private_key(ec.SECP256R1()), rsa.generate_private_key(65537, 2048)
+        un = lambda x: base64.urlsafe_b64decode(x + '=' * (-len(x) % 4)); mine = {'issuer': '0' * 36, 'id': 'ABCDE12345', 'vendor': '12345678', 'key': pem(a)}; file = {'client_email': 'x@y.iam.gserviceaccount.com', 'private_key': pem(g)}
+        pull.connect('apple', mine, 'http://h'); self.assertLess(len(KEYS['days']), 6); h, c, sig = KEYS['bearer'].split(' ')[1].split('.'); sig = un(sig)
+        a.public_key().verify(utils.encode_dss_signature(int.from_bytes(sig[:32], 'big'), int.from_bytes(sig[32:], 'big')), f'{h}.{c}'.encode(), ec.ECDSA(hashes.SHA256())); self.assertEqual(json.loads(un(h)), {'alg': 'ES256', 'typ': 'JWT', 'kid': 'ABCDE12345'}); self.assertEqual(json.loads(un(c))['aud'], 'appstoreconnect-v1')
+        self.assertEqual(pull.apple(today=date(2026, 11, 16)), {'2026-11-09': 0, '2026-11-10': 5, '2026-11-11': 0})  # only first downloads of this app, and the last days wait for their report
+        KEYS['days'] = []; pull.apple(have={'2026-11-09', '2026-11-10', '2026-11-11'}, today=date(2026, 11, 16)); self.assertEqual(sorted(KEYS['days']), ['2026-11-12', '2026-11-13', '2026-11-14', '2026-11-15'])
+        pull.connect('google', {'bucket': 'gs://pubsite_prod_rev_1/', 'key': json.dumps(file)}, 'http://h'); h, c, sig = KEYS['pass'].split('.'); g.public_key().verify(un(sig), f'{h}.{c}'.encode(), padding.PKCS1v15(), hashes.SHA256())
+        self.assertEqual(KEYS['google']['bucket'], 'pubsite_prod_rev_1'); self.assertEqual(pull.google(), {'2026-11-05': 1, '2026-11-06': 0})
+        KEYS['good'] = False; self.assertRaisesRegex(pull.Failed, 'nothing was counted', pull.google); KEYS['good'] = True
+        for p, k in (('apple', {**mine, 'key': pem(g)}), ('apple', {**mine, 'key': 'x'}), ('apple', {**mine, 'vendor': 'x'}), ('google', {'bucket': 'gs://pubsite_prod_1', 'key': '{}'}), ('google', {'bucket': 'gs://other', 'key': json.dumps(file)})): self.assertRaises(pull.Failed, pull.connect, p, k, 'http://h')
+        self.assertEqual({k: d.pull_all()[k] for k in ('apple', 'google')}, {'apple': 'ok', 'google': 'ok'}); page = d.build(); self.assertTrue(page['connected']['google']); self.assertEqual(sum(page['web']['stores']['apple']['days'].values()), 5); self.assertNotIn('PRIVATE', json.dumps(page))
+        self.assertEqual(d.pull_all(hours=12), {}); self.assertRaises(d.Wrong, d.web_read, {'stores': {'apple': {'2026-11-10': -1}}})
 
     def test_readings_are_checked(self):
         for bad in ({'views': 3}, {'posts': {'a': {'views': -1}}}, {'posts': {'a': {'views': 1.5}}}, {'posts': {'a': {'smiles': 1}}}, {'posts': {'b': {'views': 1}}}, {'followers': True}): self.assertRaises(d.Wrong, d.read, 'tiktok', bad)

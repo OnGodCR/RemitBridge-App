@@ -13,7 +13,7 @@ Five places (Angad, 2026-12-26: "there's a lot of tabs right now"). Don't add a 
   made shows its blog post's own picture, or a plain drawing of what kind of post it is: never a pretend thumbnail.
 - **Scripts:** what to film, by filming day, plus the 13 long videos and what he has filmed. **He can rewrite any script he records** ("Edit it"), and
   go back to Claude's version. A half-written one stays in his browser until he saves or cancels.
-- **Analytics:** Overall (every impact number on one page, with text to paste into applications, D277), Social, Website (both websites, D275) and Posts (every post that is up).
+- **Analytics:** Overall (every impact number on one page, with text to paste into applications, D277), Social, Website (both websites, D275), App (downloads from both stores, D279) and Posts (every post that is up).
   Each opens with one plain sentence, and the rest folds away. Keep it that way: he wants to get it at a glance.
 - **Claude:** Docs is every Google Doc Claude has written for Angad (`docs.json`), Jobs is the jobs Claude does over and over, with when each was last done (`jobs.json`), and Songs is 30 to 50 to pick from (`songs.json`), so he can
   see it's happening (D265).
@@ -102,6 +102,9 @@ local copy, the Mac's Keychain), and never into git or the chat.
 - **The websites (D275):** a Vercel access token, connected under Analytics, Website. Vercel's free plan gives totals since the start but the days, pages, countries,
   sources and devices only for the last 31 days, so every reading adds its days and countries to the ones already kept (`web` in the store). Without the token,
   `dashboard.py web '<share link>' < reading.json` puts up a reading Claude took through its Vercel connection.
+- **Downloads (D279):** Apple's Sales Reports API, a day at a time, with a team key that has only the Sales role (issuer ID, key ID, vendor number and the .p8 file). First downloads only: codes 1, 1F and 1T.
+  Google has no API for downloads, so `google()` reads the monthly install files in Play's Cloud Storage with a service account that may only view app information. They run 3 to 7 days behind. Signing
+  the passes needs `cryptography` (`requirements.txt`). Not confirmed until both are connected: the `_overview.csv` name, which Google's help page doesn't show, and that Apple answers 404 for a day with no downloads.
 - **Overall (D277):** `facts()` counts published prices, routes and companies with the app's public key, and blog posts from the website's sitemap. No key of his is needed.
 - **App accounts:** counted by hand in Supabase (a total, never names) and sent the same way, as `{"people": {"accounts": 9}}`. Not shown on Overall.
   Never put the `events` table's installs on Overall: they include the stores' test phones. Use the stores' own numbers.
