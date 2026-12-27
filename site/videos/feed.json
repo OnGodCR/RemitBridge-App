@@ -1,6 +1,23 @@
 {
  "videos": [
   {
+   "id": "2026-12-26-1",
+   "title": "The prize you have to pay for",
+   "line": "If you won something they pay you, so send this to whoever in your family answers every text.",
+   "date": "2026-12-26",
+   "seconds": 43,
+   "tall": true,
+   "learn": false,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/2026-12-26-1.mp4?v=13f8455c",
+   "poster": "https://app.remitbridgelabs.org/videos/2026-12-26-1.jpg?v=546ef5f3",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/Dhbt0jmTkAs/",
+    "facebook": "https://www.facebook.com/reel/2213769399214603/",
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723786181938285838"
+   }
+  },
+  {
    "id": "2026-12-25-4",
    "title": "The story of RemitBridge Labs",
    "line": "This is how RemitBridge started and then somehow turned into a lab.",
@@ -16,6 +33,23 @@
     "instagram": "https://www.instagram.com/reel/DhZjMq2B6Ei/",
     "facebook": "https://www.facebook.com/reel/1900009071129397/",
     "youtube": "https://www.youtube.com/watch?v=lIZFzteh6fk"
+   }
+  },
+  {
+   "id": "2026-12-25-2",
+   "title": "What is an international remittance, and why is it more than a money transfer?",
+   "line": "The World Bank says people sent $905 billion home in 2024, and this is day one of me explaining how that works.",
+   "date": "2026-12-25",
+   "seconds": 97,
+   "tall": true,
+   "learn": true,
+   "blog": 1,
+   "video": "https://app.remitbridgelabs.org/videos/2026-12-25-2.mp4?v=d1cef8f9",
+   "poster": "https://app.remitbridgelabs.org/videos/2026-12-25-2.jpg?v=ea1e8b1a",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/Dhbui3bIY99/",
+    "facebook": "https://www.facebook.com/reel/1184647747626705/",
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723787489546112270"
    }
   },
   {
