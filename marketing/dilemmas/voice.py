@@ -11,6 +11,9 @@ S = {1: (2, 0, 141, 141, 2.9), 2: (1, 142, 256, 289, 2.6), 3: (2, 290, 412, 412,
      12: (8, 242, 284, 326, .6), 13: (8, 327, 335, 385, .6),  # $0 fee or $3.99 fee?, and zero fees means it's free: both count down
      14: (14, 0, 66, 66, -2.45), 15: (14, 67, 134, 134, -2.45), 16: (14, 135, 221, 221, -2.45),  # You have ten minutes, Is the rate good today?, Mid-market rate
      17: (14, 222, 238, 273, .6), 18: (14, 274, 292, 338, .6),  # A $5 fee on $50, and Every company uses the same rate: both count down
+     19: (15, 0, 77, 77, -2.45), 20: (15, 78, 149, 149, -2.45), 21: (15, 150, 229, 229, -2.45),  # The new friend, We don't need anything, Exchange-rate markup
+     22: (15, 230, 265, 303, .6), 23: (15, 304, 320, 359, .6),  # Which took more, and "Sent" means they can spend it: both count down
+     24: (15, 360, 436, 436, -2.45), 25: (15, 437, 494, 494, -2.45),  # The wrong number text, and Your cousin bought a house
      95: (11, 73, 111, 111, -2.2), 96: (11, 29, 72, 72, -2.2), 97: (11, 0, 28, 28, -2.2),  # endings: type in a receipt, let the app compare, the word list
      98: (9, 0, 42, 42, -2.2),  # the ending about the app's scam check, for scam videos
      99: (5, 21, 44, 44, -2.35)}  # 99 is the outro: no countdown, so the page ends a second after the last word
@@ -18,6 +21,9 @@ FIX = {'300': '$300', '10': 'ten', 'India.': 'India,', '$97': '97', 'OK,': 'Okay
 FIXN = {10: {17: 'like,'}, 14: {29: 'hurry,', 41: 'stop.', 42: 'And', 45: 'bank,'}, 15: {109: 'deal,', 121: 'never,', 130: 'Yeah,', 131: 'Dad,'},  # a number is one word of the take, spelled like the script
         16: {145: 'up,', 162: 'And,', 173: 'them,', 174: 'and'}, 17: {'10': '10', '10%.': '10%!', 241: 'And,', 259: "you'd"},
         18: {292: 'mean.', 293: 'False!', 302: 'was,', 303: 'like,', 305: 'rate,'},
+        19: {9: 'online,', 13: 'nice,', 22: 'met,', 38: 'but...', 39: 'And', 51: 'friend,'}, 20: {89: 'her,', 120: 'it,'}, 21: {192: 'rate,', 201: 'worse.', 202: 'And', 213: '-rate'},
+        22: {247: '20,', 252: '19.40.', 261: 'fee,', 268: 'rate!', 298: 'fun.', 299: 'And'}, 23: {306: 'sent,', 307: 'so', 313: 'Like,', 336: 'somewhere,'},
+        24: {380: 'Oh', 385: 'sorry!', 388: 'kind,', 405: 'people,'}, 25: {444: 'it,', 445: "that's", 460: 'apartment,', 464: 'chair,', 465: 'like,', 466: 'Wow,', 469: 'Mom.', 486: 'forty'},
         9: {'200.': '$200.'}, 12: {'$399': '$3.99'}, 97: {'apps': "app's"}, 98: {'Remit': 'RemitBridge,', 'Bridge,': ''}}  # only in one story
 out = {}
 for n, (k, a, c, z, tail) in S.items():
@@ -37,7 +43,7 @@ for n, (k, a, c, z, tail) in S.items():
     words = []
     for i in range(a, z+1):
         s = shift if i > c else 0; w = FIXN.get(n, {}).get(i) or FIXN.get(n, {}).get(W[i][2]) or FIX.get(W[i][2], W[i][2])
-        if w.startswith((',000', '-market', '%')): words[-1][1] = L(W[i][1], s); words[-1][2] += w; continue
+        if w.startswith((',000', '-market', '-rate', '%')): words[-1][1] = L(W[i][1], s); words[-1][2] += w; continue
         words.append([max(0, L(W[i][0], s)), L(W[i][1], s), w, i])
     end = (words[-1][1]+.3) if z > c else count+COUNT; dur = round(end+tail, 2)
     v = np.concatenate(y); v = np.r_[v, np.zeros(max(0, int(dur*SR)-len(v)), np.float32)][:int(dur*SR)]; v *= .8/np.abs(v).max()
