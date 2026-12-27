@@ -10,7 +10,7 @@ there should be no period, nothing. It should be very crisp"). `plan.py` stops i
 2026-12-26-4: What's the catch with my app
 2026-12-27-1: What your mom really means by did you eat
 2026-12-27-2: The ad only tells you about one cost
-2026-12-27-4: I built this for my grandparents in India
+2026-12-27-4: The real person behind every money transfer
 2026-12-28-1: Dad says stop sending him money
 2026-12-28-2: Why some countries cost way more to send money to
 2026-12-28-4: What it really costs to send money home
