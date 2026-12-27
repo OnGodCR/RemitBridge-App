@@ -287,7 +287,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       new store builds (`expo-video` is native), his mother's Hindi for 16 rows. The website's page is live at /remittok (2026-12-25).
 
 - [ ] **RemitTok likes, comments and 2x (D281, 2026-12-26):** built and tested in the app; never make up a like or comment. Left: Angad runs the migration, a try on both phones, new
-      store builds with the store answers changed for user comments, his mother's Hindi for the new rows, and someone checking Account, Admin, Comments. The website has the same (its own database and counts, ffaf011); its migration is not pushed yet either, so its buttons are hidden.
+      store builds with the store answers changed for user comments, his mother's Hindi for the new rows, and someone checking Account, Admin, Comments. The website has the same (its own database and counts), live since 2026-12-26. **Don't submit this to the App Store or Google Play until Angad says so** (2026-12-26).
 
 - [ ] **Permission requests:** all 8 sent 2026-09-28; Wise said yes, the rest only
       auto-replies (Xoom's media desk, Xe ticket 26724746). Follow-ups sent 2026-10-04 to
