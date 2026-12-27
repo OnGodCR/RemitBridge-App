@@ -66,6 +66,18 @@ Links to the old tabs still work.
 - Tests: `python3 -m unittest test_dashboard` in this folder. They use fake platforms, fake storage and a throwaway folder.
 - The look follows cluely.com and the app website (`site/landing.css`): white with a soft green wash, pale panels, no outlines, few words.
 
+## Uploading in full quality
+
+The browser tools take 10 MB a file, so a bigger video goes up in pieces and is put back together in the page (December 26):
+
+1. Make the upload copy (`ffmpeg ... -crf 20 -maxrate 6M -bufsize 12M -movflags +faststart`), then `split -b 9500000` it into `part-aa.bin`, `part-ab.bin`...
+2. In the page, add a file input of our own, labelled "video pieces", that keeps each file it's given. Send the parts to it one at a time.
+3. Join them in order as one `File`, compare its SHA-256 with `shasum -a 256`, and only then hand it to the site's own file input with a `change` event.
+
+- **Facebook and Instagram:** Meta Business Suite's reel page posts a video to both at once, and its post page does the same for a carousel of up to 10 pictures.
+- **TikTok:** the Studio page takes videos, and carousels on its Photos tab. It has no setting for a collaborator, so inviting angad.buildz only works from the phone app, before posting.
+- One agent per platform, all at once, each in its own tab (Angad, December 26: "it just needs to be a lot faster").
+
 ## Where it runs
 
 Vercel project `remitbridge-posts` (free plan), built from this folder on each push to `main` that touches it. `api/index.py` runs the same server as
