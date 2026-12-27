@@ -212,7 +212,9 @@ def google():
     if not PASS: raise Failed('Google Play is only read on the live dashboard.')
     lent = ask('Google', 'https://sts.googleapis.com/v1/token', body={'grantType': 'urn:ietf:params:oauth:grant-type:token-exchange', 'audience': TRUST, 'scope': 'https://www.googleapis.com/auth/cloud-platform', 'requestedTokenType': 'urn:ietf:params:oauth:token-type:access_token', 'subjectToken': PASS, 'subjectTokenType': 'urn:ietf:params:oauth:token-type:jwt'})['access_token']
     key = ask('Google', f'https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/{READER}:generateAccessToken', headers={'Authorization': f'Bearer {lent}'}, body={'scope': ['https://www.googleapis.com/auth/devstorage.read_only'], 'lifetime': '600s'})['accessToken']
-    h = {'Authorization': f'Bearer {key}'}; base = f'https://storage.googleapis.com/storage/v1/b/{BUCKET}/o'; found = ask('Google Play', base, {'prefix': f'stats/installs/installs_{PACKAGE}_'}, h).get('items', [])
+    h = {'Authorization': f'Bearer {key}'}; base = f'https://storage.googleapis.com/storage/v1/b/{BUCKET}/o'
+    try: found = ask('Google Play', base, {'prefix': f'stats/installs/installs_{PACKAGE}_'}, h).get('items', [])
+    except Failed as e: raise (Failed("Google Play hasn't let the dashboard into its reports yet. A new invite can take a day or two, and it's tried again every day.") if e.code == 403 else e) from None
     files = [f['name'] for f in found if f['name'].endswith('_overview.csv')]
     if not files: raise Failed('Google Play has no install report for RemitBridge there yet.')
     days = {}

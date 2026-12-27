@@ -268,6 +268,10 @@ class Dashboard(unittest.TestCase):
         KEYS['days'] = []; pull.apple(have={'2026-11-09', '2026-11-10', '2026-11-11'}, today=date(2026, 11, 16)); self.assertEqual(sorted(KEYS['days']), ['2026-11-12', '2026-11-13', '2026-11-14', '2026-11-15'])
         self.assertFalse(pull.connected()['google']); self.assertRaisesRegex(pull.Failed, 'only read on the live', pull.google)
         self.addCleanup(setattr, pull, 'PASS', ''); self.call('GET', '/news', headers={'x-vercel-oidc-token': 'from-vercel'}); self.assertEqual(pull.google(), {'2026-11-05': 1, '2026-11-06': 0}); self.assertEqual(KEYS['pass'], 'from-vercel')
+        def shut(name, url, *x, **k):
+            if 'storage.googleapis' in url: no = pull.Failed('Google Play said no (403).'); no.code = 403; raise no
+            return platform(name, url, *x, **k)
+        with mock.patch.object(pull, 'ask', shut): self.assertRaisesRegex(pull.Failed, 'tried again every day', pull.google)
         KEYS['good'] = False; self.assertRaisesRegex(pull.Failed, 'nothing was counted', pull.google); KEYS['good'] = True
         for p, k in (('apple', {**mine, 'key': pem(g)}), ('apple', {**mine, 'key': 'x'}), ('apple', {**mine, 'vendor': 'x'})): self.assertRaises(pull.Failed, pull.connect, p, k, 'http://h')
         self.assertEqual({k: d.pull_all()[k] for k in ('apple', 'google')}, {'apple': 'ok', 'google': 'ok'}); page = d.build(); self.assertTrue(page['connected']['google']); self.assertEqual(sum(page['web']['stores']['apple']['days'].values()), 5); self.assertNotIn('PRIVATE', json.dumps(page)); self.assertNotIn('from-vercel', json.dumps(page))
