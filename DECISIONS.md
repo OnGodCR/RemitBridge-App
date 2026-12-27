@@ -3106,3 +3106,7 @@ Labs. The app and the website keep separate databases (CLAUDE.md), so **their li
 for the United States is tax exempt under 501(c)(3). RemitBridge Labs is a Washington nonprofit corporation without that, a rejection counts toward three tries a
 year, so the form wasn't sent. Apply once the IRS approves it. His dad's account stays out of it: ElevenLabs' use policy forbids using another person's account and
 making extra accounts to stretch free plans, and D244 already ruled that out. The free credits come back on January 24, and cover all but about 16 of the 65 videos still without a voice (January 19 to 23, a week in late February, the last days of March).
+
+**D283. The voice for the other 65 AI videos comes from ElevenLabs' student offer** (Angad, 2026-12-26). It's three free months of the Creator plan, and he applied for it himself. It was still being checked that
+night, with 272 free credits left. Drawing the videos before the voice is ready, on placeholder timing, was turned down the same evening: "its better if you work with the voices actually". So nothing past January 18
+gets made until the real voice is recorded.
