@@ -1,6 +1,24 @@
 {
  "videos": [
   {
+   "id": "2026-12-26-4",
+   "title": "Is it free? What's the catch?",
+   "line": "Everybody asks me what the catch is, so here's the whole answer.",
+   "date": "2026-12-26",
+   "seconds": 24,
+   "tall": true,
+   "learn": false,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/2026-12-26-4.mp4?v=0b62fc36",
+   "poster": "https://app.remitbridgelabs.org/videos/2026-12-26-4.jpg?v=389edc53",
+   "links": {
+    "youtube": "https://youtube.com/shorts/4Qbgsg87CW8",
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723800262606966029",
+    "instagram": "https://www.instagram.com/reel/Dhb0kToioSR/",
+    "facebook": "https://www.facebook.com/reel/1207774184930431/"
+   }
+  },
+  {
    "id": "2026-12-26-1",
    "title": "The prize you have to pay for",
    "line": "If you won something they pay you, so send this to whoever in your family answers every text.",
@@ -14,7 +32,8 @@
    "links": {
     "instagram": "https://www.instagram.com/reel/Dhbt0jmTkAs/",
     "facebook": "https://www.facebook.com/reel/2213769399214603/",
-    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723786181938285838"
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723786181938285838",
+    "youtube": "https://youtube.com/shorts/tIcSBdpPOus"
    }
   },
   {
@@ -49,7 +68,8 @@
    "links": {
     "instagram": "https://www.instagram.com/reel/Dhbui3bIY99/",
     "facebook": "https://www.facebook.com/reel/1184647747626705/",
-    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723787489546112270"
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7723787489546112270",
+    "youtube": "https://youtube.com/shorts/Z4HULZciZPQ"
    }
   },
   {
