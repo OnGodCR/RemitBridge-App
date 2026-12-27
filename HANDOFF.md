@@ -10,6 +10,11 @@ resume. Update it at the end of every working session.
 Angad said yes, so the look modelled on the two websites is in `main`, and 1.2.0 carries it together with RemitTok's likes, comments and 2x (D281). Checked in a web render at phone size: light, dark, Hindi on a narrow phone, onboarding, the receipt steps with a made-up receipt, and text at
 double size. Not seen on a real phone yet. The store pictures still show the old look and need redoing.
 
+## 2026-12-27: his talking videos go on TikTok from angad.buildz (D285)
+
+A second Chrome profile is signed in to TikTok as angad.buildz and has the Claude extension; its upload page opens, and nothing has been posted from it yet. RemitBridge's TikTok stays in his usual profile. Two browsers are connected now, so pick the right one (`list_connected_browsers`, `select_browser`) and read the account name on the page before posting. The names Browser 1 and Browser 2 swap around, the ids don't. The first one due is day three, December 27 at 4 pm, once he has filmed it.
+The ElevenLabs voice for the other 65 AI videos is his to sort out; he said not to worry about it for now.
+
 ## 2026-12-26, night: AI videos through January 18 (D282, D283)
 
 Seven new ones are finished and wait for his OK on the dashboard: January 9, 10, 12, 13, 14, 16 and 17 (stories 19 to 25 in `marketing/dilemmas`). With the ones he already approved, every 8 am AI video through January 18 is made. **The next 65, January 19 to March 24, wait for a voice:**

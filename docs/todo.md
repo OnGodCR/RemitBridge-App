@@ -22,7 +22,6 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Film the second long video** (due 2027-01-02): sideways, about five minutes. After that, one every Saturday.
 - [x] **Press OK on the 9 finished posts**: all nine, 2026-12-25. They go up on their days, starting with December 26 at 8 am.
 - [x] **OK the finished videos on the dashboard**: all of them, 2026-12-26.
-- [ ] **Set up a second Chrome profile for angad.buildz**, so your talking videos can go up from there (D285): sign in to TikTok as angad.buildz, then add the Claude extension and sign in to it.
 - [ ] **Accept the collaborator invites as angad.buildz**: day one, "What's the catch?" and day two are waiting on Instagram, and one YouTube link, the one Claude sent, covers all three there.
 - [x] **Connect the platforms to the dashboard**: all four are connected and reading (2026-12-25).
 - [ ] **Give Facebook a new key by March 25** (due 2027-03-18): Facebook stops sharing the numbers after 90 days. The dashboard says so in the last week, and the steps are on its Analytics page.
