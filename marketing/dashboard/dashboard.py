@@ -347,7 +347,7 @@ def pull_all(hours=0, only=None):
 
 def keep_fresh(stop=threading.Event()):
     while True:
-        try: pull_all(hours=12)
+        try: pull_all(hours=6)
         except Exception as e: print('Could not refresh the numbers:', e, flush=True)
         if stop.wait(3600): return
 
@@ -399,7 +399,7 @@ class Page(BaseHTTPRequestHandler):
                 except pull.Failed as e: print('TikTok:', e, flush=True); where = '/#/results/tiktok-failed'
                 return self.give(b'', status=302, extra=[('Location', where)])
             if path == '/news': return self.answer(news(kept('marks', dict)))  # one read, because it is asked often
-            if path == '/cron': return self.answer(pull_all(hours=12))
+            if path == '/cron': return self.answer(pull_all(hours=4))  # every six hours, but Vercel's free timers can run up to an hour late
             if LIVE and (m := re.fullmatch(r'/thumbs/([\w-]+)\.jpg', path)):
                 body, _ = store.get(f'thumbs/{m[1]}'); return self.give(body, 'image/jpeg', cache='private, max-age=31536000, immutable') if body else self.give(b'Not here', 'text/plain', 404)
             for start, folder, kind in (('/fonts/', FONTS, 'font/ttf'), ('/thumbs/', DATA / 'thumbs', 'image/jpeg'), ('/media/', DATA / 'media', 'video/mp4')):

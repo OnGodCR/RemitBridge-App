@@ -93,7 +93,7 @@ video that's up links to where it's posted, and one that isn't links to its file
 
 ## The numbers
 
-`pull.py` asks each platform through its own free, official API, once a day, when the page is opened with numbers over 12 hours old, or with the
+`pull.py` asks each platform through its own free, official API, every 6 hours (four daily timers in `vercel.json`, because the free plan runs each one once a day), when the page is opened with numbers over 6 hours old, or with the
 Refresh button. It can only read. Angad connects each platform once, under Analytics, where the steps are. Keys go into the private store (on a
 local copy, the Mac's Keychain), and never into git or the chat.
 
