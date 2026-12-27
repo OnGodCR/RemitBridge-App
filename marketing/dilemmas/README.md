@@ -34,6 +34,7 @@ January 2, 3, 5, 6 and 7 (finished December 26):
 | 17. A $5 fee on $50 | 27 s | A guess. It's 10% | 99, because 96 shows story 12's numbers |
 | 18. Every company uses the same rate | 33 s | True or false. It's false | 95, TrueCost |
 | 21. Exchange-rate markup | 31 s | The word is the piece cut out of Mom's money | 97, the word list |
+| 22. Which took more, the fee or the rate? | 35 s | A guess. Two birds, and the rate took $8.91 of $297 | 99, because 96 shows story 12's numbers |
 
 Story 12's rates (90 and 93) and ending 95's (19 and 20) are made up, and it says so on screen. 200 x 90 is 18,000; 196.01 x 93 is 18,229.
 
