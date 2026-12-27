@@ -29,7 +29,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **App downloads on the dashboard** (D279, D280): the App Store is connected. Google Play is linked without a key, but still refuses its report files (403, 2026-12-26), probably because the invite is new. The dashboard tries again every day. Claude checks it (due 2026-12-29)
 - [ ] **Decide about famous songs** (D276): Instagram says its music is for personal use, so choose between using them anyway and keeping to the ones cleared for businesses.
 - [ ] **Say yes or no to counting app accounts automatically**: Claude writes a small database function that only gives totals, and you run it.
-- [ ] **Say yes or no to applying for ElevenLabs' free year for nonprofits.** January is covered without it.
+- [ ] **Pick a voice for the 16 AI videos the free ElevenLabs credits can't cover** (January 19 to 23 come first). The free nonprofit year needs 501(c)(3), so it's out for now (D282).
 - [ ] **TikTok account check** on your phone: Profile, the menu, TikTok Studio, Account check under More tools. Tell Claude if anything has a warning sign.
 - [x] **Say if the paper look is right for your videos**: yes, 2026-12-25 (D271).
 - [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.

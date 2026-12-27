@@ -3101,3 +3101,8 @@ play it at 2x, double tap to like, and write comments over the video. Watching a
 (Angad, the same day: "dont make up like/comments please"): everything starts at zero, previews included. Claude's picks, for safety, because transfer scams start in comments and Apple and Google both require it for
 anything people post: links, emails, handles and phone numbers are refused, two reports hide a comment until an admin looks, anyone can hide a person, and an admin can stop an account. Admins write as RemitBridge
 Labs. The app and the website keep separate databases (CLAUDE.md), so **their likes and comments are separate too**.
+
+**D282. No free ElevenLabs year yet, and no second account** (2026-12-26; Angad had said to try both). The nonprofit year goes through Goodstack, whose definition
+for the United States is tax exempt under 501(c)(3). RemitBridge Labs is a Washington nonprofit corporation without that, a rejection counts toward three tries a
+year, so the form wasn't sent. Apply once the IRS approves it. His dad's account stays out of it: ElevenLabs' use policy forbids using another person's account and
+making extra accounts to stretch free plans, and D244 already ruled that out. The free credits come back on January 24, and cover all but about 16 of the 65 videos still without a voice (January 19 to 23, a week in late February, the last days of March).
