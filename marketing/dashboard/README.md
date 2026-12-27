@@ -75,7 +75,7 @@ The browser tools take 10 MB a file, so a bigger video goes up in pieces and is 
 3. Join them in order as one `File`, compare its SHA-256 with `shasum -a 256`, and only then hand it to the site's own file input with a `change` event.
 
 - **Facebook and Instagram:** Meta Business Suite's reel page posts a video to both at once, and its post page does the same for a carousel of up to 10 pictures.
-- **TikTok:** the Studio page takes videos, and carousels on its Photos tab. It has no setting for a collaborator: that's only in the phone app, before posting. Videos with his face go up from angad.buildz, signed in to TikTok in Claude's built-in browser, and @remitbridgelabs goes in the caption unless he posts it from his phone with the invite. Everything else goes up from remitbridgelabs in his Chrome (D285). Look at the account name before pressing Post.
+- **TikTok:** the Studio page takes videos, and carousels on its Photos tab. It has no setting for a collaborator: that's only in the phone app, before posting. Videos with his face go up from angad.buildz, signed in to TikTok in a second Chrome profile, and @remitbridgelabs goes in the caption unless he posts it from his phone with the invite. Everything else goes up from remitbridgelabs in his usual Chrome (D285). TikTok's website can't switch accounts, only log out, so never swap them in one profile. Look at the account name before pressing Post.
 - One agent per platform, all at once, each in its own tab (Angad, December 26: "it just needs to be a lot faster").
 
 ## Where it runs
