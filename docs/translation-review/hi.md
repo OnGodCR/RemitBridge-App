@@ -1195,3 +1195,42 @@ The name RemitTok stays in English.
 | remittok.share | Share | शेयर करें | | NEW 2026-12-25; review pending |
 | remittok.readPost | Read the post | पोस्ट पढ़ें | | NEW 2026-12-25; review pending |
 | remittok.onYouTube | Plays on YouTube | YouTube पर चलता है | | NEW 2026-12-25; review pending |
+| remittok.speed | 2x speed | 2x स्पीड | | NEW 2026-12-26; review pending |
+| remittok.normalSpeed | Normal speed | सामान्य स्पीड | | NEW 2026-12-26; review pending |
+| remittok.like | Like. (n) likes so far | लाइक करें। अब तक (n) लाइक | | NEW 2026-12-26; review pending |
+| remittok.commentsTitle | (n) comments | (n) कमेंट | | NEW 2026-12-26; review pending |
+| remittok.closeComments | Close comments | कमेंट बंद करें | | NEW 2026-12-26; review pending |
+| remittok.commentsLoading | Loading comments | कमेंट लोड हो रहे हैं | | NEW 2026-12-26; review pending |
+| remittok.commentsFailed | Couldn’t load the comments. Check your connection. | कमेंट लोड नहीं हो सके। अपना कनेक्शन देखें। | | NEW 2026-12-26; review pending |
+| remittok.noComments | No comments yet. You can write the first one. | अभी कोई कमेंट नहीं है। पहला कमेंट आप लिख सकते हैं। | | NEW 2026-12-26; review pending |
+| remittok.commentPlaceholder | Add a comment | कमेंट लिखें | | NEW 2026-12-26; review pending |
+| remittok.namePlaceholder | Name to show on your comment | कमेंट पर दिखने वाला नाम | | NEW 2026-12-26; review pending |
+| remittok.commentingAs | Commenting as (name) | (name) नाम से कमेंट | | NEW 2026-12-26; review pending |
+| remittok.commentRules | Anyone can read this. Don’t share phone numbers, links or account details. | इसे कोई भी पढ़ सकता है। फ़ोन नंबर, लिंक या खाते की जानकारी न लिखें। | | NEW 2026-12-26; review pending |
+| remittok.post | Post comment | कमेंट पोस्ट करें | | NEW 2026-12-26; review pending |
+| remittok.posted | Your comment is up | आपका कमेंट पोस्ट हो गया | | NEW 2026-12-26; review pending |
+| remittok.optionsFor | More about (name)’s comment | (name) के कमेंट के विकल्प | | NEW 2026-12-26; review pending |
+| remittok.optionsBody | Report this comment, or stop seeing anything from this person. | इस कमेंट की शिकायत करें, या इस व्यक्ति की कोई भी बात देखना बंद करें। | | NEW 2026-12-26; review pending |
+| remittok.report | Report comment | कमेंट की शिकायत करें | | NEW 2026-12-26; review pending |
+| remittok.reportedTitle | Thanks for telling us | बताने के लिए धन्यवाद | | NEW 2026-12-26; review pending |
+| remittok.reportedBody | We’ll look at it. You won’t see it here for now. | हम इसे देखेंगे। फ़िलहाल यह आपको यहाँ नहीं दिखेगा। | | NEW 2026-12-26; review pending |
+| remittok.hidePerson | Hide this person | इस व्यक्ति को छिपाएँ | | NEW 2026-12-26; review pending |
+| remittok.hidden | You hid (n) people. | आपने (n) लोगों को छिपाया है। | | NEW 2026-12-26; review pending |
+| remittok.showAgain | Show them again | फिर से दिखाएँ | | NEW 2026-12-26; review pending |
+| remittok.deleteTitle | Delete your comment? | अपना कमेंट हटाएँ? | | NEW 2026-12-26; review pending |
+| remittok.delete | Delete | हटाएँ | | NEW 2026-12-26; review pending |
+| remittok.cancel | Cancel | रद्द करें | | NEW 2026-12-26; review pending |
+| remittok.signInTitle | Sign in to like and comment | लाइक और कमेंट करने के लिए साइन इन करें | | NEW 2026-12-26; review pending |
+| remittok.signInBody | It’s free, and watching never needs an account. | यह मुफ़्त है, और वीडियो देखने के लिए खाते की ज़रूरत कभी नहीं होती। | | NEW 2026-12-26; review pending |
+| remittok.signIn | Sign in | साइन इन करें | | NEW 2026-12-26; review pending |
+| remittok.notNow | Not now | अभी नहीं | | NEW 2026-12-26; review pending |
+| remittok.refused.contact | Take out the link, email, @name or phone number, then post it again. Scams start that way. | लिंक, ईमेल, @नाम या फ़ोन नंबर हटाकर फिर से पोस्ट करें। धोखाधड़ी ऐसे ही शुरू होती है। | | NEW 2026-12-26; review pending |
+| remittok.refused.words | That has a word we don’t allow here. | इसमें ऐसा शब्द है जिसकी यहाँ अनुमति नहीं है। | | NEW 2026-12-26; review pending |
+| remittok.refused.name | Pick a different name, 2 to 24 letters. | कोई दूसरा नाम चुनें, 2 से 24 अक्षरों का। | | NEW 2026-12-26; review pending |
+| remittok.refused.length | Keep it under 300 characters. | इसे 300 अक्षरों के अंदर रखें। | | NEW 2026-12-26; review pending |
+| remittok.refused.slow | That’s a lot at once. Try again in a few minutes. | एक साथ बहुत ज़्यादा हो गया। कुछ मिनट बाद फिर कोशिश करें। | | NEW 2026-12-26; review pending |
+| remittok.refused.banned | This account can’t comment any more. Email us if that’s a mistake. | यह खाता अब कमेंट नहीं कर सकता। अगर यह गलती है तो हमें ईमेल करें। | | NEW 2026-12-26; review pending |
+| remittok.refused.gone | That comment isn’t here any more. | वह कमेंट अब यहाँ नहीं है। | | NEW 2026-12-26; review pending |
+| remittok.refused.failed | That didn’t go through. Check your connection and try again. | यह नहीं हो पाया। अपना कनेक्शन देखें और फिर कोशिश करें। | | NEW 2026-12-26; review pending |
+| account.comments | Comments | कमेंट | | NEW 2026-12-26; review pending |
+| account.commentsSub | What people wrote on RemitTok | RemitTok पर लोगों ने क्या लिखा | | NEW 2026-12-26; review pending |

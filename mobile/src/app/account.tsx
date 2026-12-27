@@ -100,6 +100,7 @@ export default function AccountScreen() {
                   <ListRow icon="plus.circle" title={a.addPrice} subtitle={a.addPriceSub} onPress={() => router.push('/admin')} />
                   <ListRow icon="chart.bar" title={a.metrics} subtitle={a.metricsSub} onPress={() => router.push('/metrics')} />
                   <ListRow icon="bubble.left" title={a.suggestions} subtitle={a.suggestionsSub} onPress={() => router.push('/suggestions')} />
+                  <ListRow icon="bubble.left" title={a.comments} subtitle={a.commentsSub} onPress={() => router.push('/comments')} />
                   <ListRow icon="envelope.fill" title={a.writeNewsletter} subtitle={a.writeNewsletterSub} onPress={() => router.push('/newsletter')} />
                 </ListGroup>
               ) : null}

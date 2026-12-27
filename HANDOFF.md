@@ -5,6 +5,12 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-26 (see the sections just below; the older status after them is kept for history)
 
+## 2026-12-26: likes, comments and 2x on RemitTok (D281)
+
+Built and tested in the app. **Not live:** `supabase/migrations/20261226000000_remittok_likes_comments.sql` has to be run by Angad, then `supabase/tests/rls_smoke.sh`, and people get it with the next store builds. Until the
+migration runs, the like and comment buttons don't show at all. Admins review comments in Account, Admin, Comments. Not tried on a phone yet: holding a full video for 2x over the phone's own player, and the keyboard
+under the comment box. Before the next submission, change the store answers (`docs/store/listing.md`, "RemitTok comments"). Privacy policy and terms are updated, so signed-in people are asked to agree again.
+
 ## 2026-12-26, evening: what's up and what waits (D278)
 
 A power outage took out the 8 am, noon and 4 pm times, so everything went up in the evening instead. **All of December 26 is up:** the prize video, day one, the $200 carousel (not on YouTube), "What's the catch?" and day two.

@@ -3095,3 +3095,9 @@ himself. The page says downloads and never users.
 checks, visitors, views, followers and downloads; the texts for applications moved to the bottom. Changes D279: Overall shows downloads as soon as one store is read, always with that store's name. Google Cloud
 blocks key files in our project, so Google trusts exactly one thing, the live `remitbridge-posts` site, for ten minutes at a time and only to read reports. Instagram's key now renews when it's a day old
 and weekly after that, because it stopped working once and had to be pasted again. The dashboard has the app's icon in the browser tab.
+
+**D281. Likes, comments and 2x speed on RemitTok** (Angad, 2026-12-26: "Make it like TikTok, except for remittance"; in the app and on remitbridgelabs.org). Changes D246, which had no likes or comments. Hold a video to
+play it at 2x, double tap to like, and write comments over the video. Watching and reading need no account; liking and commenting do, so one person is one like. **Every like and comment is a real person's**
+(Angad, the same day: "dont make up like/comments please"): everything starts at zero, previews included. Claude's picks, for safety, because transfer scams start in comments and Apple and Google both require it for
+anything people post: links, emails, handles and phone numbers are refused, two reports hide a comment until an admin looks, anyone can hide a person, and an admin can stop an account. Admins write as RemitBridge
+Labs. The app and the website keep separate databases (CLAUDE.md), so **their likes and comments are separate too**.

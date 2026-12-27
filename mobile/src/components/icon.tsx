@@ -40,6 +40,7 @@ export const ANDROID_SYMBOLS: Partial<Record<SFSymbol, AndroidSymbol>> = {
   'exclamationmark.circle.fill': 'error',
   'flame.fill': 'local_fire_department',
   globe: 'language',
+  ellipsis: 'more_horiz',
   'hand.raised': 'pan_tool',
   link: 'link',
   'list.bullet': 'list',

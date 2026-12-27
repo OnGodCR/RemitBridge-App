@@ -16,6 +16,7 @@ const KEYS = {
   remmyConsent: 'rb.remmyConsent.v2',
   ageGate: 'rb.ageGate',
   rating: 'rb.rating',
+  commentName: 'rb.commentName',
 } as const;
 
 function get(key: string): string | null {
@@ -61,6 +62,9 @@ export const prefs = {
   /** When to ask for a store rating (lib/rate-app.ts), as JSON. */
   rating: () => get(KEYS.rating),
   setRating: (json: string) => set(KEYS.rating, json),
+  /** What this person called themselves on their last RemitTok comment (D281). */
+  commentName: () => get(KEYS.commentName),
+  setCommentName: (name: string) => set(KEYS.commentName, name),
   installId: (): string => {
     let id = get(KEYS.installId);
     if (!id) {

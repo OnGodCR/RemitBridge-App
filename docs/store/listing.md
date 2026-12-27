@@ -313,3 +313,15 @@ Primary policy references:
 - [Apple App Privacy definitions](https://developer.apple.com/app-store/app-privacy-details/).
 - [Google Data safety](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en).
 - [Google AI-generated content](https://support.google.com/googleplay/android-developer/answer/13985936?hl=en).
+
+## RemitTok comments (D281): change these before the next submission
+
+People can now post comments others read, so earlier answers are out of date.
+
+- **Apple, age rating:** answer yes to user-generated content. Check the rating it gives before submitting.
+- **Apple, App Privacy, Other User Content:** add RemitTok comments and likes, linked to the account, no tracking, App Functionality.
+- **Apple, review notes:** comments are filtered before posting; every comment has Report and Hide this person; two reports hide a comment; admins delete comments and stop accounts; contact is on the support page and in the terms.
+- **Google Play, content rating (IARC):** answer yes to people interacting or sharing content.
+- **Google Play, Data safety, Other user-generated content:** collected, linked, optional, App functionality. Comments are public.
+- **Google Play, user-generated content policy:** terms are agreed to at sign-in, and reporting and blocking are in the app.
+- **DMCA agent (D164):** this question matters now, because people post public content.

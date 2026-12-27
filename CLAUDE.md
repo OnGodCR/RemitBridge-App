@@ -286,6 +286,9 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       built, tested and checked in a web render. **Run `marketing/dashboard/feed.py` after every `dashboard.py posted`.** Left: a try on both phones,
       new store builds (`expo-video` is native), his mother's Hindi for 16 rows. The website's page is live at /remittok (2026-12-25).
 
+- [ ] **RemitTok likes, comments and 2x (D281, 2026-12-26):** built and tested in the app; never make up a like or comment. Left: Angad runs the migration, a try on both phones, new
+      store builds with the store answers changed for user comments, his mother's Hindi for the new rows, and someone checking Account, Admin, Comments.
+
 - [ ] **Permission requests:** all 8 sent 2026-09-28; Wise said yes, the rest only
       auto-replies (Xoom's media desk, Xe ticket 26724746). Follow-ups sent 2026-10-04 to
       all seven (Angad's request). **Second follow-ups to all 14 silent providers sent 2026-10-11**

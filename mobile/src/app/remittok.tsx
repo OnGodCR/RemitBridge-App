@@ -2,19 +2,23 @@ import { Image } from 'expo-image';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, AppState, FlatList, Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Alert, AppState, FlatList, Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { CommentsSheet } from '@/components/comments-sheet';
 import { Icon, type SFSymbol } from '@/components/icon';
+import { LikeHeart } from '@/components/like-heart';
 import { RemitTokPlayer } from '@/components/remittok-player';
 import { AppText, Button } from '@/components/ui';
 import { VideoCard } from '@/components/video-card';
-import { Colors, Fonts, MinTapTarget, Spacing } from '@/constants/theme';
+import { Colors, Fonts, MinTapTarget, Radius, Spacing } from '@/constants/theme';
 import { useGutter } from '@/hooks/use-gutter';
 import { useCopy } from '@/i18n';
+import { useAuth } from '@/lib/auth';
 import { fullVideos, shareLink, shorts, useRemitTok, type Video } from '@/lib/remittok';
+import { askToSignIn, setLike, shortCount, useCounts, useLoadCounts } from '@/lib/remittok-social';
 import { track } from '@/lib/track';
 
 /** Always dark, whatever the phone's setting: a video reads best with nothing bright around it. */
@@ -25,8 +29,8 @@ let soundOff = false;
 
 /**
  * RemitTok (D246): our own videos, one to a screen, swiped through like TikTok, with the wide
- * and longer ones in a list under Full videos. No likes, counts or comments: nothing here
- * tells anyone how they're doing, only the videos.
+ * and longer ones in a list under Full videos. Hold a video down for 2x, double tap to like
+ * it, and read or write comments over it while it plays (D281).
  */
 export default function RemitTokScreen() {
   const { start } = useLocalSearchParams<{ start?: string }>();
@@ -38,6 +42,9 @@ export default function RemitTokScreen() {
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   useEffect(() => track('remittok_opened'), []);
+  useLoadCounts();
+  const [talking, setTalking] = useState<Video | null>(null);
+  const closeComments = useCallback(() => setTalking(null), []);
 
   const short = videos ? shorts(videos) : [];
   const full = videos ? fullVideos(videos) : [];
@@ -62,7 +69,7 @@ export default function RemitTokScreen() {
           <AppText style={styles.messageText}>{r.empty}</AppText>
         </View>
       ) : part === 'shorts' ? (
-        <Shorts videos={short} start={start} />
+        <Shorts videos={short} start={start} still={!!talking} onComments={setTalking} />
       ) : (
         <FullVideos videos={full} top={insets.top + BAR} />
       )}
@@ -86,12 +93,13 @@ export default function RemitTokScreen() {
         </View>
         <View style={styles.side} />
       </View>
+      {talking ? <CommentsSheet video={talking} onClose={closeComments} /> : null}
     </View>
   );
 }
 
 /** One video to a screen. The list measures itself, so a page is exactly what's visible. */
-function Shorts({ videos, start }: { videos: Video[]; start?: string }) {
+function Shorts({ videos, start, still, onComments }: { videos: Video[]; start?: string; still: boolean; onComments: (v: Video) => void }) {
   const reduced = useReducedMotion();
   const first = Math.max(0, videos.findIndex((v) => v.id === start));
   const [height, setHeight] = useState(0);
@@ -99,6 +107,7 @@ function Shorts({ videos, start }: { videos: Video[]; start?: string }) {
   const [muted, setMuted] = useState(soundOff);
   // With reduced motion on, nothing moves until it's asked to.
   const [paused, setPaused] = useState(reduced);
+  const [fast, setFast] = useState(false);
   const [here, setHere] = useState(true);
   const [awake, setAwake] = useState(true);
 
@@ -119,6 +128,7 @@ function Shorts({ videos, start }: { videos: Video[]; start?: string }) {
     if (next === index) return;
     setIndex(next);
     setPaused(reduced);
+    setFast(false);
   };
   const toggleSound = () => {
     soundOff = !muted;
@@ -134,6 +144,8 @@ function Shorts({ videos, start }: { videos: Video[]; start?: string }) {
           data={videos}
           keyExtractor={(v) => v.id}
           pagingEnabled
+          // A thumb held down for 2x drifts, and a drift shouldn't turn the page.
+          scrollEnabled={!fast && !still}
           initialScrollIndex={index}
           getItemLayout={(_, i) => ({ length: height, offset: height * i, index: i })}
           onScroll={(e) => move(e.nativeEvent.contentOffset.y)}
@@ -142,7 +154,7 @@ function Shorts({ videos, start }: { videos: Video[]; start?: string }) {
           windowSize={3}
           initialNumToRender={1}
           maxToRenderPerBatch={2}
-          extraData={`${index}${muted}${paused}${here}${awake}`}
+          extraData={`${index}${muted}${paused}${fast}${here}${awake}`}
           renderItem={({ item, index: i }) => (
             <Slide
               video={item}
@@ -151,6 +163,9 @@ function Shorts({ videos, start }: { videos: Video[]; start?: string }) {
               active={i === index}
               playing={i === index && !paused && here && awake}
               muted={muted}
+              fast={i === index && fast}
+              onFast={setFast}
+              onComments={() => onComments(item)}
               onToggle={() => setPaused((p) => !p)}
               onSound={toggleSound}
             />
@@ -168,7 +183,10 @@ function Slide({
   active,
   playing,
   muted,
+  fast,
   onToggle,
+  onFast,
+  onComments,
   onSound,
 }: {
   video: Video;
@@ -177,10 +195,20 @@ function Slide({
   active: boolean;
   playing: boolean;
   muted: boolean;
+  fast: boolean;
   onToggle: () => void;
+  onFast: (on: boolean) => void;
+  onComments: () => void;
   onSound: () => void;
 }) {
-  const r = useCopy().remittok;
+  const copy = useCopy();
+  const r = copy.remittok;
+  const { session } = useAuth();
+  const counts = useCounts(video.id);
+  const like = async (on: boolean) => {
+    if (!session) return askToSignIn(copy);
+    if (!(await setLike(video.id, on))) Alert.alert(r.refused.failed);
+  };
   const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
   const link = shareLink(video);
@@ -190,12 +218,30 @@ function Slide({
       accessibilityElementsHidden={!active}
       importantForAccessibility={active ? 'auto' : 'no-hide-descendants'}>
       {near ? (
-        <RemitTokPlayer video={video} active={active} playing={playing} muted={muted} onToggle={onToggle} />
+        <RemitTokPlayer
+          video={video}
+          active={active}
+          playing={playing}
+          muted={muted}
+          fast={fast}
+          onToggle={onToggle}
+          onFast={onFast}
+          // A double tap only ever likes: taking it back is the heart's job, as on TikTok.
+          onLike={counts ? () => like(true) : undefined}
+        />
       ) : (
         <Image source={video.poster} style={StyleSheet.absoluteFill} contentFit="contain" accessible={false} />
       )}
       <Shade />
-      <View style={[styles.words, { paddingBottom: insets.bottom + Spacing.three }]} pointerEvents="box-none">
+      {fast ? (
+        <View style={[styles.speed, { top: insets.top + BAR + Spacing.two }]} pointerEvents="none" accessibilityLiveRegion="polite">
+          <AppText maxFontSizeMultiplier={1.4} style={styles.speedText}>
+            {r.speed}
+          </AppText>
+        </View>
+      ) : null}
+      {/* Out of the way while it's held down, so the whole video shows. */}
+      <View style={[styles.words, fast && styles.hidden, { paddingBottom: insets.bottom + Spacing.three }]} pointerEvents="box-none">
         <View style={styles.text} pointerEvents="box-none">
           <AppText accessibilityRole="header" style={styles.title}>
             {video.title}
@@ -218,6 +264,17 @@ function Slide({
           ) : null}
         </View>
         <View style={styles.actions}>
+          {counts ? (
+            <>
+              <RoundButton
+                liked={counts.liked}
+                count={counts.likes}
+                label={r.like(counts.likes)}
+                onPress={() => like(!counts.liked)}
+              />
+              <RoundButton icon="bubble.left" count={counts.comments} label={r.commentsTitle(counts.comments)} onPress={onComments} />
+            </>
+          ) : null}
           <RoundButton icon={muted ? 'speaker.slash.fill' : 'speaker.wave.2.fill'} label={muted ? r.soundOn : r.soundOff} onPress={onSound} />
           {link ? (
             <RoundButton icon="square.and.arrow.up" label={r.share} onPress={() => Share.share({ message: `${video.title}\n${link}` }).catch(() => undefined)} />
@@ -258,11 +315,36 @@ function FullVideos({ videos, top }: { videos: Video[]; top: number }) {
   );
 }
 
-function RoundButton({ icon, label, onPress }: { icon: SFSymbol; label: string; onPress: () => void }) {
+function RoundButton({
+  icon,
+  label,
+  onPress,
+  count,
+  liked,
+}: {
+  icon?: SFSymbol;
+  label: string;
+  onPress: () => void;
+  count?: number;
+  /** Given only by the like button, which draws its own heart. */
+  liked?: boolean;
+}) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={({ pressed }) => [styles.round, { opacity: pressed ? 0.6 : 1 }]}>
-      <View style={[StyleSheet.absoluteFill, styles.roundBack]} />
-      <Icon name={icon} size={20} tintColor={c.text} fallback={null} />
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={liked === undefined ? undefined : { selected: liked }}
+      style={({ pressed }) => ({ alignItems: 'center', opacity: pressed ? 0.6 : 1 })}>
+      <View style={styles.round}>
+        <View style={[StyleSheet.absoluteFill, styles.roundBack]} />
+        {icon ? <Icon name={icon} size={20} tintColor={c.text} fallback={null} /> : <LikeHeart size={22} liked={!!liked} color={c.text} />}
+      </View>
+      {count === undefined ? null : (
+        <AppText maxFontSizeMultiplier={1.3} style={styles.count}>
+          {shortCount(count)}
+        </AppText>
+      )}
     </Pressable>
   );
 }
@@ -285,6 +367,9 @@ const styles = StyleSheet.create({
   side: { width: MinTapTarget },
   round: { width: MinTapTarget, height: MinTapTarget, alignItems: 'center', justifyContent: 'center' },
   roundBack: { borderRadius: MinTapTarget / 2, backgroundColor: c.background, opacity: 0.55 },
+  count: { color: c.text, fontFamily: Fonts.bold, fontSize: 13, lineHeight: 18, fontVariant: ['tabular-nums'] },
+  speed: { position: 'absolute', alignSelf: 'center', paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: Radius.pill, backgroundColor: c.background },
+  speedText: { color: c.text, fontFamily: Fonts.bold, fontSize: 15, lineHeight: 20 },
   shade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 240 },
   words: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', alignItems: 'flex-end', gap: Spacing.three, paddingHorizontal: Spacing.three },
   text: { flex: 1, gap: Spacing.one },

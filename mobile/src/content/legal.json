@@ -1,8 +1,8 @@
 {
-  "version": "terms December 23, 2026; privacy December 26, 2026",
+  "version": "terms December 26, 2026; privacy December 26, 2026",
   "terms": {
     "title": "Terms of use",
-    "updated": "Last updated December 23, 2026",
+    "updated": "Last updated December 26, 2026",
     "blocks": [
       {
         "kind": "paragraph",
@@ -160,6 +160,58 @@
         "spans": [
           {
             "text": "We may limit or stop access for anyone who misuses the service."
+          }
+        ]
+      },
+      {
+        "kind": "heading",
+        "text": "Comments on RemitTok"
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "Anyone can read a comment you post, and you're responsible for it. You keep your rights in what you write, and you let us show it in RemitBridge until you delete it. Don't post:"
+          }
+        ]
+      },
+      {
+        "kind": "item",
+        "spans": [
+          {
+            "text": "phone numbers, links, email addresses, handles, or anyone's personal or account details;"
+          }
+        ]
+      },
+      {
+        "kind": "item",
+        "spans": [
+          {
+            "text": "offers to send, exchange or invest money, or anything meant to trick people;"
+          }
+        ]
+      },
+      {
+        "kind": "item",
+        "spans": [
+          {
+            "text": "threats, harassment, hate, sexual content, or anything illegal;"
+          }
+        ]
+      },
+      {
+        "kind": "item",
+        "spans": [
+          {
+            "text": "something that pretends to be another person, a provider or RemitBridge."
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "There is no tolerance for abusive comments or abusive people. Some are refused before they're posted, and every comment can be reported from its menu. We may hide or delete any comment, and stop an account from commenting. A comment is its writer's view and not ours, unless it's marked as from RemitBridge Labs, and it isn't advice. Never send money because a comment said to."
           }
         ]
       },
@@ -496,7 +548,59 @@
         "kind": "paragraph",
         "spans": [
           {
-            "text": "Saved items are private to your account. Database rules stop anyone else from reading them."
+            "text": "Saved items are private to your account; RemitTok comments are public (see below). Database rules stop anyone else from reading them."
+          }
+        ]
+      },
+      {
+        "kind": "heading",
+        "text": "RemitTok likes and comments"
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "Watching RemitTok and reading its comments needs no account. If you sign in and like or comment, we store the like, or the comment with the name you typed for it, the video and the time, with your account."
+          }
+        ]
+      },
+      {
+        "kind": "item",
+        "spans": [
+          {
+            "text": "Comments are public. Anyone can read the comment, the name on it and its date, so choose a name you're happy to show. Your email address and account are never shown."
+          }
+        ]
+      },
+      {
+        "kind": "item",
+        "spans": [
+          {
+            "text": "Likes are shown only as a total. Nobody else can see that one was yours."
+          }
+        ]
+      },
+      {
+        "kind": "item",
+        "spans": [
+          {
+            "text": "If you report a comment or hide a person, we store that with your account. The person isn't told it was you."
+          }
+        ]
+      },
+      {
+        "kind": "item",
+        "spans": [
+          {
+            "text": "RemitBridge staff can read, hide and delete comments, and can stop an account from commenting. A comment two people report is hidden until we look at it."
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "You can delete a comment from its menu. Deleting your account deletes your likes, comments, reports and hidden list. We can't take back what someone already copied."
           }
         ]
       },
@@ -746,7 +850,7 @@
         "kind": "paragraph",
         "spans": [
           {
-            "text": "We never ask for immigration documents, bank or card sign-in details, passwords, PINs or digital wallet credentials. Do not send these through chat, suggestions, reports or support; user-submitted text can contain whatever you include."
+            "text": "We never ask for immigration documents, bank or card sign-in details, passwords, PINs or digital wallet credentials. Do not send these through chat, comments, suggestions, reports or support; user-submitted text can contain whatever you include."
           }
         ]
       },

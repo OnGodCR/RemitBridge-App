@@ -684,4 +684,72 @@ select pg_temp.expect($$insert into public.learn_progress (user_id, learned)
   '23514', 'ceilings: learned terms have a total length');
 reset role;
 
+-- RemitTok likes and comments (D281). a1 is an admin; b2, d4 and e5 are people.
+insert into auth.users (id, email) values
+  ('00000000-0000-4000-8000-0000000000b2', 'b2@example.org'),
+  ('00000000-0000-4000-8000-0000000000d4', 'd4@example.org'),
+  ('00000000-0000-4000-8000-0000000000e5', 'e5@example.org') on conflict do nothing;
+create temp table tok (k text primary key, id uuid);
+grant all on tok to anon, authenticated;
+select set_config('request.jwt.claims', '', false);
+set role anon;
+select pg_temp.ok((select count(*) = 0 from public.remittok_counts()), 'remittok: anyone reads the counts');
+select pg_temp.ok((select count(*) = 0 from public.remittok_thread('clip-1')), 'remittok: anyone reads the comments');
+select pg_temp.expect($$select public.remittok_like('clip-1', true)$$, '42501', 'remittok: signed out can''t like');
+select pg_temp.expect($$select * from public.remittok_comment('clip-1', 'Test name', 'hi')$$, '42501', 'remittok: signed out can''t comment');
+select pg_temp.expect($$select * from public.remittok_comments$$, '42501', 'remittok: the table itself is closed');
+select pg_temp.expect($$select * from public.remittok_likes$$, '42501', 'remittok: who liked what is closed');
+reset role;
+set role authenticated;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000b2');
+select pg_temp.expect($$insert into public.remittok_comments (video_id, user_id, name, body, official)
+  values ('clip-1', '00000000-0000-4000-8000-0000000000b2', 'Us', 'x', true)$$, '42501', 'remittok: no writing around the function');
+select pg_temp.ok(public.remittok_like('clip-1', true) = 1 and public.remittok_like('clip-1', true) = 1, 'remittok: one person is one like');
+select pg_temp.expect($$select public.remittok_like('Not A Video', true)$$, '23514', 'remittok: a video id has a shape');
+insert into tok select 'b', id from public.remittok_comment('clip-1', ' Test name ', E'Test  text\npaid $1,000,000 in fees, 2026!');
+select pg_temp.ok((select name = 'Test name' and body = 'Test text paid $1,000,000 in fees, 2026!' and mine and not official
+  from public.remittok_thread('clip-1')), 'remittok: a comment is cleaned up and shown');
+select pg_temp.expect($$select * from public.remittok_comment('clip-1', 'Test name', 'call 206-555-01 23 44')$$, 'P0001', 'remittok: no phone numbers');
+select pg_temp.expect($$select * from public.remittok_comment('clip-1', 'Test name', 'go to cheap-money.com')$$, 'P0001', 'remittok: no links');
+select pg_temp.expect($$select * from public.remittok_comment('clip-1', 'Test name', 'I''m @quickcash')$$, 'P0001', 'remittok: no handles');
+select pg_temp.expect($$select * from public.remittok_comment('clip-1', 'Test name', 'what a Bitch!!')$$, 'P0001', 'remittok: no slurs or swearing');
+select pg_temp.expect($$select * from public.remittok_comment('clip-1', 'Remit Bridge', 'hi')$$, 'P0001', 'remittok: nobody else is called RemitBridge');
+select pg_temp.expect($$select * from public.remittok_comment('clip-1', 'Test name', repeat('a', 301))$$, 'P0001', 'remittok: 300 characters at most');
+select pg_temp.expect($$select * from public.remittok_comment('clip-1', 'Test name', '   ')$$, 'P0001', 'remittok: an empty comment is refused');
+select pg_temp.expect($$select * from public.remittok_report((select id from tok where k = 'b'))$$, 'P0001', 'remittok: no reporting yourself');
+select pg_temp.expect($$select * from public.remittok_review()$$, '42501', 'remittok: only an admin reviews');
+select pg_temp.expect($$select public.remittok_moderate((select id from tok where k = 'b'), 'keep')$$, '42501', 'remittok: only an admin moderates');
+select pg_temp.expect($$select private.remittok_refuses('x')$$, '42501', 'remittok: the word list is closed');
+select count(*) from (select (public.remittok_comment('clip-9', 'Test name', 'n' || i)).id from generate_series(1, 4) i) x;
+select pg_temp.expect($$select * from public.remittok_comment('clip-9', 'Test name', 'one more')$$, 'P0001', 'remittok: the sixth in five minutes waits');
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000d4');
+select pg_temp.ok((select not mine from public.remittok_thread('clip-1')), 'remittok: somebody else''s isn''t mine');
+select pg_temp.expect($$select public.remittok_delete((select id from tok where k = 'b'))$$, 'P0001', 'remittok: no deleting somebody else''s');
+select pg_temp.ok(public.remittok_like('clip-1', true) = 2, 'remittok: a second person is a second like');
+select pg_temp.ok((select likes = 2 and comments = 1 and liked from public.remittok_counts() where video_id = 'clip-1'), 'remittok: the counts add up');
+select pg_temp.ok(public.remittok_like('clip-1', false) = 1, 'remittok: a like can be taken back');
+select public.remittok_block((select id from tok where k = 'b'));
+select pg_temp.ok((select count(*) = 0 from public.remittok_thread('clip-1')) and public.remittok_blocked() = 1, 'remittok: a blocked person disappears');
+select public.remittok_unblock_all();
+select pg_temp.ok((select count(*) = 1 from public.remittok_thread('clip-1')), 'remittok: and comes back');
+select public.remittok_report((select id from tok where k = 'b'));
+select public.remittok_report((select id from tok where k = 'b'));
+select pg_temp.ok((select count(*) = 1 from public.remittok_thread('clip-1')), 'remittok: one person reporting twice hides nothing');
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e5');
+select public.remittok_report((select id from tok where k = 'b'));
+select pg_temp.ok((select count(*) = 0 from public.remittok_thread('clip-1')), 'remittok: two people reporting hides it');
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000a1');
+select pg_temp.ok((select reports = 2 and state = 'hidden' from public.remittok_review() limit 1), 'remittok: the reported one is first in review');
+select public.remittok_moderate((select id from tok where k = 'b'), 'keep');
+select pg_temp.ok((select count(*) = 1 from public.remittok_thread('clip-1')), 'remittok: an admin puts it back');
+insert into tok select 'a', id from public.remittok_comment('clip-1', 'whatever', 'Read app.remitbridgelabs.org');
+select pg_temp.ok((select official and name = 'RemitBridge Labs' from public.remittok_thread('clip-1') where mine), 'remittok: an admin writes as us, links and all');
+select public.remittok_moderate((select id from tok where k = 'b'), 'ban');
+select pg_temp.ok((select count(*) = 0 from public.remittok_thread('clip-9')), 'remittok: a ban takes their comments with it');
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000b2');
+select pg_temp.expect($$select * from public.remittok_comment('clip-1', 'Test name', 'back again')$$, 'P0001', 'remittok: and they can''t come back');
+reset role;
+delete from auth.users where id = '00000000-0000-4000-8000-0000000000a1';
+select pg_temp.ok((select count(*) = 0 from public.remittok_comments), 'remittok: deleting the account deletes its comments');
+
 \echo 'all local checks passed'
