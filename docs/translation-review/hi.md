@@ -128,6 +128,13 @@ with your name and the date.
 | signIn.codeLabel | 6-digit code | 6 अंकों का कोड | |
 | signIn.resendIn | Resend in {s}s | {s} सेकंड में फिर भेजें | |
 | signIn.resend | Resend code | कोड फिर भेजें | |
+| signIn.changeEmail | Change | बदलें | | NEW 2026-12-27; review pending |
+| signIn.checkSpam | Not there after a minute? Look in your spam folder. | एक मिनट में नहीं आया? स्पैम फ़ोल्डर में देखें। | | NEW 2026-12-27; review pending |
+| signIn.pasteCode | Paste code | कोड पेस्ट करें | | NEW 2026-12-27; review pending |
+| signIn.nothingToPaste | No 6-digit code to paste. Copy it from the email first. | पेस्ट करने के लिए 6 अंकों का कोड नहीं मिला। पहले उसे ईमेल से कॉपी करें। | | NEW 2026-12-27; review pending |
+| signIn.didYouMean | Did you mean {email}? | क्या आपका मतलब {email} था? | | NEW 2026-12-27; review pending |
+| signIn.useSuggestion | Yes, send it there | हाँ, वहीं भेजें | | NEW 2026-12-27; review pending |
+| signIn.keepTyped | No, keep what I typed | नहीं, जो लिखा है वही रखें | | NEW 2026-12-27; review pending |
 | signIn.errors.notReady | This option isn’t ready yet. Try another. | यह तरीका अभी तैयार नहीं है। दूसरा आज़माएँ। | | CHANGED 2026-10-11: shorter, please read again
 | signIn.errors.notOpen | Email sign-in isn’t open yet. Try another. | ईमेल से साइन इन अभी शुरू नहीं हुआ। दूसरा तरीका आज़माएँ। | | CHANGED 2026-10-11: shorter, please read again
 | signIn.errors.rateLimit | Too many tries. Wait a minute. | बहुत बार कोशिश हुई। एक मिनट रुकें। | | CHANGED 2026-10-11: shorter, please read again

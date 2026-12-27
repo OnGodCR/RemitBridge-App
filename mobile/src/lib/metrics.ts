@@ -13,6 +13,8 @@ export interface Metrics {
     active_installs: number;
     new_installs: number;
     sessions: number;
+    guest_sessions: number;
+    guest_installs: number;
     dau: number;
     wau: number;
     mau: number;
@@ -73,6 +75,8 @@ export const DEFINITIONS: MetricDef[] = [
   { group: 'usage', key: 'active_installs', label: 'Active installs', definition: 'Installs that logged anything in the period.' },
   { group: 'usage', key: 'new_installs', label: 'New installs', definition: 'Installs whose first event ever falls in the period.' },
   { group: 'usage', key: 'sessions', label: 'Sessions', definition: 'App opens: a launch, or a return after 30 minutes away.' },
+  { group: 'usage', key: 'guest_sessions', label: 'Guest sessions', definition: 'App opens on an install that had never signed in at that point.' },
+  { group: 'usage', key: 'guest_installs', label: 'Guest installs', definition: 'Installs with at least one guest session in the period.' },
   { group: 'usage', key: 'dau', label: 'Daily active', definition: 'Installs active in the last 24 hours, whatever the period.' },
   { group: 'usage', key: 'wau', label: 'Weekly active', definition: 'Installs active in the last 7 days.' },
   { group: 'usage', key: 'mau', label: 'Monthly active', definition: 'Installs active in the last 30 days.' },

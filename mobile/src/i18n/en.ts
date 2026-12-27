@@ -205,6 +205,13 @@ export const en = {
     codeLabel: '6-digit code',
     resendIn: (s: number) => `Resend in ${s}s`,
     resend: 'Resend code',
+    changeEmail: 'Change',
+    checkSpam: 'Not there after a minute? Look in your spam folder.',
+    pasteCode: 'Paste code',
+    nothingToPaste: 'No 6-digit code to paste. Copy it from the email first.',
+    didYouMean: (email: string) => `Did you mean ${email}?`,
+    useSuggestion: 'Yes, send it there',
+    keepTyped: 'No, keep what I typed',
     errors: {
       notReady: 'This option isn’t ready yet. Try another.',
       notOpen: 'Email sign-in isn’t open yet. Try another.',

@@ -220,6 +220,13 @@ export const vi: Copy = {
     codeLabel: 'Mã 6 chữ số',
     resendIn: (s) => `Gửi lại sau ${s} giây`,
     resend: 'Gửi lại mã',
+    changeEmail: 'Đổi',
+    checkSpam: 'Sau một phút vẫn chưa thấy? Hãy xem thư mục thư rác.',
+    pasteCode: 'Dán mã',
+    nothingToPaste: 'Không có mã 6 chữ số để dán. Hãy sao chép mã từ email trước.',
+    didYouMean: (email) => `Có phải bạn muốn nhập ${email}?`,
+    useSuggestion: 'Đúng, gửi đến đó',
+    keepTyped: 'Không, giữ địa chỉ tôi đã nhập',
     errors: {
       notReady: 'Cách này chưa sẵn sàng. Hãy thử cách khác.',
       notOpen: 'Đăng nhập bằng email chưa mở. Hãy thử cách khác.',

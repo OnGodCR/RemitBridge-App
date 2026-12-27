@@ -1,7 +1,10 @@
-<!-- The sign-in code email (D53, redesigned 2026-10-12 at Angad's ask: "make the email look
-     prettier"). Tables and inline styles only, because Gmail and Outlook strip <style> and
-     most layout CSS. The logo is the app site's 180px icon, a PNG, since many mail apps
-     block SVG. Live through the Management API, not `supabase config push` (D53). -->
+<!-- The sign-in code email (D53, redrawn 2026-12-27 to match the app: white, soft mint, no
+     colored edges). Tables and inline styles only, because Gmail and Outlook strip <style> and
+     most layout CSS. An email can't run a Copy button, so the code is built to be copied by
+     hand: it's one word with nothing around it, a tap or double click picks up all six digits
+     (user-select: all, where the mail app keeps it), and the subject line carries it too. The
+     logo is the app site's 180px icon, a PNG, since many mail apps block SVG. Changed live in
+     Supabase, Authentication, Emails, never with `supabase config push` (D53). -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,46 +13,46 @@
 <meta name="color-scheme" content="light">
 <title>Your RemitBridge code</title>
 </head>
-<body style="margin:0; padding:0; background-color:#e8f2ee;">
-<div style="display:none; max-height:0; overflow:hidden; opacity:0;">Your code is {{ .Token }}. It works for 10 minutes.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#e8f2ee;">
+<body style="margin:0; padding:0; background-color:#f3f7f5;">
+<div style="display:none; max-height:0; overflow:hidden; opacity:0;">Copy it into the app to sign in. It works for 10 minutes.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f7f5;">
   <tr>
     <td align="center" style="padding:32px 16px;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:440px; background-color:#ffffff; border-radius:16px; overflow:hidden; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#1c2024;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:440px; background-color:#ffffff; border:1px solid #dfe5e2; border-radius:20px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#14201c;">
         <tr>
-          <td style="background-color:#14705a; padding:24px 28px;">
+          <td style="padding:28px 28px 0;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0">
               <tr>
-                <td style="vertical-align:middle; padding-right:12px;">
-                  <img src="https://app.remitbridgelabs.org/apple-touch-icon.png" width="36" height="36" alt="" style="display:block; border:0; border-radius:9px;">
+                <td style="vertical-align:middle; padding-right:10px;">
+                  <img src="https://app.remitbridgelabs.org/apple-touch-icon.png" width="32" height="32" alt="" style="display:block; border:0; border-radius:8px;">
                 </td>
-                <td style="vertical-align:middle; font-size:18px; font-weight:700; color:#ffffff; letter-spacing:-0.2px;">RemitBridge</td>
+                <td style="vertical-align:middle; font-size:16px; font-weight:600; color:#14201c;">RemitBridge</td>
               </tr>
             </table>
           </td>
         </tr>
         <tr>
-          <td style="padding:32px 28px 8px;">
-            <p style="margin:0 0 8px; font-size:22px; line-height:28px; font-weight:700; letter-spacing:-0.3px;">Here's your code</p>
-            <p style="margin:0; font-size:15px; line-height:22px; color:#5b6470;">Type it in the app to sign in.</p>
+          <td style="padding:24px 28px 0;">
+            <p style="margin:0 0 6px; font-size:24px; line-height:30px; font-weight:600; letter-spacing:-0.4px;">Your sign-in code</p>
+            <p style="margin:0; font-size:15px; line-height:22px; color:#55615c;">Copy it, then tap Paste code in the app.</p>
           </td>
         </tr>
         <tr>
           <td style="padding:20px 28px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
-                <td align="center" style="background-color:#e8f2ee; border-left:4px solid #14705a; border-radius:12px; padding:22px 12px; font-size:36px; line-height:40px; font-weight:800; letter-spacing:10px; color:#14705a; font-family:'SF Mono', Menlo, Consolas, 'Courier New', monospace;">{{ .Token }}</td>
+                <td align="center" style="background-color:#e8f2ee; border-radius:16px; padding:24px 12px;"><span style="font-size:40px; line-height:44px; font-weight:600; letter-spacing:4px; color:#0f5a48; font-family:'SF Mono', Menlo, Consolas, 'Courier New', monospace; -webkit-user-select:all; user-select:all;">{{ .Token }}</span></td>
               </tr>
             </table>
           </td>
         </tr>
         <tr>
           <td style="padding:0 28px 28px;">
-            <p style="margin:0; font-size:14px; line-height:21px; color:#5b6470;">It works for 10 minutes. If you didn't ask for it, you can ignore this email. Nobody can sign in without the code.</p>
+            <p style="margin:0; font-size:14px; line-height:21px; color:#55615c;">It works for 10 minutes. If you didn't ask for it, you can ignore this email. Nobody can sign in without the code.</p>
           </td>
         </tr>
         <tr>
-          <td style="border-top:1px solid #e4e7eb; padding:18px 28px 22px; font-size:12px; line-height:18px; color:#5b6470;">
+          <td style="border-top:1px solid #dfe5e2; padding:18px 28px 22px; font-size:12px; line-height:18px; color:#55615c;">
             RemitBridge Labs. A free app that compares what it really costs to send money from the US.<br>
             Questions? <a href="mailto:hello@remitbridgelabs.org" style="color:#14705a; text-decoration:none;">hello@remitbridgelabs.org</a>
           </td>

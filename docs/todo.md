@@ -44,6 +44,13 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Check RemitTok comments** in the app: Account, Admin, Comments. Two reports hide a comment until you decide.
 - [ ] **Reply to comments**: a few minutes whenever a video goes up.
 
+## Version 1.2.0
+
+- [ ] **Put the new sign-in email in Supabase** (D287): Authentication, Emails, for both Confirm signup and Magic link. Claude can paste it in once you sign in to Supabase in the built-in browser.
+- [ ] **Push the guest sessions migration** (D288): `cd ~/Documents/GitHub/RemitBridge-App && supabase db push`.
+- [ ] Claude: new builds of 1.2.0 (not 16), then both stores' answers about comments, then send them in. The content rating's terms and Apple's sign-in are yours.
+- [ ] Hindi: 7 new rows on the sign-in screens (`docs/translation-review/hi.md`, marked NEW 2026-12-27).
+
 ## Making January to March (D241, 2026-12-24)
 
 - [x] Claude: the dashboard, with a page for every post, 2026-12-24 (D240)

@@ -221,6 +221,13 @@ export const tl: Copy = {
     codeLabel: '6 na digit na code',
     resendIn: (s) => `Puwedeng ipadala ulit sa loob ng ${s}s`,
     resend: 'Ipadala ulit ang code',
+    changeEmail: 'Palitan',
+    checkSpam: 'Wala pa rin pagkalipas ng isang minuto? Tingnan ang spam folder.',
+    pasteCode: 'I-paste ang code',
+    nothingToPaste: 'Walang 6 na digit na code na maipe-paste. Kopyahin muna ito mula sa email.',
+    didYouMean: (email) => `${email} ba ang ibig mong sabihin?`,
+    useSuggestion: 'Oo, ipadala roon',
+    keepTyped: 'Hindi, gamitin ang itinype ko',
     errors: {
       notReady: 'Hindi pa handa ang option na ito. Subukan ang iba.',
       notOpen: 'Hindi pa bukas ang sign-in sa email. Subukan ang iba.',

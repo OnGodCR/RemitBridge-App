@@ -221,6 +221,13 @@ export const es: Copy = {
     codeLabel: 'Código de 6 dígitos',
     resendIn: (s) => `Reenviar en ${s} s`,
     resend: 'Reenviar código',
+    changeEmail: 'Cambiar',
+    checkSpam: '¿No llega en un minuto? Mira en la carpeta de spam.',
+    pasteCode: 'Pegar código',
+    nothingToPaste: 'No hay un código de 6 dígitos para pegar. Cópialo primero del correo.',
+    didYouMean: (email) => `¿Quisiste decir ${email}?`,
+    useSuggestion: 'Sí, mándalo ahí',
+    keepTyped: 'No, dejar lo que escribí',
     errors: {
       notReady: 'Esta opción aún no está lista. Prueba otra.',
       notOpen: 'El ingreso por correo aún no está abierto. Prueba otra opción.',

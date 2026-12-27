@@ -122,6 +122,19 @@ insert into public.events (install_id, name, props, platform) values
 insert into public.events (install_id, user_id, name, props, platform) values
   ('30000000-0000-4000-8000-000000000003', '00000000-0000-4000-8000-0000000000a1', 'signed_in', '{"method": "email"}', 'ios');
 
+-- Someone opens the app twice as a guest, signs up, opens it again, then deletes the account
+-- (which clears user_id): two guest sessions, not three.
+insert into public.events (install_id, name, platform) values
+  ('50000000-0000-4000-8000-000000000005', 'app_opened', 'ios'),
+  ('50000000-0000-4000-8000-000000000005', 'app_opened', 'ios'),
+  ('50000000-0000-4000-8000-000000000005', 'signed_in', 'ios'),
+  ('50000000-0000-4000-8000-000000000005', 'app_opened', 'ios');
+-- The table stamps its own time on insert, so spread them out afterwards, an hour apart.
+update public.events e set created_at = now() - (5 - o.n) * interval '1 hour'
+  from (select id, row_number() over (order by id) as n from public.events
+        where install_id = '50000000-0000-4000-8000-000000000005') o
+  where e.id = o.id;
+
 -- Three published standing prices for that comparison, checked two hours earlier.
 insert into public.quotes (dedupe_key, provider_id, route_id, send_currency, receive_currency, send_amount,
   delivery_method, payment_method, fee, offered_rate, mid_market_rate, mid_market_source, amount_received,
@@ -137,8 +150,11 @@ select pg_temp.ok((select count(*) = 4 from public.route_requests), 'admin: read
 create temp table m as select public.admin_metrics(30) as j;
 reset role;
 
-select pg_temp.ok((select (j -> 'usage' ->> 'active_installs')::int = 2 from m),
-  'metrics: two active installs (internal and admin phones left out)');
+select pg_temp.ok((select (j -> 'usage' ->> 'active_installs')::int = 3 from m),
+  'metrics: three active installs (internal and admin phones left out)');
+select pg_temp.ok((select (j -> 'usage' ->> 'sessions')::int = 4 from m), 'metrics: four sessions');
+select pg_temp.ok((select (j -> 'usage' ->> 'guest_sessions')::int = 3 and (j -> 'usage' ->> 'guest_installs')::int = 2 from m),
+  'metrics: guest sessions stop at the first sign-in, even once the account is deleted');
 select pg_temp.ok((select (j -> 'activity' ->> 'comparisons')::int = 2 from m), 'metrics: two comparisons counted');
 select pg_temp.ok((select j -> 'activity' -> 'by_platform' = '{"ios": 1, "whatsapp": 1}'::jsonb from m),
   'metrics: comparisons by platform');

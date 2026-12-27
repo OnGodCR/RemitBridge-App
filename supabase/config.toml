@@ -243,11 +243,11 @@ sender_name = "RemitBridge"
 # New users get the confirmation template and returning users the magic-link one,
 # so both carry the code. Live since 2026-09-28, set through the Management API.
 [auth.email.template.magic_link]
-subject = "Your RemitBridge code"
+subject = "{{ .Token }} is your RemitBridge code"
 content_path = "./supabase/templates/code.html"
 
 [auth.email.template.confirmation]
-subject = "Your RemitBridge code"
+subject = "{{ .Token }} is your RemitBridge code"
 content_path = "./supabase/templates/code.html"
 
 # Uncomment to customize email template
