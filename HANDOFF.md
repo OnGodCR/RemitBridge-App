@@ -5,6 +5,13 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-26 (see the sections just below; the older status after them is kept for history)
 
+## 2026-12-26, evening: what's up and what waits (D278)
+
+A power outage took out the 8 am, noon and 4 pm times, so Angad said to post what was due. **Up:** day one, now ending on a line he recorded as a voice memo, and the prize video on all four platforms, and the $200 carousel on
+Instagram, Facebook and TikTok. Links are in `posts.json`, and both videos are in RemitTok. **Waiting for his OK on the dashboard:** day two (7 pm), "What's the catch?" with more pictures, "Did you eat?" with its new
+NRI line (8 am December 27), and the AI videos for January 2, 3 and 5. Upload pieces for the first two are ready in the session's scratch folder. Stories 17 and 18 (January 6 and 7) are still being drawn.
+The REMIT message sends blog post 1 until the next post goes up. Meta Business Suite takes at most 10 pictures, and December 28's carousel has 11.
+
 ## 2026-12-26: website numbers on the dashboard (D275, D276)
 
 The posts dashboard has five tabs. Analytics opens on Overall, one page of impact numbers with text for applications (D277); its prices, countries, companies and articles update by themselves. Website shows both websites. It starts from a reading Claude took by hand on December 26. **It updates by itself only once Angad

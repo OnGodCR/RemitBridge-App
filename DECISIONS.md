@@ -3081,3 +3081,8 @@ hasn't decided what to do about that yet, so no carousel gets one of these until
 Analytics opens on Overall: price checks published, countries, views and visitors, then what was built, who it reached, and three texts to copy (one fits a 150-character activities list). Every number is
 counted, dated and true, because an application can be checked: app use counts only from October 23, when the app went public, since 119 phones and 459 comparisons on record include our testing before it (27
 and 80 after). App accounts are left out of the texts while they're small. Social and Website open with one plain sentence, show the top five of everything, and fold the rest away.
+
+**D278. Uploads run in parallel, one agent per platform** (Angad, 2026-12-26: "I want you to have multiple agents clicking on my computer when you need to upload something, and it just needs to be a lot
+faster"). Meta Business Suite posts to Facebook and Instagram at once, and TikTok and YouTube each get their own Chrome tab. A big video goes up in 9.5 MB pieces that the page joins and checks, so nothing is
+squeezed (`marketing/dashboard/README.md`). His OK on the dashboard still comes first: a video he asked to change isn't approved again until he has seen the new version. TikTok's web page can't add
+angad.buildz, so day one went up there without him. Instagram can still add him afterwards, and YouTube needs him to open an invite link.

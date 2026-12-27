@@ -19,7 +19,7 @@ December 27, 29, 30 and 31 (made December 26). These are shorter, and each has i
 
 | Story | Length with ending | What it is | Ending |
 |---|---|---|---|
-| 10. Did you eat? | 33 s | What she's really asking | 99, the usual one |
+| 10. Did you eat? | 39 s | What she's really asking | 99, the usual one |
 | 11. Remittance | 31 s | The word, unfolded like a form | 97, the glossary in the app |
 | 12. $0 fee or $3.99 fee? | 45 s | A guess. It's B | 96, Compare. Its numbers are story 12's, so change them before using it again |
 | 13. No fee means it's free | 32 s | True or false. It's false | 95, TrueCost finds $10 in the rate |
