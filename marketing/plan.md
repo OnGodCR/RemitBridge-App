@@ -86,7 +86,7 @@ Claude posts everything. Your Mac has to be on, with Chrome signed in.
 - Instagram on a computer has no scheduling that Claude can use yet, so those go up on the day.
 - Facebook has its own Page now, and its posts can be scheduled.
 - TikTok posts go up without the "Your brand" label for now, as a test (D270).
-- Every post with your face gets angad.buildz as a collaborator. On TikTok it has to be added before posting, because it can't be added later.
+- Every post with your face gets angad.buildz as a collaborator. On TikTok it's the other way around: the video goes up from angad.buildz, with RemitBridge added to it (D285).
 
 ## 9. Other marketing you can start now
 

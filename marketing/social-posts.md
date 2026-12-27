@@ -14,6 +14,7 @@
   Show more, Collaboration, Invite a collaborator, Create link, Save. The link is the same for every video, and opening it as
   @Angad.buildz lists all the open requests. Switch the channel on youtube.com first, then open Studio, then the link.
 - **Facebook:** no tag. Tagging his profile would tie the Page to his own account, which he doesn't want (D235).
+- **TikTok, from 2026-12-27: his face goes up from angad.buildz**, with remitbridgelabs added as the collaborator, or as @remitbridgelabs in the caption when the invite isn't offered (D285). Everything else still goes up from remitbridgelabs. The rest of this point is the older way around.
 - **TikTok: only while posting.** None of the nine has one, and Angad is fine with that (2026-12-24). TikTok's help describes "Invite collaborators" only
   before a post goes up, and videos with the "Your brand" label can't be edited on the web at all. So **from now on, invite angad.buildz before
   pressing Post.** TikTok doesn't give everyone the button. Its developer pages say an app can only start a collab for an account

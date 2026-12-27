@@ -3115,3 +3115,7 @@ gets made until the real voice is recorded.
 the same day** ("perfect way better, upload to both google play and app store for an update"). Replaces the look of D47, D109 and D112: the solid green header, the chunky edges that sink when pressed and the green left edges are gone. Instead there's mint light
 fading into white, larger and lighter headings, white cards with soft shadows, round lit-green buttons, and the top price on Compare in deep green. Screens, order, words and features are the same. The colors come from the
 website's own list, and dark mode follows. White text on green measures at least 4.5 to 1.
+
+**D285. On TikTok, videos with his face go up from angad.buildz** (Angad, by voice, 2026-12-26: "for the face videos, I want you to upload them through" angad.buildz, then add RemitBridge "as a collaborator, I feel like that could work better"). Changes D234 for TikTok only.
+Everything without his face still goes up from remitbridgelabs, and Instagram, YouTube and Facebook stay as they were. angad.buildz is signed in in Claude's built-in browser and remitbridgelabs in his Chrome, so neither has to sign out. TikTok's website has no collaborator button, only its phone app does,
+and not for everybody. So a video Claude uploads names @remitbridgelabs in the caption, and a real collaborator needs him to post it from his phone. The dashboard's TikTok numbers come from remitbridgelabs, so views on angad.buildz have to be read by hand.
