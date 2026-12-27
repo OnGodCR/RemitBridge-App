@@ -5,7 +5,7 @@ from unittest import mock
 from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent; TMP = Path(tempfile.mkdtemp()); (TMP / 'media').mkdir()
-os.environ |= {'DASHBOARD_DATA': str(TMP), 'DASHBOARD_POSTS': str(TMP / 'posts.json'), 'PORT': '8097'}
+os.environ |= {'DASHBOARD_DATA': str(TMP), 'DASHBOARD_POSTS': str(TMP / 'posts.json'), 'PORT': '8193'}
 sys.path.insert(0, str(HERE)); import blob, dashboard as d, pull
 
 UP = {'a': {'title': 'A', 'date': '2026-12-24', 'slot': 'misc', 'series': 'Clip', 'about': 'x', 'links': {'tiktok': 'https://www.tiktok.com/@r/video/111', 'youtube': 'https://youtube.com/shorts/abcdefghijk', 'instagram': 'https://www.instagram.com/reel/IG1/', 'facebook': 'https://www.facebook.com/reel/333'}}}
@@ -48,13 +48,13 @@ class Dashboard(unittest.TestCase):
         for target, new in (('ask', platform), ('blog_posts', lambda: 28), ('recall', KEYS.get), ('remember', KEYS.__setitem__), ('forget', lambda p: KEYS.pop(p, None))): m = mock.patch.object(pull, target, new); m.start(); self.addCleanup(m.stop)
 
     def call(self, method, path, body=None, headers=None):
-        c = http.client.HTTPConnection('127.0.0.1', 8097); c.request(method, path, json.dumps(body) if body is not None else None, {'X-Dashboard': '1', **(headers or {})}); r = c.getresponse(); out = r.read(); c.close(); return r, out
+        c = http.client.HTTPConnection('127.0.0.1', d.PORT); c.request(method, path, json.dumps(body) if body is not None else None, {'X-Dashboard': '1', **(headers or {})}); r = c.getresponse(); out = r.read(); c.close(); return r, out
 
     def raw(self, path, data):
-        c = http.client.HTTPConnection('127.0.0.1', 8097); c.request('POST', path, data, {'X-Dashboard': '1'}); r = c.getresponse(); r.read(); c.close(); return r
+        c = http.client.HTTPConnection('127.0.0.1', d.PORT); c.request('POST', path, data, {'X-Dashboard': '1'}); r = c.getresponse(); r.read(); c.close(); return r
 
     @classmethod
-    def setUpClass(cls): cls.server = d.Server(('127.0.0.1', 8097), d.Page); threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+    def setUpClass(cls): cls.server = d.Server(('127.0.0.1', d.PORT), d.Page); threading.Thread(target=cls.server.serve_forever, daemon=True).start()
     @classmethod
     def tearDownClass(cls): cls.server.shutdown(); cls.server.server_close()
 

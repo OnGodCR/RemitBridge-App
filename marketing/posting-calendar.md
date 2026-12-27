@@ -36,7 +36,7 @@ Made by `calendar/plan.py`. Change it there, never here.
   - AI video. What would you do?: Dad says stop sending
   - You explain. Blog post 4: Why the same transfer can cost more on one corridor than another
   - Carousel. Blog post 4: Why the same transfer can cost more on one corridor than another
-  - Misc. Long video: What it really costs to send money home
+  - Carousel. Fintech news: Western Union made its own digital dollar
 - **Tuesday, December 29**
   - AI video. Word of the week: Remittance
   - You explain. Blog post 5: Why families often send small amounts frequently
@@ -91,7 +91,7 @@ Made by `calendar/plan.py`. Change it there, never here.
   - AI video. True or false: Every company uses the same rate
   - You explain. Blog post 14: Sharding explained through a remittance network
   - Carousel. Blog post 14: Sharding explained through a remittance network
-  - Misc. Clip: Why it takes days
+  - Misc. Clip 10: Why it takes days
 - **Friday, January 8**
   - AI video. What would you do?: The first-time deal
   - You explain. Blog post 15: Could sidechains become specialized remittance rails?
@@ -205,7 +205,7 @@ Made by `calendar/plan.py`. Change it there, never here.
 - **Wednesday, January 27**
   - AI video. Guess: One $600 transfer, or six of $100?
   - You explain. Money idea: How to read a transfer receipt, top to bottom
-  - Carousel. Blog carousel: Where does a $200 transfer go?
+  - Carousel. Blog carousel 2: Where does a $200 transfer go?
   - Misc. Clip: The person in a hurry
 - **Thursday, January 28**
   - AI video. True or false: SWIFT is what moves the money
@@ -245,7 +245,7 @@ Made by `calendar/plan.py`. Change it there, never here.
 - **Wednesday, February 3**
   - AI video. Guess: Three rates on three signs. Which one is the real one?
   - You explain. Money idea: You usually have 30 minutes to cancel
-  - Carousel. Blog carousel: The fee isn't the whole price
+  - Carousel. Blog carousel 3: The fee isn't the whole price
   - Misc. Clip: Why some prices go up
 - **Thursday, February 4**
   - AI video. True or false: The first-time rate is the rate you keep
@@ -285,7 +285,7 @@ Made by `calendar/plan.py`. Change it there, never here.
 - **Wednesday, February 10**
   - AI video. Guess: How many banks touched it?
   - You explain. Money idea: What to do when a transfer gets stuck
-  - Carousel. Blog carousel: Why small transfers make sense
+  - Carousel. Blog carousel 5: Why small transfers make sense
   - Misc. Clip: Where the prices come from
 - **Thursday, February 11**
   - AI video. True or false: A bank is always the cheapest way
@@ -325,7 +325,7 @@ Made by `calendar/plan.py`. Change it there, never here.
 - **Wednesday, February 17**
   - AI video. Guess: Find the cost that's hiding on this screen
   - You explain. Money idea: What a wire transfer is
-  - Carousel. Blog carousel: Remittances as insurance
+  - Carousel. Blog carousel 6: Remittances as insurance
   - Misc. Clip: Getting in
 - **Thursday, February 18**
   - AI video. True or false: The rate on Google is the rate you'll get
@@ -365,7 +365,7 @@ Made by `calendar/plan.py`. Change it there, never here.
 - **Wednesday, February 24**
   - AI video. Guess: First-time rate, or the normal one?
   - You explain. Money idea: A friend carrying cash isn't free either
-  - Carousel. Blog carousel: Why it takes days
+  - Carousel. Blog carousel 10: Why it takes days
   - Misc. Clip: The rate matters more
 - **Thursday, February 25**
   - AI video. True or false: A transfer sent Friday evening can wait until Monday
@@ -405,7 +405,7 @@ Made by `calendar/plan.py`. Change it there, never here.
 - **Wednesday, March 3**
   - AI video. Guess: What's missing from this receipt?
   - You explain. Money idea: "Sent" doesn't mean it's there
-  - Carousel. Blog carousel: SWIFT sends the message
+  - Carousel. Blog carousel 7: SWIFT sends the message
   - Misc. Clip: What an app is good at
 - **Thursday, March 4**
   - AI video. True or false: You can cancel most transfers from the US within 30 minutes
@@ -445,7 +445,7 @@ Made by `calendar/plan.py`. Change it there, never here.
 - **Wednesday, March 10**
   - AI video. Guess: Cash pickup, or bank deposit?
   - You explain. Money idea: What a guaranteed rate means
-  - Carousel. Blog carousel: Averages hide the bad ones
+  - Carousel. Blog carousel 20: Averages hide the bad ones
   - Misc. Clip: Before you start
 - **Thursday, March 11**
   - AI video. True or false: How you pay can change the price
@@ -485,7 +485,7 @@ Made by `calendar/plan.py`. Change it there, never here.
 - **Wednesday, March 17**
   - AI video. Guess: Which ad is telling you everything?
   - You explain. Money idea: It's only a few dollars
-  - Carousel. Blog carousel: Who still gets left out
+  - Carousel. Blog carousel 28: Who still gets left out
   - Misc. Clip: It went to the wrong person
 - **Thursday, March 18**
   - AI video. True or false: The person receiving it never pays anything
@@ -525,5 +525,5 @@ Made by `calendar/plan.py`. Change it there, never here.
 - **Wednesday, March 24**
   - AI video. Guess: Same fee, two companies. Who sends more?
   - You explain. Money idea: Everything I've said, in 45 seconds
-  - Carousel. Blog carousel: Scams, fake rates and crypto promises
+  - Carousel. Blog carousel 29: Scams, fake rates and crypto promises
   - Misc. Clip: What I got wrong

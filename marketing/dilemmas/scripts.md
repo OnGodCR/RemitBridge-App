@@ -19,10 +19,6 @@ His note: a lot of AI scripts "use too little punctuation and dont use enough fi
 
 ## 1. Dad says stop sending
 
-**New opening (December 27, not recorded yet):** If you send money home to your parents every month, this one's for you. So you've been sending them three hundred dollars, for like six years now. And one night
-
-_It replaces: Okay, so every month ... Then one night_
-
 Okay so, every month, you send three hundred dollars home to your parents. And you've been doing it for, like, six years now.
 
 Then one night your dad calls, and he goes, "Stop sending us money. We're fine. Really."
@@ -57,10 +53,6 @@ So yeah, the free one wasn't really free. It was just, kind of, hiding in the ra
 
 ## 3. The wedding money
 
-**New opening (December 27, not recorded yet):** Your family back home just asked you to send two thousand dollars for your cousin's wedding. So your mom calls, and she's so happy.
-
-_It replaces: So your mom calls and she's so happy because your cousin's getting married._
-
 So your mom calls, and she's so happy, because your cousin's getting married.
 
 And then she goes, "Oh, and I told your uncle you'd help pay for it."
@@ -81,10 +73,6 @@ What would you do? A, or B?
 
 ## 4. Send now or wait
 
-**New opening (December 27, not recorded yet):** Your mom back home needs you to send her money by Friday, because her water heater's dead and she has to pay the guy.
-
-_It replaces: Okay, so your mom texts you on a Tuesday ... by Friday._
-
 Okay so your mom texts you on a Tuesday. The water heater's dead, and the guy needs the money by Friday.
 
 So you open the app, and you're about to hit send. But then you look at the rate, and... it's bad. Like, it was way better last week.
@@ -100,10 +88,6 @@ And nobody knows which way it's gonna go. Nobody. Not your friend, and honestly,
 So what do you do? A, or B?
 
 ## 5. Your brother's new bike
-
-**New opening (December 27, not recorded yet):** You live in America, and you send money home so your parents can fix their roof. Because it's leaking.
-
-_It replaces: So your parents' roof is leaking._
 
 So your parents' roof is leaking. Like, there's a bucket in the living room. So you send your brother eight hundred dollars, because he said he'd handle it.
 
@@ -121,10 +105,6 @@ So what would you do? A, or B?
 
 ## 6. Carry the cash
 
-**New opening (December 27, not recorded yet):** You need to get a thousand dollars to your grandma back home, and you're sick of paying the fee every time you send it.
-
-_It replaces: Okay, so you need to get $1,000 to your grandma. And you're kind of sick of paying to send it._
-
 Okay, so you need to get a thousand dollars to your grandma, and you're kind of sick of paying to send it.
 
 And then your friend goes, "Wait, I'm flying home on Saturday. Just give me the cash, I'll hand it to her myself." For free.
@@ -139,10 +119,6 @@ So which one? A, or B?
 
 ## 7. They think you're rich
 
-**New opening (December 27, not recorded yet):** You live in America, and you send money home. So now your whole family back home thinks you're rich.
-
-_It replaces: So everybody back home thinks you're rich, because you live in America, right?_
-
 So everybody back home thinks you're rich. Because you live in America, right? And you posted, like, one picture next to a nice car. It wasn't even your car.
 
 So now your phone's going off. Your cousin needs a laptop. Your uncle's got a business idea. And somebody you've never met is, um, also your cousin.
@@ -156,10 +132,6 @@ Or B. You keep it up. You send a little to everybody, you smile on the video cal
 So which one is it? A, or B?
 
 ## 8. The first-time deal
-
-**New opening (December 27, not recorded yet):** You send five hundred dollars to your mom in India every month, and two apps both want you to use them. Which one gets her more money?
-
-_It replaces: Okay, quick one. You send $500 ... two apps._
 
 Okay, quick one. You send five hundred dollars to your mom in India, every month, and you've got two apps.
 

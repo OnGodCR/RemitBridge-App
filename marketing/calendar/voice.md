@@ -205,23 +205,21 @@ So which one? A, or B?
 # Word of the week
 
 ## Remittance
-If you live in America and you send money to your family back home, there's an actual word for that money. It's called a remittance.
+You've probably sent one of these. And it's got a name that sounds like something from a tax form. It's called a remittance.
 
-And I know, it sounds like something from a tax form. But all it means is, somebody moves to another country for work, and they send some of the money they make back home, to their mom, their kids, whoever. That money is the remittance. So if you've ever sent your mom fifty dollars, you've sent a remittance.
+And okay, all it means is, somebody moves to another country for work, and they send some of the money back home, to their mom, their kids, whoever. That's it, that's a remittance.
 
-So the next time you hear that word on the news, they're talking about you.
+So if you've ever done that, well, now you know what the news is talking about.
 
 And our app's got a whole list of these words, like, in normal English. It's called RemitBridge, it's free, and it's on the App Store and Google Play.
 Opens: something that doesn't add up
 
 ## Mid-market rate
-You're about to send money home, so you look up the exchange rate on Google. And then you open your app, and the app's rate is lower. So which one's the real exchange rate?
+Which rate is the real one? Because you look it up, and then your app says something else. So the word you want is mid-market rate. And, okay, picture two people. One's buying dollars and one's selling them, and they each want a different price. The mid-market rate is right in the middle.
 
-It's the one on Google, and it's called the mid-market rate. Okay, so picture two people. One wants to buy dollars, and one wants to sell them, and they each want a different price. The mid-market rate is the price right in the middle of those two.
+It's the one you see when you search it. And it's kind of the real one.
 
-And a lot of apps give you a rate that's a bit lower than that, and they keep the difference.
-
-So before you send money home, look up the mid-market rate. The closer your app's rate is to that one, the better the rate you're getting. And then check the fee, too.
+So when an app gives you a rate, that's the one you hold it up against.
 Opens: a question
 
 ## Exchange-rate markup
@@ -306,24 +304,22 @@ Facts: SWIFT carries the instruction, in blog post 7.
 # Guess
 
 ## $0 fee or $3.99 fee?
-You want to send two hundred dollars home to your mom in India, and you've got two apps that can do it. Which one gets her more money?
+One of these gets your mom less money. Okay, so you're sending her $200. App A has no fee, and the rate's 90. App B charges you $3.99, and the rate's 93. So which one gets more money there? You've got three seconds.
 
-App A charges no fee, and it gives her ninety rupees for every dollar. App B charges you a three ninety-nine fee, but it gives her ninety-three rupees for every dollar. You've got three seconds.
+It's B, by more than 200 rupees! Because that better rate, it's working on the whole amount, and the fee's just, like, one time.
 
-It's App B! Your mom gets over two hundred rupees more, even though you paid a fee. Because the better exchange rate counts on every single dollar you send, and you only pay the fee once.
-
-And I made those numbers up, but this really happens. So don't just look at the fee. Check how many rupees your mom actually gets.
+And I made those numbers up, but this really happens. So before you send it, check what arrives.
 
 Or, you could just let our app do the math. You put in the amount, and it puts whoever gets your family the most money right at the top. It's called RemitBridge, it's free, and it's on the App Store and Google Play.
 Opens: a problem
 Facts: made-up rates. (200 x 90 = 18,000; 196.01 x 93 = 18,229.)
 
 ## A $5 fee on $50: how much is that, really?
-You're sending fifty dollars home to your family, and the app charges you a five dollar fee. That's, like, nothing, right? So quick, what percent of your fifty dollars is that fee? Three seconds.
+It's only a five dollar fee, right? And you're sending fifty dollars. Quick, what percent is that? Three seconds.
 
-It's ten percent! You're paying five dollars to send fifty. And if a store added ten percent at the register, you'd put the thing back.
+It's ten percent! And, like, five dollars sounds like nothing. But if a store told you there was a ten percent charge, you'd put the thing back.
 
-But if you send five hundred dollars home, that same five dollar fee is only one percent. So if you send small amounts home a lot, look at the fee every single time.
+So on a small transfer, look at the fee twice.
 Opens: a question
 Facts: 5 / 50 = 10%.
 
@@ -422,21 +418,21 @@ Facts: $8.24 and $9.95 on $200, World Bank Remittance Prices Worldwide, August 2
 # True or false
 
 ## Zero fees means it's free
-You're sending money to your family back home, and the app says zero fees. So sending that money is free. True or false?
+If there's no fee, it's free. True or false?
 
-False! I know, it's annoying. The company can still make money on the exchange rate. That's how many rupees, or pesos, your family gets for every dollar you send. So they give your family a little less for each dollar, they keep the difference, and nobody ever calls it a fee.
+False! I know, it's annoying. But they can still make money on the exchange rate. They give you one that's a little lower, and they keep the rest, and it never shows up as a fee.
 
-So when an app says zero fees, ask one more question. Okay, so what's the exchange rate?
+So when you see a big zero, just go, okay, and what's the rate?
 
 And if you've still got an old receipt, you can type it into our app, and it shows you what that rate actually took. It's called RemitBridge, it's free, and it's on the App Store and Google Play.
 Opens: something that doesn't add up
 
 ## Every company uses the same rate
-Every app gives you the same exchange rate when you send money home. True or false?
+Every company gives you the same rate. True or false? If it's all on the same day, I mean.
 
-False! I thought so too, honestly. I figured there was one exchange rate, and everybody had to use it. But each company picks its own. So you could send your mom the same two hundred dollars, on the same day, with two different apps, and one of them gets her more pesos than the other one.
+False! I thought so too, honestly. I figured there was, like, one rate, and everybody used it. But each company picks its own. And some of them are a lot nicer than others.
 
-So before you send, open two apps, type in the same amount, and look at how much your family gets in each one. It takes, like, a minute.
+So look at two of them before you send. It takes a minute.
 Opens: a question
 
 ## "Sent" means they can spend it
@@ -533,11 +529,11 @@ So our app has this scam check. It's like 8 quick questions, and one of them is 
 Opens: a message on a phone
 
 ## "You have ten minutes"
-This is a scam that goes after people's savings, and your parents could be the ones who get the message. "You have ten minutes. Your bank account's about to be closed. Send your money here to keep it safe."
+"You have ten minutes. Your account's about to be closed. Send the money here to keep it safe."
 
-So how do you know it's a scam? It's the ten minutes. They want you to panic and send the money fast, because if you stop and think, you'll call your bank, and your bank's going to tell you that it's fake.
+Okay, spot it. It's the ten minutes. They want you to hurry, because if you stop and think, you'll call your bank.
 
-So don't send anything. Close the message, and call your bank yourself, with the number that's on the back of your card. If there's really a problem with your account, it's still going to be there in an hour.
+So stop. And call your bank, with the number that's on the back of your card. A real problem's still going to be there in an hour.
 Opens: a message on a phone
 
 ## The new friend who needs money
@@ -626,7 +622,7 @@ And I know it's hard, because you've already paid so much. But what you've paid 
 # Things parents say
 
 ## Did you eat?
-If you moved away from home, and you send money back to your family, your mom asks you the same thing on every single call. "Did you eat?" If you're an NRI, every South Asian mom you know has asked you this, like, a thousand times. Okay, so what does she actually mean?
+"Did you eat?" If you're an NRI, every South Asian mom you know has asked you this, like, a thousand times. Okay, so what does she actually mean?
 
 She means, are you okay? Are you sad? Is it cold over there? Did that person ever text you back? And she's not gonna ask any of that. She's gonna ask if you ate. And you could be, like, 35, with a job and a whole mortgage, and she's still gonna ask.
 
@@ -636,13 +632,11 @@ Oh, and if you're sending money home for real, just check RemitBridge first. It 
 Opens: a question
 
 ## Is the rate good today?
-If you send money home to your parents, your dad's probably asked you this. "Is the exchange rate good today?" Because the exchange rate moves around, and on a good day, the same hundred dollars turns into more rupees for them.
+"Is the rate good today?" And he already knows. He looked it up this morning. He's got it on a piece of paper.
 
-But here's the thing, he already knows. He looked up the rate this morning, and he wrote it down on a piece of paper.
+What he's saying is, "I know you're about to send something. And I want you to get a good deal, because I know how hard you work for it."
 
-What he's really saying is, "I know you're about to send us money, and I know how hard you work for it, so I don't want you to lose any of it." And he's never, ever going to say that part out loud.
-
-So just go, "Yeah, Dad, the rate's pretty good today."
+He's just never, ever going to say that part. So go, "Yeah, Dad, it's pretty good."
 Opens: a question
 
 ## We don't need anything

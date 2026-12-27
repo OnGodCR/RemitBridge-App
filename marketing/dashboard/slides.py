@@ -1,10 +1,12 @@
-"""python3 slides.py <id> [...]: puts a finished carousel's slides on the dashboard, 720 pixels wide. Then run `dashboard.py made <id>` and `live`."""
+"""python3 slides.py <id> [...]: puts finished carousels on the dashboard. Then run `dashboard.py made <id>` for each and `live`.
+Two pictures a carousel: the first slide, and every slide side by side. Ten pictures each would run past what Vercel stores for free (D287)."""
 import subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 for i in sys.argv[1:]:
-    for old in (HERE / 'data/thumbs').glob(f'{i}*.jpg'): old.unlink()  # a shorter new version would leave the old last slides behind
-    for f in sorted((HERE.parent / f'stills/out/{i}').glob('*.jpg'), key=lambda f: int(f.stem)):
-        out = HERE / f"data/thumbs/{i}{'' if f.stem == '1' else '_' + f.stem}.jpg"; subprocess.run(['sips', '-Z', '960', '-s', 'formatOptions', '78', f, '--out', out], check=True, stdout=subprocess.DEVNULL)
-    print(i, 'has', len(list((HERE / 'data/thumbs').glob(f'{i}*.jpg'))), 'slides')
+    slides = sorted((HERE.parent / f'stills/out/{i}').glob('*.jpg'), key=lambda f: int(f.stem)); assert len(slides) > 1, f'{i} has no slides'
+    for old in (HERE / 'data/thumbs').glob(f'{i}*.jpg'): old.unlink()
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', slides[0], '-vf', 'scale=576:-1', '-q:v', '4', HERE / f'data/thumbs/{i}.jpg'], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '1', '-i', slides[0].parent / '%d.jpg', '-vf', f'scale=720:-1,tile={len(slides)}x1', '-frames:v', '1', '-q:v', '4', HERE / f'data/thumbs/{i}_all.jpg'], check=True)
+    print(i, 'has', len(slides), 'slides')

@@ -1,16 +1,17 @@
 /**
- * Draws the carousels in posts.mjs: node marketing/stills/render.mjs [calendar id...]
+ * Draws the carousels in posts.mjs and posts/: node marketing/stills/render.mjs [calendar id...]
  * Slides land in out/<id>/1.jpg and up, 1080 by 1350 (4:5), the tallest a carousel can be everywhere: Instagram on the web and
  * in the app, Facebook and TikTok. They were 1080 by 1440 until 2026-12-26, and Instagram cut them (D272).
  */
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
-import { POSTS } from './posts.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), url = (p) => pathToFileURL(path.resolve(here, p)).href;
+// December is in posts.mjs. January on is in posts/, one file per batch, so two people can write at once.
+const POSTS = {}; for (const f of ['posts.mjs', ...readdirSync(path.join(here, 'posts')).filter((f) => f.endsWith('.mjs')).sort().map((f) => `posts/${f}`)]) for (const [id, slides] of Object.entries((await import(url(f))).POSTS)) { if (POSTS[id]) throw new Error(`${id} is in two files`); POSTS[id] = slides; }
 const mark = `<svg class="mark" viewBox="8 14 48 38" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 33Q32 17 53 33"/><path d="M22 48v-6q10-9 20 0v6"/></svg>`;
 const css = `${[['600', '600SemiBold'], ['700', '700Bold'], ['800', '800ExtraBold']].map(([w, f]) => `@font-face{font-family:J;font-weight:${w};src:url(${url(`../../site/fonts/PlusJakartaSans_${f}.ttf`)})}`).join('')}
 *{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;overflow:hidden;position:relative;background:#0b3d31;color:#fff}
@@ -31,7 +32,7 @@ h1 span{display:block;transform:scaleY(var(--tall));transform-origin:50% 100%}h1
 // A carousel about a blog post shows that post right before the app: its cover, its title and a link short enough to type (Angad, 2026-12-25). Other carousels don't.
 const plan = Object.fromEntries(JSON.parse(readFileSync(path.join(here, '../dashboard/calendar.json'))).map((r) => [r.id, r]));
 const COVERS = '../../../RemitBridge-System-Labs---Website/public/og';
-const withPost = (id, slides) => plan[id]?.blog && !slides.some((s) => s.photo) ? [...slides.slice(0, -1), { blog: plan[id].blog, title: plan[id].title, wall: slides.find((s) => s.art && !s.tone).art[1] }, slides.at(-1)] : slides;
+const withPost = (id, slides) => plan[id]?.blog && !slides.some((s) => s.photo) ? [...slides.slice(0, -1), { blog: plan[id].blog, title: Object.values(plan).find((r) => r.series === 'Blog post' && r.blog === plan[id].blog).title, wall: slides.find((s) => s.art && !s.tone).art[1] }, slides.at(-1)] : slides;
 const read = (s) => `<body class="info read"><div class="wall" style="background-image:url(${url(`art/${still(s.wall)}.jpg`)})"></div>${mark}<h2>Read the whole post</h2><div class="under"><img src="${url(`${COVERS}/post-${s.blog}.jpg`)}"><p>${s.title}</p><b>app.remitbridgelabs.org/blog/${s.blog}</b></div>`;
 const words = (s) => `<h1>${s.words.map((w) => `<span>${w.replace(/\*(.+?)\*/g, '<em>$1</em>')}</span>`).join('')}</h1>`;
 // Google's picture has clear space around the badge, so it's cropped to match Apple's.

@@ -1,7 +1,8 @@
 # Carousels and still posts
 
-`posts.mjs` is the list: one calendar ID, then a photo and a few words per slide. `node marketing/stills/render.mjs [id]` draws them to
+`posts.mjs` and every file in `posts/` are the list (January on is in `posts/`, one ID in one file only): one calendar ID, then a photo and a few words per slide. `node marketing/stills/render.mjs [id]` draws them to
 `out/<id>/`, 1080 by 1350, which Instagram, Facebook and TikTok all show whole (D272). Don't change it. It needs Chrome and a Mac, because the letters are the Mac's Helvetica Neue.
+`sheet.sh <id>` then puts every slide on one page, `out/<id>.jpg`, to look over.
 
 There are two styles (D258). Pick by what the post is:
 
@@ -57,3 +58,13 @@ Each page is `https://unsplash.com/photos/` plus the ID, or the photographer's p
 | `rate-board.jpg` | @miracleday | `Sq9x7yg9wLY` |
 | `column.jpg` | @chrishaun | `aZfc9j8AYEk` |
 | `fruit.jpg` | @helloemilia | `QCSbDOsWfEw` |
+
+Frames of the stock footage in `../my-videos/work/broll`, free to use with no credit needed:
+
+| File | From |
+| --- | --- |
+| `phone-hand.jpg` | Mixkit 4915 |
+| `wing.jpg` | Mixkit 2684 |
+| `calculator.jpg` | Mixkit 4533 |
+| `hands.jpg` | Shopify Photos, Burst by Shopify |
+| `doors.jpg` | Marcelo Colmenero, Burst by Shopify |

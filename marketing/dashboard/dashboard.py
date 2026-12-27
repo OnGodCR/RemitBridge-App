@@ -104,7 +104,8 @@ def build(today=None):
     for i in {**planned, **done}:
         p = {**planned.get(i, {}), **done.get(i, {}), 'id': i}; p['links'] = p.get('links', {}); p['need'] = targets(p); p['v'] = version(p)
         real = bool(p['links'] or p.get('made')); p['video'] = have['media'].get(i) if real else None; p['picture'] = have['thumbs'].get(i) if real else None; out[i] = p  # no picture until there is a post
-        if p['picture'] and p['slot'] == 'carousel': p['slides'] = [p['picture'], *(have['thumbs'][s] for n in range(2, p.get('count', 20) + 1) if (s := f'{i}_{n}') in have['thumbs'])]
+        if p['picture'] and p['slot'] == 'carousel' and (all_ := have['thumbs'].get(f'{i}_all')): p['strip'] = all_  # every slide side by side in one picture, so it's 2 uploads a carousel (D287)
+        elif p['picture'] and p['slot'] == 'carousel': p['slides'] = [p['picture'], *(have['thumbs'][s] for n in range(2, p.get('count', 20) + 1) if (s := f'{i}_{n}') in have['thumbs'])]
         if not real and p.get('blog'): p['cover'] = have['thumbs'].get(f"blog-{p['blog']}")  # the blog post's own picture, for the calendar
     for i, p in out.items():
         m = marks.get(i, {}); long = out.get(p.get('of')); ok, note = m.get('ok', {}), m.get('note', {}); mine = m.get('script')
@@ -502,7 +503,7 @@ if __name__ == '__main__':
         elif a[0] == 'reply' and len(a) in (4, 5): visit(a[1])('/sync', json.dumps({'files': {}, 'numbers': [], 'reply': {'id': a[2], 'text': a[3], 'rewrote': a[4:] == ['rewrote']}}).encode()); print('He can see it under', a[2])
         elif a[0] == 'script' and len(a) == 2: print(find(a[1]).get('script', 'It has no script.'))
         elif a[0] == 'ok' and len(a) == 2: print('Yes. Angad approved', allowed(a[1])['title'])
-        elif a[0] == 'made' and len(a) == 2: fits(a[1], sorted((HERE.parent / f'stills/out/{a[1]}').glob('*.jpg')) or [f for f in [DATA / f'media/{a[1]}.mp4'] if f.exists()]); change(a[1], lambda e: e.update({'made': datetime.now().astimezone().isoformat(timespec='seconds')} | ({'count': n} if a[1].endswith('-3') and (n := len(list((DATA / 'thumbs').glob(f'{a[1]}*.jpg')))) else {}))); print(f'{a[1]} now waits for his OK')
+        elif a[0] == 'made' and len(a) == 2: fits(a[1], sorted((HERE.parent / f'stills/out/{a[1]}').glob('*.jpg')) or [f for f in [DATA / f'media/{a[1]}.mp4'] if f.exists()]); change(a[1], lambda e: e.update({'made': datetime.now().astimezone().isoformat(timespec='seconds')} | ({'count': n} if (n := len(list((HERE.parent / f'stills/out/{a[1]}').glob('*.jpg')))) else {}))); print(f'{a[1]} now waits for his OK')
         elif a[0] == 'posted' and len(a) in (4, 5): posted(*a[1:]); print(f'{a[1]} is up on {a[2]}')
         elif a == ['insights']: tell()
         elif a == ['pull']: print('\n'.join(f'{k}: {v}' for k, v in pull_all().items()) or 'Nothing is connected on this Mac.')
