@@ -20,3 +20,7 @@ uv run --no-project --python 3.12 --with numpy --with pillow python -B cut.py da
 - `hide` blurs a spot in a take, for the family photo behind him.
 - The caption lines have to use up every word the clip's word list heard. `word~2` covers two heard words, `_` is a space.
 - Afterwards: look at a frame every second or two, and transcribe the finished file to make sure no word got cut.
+
+## Sound effects (D296)
+
+After the cut, `uv run --no-project --python 3.12 --with numpy python -B effects.py <day>` adds the sounds and writes `<day>-fx.mp4`, which is the one that goes on the dashboard. `SOUNDS` in the day's file says where the build-up lands. Transcribe the result before showing it to Angad.

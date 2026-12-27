@@ -65,6 +65,7 @@ for s, e, kind, what in over:
         near = [q[1] for q in shots if q[0] <= e < q[1] and q[1]-e < 24]; e = near[0] if near else e; near = [q[0] for q in shots if q[0] < s < q[1] and s-q[0] < 24]; s = near[0] if near else s
         shots = cut_in(shots, s, e, ['footage', footage(what['path']), what.get('at', 0), what, None])
 assert shots[0][0] == 0 and shots[-1][1] == total and all(p[1] == q[0] for p, q in zip(shots, shots[1:])), 'a hole in the picture'
+(work/'over.json').write_text(json.dumps([[s/FPS, k, ''] for s, e, k, w in over]+[[spot(x[0])/FPS, x[1], ''] for x in getattr(day, 'SOUNDS', [])]))  # for effects.py
 if 'plan' in sys.argv or not final:
     print(round(total/FPS, 1), 's'); print(' / '.join(f'{a/FPS:.1f} {x}' for a, b, x, _ in captions)); print('Footage and photos:', [(round(s/FPS, 1), round((e-s)/FPS, 1), k, w.get('path', '')) for s, e, k, w in over if k != 'words'])
     short = [(round(q[0]/FPS, 1), q[1]-q[0]) for q in shots if q[1]-q[0] < 24]; print('Under 0.8 s, which looks choppy:', short)

@@ -24,3 +24,5 @@ STILLS = [
     (at(116), at(124), 'photo', dict(path='../stills/photos/coins-hands.jpg')),
     (at(127), at(142, .9), 'words', [(270, 'REMIT', 184), (408, 'comment it and I’ll send you the app', 54, 10)]),
 ]
+# The build-up starts on "And that's exactly" and lands on the app's name.
+SOUNDS = [(at(71), 'rise'), (at(71), 'hit')]
