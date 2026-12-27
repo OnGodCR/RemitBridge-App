@@ -7,8 +7,8 @@ resume. Update it at the end of every working session.
 
 ## 2026-12-26: likes, comments and 2x on RemitTok (D281)
 
-Built and tested in the app. **Not live:** `supabase/migrations/20261226000000_remittok_likes_comments.sql` has to be run by Angad, then `supabase/tests/rls_smoke.sh`, and people get it with the next store builds. Until the
-migration runs, the like and comment buttons don't show at all. Admins review comments in Account, Admin, Comments. Not tried on a phone yet: holding a full video for 2x over the phone's own player, and the keyboard
+Built and tested in the app. The database side is live (2026-12-26, smoke test 93/93); people get it with the next store builds. The five migrations Angad had run by hand in the SQL editor
+are now marked as applied, so a plain `supabase db push` works again: never use `--include-all`. Admins review comments in Account, Admin, Comments. Not tried on a phone yet: holding a full video for 2x over the phone's own player, and the keyboard
 under the comment box. Before the next submission, change the store answers (`docs/store/listing.md`, "RemitTok comments"). Privacy policy and terms are updated, so signed-in people are asked to agree again.
 
 The website has the same since ffaf011: 2x, likes and comments are live on remitbridgelabs.org/remittok, with its own migration pushed the same day and the refusals checked by curl. **Angad said not to submit the app to either store yet** (2026-12-26). The parts for signed-in people there haven't been tried in a browser.
