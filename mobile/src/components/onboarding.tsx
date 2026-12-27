@@ -86,13 +86,13 @@ function Dots({ step, of, light }: { step: number; of: number; light?: boolean }
   const t = useTheme();
   const copy = useCopy();
   const on = light ? t.heroText : t.primary;
-  const off = light ? t.heroMuted : t.border;
+  const off = light ? t.heroMuted : t.primary;
   return (
     <View style={styles.dots} accessible accessibilityLabel={copy.common.stepOf(step, of)}>
       {Array.from({ length: of }, (_, i) => (
         <View
           key={i}
-          style={[styles.dot, { backgroundColor: i < step ? on : off, opacity: i < step ? 1 : 0.4 }]}
+          style={[styles.dot, { backgroundColor: i < step ? on : off, opacity: i < step ? 1 : light ? 0.4 : 0.2 }]}
         />
       ))}
     </View>

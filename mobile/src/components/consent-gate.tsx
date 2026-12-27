@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  barTitle: { flex: 1, fontFamily: Fonts.bold, fontSize: 17 },
+  barTitle: { flex: 1, fontFamily: Fonts.semibold, fontSize: 17 },
   head: { gap: Spacing.three },
   intro: { fontSize: 16, lineHeight: 23 },
   docs: { gap: Spacing.two },

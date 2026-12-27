@@ -11,6 +11,7 @@ import {
   type LayoutChangeEvent,
 } from 'react-native';
 
+import { Lit } from '@/components/surface';
 import { AppText } from '@/components/ui';
 import { Fonts, MinTapTarget, Radius, Spacing } from '@/constants/theme';
 import { useGutter } from '@/hooks/use-gutter';
@@ -57,9 +58,7 @@ export function ToolScreen({ intro, art, children }: { intro: string; art?: Reac
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <View style={styles.section}>
-      <AppText variant="label" muted>
-        {title}
-      </AppText>
+      <AppText variant="heading">{title}</AppText>
       {children}
     </View>
   );
@@ -133,7 +132,7 @@ export function Field({
 /** A card of fields. */
 export function Fields({ children }: { children: ReactNode }) {
   const t = useTheme();
-  return <View style={[styles.fields, { backgroundColor: t.card, borderColor: t.border }]}>{children}</View>;
+  return <View style={[styles.fields, { backgroundColor: t.card, borderColor: t.border, boxShadow: t.shadowSoft }]}>{children}</View>;
 }
 
 /**
@@ -144,6 +143,7 @@ export function Answer({ label, value, note }: { label: string; value: string; n
   const t = useTheme();
   return (
     <View style={[styles.answer, { backgroundColor: t.hero }]} accessible accessibilityLiveRegion="polite">
+      <Lit />
       <AppText variant="label" style={{ color: t.heroMuted }}>
         {label}
       </AppText>
@@ -160,7 +160,7 @@ export function Answer({ label, value, note }: { label: string; value: string; n
 export function Breakdown({ rows }: { rows: { label: string; value: string; strong?: boolean; tone?: string }[] }) {
   const t = useTheme();
   return (
-    <View style={[styles.fields, { backgroundColor: t.card, borderColor: t.border }]}>
+    <View style={[styles.fields, { backgroundColor: t.card, borderColor: t.border, boxShadow: t.shadowSoft }]}>
       {rows.map((r, i) => (
         <View
           key={r.label}
@@ -275,12 +275,12 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   unit: { minWidth: 32 },
-  answer: { borderRadius: Radius.lg, padding: Spacing.four, gap: Spacing.one },
+  answer: { borderRadius: Radius.lg, padding: Spacing.four, gap: Spacing.one, overflow: 'hidden' },
   answerValue: {
-    fontFamily: Fonts.extrabold,
+    fontFamily: Fonts.bold,
     fontSize: 34,
     lineHeight: 42,
-    letterSpacing: -0.6,
+    letterSpacing: -1,
     fontVariant: ['tabular-nums'],
   },
   line: {

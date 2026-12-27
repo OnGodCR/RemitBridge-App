@@ -107,10 +107,11 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
         contentContainerStyle={styles.scroll}
         refreshControl={
           route ? (
-            <RefreshControl refreshing={quotes.refreshing} onRefresh={quotes.refresh} tintColor={t.heroText} />
+            <RefreshControl refreshing={quotes.refreshing} onRefresh={quotes.refresh} tintColor={t.primary} />
           ) : undefined
         }>
         <HeroHeader title={copy.compare.title}>
+          <View style={[styles.panel, { backgroundColor: t.card, borderColor: t.border, boxShadow: t.shadowSoft }]}>
           {/* Side by side, the names cut off at large text sizes ("In…"), so they stack. */}
           <View style={[styles.countries, large && styles.stacked]}>
             <CountrySelect
@@ -121,6 +122,7 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
               covered={() => true}
               onChange={setFrom}
             />
+            <View style={[large ? styles.ruleAcross : styles.ruleDown, { backgroundColor: t.border }]} />
             <CountrySelect
               label={copy.common.to}
               title={copy.compare.sendTo}
@@ -131,7 +133,8 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
             />
           </View>
 
-          <View style={[styles.amount, { backgroundColor: t.heroField }]}>
+          <View style={[styles.ruleAcross, { backgroundColor: t.border }]} />
+          <View style={styles.amount}>
             <AppText variant="small" muted>
               {copy.compare.youSend}
             </AppText>
@@ -157,6 +160,7 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
                 {route?.sendCurrency ?? 'USD'}
               </AppText>
             </View>
+          </View>
           </View>
         </HeroHeader>
 
@@ -376,7 +380,7 @@ function Results({
 }
 
 /**
- * An empty or error state, as the website's callout: a green left rule, plain words, and
+ * An empty or error state: a soft mint panel, plain words, and
  * the next step as a link when there is one (PRD 14.6: always offer the next step).
  */
 function Notice({
@@ -390,7 +394,7 @@ function Notice({
 }) {
   const t = useTheme();
   return (
-    <View style={[styles.notice, { borderLeftColor: t.primary }]}>
+    <View style={[styles.notice, { backgroundColor: t.accent }]}>
       <View accessible>
         <AppText style={[styles.noticeTitle, { color: t.text }]}>{title}</AppText>
         <AppText style={{ color: t.textSecondary }}>{body}</AppText>
@@ -501,21 +505,25 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   scroll: { flexGrow: 1 },
   body: { flexGrow: 1, padding: Spacing.three, gap: Spacing.three, paddingBottom: Spacing.six },
-  countries: { flexDirection: 'row', gap: Spacing.two },
+  // From, to and the amount as one panel, like the calculator on both sites (D284).
+  panel: { borderRadius: Radius.xl, borderWidth: StyleSheet.hairlineWidth, paddingVertical: Spacing.one },
+  ruleDown: { width: StyleSheet.hairlineWidth, marginVertical: Spacing.two },
+  ruleAcross: { height: StyleSheet.hairlineWidth, marginHorizontal: Spacing.three },
+  countries: { flexDirection: 'row' },
   saveLinks: { gap: Spacing.three },
   stacked: { flexDirection: 'column' },
   amount: {
-    borderRadius: Radius.md,
     paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
+    paddingTop: Spacing.two + 2,
+    paddingBottom: Spacing.one,
   },
   amountRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one },
-  amountSymbol: { fontFamily: Fonts.medium, fontSize: 26, lineHeight: 40 },
+  amountSymbol: { fontFamily: Fonts.medium, fontSize: 28, lineHeight: 44 },
   amountInput: {
     flex: 1,
-    fontFamily: Fonts.bold,
-    fontSize: 32,
-    letterSpacing: -0.6,
+    fontFamily: Fonts.semibold,
+    fontSize: 36,
+    letterSpacing: -1.2,
     paddingVertical: Spacing.one,
     fontVariant: ['tabular-nums'],
   },
@@ -523,6 +531,6 @@ const styles = StyleSheet.create({
   summary: { fontFamily: Fonts.semibold, fontSize: 15, lineHeight: 21 },
   loading: { marginVertical: Spacing.four },
   promoHeading: { marginTop: Spacing.two },
-  notice: { borderLeftWidth: 3, paddingLeft: Spacing.three, paddingVertical: Spacing.one, gap: Spacing.one },
-  noticeTitle: { fontFamily: Fonts.bold, fontSize: 17 },
+  notice: { borderRadius: Radius.lg, padding: Spacing.three + 4, gap: Spacing.one },
+  noticeTitle: { fontFamily: Fonts.semibold, fontSize: 17 },
 });

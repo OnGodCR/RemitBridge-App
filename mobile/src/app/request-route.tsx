@@ -82,5 +82,5 @@ const styles = StyleSheet.create({
   content: { padding: Spacing.three, gap: Spacing.five, paddingBottom: Spacing.six },
   pair: { flexDirection: 'row', gap: Spacing.two },
   covered: { gap: Spacing.three },
-  title: { fontFamily: Fonts.bold, fontSize: 20, lineHeight: 26 },
+  title: { fontFamily: Fonts.semibold, fontSize: 20, lineHeight: 26 },
 });

@@ -225,7 +225,7 @@ export default function ScanScreen() {
           title={step.kind === 'start' ? s.heroTitle : copy.titles.scan}
           onBack={step.kind === 'start' || step.kind === 'reading' ? undefined : () => setStep({ kind: 'start' })}>
           {/* Full white, not the muted tint: it's the instruction, so it gets full contrast. */}
-          {step.kind === 'start' ? <AppText style={[styles.heroSub, { color: t.heroText }]}>{s.heroSub}</AppText> : null}
+          {step.kind === 'start' ? <AppText style={[styles.heroSub, { color: t.textSecondary }]}>{s.heroSub}</AppText> : null}
         </HeroHeader>
         <FocusRise style={[styles.content, { backgroundColor: t.background, paddingHorizontal: gutter }]}>
       {/* Each step rises in as it replaces the last (D132), instead of swapping in a frame. The
@@ -289,7 +289,7 @@ export default function ScanScreen() {
           <AppText variant="heading">{s.previewTitle}</AppText>
           <AppText muted>{s.previewHelp}</AppText>
           {step.blurry ? (
-            <View accessibilityRole="alert" style={[styles.blurNote, { borderLeftColor: t.primary, backgroundColor: t.card }]}>
+            <View accessibilityRole="alert" style={[styles.blurNote, { backgroundColor: t.accent }]}>
               <AppText style={{ color: t.text }}>{s.bitBlurry}</AppText>
             </View>
           ) : null}
@@ -316,7 +316,7 @@ export default function ScanScreen() {
           </Card>
 
           {/* Said every time, not only in the one-time question: who may read it (D145). */}
-          <View style={[styles.aiNote, { borderLeftColor: t.primary }]} accessible>
+          <View style={[styles.aiNote, { backgroundColor: t.accent }]} accessible>
             <AppText variant="label" style={{ color: t.text }}>
               {s.aiTitle}
             </AppText>
@@ -425,8 +425,8 @@ function StepBody({ rise, children }: { rise: boolean; children: React.ReactNode
 }
 
 const styles = StyleSheet.create({
-  blurNote: { borderLeftWidth: 4, borderRadius: Radius.sm, padding: Spacing.three },
-  aiNote: { borderLeftWidth: 3, paddingLeft: Spacing.three, paddingVertical: Spacing.one, gap: Spacing.one },
+  blurNote: { borderRadius: 16, padding: Spacing.three },
+  aiNote: { borderRadius: 16, padding: Spacing.three, gap: Spacing.one },
   heroSub: { fontSize: 17, lineHeight: 24 },
   fill: { flex: 1 },
   scroll: { flexGrow: 1 },

@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Arrow } from '@/components/list-row';
+import { Lit } from '@/components/surface';
 import { AppText, Card } from '@/components/ui';
 import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -23,7 +24,7 @@ export function QuoteCard({
 }: {
   quote: ShownQuote;
   highlight?: string;
-  /** The top-ranked card: a saturated left edge, the website's mark for "this one counts". */
+  /** The top-ranked card: the lit green panel, since it's the answer (D284). */
   featured?: boolean;
   /** Opens the quote's detail (PRD 14.7 screen 3). */
   onPress?: () => void;
@@ -33,12 +34,21 @@ export function QuoteCard({
   const q = quote;
   const estimate = q.basedOn !== null ? copy.quote.estimatedFrom(money(q.basedOn, q.send_currency).replace('.00', '')) : null;
   const spoken = `${moneySpoken(q.amount_received, q.receive_currency)} ${copy.quote.arrives}, ${moneySpoken(q.total_cost, q.send_currency)} ${copy.quote.cost}${estimate ? `. ${estimate}` : ''}`;
+  const ink = featured ? t.heroText : t.text;
+  const soft = featured ? t.heroMuted : t.textSecondary;
   const card = (
-    <Card style={featured ? [styles.featured, { borderLeftColor: t.primary }] : undefined}>
+    <Card style={featured ? { backgroundColor: t.hero, borderColor: t.hero, boxShadow: t.shadowLift } : undefined}>
+      {featured ? (
+        <View pointerEvents="none" style={styles.lit}>
+          <Lit />
+        </View>
+      ) : null}
       <View style={styles.header}>
-        <AppText variant="heading">{q.provider_name}</AppText>
+        <AppText variant="heading" style={[styles.flex, { color: ink }]}>
+          {q.provider_name}
+        </AppText>
         {highlight ? (
-          <AppText variant="small" style={[styles.tag, { color: t.primary }]}>
+          <AppText variant="small" style={[styles.tag, { color: featured ? t.heroText : t.primary }]}>
             {highlight}
           </AppText>
         ) : null}
@@ -47,21 +57,21 @@ export function QuoteCard({
       <View
         accessible
         accessibilityLabel={spoken}>
-        <AppText variant="figure" style={{ color: t.moneyReceived }}>
+        <AppText variant="figure" style={[featured && styles.featuredFigure, { color: featured ? t.heroText : t.moneyReceived }]}>
           {money(q.amount_received, q.receive_currency)}
         </AppText>
         <View style={styles.costRow}>
           <View style={styles.flex}>
-            <AppText muted>
+            <AppText style={{ color: soft }}>
               {copy.quote.arrives} · {money(q.total_cost, q.send_currency)} {copy.quote.cost}
             </AppText>
             {estimate ? (
-              <AppText variant="small" muted>
+              <AppText variant="small" style={{ color: soft }}>
                 {estimate}
               </AppText>
             ) : null}
           </View>
-          {onPress ? <Arrow /> : null}
+          {onPress ? <Arrow color={featured ? t.heroText : undefined} /> : null}
         </View>
       </View>
     </Card>
@@ -146,7 +156,8 @@ export function FreshnessBadge({ quote, showSource = true }: { quote: LatestQuot
 }
 
 const styles = StyleSheet.create({
-  featured: { borderLeftWidth: 4 },
+  lit: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: Radius.lg, overflow: 'hidden' },
+  featuredFigure: { fontSize: 34, lineHeight: 42, letterSpacing: -1.2 },
   costRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: Spacing.two },
   flex: { flex: 1, gap: 2 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: Spacing.two },

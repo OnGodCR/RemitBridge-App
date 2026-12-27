@@ -50,7 +50,7 @@ export default function WhatsAppScreen() {
       <HeroBackdrop />
       <ScrollView contentContainerStyle={styles.scroll}>
         <HeroHeader title={copy.tabs.whatsapp}>
-          <AppText style={[styles.lead, { color: t.heroText }]}>{wt.lead}</AppText>
+          <AppText style={[styles.lead, { color: t.textSecondary }]}>{wt.lead}</AppText>
         </HeroHeader>
         <FocusRise style={[styles.body, { backgroundColor: t.background, paddingHorizontal: gutter }]}>
           <View style={styles.intro}>
@@ -70,7 +70,7 @@ export default function WhatsAppScreen() {
                 </AppText>
               </>
             ) : settings ? (
-              <View style={[styles.soon, { borderLeftColor: t.primary }]}>
+              <View style={[styles.soon, { backgroundColor: t.accent }]}>
                 <AppText style={{ color: t.text }}>{wt.soon}</AppText>
               </View>
             ) : null}
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
   intro: { gap: Spacing.three },
   sub: { fontSize: 17, lineHeight: 24 },
   center: { textAlign: 'center' },
-  soon: { borderLeftWidth: 3, paddingLeft: Spacing.three, paddingVertical: Spacing.one },
+  soon: { borderRadius: 16, padding: Spacing.three },
   section: { gap: Spacing.three },
   privacy: { gap: Spacing.one },
 });

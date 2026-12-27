@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
   },
   searchInput: { flex: 1, fontFamily: Fonts.medium, fontSize: 16, paddingVertical: Spacing.two },
   term: { borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: Spacing.three, gap: Spacing.one },
-  termName: { fontFamily: Fonts.bold, fontSize: 18, lineHeight: 23 },
+  termName: { fontFamily: Fonts.semibold, fontSize: 18, lineHeight: 23 },
   plain: { fontSize: 16, lineHeight: 23 },
   footer: { paddingTop: Spacing.three },
 });

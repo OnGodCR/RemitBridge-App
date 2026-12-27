@@ -50,7 +50,7 @@ export function SelectField({
   value: string;
   options: SelectOption[];
   onChange: (value: string) => void;
-  /** `hero` sits on the green header band; `plain` on the page background. */
+  /** `hero` is a half of Compare's panel, which draws the box; `plain` is a box of its own. */
   tone?: 'hero' | 'plain';
 }) {
   const t = useTheme();
@@ -76,8 +76,8 @@ export function SelectField({
         style={({ pressed }) => [
           styles.field,
           tone === 'hero'
-            ? { backgroundColor: t.heroField }
-            : { backgroundColor: t.card, borderColor: t.border, borderWidth: StyleSheet.hairlineWidth },
+            ? null
+            : { backgroundColor: t.card, borderColor: t.border, borderWidth: StyleSheet.hairlineWidth, boxShadow: t.shadowSoft },
           { opacity: pressed ? 0.85 : 1 },
         ]}>
         <AppText variant="small" muted>
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
     marginHorizontal: Spacing.three,
     marginBottom: Spacing.two,
     paddingHorizontal: Spacing.three,
-    borderRadius: Radius.md,
+    borderRadius: Radius.pill,
     borderWidth: StyleSheet.hairlineWidth,
   },
   searchInput: { flex: 1, fontFamily: Fonts.medium, fontSize: 16, paddingVertical: Spacing.two },

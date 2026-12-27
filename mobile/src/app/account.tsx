@@ -83,7 +83,7 @@ export default function AccountScreen() {
       <ScrollView contentContainerStyle={styles.scroll}>
         <HeroHeader title={a.title} onBack={() => router.back()}>
           {session ? (
-            <AppText style={{ color: t.heroMuted }}>{session.user.email ?? a.signedInApple}</AppText>
+            <AppText style={{ color: t.textSecondary }}>{session.user.email ?? a.signedInApple}</AppText>
           ) : null}
         </HeroHeader>
         <FocusRise style={[styles.content, { backgroundColor: t.background, paddingHorizontal: gutter }]}>
@@ -249,7 +249,7 @@ function NameField() {
         textContentType="givenName"
         maxLength={40}
         accessibilityLabel={copy.account.yourName}
-        style={[styles.nameInput, { color: t.text, backgroundColor: t.card, borderColor: t.border, borderBottomColor: t.rim }]}
+        style={[styles.nameInput, { color: t.text, backgroundColor: t.card, borderColor: t.input }]}
       />
       {changed && value.trim() ? (
         <Button
@@ -274,7 +274,6 @@ const styles = StyleSheet.create({
   nameInput: {
     minHeight: MinTapTarget + 8,
     borderWidth: StyleSheet.hairlineWidth,
-    borderBottomWidth: 3,
     borderRadius: Radius.lg,
     paddingHorizontal: Spacing.three,
     fontFamily: Fonts.semibold,

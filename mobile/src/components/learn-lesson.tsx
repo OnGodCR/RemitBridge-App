@@ -25,13 +25,11 @@ import { useCopy } from '@/i18n';
 import { moduleProgress, useLearned, type LearnStats } from '@/lib/learn-progress';
 
 /**
- * The pieces every Learn game shares (DECISIONS.md D136, D172), in Duolingo's shape: a thick
- * progress bar, chunky answer tiles that sink when pressed, one Check button at the bottom,
+ * The pieces every Learn game shares (DECISIONS.md D136, D172), in Duolingo's shape: a
+ * progress bar, answer tiles that give when pressed, one Check button at the bottom,
  * and a sheet that slides up with the result. A wrong answer shakes and greys; it is never red
  * (red is for real errors, PRD 14.5).
  */
-
-const LIP = 4;
 
 export function TopBar({ progress, combo, stepLabel }: { progress: number; combo: number; stepLabel: string }) {
   const t = useTheme();
@@ -64,7 +62,6 @@ export function TopBar({ progress, combo, stepLabel }: { progress: number; combo
         accessibilityValue={{ min: 0, max: 100, now: Math.round(progress * 100) }}
         style={[styles.track, { backgroundColor: t.muted }]}>
         <Animated.View style={[styles.progress, { backgroundColor: t.primary }, fill]}>
-          <View style={[styles.shine, { backgroundColor: t.glow, opacity: 0.35 }]} />
         </Animated.View>
       </View>
       <View style={styles.comboSlot}>
@@ -110,7 +107,7 @@ function Tag({ label, style, color }: { label: string; style: StyleProp<ViewStyl
 export type TileState = 'idle' | 'selected' | 'right' | 'wrong' | 'faded' | 'done';
 
 /**
- * An answer tile: white on a grey lip, green-edged when picked, mint and green when right, grey
+ * An answer tile: white, mint with a green edge when picked, mint and green when right, grey
  * and shaking when wrong. Its content is a label or anything else (a receipt line, a price).
  */
 export function Tile({
@@ -148,20 +145,19 @@ export function Tile({
     if (state === 'right') pop.set(withSequence(withTiming(1.05, { duration: 90 }), withSpring(1, SNAPPY)));
   }, [state, reduced, shake, pop]);
   const moved = useAnimatedStyle(() => ({ transform: [{ translateX: shake.get() }, { scale: pop.get() }] }));
-  const face = useAnimatedStyle(() => ({ transform: [{ translateY: sink.get() * LIP }] }));
+  const face = useAnimatedStyle(() => ({ transform: [{ scale: 1 - sink.get() * 0.025 }] }));
   const press = (down: boolean) => {
     if (disabled) return;
     sink.set(reduced ? Number(down) : withSpring(Number(down), SNAPPY));
   };
   const colors = {
-    idle: { bg: t.card, border: t.border, lip: t.rim, fg: t.text },
-    // Picked: a green outline. Right: mint with the green edge, so any text inside stays readable.
-    selected: { bg: t.card, border: t.primary, lip: t.primary, fg: t.accentForeground },
-    right: { bg: t.accent, border: t.primary, lip: t.primaryDeep, fg: t.accentForeground },
-    wrong: { bg: t.muted, border: t.border, lip: t.rim, fg: t.textSecondary },
-    faded: { bg: t.card, border: t.border, lip: t.rim, fg: t.textSecondary },
+    idle: { bg: t.card, border: t.border, fg: t.text },
+    selected: { bg: t.accent, border: t.primary, fg: t.accentForeground },
+    right: { bg: t.accent, border: t.primary, fg: t.accentForeground },
+    wrong: { bg: t.muted, border: t.border, fg: t.textSecondary },
+    faded: { bg: t.card, border: t.border, fg: t.textSecondary },
     // A pair already found on a match board: flat and grey, out of the way.
-    done: { bg: t.muted, border: t.muted, lip: t.muted, fg: t.textSecondary },
+    done: { bg: t.muted, border: t.muted, fg: t.textSecondary },
   }[state];
   return (
     <Animated.View style={[style, moved, (state === 'faded' || state === 'done') && styles.faded]}>
@@ -173,8 +169,7 @@ export function Tile({
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel ?? label}
         accessibilityState={{ selected: state === 'selected', disabled: !!disabled }}>
-        <View pointerEvents="none" style={[styles.tileLip, { backgroundColor: colors.lip }]} />
-        <Animated.View style={[styles.tile, { backgroundColor: colors.bg, borderColor: colors.border }, face]}>
+        <Animated.View style={[styles.tile, { backgroundColor: colors.bg, borderColor: colors.border, boxShadow: state === 'idle' ? t.shadowSoft : undefined }, face]}>
           {icon ? <Icon name={icon} size={22} weight="bold" tintColor={colors.fg} fallback={null} /> : null}
           {label ? (
             <AppText style={[styles.tileLabel, small && styles.tileSmall, { color: colors.fg }]}>{label}</AppText>
@@ -381,21 +376,18 @@ const styles = StyleSheet.create({
     minHeight: MinTapTarget,
   },
   close: { width: 32, height: MinTapTarget, alignItems: 'center', justifyContent: 'center' },
-  track: { flex: 1, height: 16, borderRadius: Radius.pill, overflow: 'hidden' },
-  progress: { height: 16, borderRadius: Radius.pill, paddingTop: 4, paddingHorizontal: 8 },
-  shine: { height: 4, borderRadius: Radius.pill },
+  track: { flex: 1, height: 8, borderRadius: Radius.pill, overflow: 'hidden' },
+  progress: { height: 8, borderRadius: Radius.pill },
   comboSlot: { minWidth: 40, alignItems: 'flex-end' },
   combo: { flexDirection: 'row', alignItems: 'center', gap: 2 },
-  comboText: { fontFamily: Fonts.extrabold, fontSize: 17 },
-  prompt: { fontFamily: Fonts.extrabold, fontSize: 24, lineHeight: 30, letterSpacing: -0.4 },
+  comboText: { fontFamily: Fonts.bold, fontSize: 17 },
+  prompt: { fontFamily: Fonts.bold, fontSize: 24, lineHeight: 30, letterSpacing: -0.4 },
   tag: { alignSelf: 'flex-start', borderRadius: Radius.pill, paddingHorizontal: 10, paddingVertical: 3 },
   centered: { alignSelf: 'center' },
-  tagText: { fontFamily: Fonts.bold, fontSize: 12, letterSpacing: 0.3, textTransform: 'uppercase' },
-  tileLip: { position: 'absolute', left: 0, right: 0, bottom: 0, top: LIP, borderRadius: Radius.lg + 4 },
+  tagText: { fontFamily: Fonts.semibold, fontSize: 13 },
   tile: {
     minHeight: MinTapTarget + 12,
-    marginBottom: LIP,
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderRadius: Radius.lg + 4,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.three - 4,
@@ -404,7 +396,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: Spacing.two,
   },
-  tileLabel: { fontFamily: Fonts.bold, fontSize: 17, lineHeight: 22, textAlign: 'center', flexShrink: 1 },
+  tileLabel: { fontFamily: Fonts.semibold, fontSize: 17, lineHeight: 22, textAlign: 'center', flexShrink: 1 },
   tileSmall: { fontFamily: Fonts.semibold, fontSize: 14, lineHeight: 19, textAlign: 'left' },
   faded: { opacity: 0.45 },
   bar: {
@@ -416,18 +408,18 @@ const styles = StyleSheet.create({
   sheet: { borderTopWidth: 0, borderTopLeftRadius: 20, borderTopRightRadius: 20 },
   sheetHead: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   badge: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
-  sheetTitle: { flex: 1, fontFamily: Fonts.extrabold, fontSize: 21, lineHeight: 26 },
-  sheetXp: { fontFamily: Fonts.extrabold, fontSize: 15 },
+  sheetTitle: { flex: 1, fontFamily: Fonts.bold, fontSize: 21, lineHeight: 26 },
+  sheetXp: { fontFamily: Fonts.bold, fontSize: 15 },
   sheetLine: { fontSize: 16, lineHeight: 22 },
   wordCard: { alignItems: 'center', gap: Spacing.three, paddingTop: Spacing.four },
-  word: { fontFamily: Fonts.extrabold, fontSize: 32, lineHeight: 38, letterSpacing: -0.6, textAlign: 'center' },
+  word: { fontFamily: Fonts.bold, fontSize: 32, lineHeight: 38, letterSpacing: -0.6, textAlign: 'center' },
   meaning: { fontSize: 18, lineHeight: 26, textAlign: 'center' },
   finish: { alignItems: 'center', padding: Spacing.three, paddingTop: Spacing.six, gap: Spacing.four },
-  finishTitle: { fontFamily: Fonts.extrabold, fontSize: 30, lineHeight: 36, letterSpacing: -0.6, textAlign: 'center' },
+  finishTitle: { fontFamily: Fonts.bold, fontSize: 30, lineHeight: 36, letterSpacing: -0.6, textAlign: 'center' },
   stats: { flexDirection: 'row', gap: Spacing.two, alignSelf: 'stretch' },
-  stat: { flex: 1, borderWidth: 2, borderRadius: Radius.lg + 2, overflow: 'hidden' },
+  stat: { flex: 1, borderWidth: 1, borderRadius: Radius.lg + 2, overflow: 'hidden' },
   statHead: { paddingVertical: 4, alignItems: 'center' },
-  statLabel: { fontFamily: Fonts.bold, fontSize: 11, letterSpacing: 0.4, textTransform: 'uppercase' },
+  statLabel: { fontFamily: Fonts.semibold, fontSize: 13 },
   statBody: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -435,6 +427,6 @@ const styles = StyleSheet.create({
     gap: Spacing.one,
     paddingVertical: Spacing.three,
   },
-  statValue: { fontFamily: Fonts.extrabold, fontSize: 20 },
+  statValue: { fontFamily: Fonts.bold, fontSize: 20 },
   finishButtons: { paddingHorizontal: Spacing.three, gap: Spacing.one },
 });

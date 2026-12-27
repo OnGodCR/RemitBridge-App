@@ -69,7 +69,7 @@ export default function Welcome() {
 const styles = StyleSheet.create({
   hero: { alignItems: 'center', gap: Spacing.four },
   // The website's h1: bold, -0.025em tracking, 1.1 line height.
-  display: { fontFamily: Fonts.bold, fontSize: 34, lineHeight: 37, letterSpacing: -0.85, textAlign: 'center' },
+  display: { fontFamily: Fonts.semibold, fontSize: 34, lineHeight: 37, letterSpacing: -0.85, textAlign: 'center' },
   intro: { fontSize: 17, lineHeight: 26, textAlign: 'center', maxWidth: 330 },
   actions: { gap: Spacing.three },
 });

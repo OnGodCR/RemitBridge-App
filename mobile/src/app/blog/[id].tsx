@@ -72,7 +72,7 @@ export default function BlogPostScreen() {
 const styles = StyleSheet.create({
   content: { padding: Spacing.three, gap: Spacing.four - 4, paddingBottom: Spacing.six },
   head: { gap: Spacing.two, marginTop: Spacing.two },
-  title: { fontFamily: Fonts.extrabold, fontSize: 28, lineHeight: 34, letterSpacing: -0.6 },
+  title: { fontFamily: Fonts.bold, fontSize: 28, lineHeight: 34, letterSpacing: -0.6 },
   lede: { fontSize: 19, lineHeight: 28 },
   more: { gap: Spacing.four, marginTop: Spacing.five },
 });

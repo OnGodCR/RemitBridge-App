@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { Icon } from '@/components/icon';
 import { AppText } from '@/components/ui';
@@ -20,10 +20,9 @@ export function RemitTokButton() {
       accessibilityRole="button"
       accessibilityLabel={copy.remittok.name}
       hitSlop={8}
-      style={({ pressed }) => [styles.button, { opacity: pressed ? 0.7 : 1 }]}>
-      <View style={[StyleSheet.absoluteFill, styles.pill, { backgroundColor: t.heroText }]} />
-      <Icon name="play.fill" size={14} tintColor={t.heroText} fallback={null} />
-      <AppText maxFontSizeMultiplier={1.3} style={[styles.label, { color: t.heroText }]}>
+      style={({ pressed }) => [styles.button, { backgroundColor: t.card, boxShadow: t.shadowSoft, opacity: pressed ? 0.7 : 1 }]}>
+      <Icon name="play.fill" size={14} tintColor={t.accentForeground} fallback={null} />
+      <AppText maxFontSizeMultiplier={1.3} style={[styles.label, { color: t.accentForeground }]}>
         {copy.remittok.name}
       </AppText>
     </Pressable>
@@ -31,7 +30,6 @@ export function RemitTokButton() {
 }
 
 const styles = StyleSheet.create({
-  button: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 38, paddingHorizontal: Spacing.three - 2, marginRight: Spacing.two },
-  pill: { borderRadius: 19, opacity: 0.18 },
+  button: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 38, paddingHorizontal: Spacing.three - 2, marginRight: Spacing.two, borderRadius: 19 },
   label: { fontFamily: Fonts.bold, fontSize: 15, lineHeight: 20 },
 });

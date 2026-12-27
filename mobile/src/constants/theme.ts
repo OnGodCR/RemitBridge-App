@@ -1,6 +1,7 @@
 /**
  * Design tokens. Copied from the website (RemitBridge-System-Labs---Website/src/index.css)
- * on 2026-09-28 so the app looks like the same product (DECISIONS.md D18). The two repos
+ * on 2026-09-28, and again on 2026-12-26 after both sites were redrawn (D284), so the app
+ * looks like the same product (DECISIONS.md D18). The two repos
  * share no code, so if the website's palette changes, change it here too.
  *
  * Nothing in the app hardcodes a hex value: use `useTheme()` and these names.
@@ -10,23 +11,32 @@
  */
 
 const light = {
-  background: '#f9fafb',
+  background: '#ffffff',
   card: '#ffffff',
-  text: '#1c2024',
-  textSecondary: '#5b6470',
-  border: '#e4e7eb',
-  muted: '#f2f4f7',
+  text: '#14201c',
+  textSecondary: '#55615c',
+  border: '#dfe5e2',
+  // The edge of a box you type in, dark enough to find on white (the website's --input).
+  input: '#8b9891',
+  muted: '#f3f7f5',
+  bar: '#ebf0ee', // the trough a segmented control slides in
+  thumb: '#ffffff', // and its raised choice
   primary: '#14705a',
   primaryForeground: '#ffffff',
   accent: '#e8f2ee',
   accentForeground: '#14705a',
   destructive: '#b3261e', // genuine errors and Scam check only, never "expensive" (PRD 14.5)
 
-  // The brand band: the website's full-bleed green feature band, used as each tab's
-  // header and the onboarding welcome.
-  hero: '#14705a',
+  // The light at the top of every page on both sites: mint, fading into the page (D284).
+  wash: '#dcebe5',
+
+  // The lit green panel, for the one answer a screen is about: deep green, a little lighter
+  // towards the foot, with a soft glow in one corner. White text on it, always.
+  hero: '#0f5a48',
+  heroEnd: '#14705a',
+  heroGlow: '#6fb59d',
   heroText: '#ffffff',
-  // 90% white: 5.2:1 on the green, the website's measured value. 74% was 4.1:1 and failed AA.
+  // 90% white, the website's measured value. 74% failed AA.
   heroMuted: 'rgba(255,255,255,0.9)',
   heroField: '#ffffff',
 
@@ -41,17 +51,18 @@ const light = {
   targetLine: '#5b6470', // the dashed 3% UN target
   stale: '#646d78', // desaturated grey, always with the word "Stale"; 5.0:1 (the old #9aa3ae was 2.4:1)
 
-  // Depth for the drawings and the Learn path (D109): a soft deep-green copy under each
-  // drawing, a deeper mint at the far side of its disc, a highlight at the near side.
+  // The one button that counts, lit from above like the sites' (D284). White on the lighter
+  // end is 4.9:1.
+  primaryTop: '#1a8067',
+  primaryEnd: '#11614e',
+  // Soft shadows, straight from the website: resting, and picked up.
+  shadowSoft: '0px 1px 2px rgba(15,31,26,0.05), 0px 10px 28px -16px rgba(15,31,26,0.18)',
+  shadowLift: '0px 2px 4px rgba(15,31,26,0.05), 0px 24px 44px -22px rgba(15,31,26,0.32)',
+  shadowButton: '0px 8px 20px -8px rgba(20,112,90,0.55)',
+  // Shading in the drawings: the far side of a disc, and Remmy's pupils and highlight.
+  accentDeep: '#d3e8df',
   depth: '#0e4a3c',
-  depthOpacity: 0.2,
-  // The lip under chunky buttons and cards (D112): what each sits on and presses into.
-  primaryDeep: '#0b4f3f',
-  rim: '#d6dce2',
-  inverseRim: '#0b4f3f',
-  accentDeep: '#cde5dc',
   glow: '#ffffff',
-  glowOpacity: 0.55,
 
   // The blog's five series (D106), from the website's palette (src/lib/palette.js): `ink`
   // for the label and active filter, `bar` for the dot, `tint` behind a number cover.
@@ -67,22 +78,28 @@ const light = {
 };
 
 const dark: typeof light = {
-  background: '#111416',
-  card: '#1a1e22',
-  text: '#eef1f4',
-  textSecondary: '#9aa3ae',
-  border: '#2b3137',
-  muted: '#20252a',
+  background: '#0e1412',
+  card: '#161e1b',
+  text: '#eef3f1',
+  textSecondary: '#9fb0a9',
+  border: '#26312d',
+  input: '#66756f',
+  muted: '#17201d',
+  bar: '#1c2623',
+  thumb: '#31403b',
   primary: '#3fae8e',
   primaryForeground: '#0b1f19',
   accent: '#173229',
   accentForeground: '#7fd1b5',
   destructive: '#f2b8b5',
 
-  hero: '#0e4a3c',
+  wash: '#16302a',
+  hero: '#0b3d31',
+  heroEnd: '#0f4f3f',
+  heroGlow: '#3fae8e',
   heroText: '#f2f6f4',
   heroMuted: 'rgba(242,246,244,0.7)',
-  heroField: '#1a1e22',
+  heroField: '#161e1b',
 
   moneyReceived: '#3fae8e',
   moneyFee: '#7b858f',
@@ -92,14 +109,14 @@ const dark: typeof light = {
   targetLine: '#9aa3ae',
   stale: '#9aa3ae', // 7.2:1 on the dark background (the old #6b747e was 3.9:1)
 
-  depth: '#000000',
-  depthOpacity: 0.5,
-  primaryDeep: '#22755d',
-  rim: '#0b0d0f',
-  inverseRim: '#08251e',
+  primaryTop: '#4fbd9d',
+  primaryEnd: '#36a083',
+  shadowSoft: '0px 1px 2px rgba(0,0,0,0.3)',
+  shadowLift: '0px 12px 28px -12px rgba(0,0,0,0.6)',
+  shadowButton: '0px 8px 20px -10px rgba(0,0,0,0.6)',
   accentDeep: '#10261f',
+  depth: '#000000',
   glow: '#ffffff',
-  glowOpacity: 0.07,
 
   // Lighter inks for the dark background, the same hues.
   series: {
@@ -148,15 +165,12 @@ export const Spacing = {
   six: 64,
 } as const;
 
-/**
- * Corners stay modest: the website reads like a document, not a marketing page, and
- * pill-shaped everything was the main thing making the app look templated. Pills are
- * kept only for tiny status marks.
- */
+/** Corners, as on both sites since D284: soft on panels, full on buttons. */
 export const Radius = {
-  sm: 6,
-  md: 10,
-  lg: 12,
+  sm: 8,
+  md: 14,
+  lg: 20,
+  xl: 26,
   pill: 9999,
 } as const;
 

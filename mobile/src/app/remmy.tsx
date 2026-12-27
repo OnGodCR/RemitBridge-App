@@ -195,7 +195,7 @@ function Welcome({ onPick }: { onPick: (text: string) => void }) {
             key={s}
             onPress={() => onPick(s)}
             accessibilityRole="button"
-            style={({ pressed }) => [styles.suggestion, { backgroundColor: t.card, borderColor: t.border, borderBottomColor: t.rim, opacity: pressed ? 0.7 : 1 }]}>
+            style={({ pressed }) => [styles.suggestion, { backgroundColor: t.card, borderColor: t.border, boxShadow: t.shadowSoft, opacity: pressed ? 0.7 : 1 }]}>
             <AppText style={[styles.suggestionText, { color: t.text }]}>{s}</AppText>
             <Icon name="arrow.up.right" size={14} weight="bold" tintColor={t.primary} fallback={null} />
           </Pressable>
@@ -252,7 +252,7 @@ function RemmyBubble({ message, latest, onRetry }: { message: Extract<RemmyMessa
             ))}
           </View>
         ) : null}
-        <View style={[styles.remmyBubble, { backgroundColor: t.card, borderColor: t.border, borderBottomColor: t.rim }]}>
+        <View style={[styles.remmyBubble, { backgroundColor: t.card, borderColor: t.border, boxShadow: t.shadowSoft }]}>
           <AppText style={[styles.bubbleText, { color: t.text }]}>
             {boldParts(text).map((p, i) => (
               <AppText key={i} style={p.bold ? [styles.bold, { color: t.primary }] : undefined}>
@@ -386,7 +386,7 @@ function ActionCard({ messageId, index, action, autoRun, copy }: { messageId: nu
   const finished = state === 'done' || state === 'already';
   const top = action.type === 'compare' ? action.top : undefined;
   return (
-    <Rise style={[styles.cardBox, { backgroundColor: t.card, borderColor: t.primary, borderBottomColor: t.primaryDeep }]}>
+    <Rise style={[styles.cardBox, { backgroundColor: t.card, borderColor: t.primary, boxShadow: t.shadowSoft }]}>
       <View style={styles.card}>
         <View style={[styles.cardIcon, { backgroundColor: t.accent }]}>
           <Icon name={SCREEN_ICON[action.type]} size={18} weight="bold" tintColor={t.primary} fallback={null} />
@@ -478,20 +478,19 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   headerText: { flex: 1 },
-  name: { fontFamily: Fonts.extrabold, fontSize: 19, lineHeight: 24 },
+  name: { fontFamily: Fonts.bold, fontSize: 19, lineHeight: 24 },
   headerButton: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   thread: { padding: Spacing.three, gap: Spacing.three, paddingBottom: Spacing.four },
   threadEmpty: { flexGrow: 1, justifyContent: 'center' },
   welcome: { alignItems: 'center', gap: Spacing.three },
-  hello: { fontFamily: Fonts.extrabold, fontSize: 26, lineHeight: 32, letterSpacing: -0.5, textAlign: 'center' },
+  hello: { fontFamily: Fonts.bold, fontSize: 26, lineHeight: 32, letterSpacing: -0.5, textAlign: 'center' },
   intro: { fontSize: 16, lineHeight: 23, textAlign: 'center', maxWidth: 300 },
   suggestions: { alignSelf: 'stretch', gap: Spacing.two, marginTop: Spacing.two },
   suggestion: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.two,
-    borderWidth: 1.5,
-    borderBottomWidth: 4,
+    borderWidth: StyleSheet.hairlineWidth,
     borderRadius: Radius.lg + 2,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.three - 4,
@@ -505,8 +504,7 @@ const styles = StyleSheet.create({
   remmyBubble: {
     alignSelf: 'flex-start',
     maxWidth: '100%',
-    borderWidth: 1,
-    borderBottomWidth: 3,
+    borderWidth: StyleSheet.hairlineWidth,
     borderRadius: 20,
     borderTopLeftRadius: 6,
     paddingHorizontal: Spacing.three,
@@ -514,22 +512,22 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   bubbleText: { fontSize: 16, lineHeight: 23 },
-  bold: { fontFamily: Fonts.extrabold },
+  bold: { fontFamily: Fonts.bold },
   steps: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.one },
   step: { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: Radius.pill, paddingHorizontal: 9, paddingVertical: 3 },
   stepText: { fontFamily: Fonts.semibold, fontSize: 12 },
   retry: { minHeight: MinTapTarget, justifyContent: 'center' },
-  retryText: { fontFamily: Fonts.bold, fontSize: 15 },
-  cardBox: { borderWidth: 1.5, borderBottomWidth: 4, borderRadius: Radius.lg + 4, padding: Spacing.two + 2, gap: Spacing.two },
+  retryText: { fontFamily: Fonts.semibold, fontSize: 15 },
+  cardBox: { borderWidth: 1, borderRadius: Radius.lg + 4, padding: Spacing.two + 2, gap: Spacing.two },
   card: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two + 2 },
   prices: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: Spacing.two, gap: 6 },
   priceRow: { flexDirection: 'row', alignItems: 'baseline', gap: Spacing.two },
   priceProvider: { flex: 1, fontFamily: Fonts.semibold, fontSize: 15 },
-  priceReceives: { fontFamily: Fonts.bold, fontSize: 15, fontVariant: ['tabular-nums'] },
+  priceReceives: { fontFamily: Fonts.semibold, fontSize: 15, fontVariant: ['tabular-nums'] },
   pricePct: { minWidth: 64, textAlign: 'right' },
   cardIcon: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
   cardText: { flex: 1, gap: 1 },
-  cardTitle: { fontFamily: Fonts.bold, fontSize: 15, lineHeight: 20 },
+  cardTitle: { fontFamily: Fonts.semibold, fontSize: 15, lineHeight: 20 },
   cardButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -538,7 +536,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     minHeight: 38,
   },
-  cardButtonText: { fontFamily: Fonts.bold, fontSize: 14 },
+  cardButtonText: { fontFamily: Fonts.semibold, fontSize: 14 },
   thinking: {
     flexDirection: 'row',
     alignItems: 'center',

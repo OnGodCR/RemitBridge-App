@@ -56,7 +56,7 @@ export function SeriesMark({ series }: { series: BlogPost['series'] }) {
   return (
     <View style={styles.seriesMark}>
       <View style={[styles.dot, { backgroundColor: t.series[series].bar }]} />
-      <AppText variant="small" style={{ color: t.series[series].ink, fontFamily: Fonts.bold }}>
+      <AppText variant="small" style={{ color: t.series[series].ink, fontFamily: Fonts.semibold }}>
         {copy.blog.series[series]}
       </AppText>
     </View>
@@ -109,7 +109,7 @@ function Inline({ text, color }: { text: string; color: string }): ReactNode {
     .map((token, i) => {
       if (token.startsWith('**') && token.endsWith('**')) {
         return (
-          <AppText key={i} style={{ fontFamily: Fonts.bold, color: t.text }}>
+          <AppText key={i} style={{ fontFamily: Fonts.semibold, color: t.text }}>
             <Inline text={token.slice(2, -2)} color={t.text} />
           </AppText>
         );
@@ -195,7 +195,7 @@ export function PostBlock({ block, series }: { block: BlogBlock; series: BlogPos
       );
     case 'callout':
       return (
-        <View style={[styles.callout, { backgroundColor: t.card, borderColor: t.border, borderLeftColor: s.bar }]}>
+        <View style={[styles.callout, { backgroundColor: t.card, borderColor: t.border }]}>
           <AppText style={[styles.p, { color: body }]}>
             <Inline text={block.text ?? ''} color={body} />
           </AppText>
@@ -303,20 +303,20 @@ const styles = StyleSheet.create({
   coverRounded: { borderRadius: Radius.lg, overflow: 'hidden' },
   numberCover: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   arc: { position: 'absolute', right: -24, top: -16 },
-  number: { fontFamily: Fonts.extrabold, fontSize: 48, lineHeight: 56, fontVariant: ['tabular-nums'] },
+  number: { fontFamily: Fonts.bold, fontSize: 48, lineHeight: 56, fontVariant: ['tabular-nums'] },
   seriesMark: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   dot: { width: 8, height: 8, borderRadius: 4 },
   card: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
   cardBody: { padding: Spacing.three + 4, gap: Spacing.two },
-  cardTitle: { fontFamily: Fonts.bold, fontSize: 19, lineHeight: 25, letterSpacing: -0.2 },
+  cardTitle: { fontFamily: Fonts.semibold, fontSize: 19, lineHeight: 25, letterSpacing: -0.2 },
   abstract: { fontSize: 15, lineHeight: 22 },
   p: { fontSize: 17, lineHeight: 27 },
-  h2: { fontFamily: Fonts.bold, fontSize: 23, lineHeight: 29, letterSpacing: -0.3, marginTop: Spacing.four },
-  h3: { fontFamily: Fonts.bold, fontSize: 19, lineHeight: 25, marginTop: Spacing.three },
-  label: { fontFamily: Fonts.bold, fontSize: 17, lineHeight: 24, marginTop: Spacing.three, marginBottom: -Spacing.two },
+  h2: { fontFamily: Fonts.semibold, fontSize: 23, lineHeight: 29, letterSpacing: -0.3, marginTop: Spacing.four },
+  h3: { fontFamily: Fonts.semibold, fontSize: 19, lineHeight: 25, marginTop: Spacing.three },
+  label: { fontFamily: Fonts.semibold, fontSize: 17, lineHeight: 24, marginTop: Spacing.three, marginBottom: -Spacing.two },
   quote: { borderLeftWidth: 4, paddingLeft: Spacing.three + 4, gap: Spacing.one },
   quoteText: { fontSize: 19, lineHeight: 29 },
-  callout: { borderWidth: StyleSheet.hairlineWidth, borderLeftWidth: 4, borderRadius: 16, padding: Spacing.three + 4 },
+  callout: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 16, padding: Spacing.three + 4 },
   list: { gap: Spacing.two + 2 },
   listItem: { flexDirection: 'row', gap: Spacing.three },
   listIcon: { marginTop: 6 },
@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   tableScroll: { paddingRight: Spacing.three },
   tr: { flexDirection: 'row', borderBottomWidth: StyleSheet.hairlineWidth },
-  th: { fontFamily: Fonts.bold, fontSize: 14, lineHeight: 20, width: 120, paddingVertical: Spacing.two + 2, paddingRight: Spacing.three },
+  th: { fontFamily: Fonts.semibold, fontSize: 14, lineHeight: 20, width: 120, paddingVertical: Spacing.two + 2, paddingRight: Spacing.three },
   rowHead: { width: 140 },
   td: { fontSize: 14, lineHeight: 20, width: 120, paddingVertical: Spacing.two + 2, paddingRight: Spacing.three, fontVariant: ['tabular-nums'] },
   // The website draws each figure as a card with 16px corners; the capture includes the

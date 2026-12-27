@@ -1,36 +1,76 @@
 import { Icon, type SFSymbol } from '@/components/icon';
-import type { ReactNode } from 'react';
+import { Children, isValidElement, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 
-import { Eyebrow } from '@/components/brand';
 import { AppText } from '@/components/ui';
-import { Fonts, MinTapTarget, Spacing } from '@/constants/theme';
+import { Fonts, MinTapTarget, Radius, Spacing } from '@/constants/theme';
 import { useIconSize } from '@/hooks/use-icon-size';
 import { useTheme } from '@/hooks/use-theme';
 import { useCopy } from '@/i18n';
 
 /**
- * The website's divided index (its home page's "Start here" list), for the Tools, Learn and
- * Account tabs (DECISIONS.md D63): hairline rules above and between, no card. The group's
- * name is an eyebrow, as on the site. Since D103 a row can lead with one of the app's own
- * illustrations (components/illustrations.tsx), or, for settings, a small plain symbol.
+ * A titled list (DECISIONS.md D63, D284). Rows that state things sit straight on the page
+ * with hairlines between. With `cards`, rows that go somewhere share one white panel, also
+ * divided by hairlines; anything else in the group (a post, a strip of videos) stands alone.
  */
 export function ListGroup({ title, children, cards }: { title?: string; children: ReactNode; cards?: boolean }) {
   const t = useTheme();
   return (
     <View style={styles.group}>
-      {title ? <Eyebrow header>{title}</Eyebrow> : null}
-      {/* `cards`: a stack of chunky ListRow cards (D112), with room between, no rule above. */}
-      <View style={cards ? styles.cards : [styles.index, { borderTopColor: t.border }]}>{children}</View>
+      {title ? (
+        <AppText variant="heading" accessibilityRole="header" accessibilityLabel={title} style={styles.groupTitle}>
+          {title}
+        </AppText>
+      ) : null}
+      {cards ? (
+        <View style={styles.cards}>{panels(children)}</View>
+      ) : (
+        <View style={[styles.index, { borderTopColor: t.border }]}>{children}</View>
+      )}
+    </View>
+  );
+}
+
+/** Runs of ListRows become one panel each; whatever sits between them is left as it is. */
+function panels(children: ReactNode): ReactNode[] {
+  const out: ReactNode[] = [];
+  let run: ReactNode[] = [];
+  const close = () => {
+    if (run.length) out.push(<Panel key={`panel${out.length}`}>{run}</Panel>);
+    run = [];
+  };
+  for (const child of Children.toArray(children)) {
+    if (isValidElement(child) && child.type === ListRow) run.push(child);
+    else {
+      close();
+      out.push(child);
+    }
+  }
+  close();
+  return out;
+}
+
+/** The shadow is on the outside and the clipping on the inside: one view can't do both. */
+function Panel({ children }: { children: ReactNode[] }) {
+  const t = useTheme();
+  return (
+    <View style={[styles.panel, { backgroundColor: t.card, borderColor: t.border, boxShadow: t.shadowSoft }]}>
+      <View style={styles.panelInner}>
+        {children.map((row, i) => (
+          <View key={i}>
+            {i > 0 ? <View style={[styles.divider, { backgroundColor: t.border }]} /> : null}
+            {row}
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
 
 /**
- * One destination: an illustration or a symbol, a bold title, one short line saying what
- * it's for, and the website's green arrow (up and to the right for website pages). Since
- * D112 it's a chunky card, like Learn's path: it sits on a rim and sinks into it when
- * pressed. Put it in a ListGroup with `cards`.
+ * One destination: an illustration or a symbol, a title, one short line saying what it's
+ * for, and the website's green arrow (up and to the right for website pages). Put it in a
+ * ListGroup with `cards`, which draws the panel around it.
  */
 export function ListRow({
   title,
@@ -55,16 +95,7 @@ export function ListRow({
       accessibilityRole={external ? 'link' : 'button'}
       accessibilityLabel={`${title}. ${subtitle}`}
       accessibilityHint={external ? copy.learn.opensWebsite : undefined}
-      style={({ pressed }) => [
-        styles.card,
-        {
-          backgroundColor: t.card,
-          borderColor: t.border,
-          borderBottomColor: t.rim,
-          borderBottomWidth: pressed ? 1 : RIM + 1,
-          marginTop: pressed ? RIM : 0,
-        },
-      ]}>
+      style={({ pressed }) => [styles.card, pressed && { backgroundColor: t.muted }]}>
       <Lead art={art} icon={icon} />
       <View style={styles.text}>
         <AppText style={[styles.title, { color: t.text }]}>{title}</AppText>
@@ -175,7 +206,7 @@ function Lead({ art, icon }: { art?: ReactNode; icon?: SFSymbol }) {
 }
 
 /** The website's ArrowRight, in the brand green. */
-export function Arrow({ external }: { external?: boolean }) {
+export function Arrow({ external, color }: { external?: boolean; color?: string }) {
   const t = useTheme();
   const size = useIconSize(17);
   return (
@@ -184,18 +215,19 @@ export function Arrow({ external }: { external?: boolean }) {
       name={external ? 'arrow.up.right' : 'arrow.right'}
       size={size}
       weight="semibold"
-      tintColor={t.primary}
-      fallback={<AppText style={{ color: t.primary }}>{external ? '↗' : '→'}</AppText>}
+      tintColor={color ?? t.primary}
+      fallback={<AppText style={{ color: color ?? t.primary }}>{external ? '↗' : '→'}</AppText>}
     />
   );
 }
 
-/** How tall a card row's rim is. */
-const RIM = 4;
-
 const styles = StyleSheet.create({
   group: { gap: Spacing.three },
+  groupTitle: { fontSize: 21, lineHeight: 27, letterSpacing: -0.6 },
   cards: { gap: Spacing.three },
+  panel: { borderRadius: Radius.lg, borderWidth: StyleSheet.hairlineWidth },
+  panelInner: { borderRadius: Radius.lg - 1, overflow: 'hidden' },
+  divider: { height: StyleSheet.hairlineWidth, marginHorizontal: Spacing.three },
   card: {
     minHeight: MinTapTarget + 32,
     flexDirection: 'row',
@@ -203,8 +235,6 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
     paddingVertical: Spacing.three,
     paddingHorizontal: Spacing.three,
-    borderRadius: 18,
-    borderWidth: StyleSheet.hairlineWidth,
   },
   index: { borderTopWidth: StyleSheet.hairlineWidth },
   row: {
@@ -218,10 +248,10 @@ const styles = StyleSheet.create({
   text: { flex: 1, gap: 3 },
   symbol: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   // The site's index title is text-2xl bold; 19 keeps a long tool name on one line here.
-  title: { fontFamily: Fonts.bold, fontSize: 19, lineHeight: 24, letterSpacing: -0.3 },
+  title: { fontFamily: Fonts.semibold, fontSize: 17, lineHeight: 23, letterSpacing: -0.3 },
   subtitle: { fontSize: 15, lineHeight: 21 },
   fact: { minHeight: MinTapTarget + 8, paddingVertical: Spacing.two + 4 },
   factLabel: { fontSize: 16, lineHeight: 22 },
   factValue: { fontFamily: Fonts.semibold, fontSize: 16, lineHeight: 22, fontVariant: ['tabular-nums'] },
-  factStrong: { fontFamily: Fonts.bold, fontSize: 17, lineHeight: 22, fontVariant: ['tabular-nums'] },
+  factStrong: { fontFamily: Fonts.semibold, fontSize: 17, lineHeight: 22, fontVariant: ['tabular-nums'] },
 });

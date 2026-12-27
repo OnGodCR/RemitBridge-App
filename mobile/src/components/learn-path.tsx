@@ -14,7 +14,7 @@ import Svg, { Circle, Defs, G, LinearGradient, Path, Stop } from 'react-native-s
 
 import { MODULE_ART } from '@/components/module-art';
 import { AppText } from '@/components/ui';
-import { Fonts, Spacing } from '@/constants/theme';
+import { Fonts, Radius, Spacing } from '@/constants/theme';
 import type { Module, ModuleId } from '@/data/modules';
 import { useTheme } from '@/hooks/use-theme';
 import { useCopy } from '@/i18n';
@@ -29,8 +29,6 @@ import { moduleProgress } from '@/lib/learn-progress';
  * where module 1 sits, to a flag by the last one (LearnBackdrop).
  */
 const NODE = 92;
-/** How far the rim shows below a node. */
-const RIM = 6;
 // Room for a node, its label below and the next tag above without touching.
 const ROW = 176;
 /** Room between a node and its label card. */
@@ -95,7 +93,7 @@ export function LearnPath({
             />
             <G x={width / 2} y={FLAG_Y}>
               <Circle cx={0} cy={FLAG_H} r={7} fill={t.accentDeep} fillOpacity={0.35} />
-              <Path d={`M0 0 V${FLAG_H}`} stroke={t.depth} strokeWidth={3} strokeLinecap="round" />
+              <Path d={`M0 0 V${FLAG_H}`} stroke={t.primary} strokeWidth={3} strokeLinecap="round" />
               <Path d="M1.5 1 L28 9.5 L1.5 18 Z" fill={t.primary} />
             </G>
             {/* The trail: solid green up to where you've got, dotted beyond (2026-10-10). */}
@@ -191,10 +189,7 @@ function Node({
         style={[styles.node, { left: center.x - NODE / 2, top: center.y - NODE / 2, transform: [{ scale: isNext ? 1.06 : 1 }] }]}>
         {({ pressed }) => (
           <>
-            {/* Duolingo's chunky button (D109): a darker rim below the node, which the node
-                sinks into while pressed. Green once started, grey before. */}
-            <View style={[styles.rim, { backgroundColor: read > 0 ? t.depth : t.border, opacity: read > 0 ? 0.55 : 1 }]} />
-            <View style={{ transform: [{ translateY: pressed ? RIM - 1 : 0 }] }}>
+            <View style={[styles.lift, { backgroundColor: t.card, boxShadow: t.shadowSoft, transform: [{ scale: pressed ? 0.96 : 1 }] }]}>
               <Ring progress={total ? read / total : 0} color={t.primary} track={t.border} size={NODE} fill={t.card}>
                 {/* Modules not yet started sit back a little, so the path reads at a glance. */}
                 <View style={[styles.face, { backgroundColor: t.card, opacity: read > 0 || isNext ? 1 : 0.6 }]}>
@@ -218,7 +213,7 @@ function Node({
         <Pressable
           onPress={() => onOpen(m)}
           accessible={false}
-          style={[styles.label, { backgroundColor: t.card, borderBottomColor: t.rim, borderLeftColor: read > 0 ? t.primary : t.card }]}>
+          style={[styles.label, { backgroundColor: t.card, borderColor: t.border, boxShadow: t.shadowSoft }]}>
           <AppText style={[styles.labelEyebrow, { color: t.primary }]}>{l.moduleN(index + 1)}</AppText>
           <AppText style={[styles.labelTitle, { color: t.text }]} numberOfLines={2}>
             {title}
@@ -268,11 +263,6 @@ const BLEED_X = Spacing.three;
 const BLEED_TOP = Spacing.two;
 const BLEED_BOTTOM = Spacing.six + Spacing.five;
 
-/** Clouds in the upper sky: x and y as shares of the width and of the sky's height, and a size. */
-const CLOUDS = [
-  [0.14, 0.05, 1], [0.8, 0.12, 0.8], [0.1, 0.3, 0.7], [0.86, 0.38, 1], [0.18, 0.56, 0.8], [0.82, 0.7, 0.7],
-] as const;
-
 /**
  * The scene behind the path (Angad, 2026-10-01: "add a background to the learn"; made
  * lighter 2026-10-10, when the solid mountain read as heavy): a sky that deepens from the
@@ -284,7 +274,6 @@ function LearnBackdrop({ width, height }: { width: number; height: number }) {
   const t = useTheme();
   const W = width + BLEED_X * 2;
   const H = height + BLEED_TOP + BLEED_BOTTOM;
-  const sky = H * 0.75;
   const ridge = H * 0.42;
   return (
     <Svg
@@ -307,14 +296,11 @@ function LearnBackdrop({ width, height }: { width: number; height: number }) {
         fill={t.accentDeep}
         fillOpacity={0.08}
       />
-      {CLOUDS.map(([x, y, k], i) => (
-        <Cloud key={i} x={x * W} y={y * sky} k={k} color={t.card} />
-      ))}
       {/* Hills at the foot of the path. */}
       <Path
         d={`M0 ${H} L0 ${H - 170} C${W * 0.22} ${H - 230} ${W * 0.42} ${H - 140} ${W * 0.6} ${H - 160} C${W * 0.76} ${H - 178} ${W * 0.9} ${H - 215} ${W} ${H - 190} L${W} ${H} Z`}
         fill={t.accentDeep}
-        fillOpacity={0.35}
+        fillOpacity={0.3}
       />
       <Path
         d={`M0 ${H} L0 ${H - 95} C${W * 0.3} ${H - 150} ${W * 0.62} ${H - 70} ${W} ${H - 120} L${W} ${H} Z`}
@@ -322,18 +308,6 @@ function LearnBackdrop({ width, height }: { width: number; height: number }) {
         fillOpacity={0.55}
       />
     </Svg>
-  );
-}
-
-/** A soft cloud: three bumps on a flat base. */
-function Cloud({ x, y, k, color }: { x: number; y: number; k: number; color: string }) {
-  return (
-    <G x={x} y={y} scale={k} opacity={0.9}>
-      <Circle cx={-14} cy={4} r={12} fill={color} />
-      <Circle cx={4} cy={-4} r={16} fill={color} />
-      <Circle cx={22} cy={5} r={11} fill={color} />
-      <Path d="M-26 6 H33 A10 10 0 0 1 33 16 H-26 A10 10 0 0 1 -26 6 Z" fill={color} />
-    </G>
   );
 }
 
@@ -386,8 +360,8 @@ export function Ring({
 }
 
 const styles = StyleSheet.create({
-  node: { position: 'absolute', width: NODE, height: NODE + RIM },
-  rim: { position: 'absolute', top: RIM, left: 0, width: NODE, height: NODE, borderRadius: NODE / 2 },
+  node: { position: 'absolute', width: NODE, height: NODE },
+  lift: { borderRadius: NODE / 2 },
   face: { width: NODE - 16, height: NODE - 16, borderRadius: (NODE - 16) / 2, alignItems: 'center', justifyContent: 'center' },
   badge: {
     position: 'absolute',
@@ -400,8 +374,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  tag: { position: 'absolute', width: 120, borderRadius: 10, paddingVertical: 6, alignItems: 'center' },
-  tagText: { fontFamily: Fonts.bold, fontSize: 14, lineHeight: 18 },
+  tag: { position: 'absolute', width: 120, borderRadius: Radius.pill, paddingVertical: 7, alignItems: 'center' },
+  tagText: { fontFamily: Fonts.semibold, fontSize: 14, lineHeight: 18 },
   tagTail: {
     position: 'absolute',
     bottom: -7,
@@ -420,13 +394,11 @@ const styles = StyleSheet.create({
     maxWidth: '100%',
     paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.three - 2,
-    borderRadius: 12,
-    borderBottomWidth: 2,
-    // A green left edge once a module is started: the app's mark for what counts.
-    borderLeftWidth: 3,
+    borderRadius: 16,
+    borderWidth: StyleSheet.hairlineWidth,
   },
-  labelEyebrow: { fontFamily: Fonts.bold, fontSize: 11, lineHeight: 14, letterSpacing: 0.6, textTransform: 'uppercase' },
-  labelTitle: { fontFamily: Fonts.bold, fontSize: 15, lineHeight: 19 },
+  labelEyebrow: { fontFamily: Fonts.semibold, fontSize: 13, lineHeight: 17 },
+  labelTitle: { fontFamily: Fonts.semibold, fontSize: 15, lineHeight: 19 },
   labelFoot: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, marginTop: 4 },
   labelTrack: { width: 44, height: 5, borderRadius: 3, overflow: 'hidden' },
   labelFill: { height: 5, borderRadius: 3 },

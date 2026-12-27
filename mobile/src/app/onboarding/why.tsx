@@ -83,9 +83,9 @@ function Stat({ stat: s, step }: { stat: (typeof STATS)[number]; step: number })
 const styles = StyleSheet.create({
   // The extra space under the heading keeps it from reading as the first figure's label.
   head: { gap: Spacing.three, marginBottom: Spacing.three },
-  heading: { fontFamily: Fonts.bold, fontSize: 28, lineHeight: 31, letterSpacing: -0.7 },
+  heading: { fontFamily: Fonts.semibold, fontSize: 28, lineHeight: 31, letterSpacing: -0.7 },
   stats: { gap: Spacing.four },
-  value: { fontFamily: Fonts.extrabold, fontSize: 44, lineHeight: 50, letterSpacing: -0.5, fontVariant: ['tabular-nums'] },
-  label: { fontFamily: Fonts.bold, fontSize: 17, marginTop: Spacing.two },
+  value: { fontFamily: Fonts.bold, fontSize: 44, lineHeight: 50, letterSpacing: -0.5, fontVariant: ['tabular-nums'] },
+  label: { fontFamily: Fonts.semibold, fontSize: 17, marginTop: Spacing.two },
   note: { fontSize: 15, lineHeight: 21, marginTop: 2 },
 });

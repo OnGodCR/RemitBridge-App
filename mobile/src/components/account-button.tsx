@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { Icon } from '@/components/icon';
 import { AppText } from '@/components/ui';
@@ -24,13 +24,11 @@ export function AccountButton() {
       accessibilityRole="button"
       accessibilityLabel={copy.tabs.account}
       hitSlop={8}
-      style={({ pressed }) => [styles.button, { opacity: pressed ? 0.7 : 1 }]}>
-      {/* A soft white disc on the green band: the tint alone, so the icon stays fully white. */}
-      <View style={[StyleSheet.absoluteFill, styles.disc, { backgroundColor: t.heroText }]} />
+      style={({ pressed }) => [styles.button, { backgroundColor: t.card, boxShadow: t.shadowSoft, opacity: pressed ? 0.7 : 1 }]}>
       {name ? (
-        <AppText style={[styles.initial, { color: t.heroText }]}>{name.charAt(0)}</AppText>
+        <AppText style={[styles.initial, { color: t.accentForeground }]}>{name.charAt(0)}</AppText>
       ) : (
-        <Icon name="person.crop.circle" size={22} tintColor={t.heroText} fallback={null} />
+        <Icon name="person.crop.circle" size={22} tintColor={t.accentForeground} fallback={null} />
       )}
     </Pressable>
   );
@@ -47,6 +45,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  disc: { borderRadius: SIZE / 2, opacity: 0.18 },
-  initial: { fontFamily: Fonts.bold, fontSize: 17, lineHeight: 21 },
+  initial: { fontFamily: Fonts.semibold, fontSize: 17, lineHeight: 21 },
 });

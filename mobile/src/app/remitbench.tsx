@@ -134,7 +134,7 @@ export default function RemitBenchScreen() {
           traffic that behaves like real remittance traffic.
         </AppText>
 
-        <View style={[styles.notice, { backgroundColor: t.accent, borderLeftColor: t.primary }]}>
+        <View style={[styles.notice, { backgroundColor: t.accent }]}>
           <AppText variant="label" style={{ color: t.accentForeground }}>
             Still being built
           </AppText>
@@ -202,7 +202,7 @@ export default function RemitBenchScreen() {
 
 const styles = StyleSheet.create({
   content: { padding: Spacing.three, gap: Spacing.four, paddingBottom: Spacing.six },
-  notice: { borderRadius: Radius.md, borderLeftWidth: 3, padding: Spacing.three, gap: Spacing.one },
+  notice: { borderRadius: 16, padding: Spacing.three, gap: Spacing.one },
   setup: { gap: Spacing.two },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
   chip: {

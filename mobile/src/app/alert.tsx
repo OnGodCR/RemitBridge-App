@@ -102,7 +102,7 @@ export default function AlertScreen() {
       </AppText>
 
       {state === 'on' ? (
-        <View style={[styles.done, { backgroundColor: t.accent, borderLeftColor: t.primary }]}>
+        <View style={[styles.done, { backgroundColor: t.accent }]}>
           <AppText style={{ color: t.accentForeground, fontFamily: Fonts.semibold }}>{a.on}</AppText>
           <Button label={a.yours} variant="secondary" trailingIcon="arrow.right" onPress={() => router.replace('/saved')} />
         </View>
@@ -124,13 +124,7 @@ function Step({ icon, label, onPress }: { icon: 'minus' | 'plus'; label: string;
       accessibilityLabel={label}
       style={({ pressed }) => [
         styles.step,
-        {
-          backgroundColor: t.card,
-          borderColor: t.border,
-          borderBottomColor: t.rim,
-          borderBottomWidth: pressed ? 1 : 5,
-          marginTop: pressed ? 4 : 0,
-        },
+        { backgroundColor: pressed ? t.muted : t.card, borderColor: t.border, boxShadow: t.shadowSoft },
       ]}>
       <Icon name={icon} size={22} weight="bold" tintColor={t.primary} fallback={null} />
     </Pressable>
@@ -139,11 +133,11 @@ function Step({ icon, label, onPress }: { icon: 'minus' | 'plus'; label: string;
 
 const styles = StyleSheet.create({
   content: { padding: Spacing.three, gap: Spacing.four, paddingBottom: Spacing.six },
-  intro: { fontFamily: Fonts.bold, fontSize: 22, lineHeight: 29, textAlign: 'center', marginTop: Spacing.three },
+  intro: { fontFamily: Fonts.semibold, fontSize: 22, lineHeight: 29, textAlign: 'center', marginTop: Spacing.three },
   stepper: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.three },
   step: { width: MinTapTarget + 12, height: MinTapTarget + 12, borderRadius: 28, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  target: { flexShrink: 1, fontFamily: Fonts.extrabold, fontSize: 40, lineHeight: 48, fontVariant: ['tabular-nums'] },
+  target: { flexShrink: 1, fontFamily: Fonts.bold, fontSize: 40, lineHeight: 48, fontVariant: ['tabular-nums'] },
   center: { textAlign: 'center' },
   via: { gap: Spacing.two },
-  done: { borderLeftWidth: 4, borderRadius: 12, padding: Spacing.three, gap: Spacing.three },
+  done: { borderRadius: 16, padding: Spacing.three, gap: Spacing.three },
 });

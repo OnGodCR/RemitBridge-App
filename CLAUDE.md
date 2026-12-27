@@ -576,14 +576,15 @@ a style choice.
 
 ## Words and voice
 
-Visual register (D44, D47, D103, D109, D112): no emoji, segmented controls over pill chips.
-Buttons and rows that go somewhere are chunky (a darker lip they sink into when pressed);
-cards sit on a soft rim; rows that state facts keep thin dividers. Few words:
-rows lead with the app's own illustrations (`components/illustrations.tsx`, one style, money
-colours only) or, for settings, a small ink symbol; never icon tiles, never an icon in place
-of a label. Color comes
-from the website's vocabulary: a brand-green header band, mint tints, and a green
-left edge on what counts. Use tokens from constants/theme.ts, never a hex value.
+Visual register (D284, after both websites; D44, D103): no emoji, segmented controls over pill
+chips. Pages start with mint light fading into white (`Wash`), a large semibold title set tight,
+and dark text. Cards are white with a hairline and a soft shadow; rows that go somewhere share one
+panel, and rows that state facts sit on the page, both with thin dividers. Buttons are full pills,
+lit green. The one answer a screen is about gets the lit green panel (`Lit`), one per screen. No
+chunky rims, no colored left edges, no capitals for section names. Few words: rows lead with the
+app's own illustrations (`components/illustrations.tsx`, one style, money colours only) or, for
+settings, a small ink symbol, never an icon in place of a label. Use tokens from
+constants/theme.ts, never a hex value.
 
 - Fewer words (D154): one fact per line. An explanation goes behind "Show the details" or into
   "What this does not tell you", not under every figure.

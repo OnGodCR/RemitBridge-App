@@ -110,7 +110,7 @@ export function RouteRequestForm({
 
   if (done === 'ok' || done === 'already') {
     return (
-      <View style={[styles.callout, { borderLeftColor: t.primary }]} accessibilityLiveRegion="polite">
+      <View style={[styles.callout, { backgroundColor: t.accent }]} accessibilityLiveRegion="polite">
         <AppText style={[styles.calloutText, { color: t.text }]}>
           {done === 'ok' ? copy.request.counted : copy.request.already}
         </AppText>
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
   panel: { gap: Spacing.four },
   head: { gap: Spacing.three },
   lede: { fontSize: 16, lineHeight: 23 },
-  count: { fontFamily: Fonts.bold, fontSize: 16 },
+  count: { fontFamily: Fonts.semibold, fontSize: 16 },
   form: { gap: Spacing.four },
   field: { gap: Spacing.two },
   input: {
@@ -179,6 +179,6 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.medium,
     fontSize: 16,
   },
-  callout: { borderLeftWidth: 3, paddingLeft: Spacing.three, paddingVertical: Spacing.one, gap: Spacing.one },
+  callout: { borderRadius: 16, padding: Spacing.three, gap: Spacing.one },
   calloutText: { fontFamily: Fonts.semibold, fontSize: 16, lineHeight: 23 },
 });

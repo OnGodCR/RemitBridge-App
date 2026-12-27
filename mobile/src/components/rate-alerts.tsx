@@ -106,5 +106,5 @@ const styles = StyleSheet.create({
   open: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: Spacing.three, paddingVertical: Spacing.three },
   delete: { width: MinTapTarget, height: MinTapTarget, alignItems: 'center', justifyContent: 'center' },
   text: { flex: 1, gap: 2 },
-  title: { fontFamily: Fonts.bold, fontSize: 16, lineHeight: 21 },
+  title: { fontFamily: Fonts.semibold, fontSize: 16, lineHeight: 21 },
 });

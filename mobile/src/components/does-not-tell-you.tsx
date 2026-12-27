@@ -16,7 +16,7 @@ export function DoesNotTellYou({ items }: { items: string[] }) {
   const copy = useCopy();
   const [open, setOpen] = useState(false);
   return (
-    <Card style={{ backgroundColor: t.accent, borderColor: t.accent }}>
+    <Card style={{ backgroundColor: t.accent, borderColor: t.accent, boxShadow: 'none' }}>
       <Pressable
         onPress={() => setOpen((o) => !o)}
         accessibilityRole="button"

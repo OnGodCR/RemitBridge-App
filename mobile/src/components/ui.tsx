@@ -17,6 +17,7 @@ import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSprin
 import { DevanagariFonts, Fonts, MinTapTarget, Radius, Spacing } from '@/constants/theme';
 import { useBoldText } from '@/components/accessibility';
 import { GENTLE, SNAPPY } from '@/components/motion';
+import { ButtonLight } from '@/components/surface';
 import { useIconSize } from '@/hooks/use-icon-size';
 import { useTextLanguage } from '@/i18n';
 import { useTheme } from '@/hooks/use-theme';
@@ -24,18 +25,18 @@ import { useTheme } from '@/hooks/use-theme';
 type Variant = 'title' | 'heading' | 'body' | 'label' | 'small' | 'figure';
 
 const variants: Record<Variant, TextStyle> = {
-  // Headings: bold and tightly tracked, like the website's h1-h4.
-  title: { fontFamily: Fonts.bold, fontSize: 26, lineHeight: 32, letterSpacing: -0.5 },
-  heading: { fontFamily: Fonts.semibold, fontSize: 17, lineHeight: 22, letterSpacing: -0.2 },
+  // Headings: large, set tight, and one step lighter than bold, like both sites' (D284).
+  title: { fontFamily: Fonts.semibold, fontSize: 32, lineHeight: 37, letterSpacing: -1.1 },
+  heading: { fontFamily: Fonts.semibold, fontSize: 18, lineHeight: 24, letterSpacing: -0.4 },
   body: { fontFamily: Fonts.regular, fontSize: 15, lineHeight: 22 },
   label: { fontFamily: Fonts.semibold, fontSize: 13, lineHeight: 18 },
   small: { fontFamily: Fonts.regular, fontSize: 12, lineHeight: 16 },
   // Amounts: tabular figures so columns line up and values don't jitter (PRD 14.5).
   figure: {
-    fontFamily: Fonts.bold,
+    fontFamily: Fonts.semibold,
     fontSize: 24,
     lineHeight: 30,
-    letterSpacing: -0.4,
+    letterSpacing: -0.6,
     fontVariant: ['tabular-nums'],
   },
 };
@@ -80,7 +81,7 @@ export function AppText({
 /** One weight up, for the phone's Bold Text setting (components/accessibility.tsx). */
 const BOLDER: Record<string, string> = {
   [Fonts.regular]: Fonts.semibold,
-  [Fonts.medium]: Fonts.bold,
+  [Fonts.medium]: Fonts.semibold,
   [Fonts.semibold]: Fonts.bold,
   [Fonts.bold]: Fonts.extrabold,
 };
@@ -103,19 +104,19 @@ export function useLargeText(): boolean {
   return useWindowDimensions().fontScale >= 1.35;
 }
 
-/** A card, sitting on a soft rim along its bottom edge so it lifts off the page (D112). */
+/** A white panel with a thin edge and a soft shadow, as on the website (D284). */
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const t = useTheme();
   return (
-    <View style={[styles.card, { backgroundColor: t.card, borderColor: t.border, borderBottomColor: t.rim }, style]}>
+    <View style={[styles.card, { backgroundColor: t.card, borderColor: t.border, boxShadow: t.shadowSoft }, style]}>
       {children}
     </View>
   );
 }
 
 /**
- * A segmented control: one choice from a few options, laid out as equal parts of one
- * bordered bar. Used for delivery method.
+ * A segmented control: one choice from a few options, as equal parts of one soft bar, with
+ * the choice raised in white. Used for delivery method.
  */
 export function Segmented<T extends string>({
   options,
@@ -130,7 +131,7 @@ export function Segmented<T extends string>({
   // With large text, three labels side by side get cut off ("Bank dep…"), so the choices
   // stack into full-width rows instead.
   const stacked = useLargeText();
-  // Side by side, the selection is one green thumb that slides to the choice (D121). Until
+  // Side by side, the selection is one raised thumb that slides to the choice (D121). Until
   // the bar is measured, and when stacked, the chosen segment is filled directly instead.
   const [width, setWidth] = useState(0);
   const sliding = !stacked && width > 0;
@@ -140,8 +141,8 @@ export function Segmented<T extends string>({
     <View
       accessibilityRole="radiogroup"
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
-      style={[styles.segmented, stacked && styles.segmentedStacked, { backgroundColor: t.muted, borderColor: t.border }]}>
-      {sliding ? <SegmentThumb x={index * (segment + SEGMENT_GAP)} width={segment} color={t.primary} /> : null}
+      style={[styles.segmented, stacked && styles.segmentedStacked, { backgroundColor: t.bar }]}>
+      {sliding ? <SegmentThumb x={index * (segment + SEGMENT_GAP)} width={segment} color={t.thumb} /> : null}
       {options.map((o) => {
         const selected = o.value === value;
         return (
@@ -153,12 +154,12 @@ export function Segmented<T extends string>({
             style={[
               styles.segment,
               stacked && styles.segmentStacked,
-              selected && !sliding && [styles.segmentSelected, { backgroundColor: t.primary, borderColor: t.primary }],
+              selected && !sliding && { backgroundColor: t.thumb, boxShadow: t.shadowSoft },
             ]}>
             <AppText
               variant="label"
               numberOfLines={stacked ? undefined : 1}
-              style={[styles.segmentLabel, { color: selected ? t.primaryForeground : t.textSecondary }]}>
+              style={[styles.segmentLabel, { color: selected ? t.primary : t.textSecondary }]}>
               {o.label}
             </AppText>
           </Pressable>
@@ -168,29 +169,26 @@ export function Segmented<T extends string>({
   );
 }
 
-const SEGMENT_PAD = 3;
-const SEGMENT_GAP = 3;
+const SEGMENT_PAD = 4;
+const SEGMENT_GAP = 4;
 
-/** The green thumb behind the chosen segment, sliding between choices. */
+/** The raised thumb behind the chosen segment, sliding between choices. */
 function SegmentThumb({ x, width, color }: { x: number; width: number; color: string }) {
+  const t = useTheme();
   const reduced = useReducedMotion();
   const offset = useSharedValue(x);
   useEffect(() => {
     offset.set(reduced ? x : withSpring(x, GENTLE));
   }, [x, reduced, offset]);
   const animated = useAnimatedStyle(() => ({ transform: [{ translateX: offset.get() }] }));
-  return <Animated.View pointerEvents="none" style={[styles.segmentThumb, styles.segmentSelected, { width, backgroundColor: color }, animated]} />;
+  return <Animated.View pointerEvents="none" style={[styles.segmentThumb, { width, backgroundColor: color, boxShadow: t.shadowSoft }, animated]} />;
 }
 
 /**
- * Full-width button, shaped like the website's: fully rounded and bold, because a button
- * should look pressable (the site's own rule). `primary` is brand green; `secondary` is an
- * outline. `trailingIcon` puts a symbol after the label, like the site's "Try the
- * calculator" arrow.
+ * Full-width button, shaped like both sites': fully rounded. `primary` is brand green, lit
+ * from above with its own colour in its shadow; `secondary` is an outline. `trailingIcon`
+ * puts a symbol after the label, like the site's "Try the calculator" arrow.
  */
-/** How tall a chunky button's lip is. */
-const LIP = 4;
-
 export function Button({
   label,
   onPress,
@@ -218,10 +216,6 @@ export function Button({
         : variant === 'inverse'
           ? t.heroField
           : 'transparent';
-  // Chunky, like Duolingo's (D112): a darker lip under the button, which it sinks into
-  // while pressed. The lip and the sink trade the same height, so nothing below moves.
-  const rim =
-    variant === 'primary' ? t.primaryDeep : variant === 'secondary' ? t.rim : variant === 'inverse' ? t.inverseRim : null;
   const fg =
     variant === 'primary'
       ? t.primaryForeground
@@ -232,15 +226,15 @@ export function Button({
           : variant === 'inverse-plain'
             ? t.heroText
             : t.text;
-  // The face springs down onto its lip and back (D132): a transform, so nothing around it
-  // moves, where the old instant border swap jumped.
+  const filled = variant === 'primary' || variant === 'secondary' || variant === 'inverse';
+  // It gives a little under the thumb (D284): a transform, so nothing around it moves.
   const reduced = useReducedMotion();
-  const sink = useSharedValue(0);
+  const give = useSharedValue(0);
   const press = (down: boolean) => {
-    if (!rim || disabled || loading) return;
-    sink.set(reduced ? Number(down) : withSpring(Number(down), SNAPPY));
+    if (!filled || disabled || loading) return;
+    give.set(reduced ? 0 : withSpring(Number(down), SNAPPY));
   };
-  const face = useAnimatedStyle(() => ({ transform: [{ translateY: sink.get() * LIP }] }));
+  const face = useAnimatedStyle(() => ({ transform: [{ scale: 1 - give.get() * 0.025 }] }));
   return (
     <Pressable
       onPress={onPress}
@@ -249,14 +243,22 @@ export function Button({
       disabled={disabled || loading}
       accessibilityRole="button"
       accessibilityState={{ disabled: disabled || loading, busy: loading }}
-      style={({ pressed }) => ({ opacity: disabled ? 0.45 : !rim && pressed ? 0.6 : 1 })}>
-      {rim ? <View pointerEvents="none" style={[styles.buttonLip, { backgroundColor: rim }]} /> : null}
+      style={({ pressed }) => ({ opacity: disabled ? 0.45 : pressed ? (filled ? 0.92 : 0.6) : 1 })}>
       <Animated.View
         style={[
           styles.button,
-          { backgroundColor: bg, borderColor: variant === 'secondary' ? t.border : 'transparent', marginBottom: rim ? LIP : 0 },
+          {
+            backgroundColor: bg,
+            borderColor: variant === 'secondary' ? t.border : 'transparent',
+            boxShadow: variant === 'primary' ? t.shadowButton : undefined,
+          },
           face,
         ]}>
+        {variant === 'primary' ? (
+          <View pointerEvents="none" style={styles.buttonLight}>
+            <ButtonLight />
+          </View>
+        ) : null}
         {loading ? (
           <ActivityIndicator color={fg} />
         ) : (
@@ -328,16 +330,14 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: Radius.lg,
     borderWidth: StyleSheet.hairlineWidth,
-    borderBottomWidth: 3,
-    padding: Spacing.three,
+    padding: Spacing.three + 4,
     gap: Spacing.two,
   },
   segmented: {
     flexDirection: 'row',
-    borderRadius: Radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
-    padding: 3,
-    gap: 3,
+    borderRadius: Radius.md + 4,
+    padding: SEGMENT_PAD,
+    gap: SEGMENT_GAP,
   },
   segmentedStacked: { flexDirection: 'column' },
   // In a column, flex: 1 would share out a height the container doesn't have; size to the text.
@@ -348,9 +348,7 @@ const styles = StyleSheet.create({
     // A full 44pt: the old 38 was under Apple's minimum tap target (PRD 14.10).
     minHeight: MinTapTarget,
     paddingVertical: Spacing.one,
-    borderRadius: Radius.md - 3,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'transparent',
+    borderRadius: Radius.md,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: Spacing.one,
@@ -360,13 +358,7 @@ const styles = StyleSheet.create({
     top: SEGMENT_PAD,
     bottom: SEGMENT_PAD,
     left: SEGMENT_PAD,
-    borderRadius: Radius.md - 3,
-  },
-  segmentSelected: {
-    shadowColor: '#000',
-    shadowOpacity: 0.06,
-    shadowRadius: 2,
-    shadowOffset: { width: 0, height: 1 },
+    borderRadius: Radius.md,
   },
   button: {
     minHeight: 54,
@@ -378,8 +370,8 @@ const styles = StyleSheet.create({
     // Room above and below when a large-text label wraps to two lines.
     paddingVertical: Spacing.two + 2,
   },
-  /** The darker lip under a chunky button: the face's shape, shown LIP below it. */
-  buttonLip: { position: 'absolute', left: 0, right: 0, top: LIP, bottom: 0, borderRadius: Radius.pill },
+  // One point out on every side, to cover the button's own (clear) border.
+  buttonLight: { position: 'absolute', top: -1, left: -1, right: -1, bottom: -1, borderRadius: Radius.pill, overflow: 'hidden' },
   buttonInner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.two, flexShrink: 1 },
-  buttonLabel: { fontSize: 16, fontFamily: Fonts.bold, textAlign: 'center', flexShrink: 1 },
+  buttonLabel: { fontSize: 16, fontFamily: Fonts.semibold, textAlign: 'center', flexShrink: 1 },
 });

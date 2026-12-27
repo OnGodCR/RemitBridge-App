@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.dark.background,
   },
   lengthText: { color: Colors.dark.text, fontFamily: Fonts.semibold, fontSize: 12, lineHeight: 17, fontVariant: ['tabular-nums'] },
-  title: { fontFamily: Fonts.bold, fontSize: 18, lineHeight: 24 },
+  title: { fontFamily: Fonts.semibold, fontSize: 18, lineHeight: 24 },
   small: { fontFamily: Fonts.semibold, fontSize: 14, lineHeight: 19 },
   strip: { gap: Spacing.three, alignItems: 'flex-start' },
 });

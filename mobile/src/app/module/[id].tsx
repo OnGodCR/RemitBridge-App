@@ -108,7 +108,7 @@ export default function ModuleScreen() {
         {complete ? <ReadingAssignment module={m} learned={learned} /> : null}
 
         {complete ? (
-          <View style={[styles.done, { backgroundColor: t.accent, borderLeftColor: t.primary }]}>
+          <View style={[styles.done, { backgroundColor: t.accent }]}>
             <View style={styles.doneHead}>
               <View style={[styles.tick, { backgroundColor: t.primary }]}>
                 <Icon name="checkmark" size={14} weight="bold" tintColor={t.primaryForeground} fallback={null} />
@@ -194,16 +194,16 @@ const styles = StyleSheet.create({
   flex: { flex: 1, gap: 2 },
   word: { minHeight: MinTapTarget + 12, flexDirection: 'row', alignItems: 'center', gap: Spacing.three, borderBottomWidth: StyleSheet.hairlineWidth },
   number: { width: 30, height: 30, borderRadius: 15, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
-  numberText: { fontFamily: Fonts.bold, fontSize: 14, lineHeight: 18, fontVariant: ['tabular-nums'] },
+  numberText: { fontFamily: Fonts.semibold, fontSize: 14, lineHeight: 18, fontVariant: ['tabular-nums'] },
   termText: { flex: 1, gap: 2 },
-  term: { fontFamily: Fonts.bold, fontSize: 18, lineHeight: 23, letterSpacing: -0.2 },
+  term: { fontFamily: Fonts.semibold, fontSize: 18, lineHeight: 23, letterSpacing: -0.2 },
   progress: { gap: Spacing.two },
   track: { height: 10, borderRadius: 5, overflow: 'hidden' },
   fill: { height: 10, borderRadius: 5 },
-  done: { borderLeftWidth: 4, borderRadius: 12, padding: Spacing.three, gap: Spacing.three },
+  done: { borderRadius: 16, padding: Spacing.three, gap: Spacing.three },
   doneHead: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   tick: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
-  doneTitle: { fontFamily: Fonts.bold, fontSize: 18, lineHeight: 23 },
+  doneTitle: { fontFamily: Fonts.semibold, fontSize: 18, lineHeight: 23 },
   games: { gap: Spacing.three },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.three },
   gameTile: { flexBasis: '45%', flexGrow: 1 },

@@ -1,6 +1,6 @@
 import { createContext, useContext, useId, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Svg, { Circle, Defs, Ellipse, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { useTheme } from '@/hooks/use-theme';
 
@@ -17,23 +17,18 @@ import { useTheme } from '@/hooks/use-theme';
  * Decorative: screen readers skip them, and the words beside them carry the meaning.
  * Colours come from the theme, so they follow dark mode.
  *
- * Depth (D109, Angad: the app looked "a tad bland"): every drawing is drawn three times,
- * stacked. First its disc, shaded from mint to a deeper mint with a soft highlight, so it
- * reads as lit from the top left. Then the whole drawing as a deep-green silhouette,
- * shifted a little down and right and faded, so it sits on the disc like a raised sticker.
- * Then the drawing itself. Each drawing is written once; `depth()` does the stacking.
+ * Flat since D284: each is drawn twice, first its mint disc, then the drawing on top.
+ * `depth()` does the stacking.
  */
 
 type Art = { size?: number };
 
-/** Which of the three layers is being drawn. */
-type Layer = 'disc' | 'shadow' | 'art';
+/** Which of the two layers is being drawn. */
+type Layer = 'disc' | 'art';
 const LayerContext = createContext<Layer>('art');
 
 function useInk() {
   const t = useTheme();
-  const layer = useContext(LayerContext);
-  if (layer === 'shadow') return { ink: t.depth, paper: t.depth, tint: t.depth, green: t.depth, grey: t.depth };
   return {
     ink: t.text,
     paper: t.card,
@@ -45,7 +40,7 @@ function useInk() {
 
 /**
  * The square a drawing lives in. On the disc layer it draws only the shaded disc; on the
- * shadow and art layers, only the drawing.
+ * art layer, only the drawing.
  */
 function Frame({
   size = 48,
@@ -70,15 +65,6 @@ function Frame({
             </LinearGradient>
           </Defs>
           <Circle cx={disc.cx} cy={disc.cy} r={disc.r} fill={`url(#${id})`} />
-          <Ellipse
-            cx={disc.cx - disc.r * 0.32}
-            cy={disc.cy - disc.r * 0.5}
-            rx={disc.r * 0.42}
-            ry={disc.r * 0.2}
-            fill={t.glow}
-            opacity={t.glowOpacity}
-            transform={`rotate(-25 ${disc.cx - disc.r * 0.32} ${disc.cy - disc.r * 0.5})`}
-          />
         </>
       ) : (
         children
@@ -87,21 +73,14 @@ function Frame({
   );
 }
 
-/** Stacks a drawing's three layers: shaded disc, faded silhouette a little lower, drawing. */
+/** Stacks a drawing's two layers: the disc, then the drawing. */
 function depth(Draw: (props: Art) => ReactNode, defaultSize = 48) {
   return function Layered({ size = defaultSize }: Art) {
-    const t = useTheme();
-    const shift = (size / 64) * 2.4;
     return (
       <View style={{ width: size, height: size }} accessible={false} importantForAccessibility="no-hide-descendants">
         <LayerContext.Provider value="disc">
           <Draw size={size} />
         </LayerContext.Provider>
-        <View style={[StyleSheet.absoluteFill, { opacity: t.depthOpacity, transform: [{ translateX: shift * 0.5 }, { translateY: shift }] }]}>
-          <LayerContext.Provider value="shadow">
-            <Draw size={size} />
-          </LayerContext.Provider>
-        </View>
         <View style={StyleSheet.absoluteFill}>
           <LayerContext.Provider value="art">
             <Draw size={size} />

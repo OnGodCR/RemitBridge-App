@@ -3106,3 +3106,8 @@ Labs. The app and the website keep separate databases (CLAUDE.md), so **their li
 for the United States is tax exempt under 501(c)(3). RemitBridge Labs is a Washington nonprofit corporation without that, a rejection counts toward three tries a
 year, so the form wasn't sent. Apply once the IRS approves it. His dad's account stays out of it: ElevenLabs' use policy forbids using another person's account and
 making extra accounts to stretch free plans, and D244 already ruled that out. The free credits come back on January 24, and cover all but about 16 of the 65 videos still without a voice (January 19 to 23, a week in late February, the last days of March).
+
+**D284. The app looks like the two websites: clean and classy** (Angad, 2026-12-26: "a much more classy UI, something like remitbridgelabs.org or the app website", with the navigation unchanged). **On the
+branch `classy-ui` until he says yes or no.** Replaces the look of D47, D109 and D112: the solid green header, the chunky edges that sink when pressed and the green left edges are gone. Instead there's mint light
+fading into white, larger and lighter headings, white cards with soft shadows, round lit-green buttons, and the top price on Compare in deep green. Screens, order, words and features are the same. The colors come from the
+website's own list, and dark mode follows. White text on green measures at least 4.5 to 1.

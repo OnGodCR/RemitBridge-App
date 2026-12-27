@@ -98,5 +98,5 @@ const styles = StyleSheet.create({
   // Wide enough for a 2:1 flag at 22pt, the widest of the live routes (the Philippines).
   flag: { width: 44 },
   rowText: { flex: 1, gap: 3 },
-  country: { fontFamily: Fonts.bold, fontSize: 20, letterSpacing: -0.4 },
+  country: { fontFamily: Fonts.semibold, fontSize: 20, letterSpacing: -0.4 },
 });

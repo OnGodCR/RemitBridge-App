@@ -341,7 +341,7 @@ function Question({
     return (
       <>
         <Prompt>{g.quickPrompt}</Prompt>
-        <View style={[styles.card, { backgroundColor: t.card, borderColor: t.border, borderBottomColor: t.rim }]}>
+        <View style={[styles.card, { backgroundColor: t.card, borderColor: t.border, boxShadow: t.shadowSoft }]}>
           <AppText style={[styles.cardWord, { color: t.primary }]}>{shown(step.term).term}</AppText>
           <AppText style={[styles.cardText, { color: t.text }]}>{firstSentence(shown(step.meaning).plain)}</AppText>
         </View>
@@ -500,17 +500,17 @@ const styles = StyleSheet.create({
   board: { flexDirection: 'row', gap: Spacing.two, alignItems: 'flex-start' },
   wordColumn: { flex: 2, gap: Spacing.two },
   meaningColumn: { flex: 3, gap: Spacing.two },
-  again: { fontFamily: Fonts.bold, fontSize: 13, letterSpacing: 0.3, textTransform: 'uppercase' },
-  card: { borderWidth: 2, borderBottomWidth: 5, borderRadius: Radius.lg + 4, padding: Spacing.three, gap: Spacing.two },
-  cardWord: { fontFamily: Fonts.extrabold, fontSize: 24, lineHeight: 30 },
+  again: { fontFamily: Fonts.semibold, fontSize: 14 },
+  card: { borderWidth: StyleSheet.hairlineWidth, borderRadius: Radius.lg + 4, padding: Spacing.three, gap: Spacing.two },
+  cardWord: { fontFamily: Fonts.bold, fontSize: 24, lineHeight: 30 },
   cardText: { fontSize: 18, lineHeight: 26 },
   price: { alignSelf: 'stretch', flex: 1, gap: Spacing.two },
-  letter: { fontFamily: Fonts.extrabold, fontSize: 26, lineHeight: 30 },
+  letter: { fontFamily: Fonts.bold, fontSize: 26, lineHeight: 30 },
   priceLabel: { fontFamily: Fonts.semibold, fontSize: 13, lineHeight: 17 },
-  priceValue: { fontFamily: Fonts.extrabold, fontSize: 18, lineHeight: 23, fontVariant: ['tabular-nums'] },
-  receipt: { borderWidth: 2, borderRadius: Radius.lg + 4, padding: Spacing.three, gap: Spacing.two },
+  priceValue: { fontFamily: Fonts.bold, fontSize: 18, lineHeight: 23, fontVariant: ['tabular-nums'] },
+  receipt: { borderWidth: StyleSheet.hairlineWidth, borderRadius: Radius.lg + 4, padding: Spacing.three, gap: Spacing.two },
   receiptHead: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
-  receiptTitle: { flex: 1, fontFamily: Fonts.extrabold, fontSize: 18 },
+  receiptTitle: { flex: 1, fontFamily: Fonts.bold, fontSize: 18 },
   dashed: { borderTopWidth: 2, borderStyle: 'dashed', marginBottom: Spacing.one },
   receiptLine: {
     flex: 1,
@@ -520,7 +520,7 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   receiptLabel: { fontFamily: Fonts.semibold, fontSize: 15, flexShrink: 1 },
-  receiptValue: { fontFamily: Fonts.extrabold, fontSize: 16, fontVariant: ['tabular-nums'] },
+  receiptValue: { fontFamily: Fonts.bold, fontSize: 16, fontVariant: ['tabular-nums'] },
   chat: { flexDirection: 'row', alignItems: 'flex-end', gap: Spacing.two },
   avatar: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   bubble: { flex: 1, borderWidth: 2, borderRadius: 18, borderBottomLeftRadius: 4, padding: Spacing.three },

@@ -226,5 +226,5 @@ const styles = StyleSheet.create({
   statusLine: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   dot: { width: 9, height: 9, borderRadius: 5, borderWidth: 1.5 },
   rowText: { flex: 1, gap: 2 },
-  country: { fontFamily: Fonts.bold, fontSize: 17 },
+  country: { fontFamily: Fonts.semibold, fontSize: 17 },
 });

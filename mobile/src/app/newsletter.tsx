@@ -69,7 +69,7 @@ function NewsletterScreen() {
       { text: 'Send', onPress: () => run('send') },
     ]);
 
-  const input = [styles.input, { color: t.text, backgroundColor: t.card, borderColor: t.border, borderBottomColor: t.rim }];
+  const input = [styles.input, { color: t.text, backgroundColor: t.card, borderColor: t.input }];
   return (
     <ScrollView style={{ backgroundColor: t.background }} contentContainerStyle={[styles.content, { paddingHorizontal: gutter }]} contentInsetAdjustmentBehavior="automatic" keyboardShouldPersistTaps="handled">
       <StatusBar style="auto" />
@@ -137,7 +137,6 @@ const styles = StyleSheet.create({
   input: {
     minHeight: MinTapTarget + 8,
     borderWidth: StyleSheet.hairlineWidth,
-    borderBottomWidth: 3,
     borderRadius: Radius.lg,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,

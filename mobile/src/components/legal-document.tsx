@@ -72,9 +72,9 @@ function Span({ span }: { span: LegalSpan }) {
 
 const styles = StyleSheet.create({
   content: { paddingTop: Spacing.three, paddingBottom: Spacing.six, gap: Spacing.three },
-  heading: { fontFamily: Fonts.bold, fontSize: 19, lineHeight: 24, marginTop: Spacing.three },
+  heading: { fontFamily: Fonts.semibold, fontSize: 19, lineHeight: 24, marginTop: Spacing.three },
   body: { fontSize: 16, lineHeight: 24 },
-  bold: { fontFamily: Fonts.bold },
+  bold: { fontFamily: Fonts.semibold },
   link: { textDecorationLine: 'underline' },
   item: { flexDirection: 'row', gap: Spacing.two },
   bullet: { fontSize: 16, lineHeight: 24 },

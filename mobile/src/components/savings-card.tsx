@@ -21,7 +21,7 @@ export function SavingsCard() {
   const [summary] = useState<SavingsSummary>(() => savingsSummary());
   if (summary.count === 0) return null;
   return (
-    <View style={[styles.card, { backgroundColor: t.accent, borderLeftColor: t.primary }]} accessible>
+    <View style={[styles.card, { backgroundColor: t.accent }]} accessible>
       <AppText variant="label" style={{ color: t.accentForeground }}>
         {copy.result.keptTitle}
       </AppText>
@@ -38,6 +38,6 @@ export function SavingsCard() {
 }
 
 const styles = StyleSheet.create({
-  card: { borderLeftWidth: 4, borderRadius: 12, padding: Spacing.three, gap: Spacing.one },
-  value: { fontFamily: Fonts.extrabold, fontSize: 34, lineHeight: 40, fontVariant: ['tabular-nums'] },
+  card: { borderRadius: 16, padding: Spacing.three, gap: Spacing.one },
+  value: { fontFamily: Fonts.bold, fontSize: 34, lineHeight: 40, fontVariant: ['tabular-nums'] },
 });

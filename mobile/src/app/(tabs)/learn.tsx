@@ -87,15 +87,15 @@ export default function LearnScreen() {
               accessibilityLabel={[next ? l.progress(done, total) : l.allDone, stats.xp ? l.lesson.streakLine(stats.streak, stats.xp) : null]
                 .filter(Boolean)
                 .join('. ')}>
-              <Ring progress={done / total} color={t.heroText} track={t.heroText} trackOpacity={0.22} size={58} stroke={6}>
-                <AppText style={[styles.percent, { color: t.heroText }]}>{`${Math.round((done / total) * 100)}%`}</AppText>
+              <Ring progress={done / total} color={t.primary} track={t.primary} trackOpacity={0.16} size={58} stroke={6}>
+                <AppText style={[styles.percent, { color: t.text }]}>{`${Math.round((done / total) * 100)}%`}</AppText>
               </Ring>
               <View style={styles.summaryText}>
-                <AppText style={[styles.progressText, { color: t.heroText }]}>{next ? l.progress(done, total) : l.allDone}</AppText>
+                <AppText style={[styles.progressText, { color: t.text }]}>{next ? l.progress(done, total) : l.allDone}</AppText>
                 {stats.xp ? (
                   <View style={styles.stats}>
-                    <Icon name={stats.streak ? 'flame.fill' : 'bolt.fill'} size={15} tintColor={t.heroMuted} fallback={null} />
-                    <AppText style={[styles.statsText, { color: t.heroMuted }]}>{l.lesson.streakLine(stats.streak, stats.xp)}</AppText>
+                    <Icon name={stats.streak ? 'flame.fill' : 'bolt.fill'} size={15} tintColor={t.textSecondary} fallback={null} />
+                    <AppText style={[styles.statsText, { color: t.textSecondary }]}>{l.lesson.streakLine(stats.streak, stats.xp)}</AppText>
                   </View>
                 ) : null}
               </View>
@@ -103,7 +103,7 @@ export default function LearnScreen() {
             {next ? (
               <Button
                 label={`${done ? l.continue : l.start}: ${l.modules[next.module.id].title}`}
-                variant="inverse"
+                variant="primary"
                 trailingIcon="arrow.right"
                 onPress={() => lesson(next.module)}
               />
@@ -152,8 +152,8 @@ const styles = StyleSheet.create({
   body: { padding: Spacing.three, paddingTop: Spacing.four, gap: Spacing.five, paddingBottom: Spacing.six + Spacing.five },
   summary: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
   summaryText: { flex: 1, gap: 2 },
-  percent: { fontFamily: Fonts.bold, fontSize: 15, lineHeight: 18 },
-  progressText: { fontFamily: Fonts.bold, fontSize: 17, lineHeight: 22 },
+  percent: { fontFamily: Fonts.semibold, fontSize: 15, lineHeight: 18 },
+  progressText: { fontFamily: Fonts.semibold, fontSize: 17, lineHeight: 22 },
   stats: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one },
   statsText: { fontFamily: Fonts.semibold, fontSize: 14, lineHeight: 19 },
 });

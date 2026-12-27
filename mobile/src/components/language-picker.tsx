@@ -140,6 +140,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   rowText: { flex: 1, gap: 2 },
-  name: { fontFamily: Fonts.bold, fontSize: 19, lineHeight: 26 },
+  name: { fontFamily: Fonts.semibold, fontSize: 19, lineHeight: 26 },
   note: { paddingTop: Spacing.three },
 });

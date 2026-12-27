@@ -276,7 +276,7 @@ function AddPriceScreen() {
           <View
             style={[
               styles.check,
-              { backgroundColor: check.ok ? t.accent : t.muted, borderLeftColor: check.ok ? t.primary : t.moneyMarkup },
+              { backgroundColor: check.ok ? t.accent : t.muted },
             ]}>
             <AppText variant="label" style={{ color: check.ok ? t.accentForeground : t.text }}>
               {check.ok ? 'The numbers add up.' : 'The numbers don’t add up.'}
@@ -445,7 +445,6 @@ const styles = StyleSheet.create({
   unit: { width: 34 },
   check: {
     borderRadius: Radius.md,
-    borderLeftWidth: 3,
     padding: Spacing.three,
     gap: Spacing.one,
   },

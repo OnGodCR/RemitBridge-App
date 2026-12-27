@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.md,
     borderWidth: 1,
     textAlign: 'center',
-    fontFamily: Fonts.extrabold,
+    fontFamily: Fonts.bold,
     fontSize: 32,
     letterSpacing: 12,
     fontVariant: ['tabular-nums'],

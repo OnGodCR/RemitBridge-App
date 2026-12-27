@@ -5,6 +5,11 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-26 (see the sections just below; the older status after them is kept for history)
 
+## 2026-12-26: a cleaner look for the app, waiting for Angad (D284)
+
+Branch `classy-ui`, in its own folder next to this one (`RemitBridge-App-classy-ui`, a partial copy without marketing or the engine). Not merged, not built for the stores. Only looks changed. Checked in a web render at phone size: light, dark,
+Hindi on a narrow phone, and onboarding. Not seen yet: a real phone or the simulator, the largest text sizes, and the receipt steps after a photo is taken. If yes, merge into `main`, then redo the store pictures. If no, delete the branch and the folder.
+
 ## 2026-12-26: likes, comments and 2x on RemitTok (D281)
 
 Built and tested in the app. The database side is live (2026-12-26, smoke test 93/93); people get it with the next store builds. The five migrations Angad had run by hand in the SQL editor

@@ -94,6 +94,6 @@ export function SavedChecks() {
 const styles = StyleSheet.create({
   empty: { flexDirection: 'column', alignItems: 'stretch' },
   text: { flex: 1, gap: 2 },
-  title: { fontFamily: Fonts.bold, fontSize: 16, lineHeight: 21 },
+  title: { fontFamily: Fonts.semibold, fontSize: 16, lineHeight: 21 },
   cost: { alignItems: 'flex-end', gap: 2 },
 });

@@ -142,7 +142,7 @@ export default function QuoteDetail() {
       </View>
 
       {q.is_promotional ? (
-        <View style={[styles.callout, { borderLeftColor: t.primary }]}>
+        <View style={[styles.callout, { backgroundColor: t.accent }]}>
           <AppText style={[styles.calloutText, { color: t.text }]}>
             {copy.quoteDetail.promo}
           </AppText>
@@ -247,9 +247,9 @@ const styles = StyleSheet.create({
   loading: { marginVertical: Spacing.four },
   content: { padding: Spacing.three, gap: Spacing.five, paddingBottom: Spacing.six },
   head: { gap: Spacing.three },
-  figure: { fontFamily: Fonts.extrabold, fontSize: 40, lineHeight: 46, letterSpacing: -0.8, fontVariant: ['tabular-nums'] },
+  figure: { fontFamily: Fonts.bold, fontSize: 40, lineHeight: 46, letterSpacing: -0.8, fontVariant: ['tabular-nums'] },
   lede: { fontSize: 16, lineHeight: 23 },
-  callout: { borderLeftWidth: 3, paddingLeft: Spacing.three, paddingVertical: Spacing.one },
+  callout: { borderRadius: 16, padding: Spacing.three },
   calloutText: { fontFamily: Fonts.semibold, fontSize: 16, lineHeight: 23 },
   chart: { paddingTop: Spacing.three },
   note: { paddingVertical: Spacing.three, fontSize: 15, lineHeight: 21 },

@@ -117,7 +117,7 @@ export function ReceiptResult({
         <AppText muted>{mid ? s.missing : s.noMid}</AppText>
       )}
       {b && b.could_keep > 0 ? (
-        <View style={[styles.kept, { backgroundColor: t.accent, borderLeftColor: t.primary }]} accessible accessibilityLiveRegion="polite">
+        <View style={[styles.kept, { backgroundColor: t.accent }]} accessible accessibilityLiveRegion="polite">
           <AppText variant="label" style={{ color: t.accentForeground }}>
             {s.savedLabel(b.provider_name)}
           </AppText>
@@ -319,7 +319,7 @@ function BestOptionView({
       {b.could_keep > 0 ? (
         <>
           {/* Mint with a green edge, so it reads apart from the true cost above (D124). */}
-          <View style={[styles.kept, { backgroundColor: t.accent, borderLeftColor: t.primary }]} accessible accessibilityLiveRegion="polite">
+          <View style={[styles.kept, { backgroundColor: t.accent }]} accessible accessibilityLiveRegion="polite">
             <AppText variant="label" style={{ color: t.accentForeground }}>
               {s.keptLabel(b.provider_name)}
             </AppText>
@@ -335,7 +335,7 @@ function BestOptionView({
           />
         </>
       ) : (
-        <View style={[styles.rule, { borderLeftColor: t.primary }]}>
+        <View style={[styles.rule, { backgroundColor: t.accent }]}>
           <AppText>{b.same_provider ? s.keptBest(b.provider_name) : s.keptAsGood}</AppText>
         </View>
       )}
@@ -351,7 +351,7 @@ function BestOptionView({
 const styles = StyleSheet.create({
   answers: { gap: Spacing.two },
   actions: { gap: Spacing.two },
-  kept: { borderLeftWidth: 4, borderRadius: 12, padding: Spacing.three, gap: Spacing.one },
-  keptValue: { fontFamily: Fonts.extrabold, fontSize: 34, lineHeight: 40, fontVariant: ['tabular-nums'] },
-  rule: { borderLeftWidth: 3, paddingLeft: Spacing.three, gap: Spacing.one },
+  kept: { borderRadius: 16, padding: Spacing.three, gap: Spacing.one },
+  keptValue: { fontFamily: Fonts.bold, fontSize: 34, lineHeight: 40, fontVariant: ['tabular-nums'] },
+  rule: { borderRadius: 16, padding: Spacing.three, gap: Spacing.one },
 });

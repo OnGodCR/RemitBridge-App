@@ -50,7 +50,7 @@ export function CostScale({
         {/* The receipt's own mark is the dot, so it gets no tick. */}
         {above ? null : <View style={[styles.tick, { left: x - 1, backgroundColor: color, top: 22, height: 12 }]} />}
         <View style={[styles.tickLabel, { left, top: above ? 0 : 44 }]}>
-          <AppText variant="small" numberOfLines={1} style={{ color, fontFamily: strong ? Fonts.bold : Fonts.medium, textAlign: 'center' }}>
+          <AppText variant="small" numberOfLines={1} style={{ color, fontFamily: strong ? Fonts.semibold : Fonts.medium, textAlign: 'center' }}>
             {text}
           </AppText>
         </View>
@@ -147,8 +147,8 @@ export function CompareBars({ rows, label }: { rows: { key: string; name: string
       {rows.map((r, i) => (
         <View key={r.key} style={styles.barRow}>
           <View style={styles.barHead}>
-            <AppText style={{ color: t.text, fontFamily: r.strong ? Fonts.bold : Fonts.medium }}>{r.name}</AppText>
-            <AppText style={{ color: t.text, fontFamily: Fonts.bold, fontVariant: ['tabular-nums'] }}>{r.display}</AppText>
+            <AppText style={{ color: t.text, fontFamily: r.strong ? Fonts.semibold : Fonts.medium }}>{r.name}</AppText>
+            <AppText style={{ color: t.text, fontFamily: Fonts.semibold, fontVariant: ['tabular-nums'] }}>{r.display}</AppText>
           </View>
           <View style={[styles.barTrack, { backgroundColor: t.muted }]}>
             <GrowBar fraction={r.value / max} delay={i * 120} style={[styles.barFill, { backgroundColor: r.color }]} />
@@ -190,7 +190,7 @@ export function RateLine({ points, label }: { points: { key: string; name: strin
                   <AppText variant="small" numberOfLines={2} style={{ color: t.textSecondary, textAlign: 'center' }}>
                     {p.name}
                   </AppText>
-                  <AppText numberOfLines={1} style={{ color: p.strong ? t.text : t.textSecondary, fontFamily: p.strong ? Fonts.bold : Fonts.semibold, textAlign: 'center', fontVariant: ['tabular-nums'] }}>
+                  <AppText numberOfLines={1} style={{ color: p.strong ? t.text : t.textSecondary, fontFamily: p.strong ? Fonts.semibold : Fonts.semibold, textAlign: 'center', fontVariant: ['tabular-nums'] }}>
                     {p.display}
                   </AppText>
                 </View>
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
   legendRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   swatch: { width: 12, height: 12, borderRadius: 3 },
   legendLabel: { flex: 1 },
-  legendValue: { fontFamily: Fonts.bold, fontVariant: ['tabular-nums'] },
+  legendValue: { fontFamily: Fonts.semibold, fontVariant: ['tabular-nums'] },
   arrived: { gap: Spacing.two },
   arrivedTrack: { height: 22, borderRadius: Radius.sm, overflow: 'hidden' },
   arrivedFill: { height: '100%' },

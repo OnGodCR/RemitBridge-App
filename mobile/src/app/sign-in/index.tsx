@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
   art: { marginTop: Spacing.four, marginBottom: Spacing.two },
   head: { gap: Spacing.three },
   heading: {
-    fontFamily: Fonts.bold,
+    fontFamily: Fonts.semibold,
     fontSize: 28,
     lineHeight: 31,
     letterSpacing: -0.7,
