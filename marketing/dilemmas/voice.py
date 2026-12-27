@@ -14,6 +14,44 @@ S = {1: (2, 0, 141, 141, 2.9), 2: (1, 142, 256, 289, 2.6), 3: (2, 290, 412, 412,
      19: (18, 0, 141, 141, -2.45), 20: (18, 142, 267, 267, -2.45), 21: (18, 268, 401, 401, -2.45),  # The new friend, We don't need anything, Exchange-rate markup (explained properly, take 18)
      22: (18, 402, 467, 514, .6), 23: (18, 515, 541, 608, .6),  # Which took more, and "Sent" means they can spend it: both count down
      24: (18, 609, 736, 736, -2.45), 25: (18, 737, 840, 840, -2.45),  # The wrong number text, and Your cousin bought a house
+     26: (19, 0, 125, 125, -2.45),  # Amount received
+     27: (19, 126, 173, 251, 0.6),  # Sent Friday night. When does it land?
+     28: (19, 252, 281, 365, 0.6),  # A flat fee hurts a small transfer more
+     29: (19, 366, 502, 502, 2.9),  # The cousin's loan: lend it, or say you can't
+     30: (19, 503, 649, 649, -2.45),  # The support number that isn't support
+     31: (19, 650, 780, 780, -2.45),  # How much did that cost you?
+     32: (19, 781, 901, 901, 2.9),  # One transfer, two needs: the medicine or the school fees
+     33: (19, 902, 1033, 1033, -2.45),  # Total cost
+     34: (22, 0, 50, 132, 0.6),  # One $600 transfer, or six of $100?
+     35: (22, 133, 163, 255, 0.6),  # SWIFT is what moves the money
+     36: (22, 256, 378, 378, 2.9),  # Grandma wants cash: send it her way, or teach her the bank way
+     37: (22, 379, 518, 518, -2.45),  # "Pay with gift cards"
+     38: (22, 519, 633, 633, -2.45),  # I saved the money you sent
+     39: (22, 634, 756, 756, 2.9),  # Do you tell your partner how much you send?
+     40: (22, 757, 886, 886, -2.45),  # Fixed fee
+     41: (22, 887, 945, 1021, 0.6),  # Three rates on three signs. Which one is the real one?
+     42: (22, 1022, 1057, 1157, 0.6),  # The first-time rate is the rate you keep
+     43: (23, 0, 116, 116, 2.9),  # Dad's roof: pay for it now, or save up together
+     44: (23, 117, 254, 254, -2.45),  # The rate that's too good
+     45: (23, 255, 376, 376, -2.45),  # Don't tell your father
+     46: (23, 377, 491, 491, 2.9),  # Valentine's Day: flowers here, or money home
+     47: (23, 492, 633, 633, -2.45),  # Route
+     48: (23, 634, 676, 771, 0.6),  # How many banks touched it?
+     49: (23, 772, 796, 909, 0.6),  # A bank is always the cheapest way
+     50: (23, 910, 1037, 1037, 2.9),  # You got a raise: send more, or don't mention it
+     51: (23, 1038, 1175, 1175, -2.45),  # "Grandma, it's me"
+     52: (25, 0, 118, 118, -2.45),  # Did it arrive?
+     53: (25, 119, 224, 224, 2.9),  # The uncle who "knows a guy": trust him, or pay the fee
+     54: (25, 225, 360, 360, -2.45),  # Provider
+     55: (25, 361, 402, 482, 0.6),  # Find the cost that's hiding on this screen
+     56: (25, 483, 518, 618, 0.6),  # The rate on Google is the rate you'll get
+     57: (25, 619, 729, 729, 2.9),  # Your sister's tuition: all at once, or a little every month
+     58: (25, 730, 871, 871, -2.45),  # The apartment nobody can show you
+     59: (25, 872, 992, 992, -2.45),  # When are you coming home?
+     60: (25, 993, 1103, 1103, 2.9),  # They never say thank you: bring it up, or let it go
+     61: (25, 1104, 1245, 1245, -2.45),  # Cash pickup
+     62: (25, 1246, 1311, 1368, 0.6),  # First-time rate, or the normal one?
+     63: (25, 1369, 1399, 1489, 0.6),  # A transfer sent Friday evening can wait until Monday
      95: (11, 73, 111, 111, -2.2), 96: (11, 29, 72, 72, -2.2), 97: (11, 0, 28, 28, -2.2),  # endings: type in a receipt, let the app compare, the word list
      98: (9, 0, 42, 42, -2.2),  # the ending about the app's scam check, for scam videos
      99: (5, 21, 44, 44, -2.35)}  # 99 is the outro: no countdown, so the page ends a second after the last word
@@ -22,9 +60,11 @@ FIXN = {10: {17: 'like,'}, 14: {29: 'hurry,', 41: 'stop.', 42: 'And', 45: 'bank,
         16: {145: 'up,', 162: 'And,', 173: 'them,', 174: 'and'}, 17: {'10': '10', '10%.': '10%!', 241: 'And,', 259: "you'd"},
         18: {292: 'mean.', 293: 'False!', 302: 'was,', 303: 'like,', 305: 'rate,'},
         21: {317: 'India.'}, 22: {457: '19.40.', 481: '$3.'},
+        26: {40: 'India.', 88: '18', 95: '18'}, 33: {1009: '$8,'}, 34: {26: '$600', 85: '$600.', 95: '$600.', 52: '$20!'}, 37: {425: 'buy'}, 39: {710: '$200'}, 41: {967: 'deal,'}, 46: {463: '$60'},  # pesos and rupees never get a $
+        50: {912: 'got a'}, 55: {379: '$0,', 384: '18', 417: '19', 430: '19', 439: '18', 454: 'zero!'}, 56: {502: '95', 568: '93.', 596: '93,'}, 57: {693: '$100'}, 62: {1329: 'deal,', 1293: '$500.', 1313: '1,500'},
         9: {'200.': '$200.'}, 12: {'$399': '$3.99'}, 97: {'apps': "app's"}, 98: {'Remit': 'RemitBridge,', 'Bridge,': ''}}  # only in one story
 # A take read from work/say/<name>.txt gets its captions from the script, so nothing whisper misheard ends up on screen. Numbers stay as digits ($300, 95).
-SAY = {18: 'take17'}
+SAY = {18: 'take17', 22: 'take21'}
 def script(k, W):
     n = lambda t: re.sub(r"[^a-z0-9' ]", ' ', t.lower().replace('\u2019', "'").replace('-', ' ')).split()
     D = open(f'work/say/{SAY.get(k, f"take{k}")}.txt').read().replace('"', '').split(); S1 = [(t, j) for j, d in enumerate(D) for t in n(d)]; H = [(t, i) for i, x in enumerate(W) for t in n(x[2])]
@@ -56,7 +96,7 @@ for n, (k, a, c, z, tail) in S.items():
     for i in range(a, z+1):
         s = shift if i > c else 0; w = FIXN.get(n, {}).get(i) or FIXN.get(n, {}).get(W[i][2]) or FIX.get(W[i][2], W[i][2])
         if not w and n > 18 and n < 95: words[-1][1] = L(W[i][1], s); continue  # the second half of exchange-rate
-        if w.startswith((',000', '-market', '-rate', '%')): words[-1][1] = L(W[i][1], s); words[-1][2] += w; continue
+        if w.startswith((',000', '-market', '-rate', '%')) or (n > 25 and n < 95 and re.match(r'[.,]\d', w)): words[-1][1] = L(W[i][1], s); words[-1][2] += w; continue
         words.append([max(0, L(W[i][0], s)), L(W[i][1], s), w, i])
     end = (words[-1][1]+.3) if z > c else count+COUNT; dur = round(end+tail, 2)
     v = np.concatenate(y); v = np.r_[v, np.zeros(max(0, int(dur*SR)-len(v)), np.float32)][:int(dur*SR)]; v *= .8/np.abs(v).max()
