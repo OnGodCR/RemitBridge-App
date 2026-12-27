@@ -38,7 +38,7 @@ for take in day.TALK:
         for w in line.split():
             m = re.fullmatch(r'(.+)~(\d)', w); i += int(m[2]) if m else 1; out.append((m[1] if m else w).replace('_', ' '))
         captions.append([when(words[first][0]), when(words[i-1][1]), ' '.join(out).replace('- ', '-'), *(lines[2:] or [(day.CAPTION_Y, day.CAPTION_SIZE)])])
-    assert i == len(words) or lines[0] or len(words)-i < 8, (clip, 'the captions stop at word', i, 'of', len(words)); t += full
+    assert i == len(words) or lines[0] or more.get('part') or len(words)-i < 8, (clip, 'the captions stop at word', i, 'of', len(words)); t += full
 total = t
 for c, d in zip(captions, captions[1:]): c[1] = d[0] if d[0]-c[1] < 14 else c[1]+6  # hold the line until the next one, over small gaps
 captions[-1][1] = min(total, captions[-1][1]+12)
