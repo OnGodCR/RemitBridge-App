@@ -1,0 +1,30 @@
+// The paper pictures behind the "16 times a year" carousel (D258), one second a slide. The shared props are in story303.js and story443.js.
+import { kit } from './story303.js';
+import { props } from './story443.js';
+export const cue = { words: [[0, 0.01, '', 0]], count: 90, end: 90, dur: 12 };
+export function tell(k) {
+  const { C, rect, disc, oval, poly, cut, group, at, X } = k, { CREAM, RED, page, buck, app, done } = kit(k), P = props(k);
+  // 0: 12 months, and 16 coins on them.
+  page(0, C.green, (s) => { const two = [1, 4, 8, 11]; for (let i = 0; i < 12; i++) { const x = -3.05 + (i % 4) * 2.03, y = -1.35 - Math.floor(i / 4) * 1.6, r = 0.03 * ((i * 5) % 3 - 1); s.still(group(rect(1.75, 1.38, C.snow, { th: 0.07, seed: i + 3 }), at(rect(1.75, 0.3, C.pale, { th: 0.03, seed: i + 20 }), 0, 0.55, 0.07)), x, y, 0, r); (two.includes(i) ? [-0.4, 0.4] : [0]).forEach((d, j) => s.still(buck(i * 2 + j, 0.36, true), x + d, y - 0.13, 0.12, 0.1 * d)); } });
+  // 1: a gumball machine with 16 fees in it.
+  page(1, CREAM, (s) => { s.still(poly([[-1.35, 0], [1.35, 0], [1.75, -2.2], [-1.75, -2.2]], C.green, { th: 0.25, seed: 2 }), 0, -3.75, 0.1); s.still(disc(2.05, '#dfeee7', { th: 0.08, seed: 3 }), 0, -2.15, -0.05); s.still(rect(1.5, 0.34, C.deep, { r: 0.12, th: 0.2, seed: 4 }), 0, -0.1, 0.12); s.still(rect(2.9, 0.4, C.deep, { r: 0.1, th: 0.3, seed: 5 }), 0, -3.85, 0.2);
+    let n = 0; [[4, -3.35], [5, -2.75], [4, -2.15], [3, -1.55]].forEach(([c, y], r) => { for (let i = 0; i < c; i++) s.still(buck(n, 0.35, true), (i - (c - 1) / 2) * 0.7, y, 0.08 + 0.02 * r, 0.3 * (n++ % 3 - 1)); });
+    s.still(disc(0.42, C.gold, { th: 0.12, seed: 6 }), 0, -4.55, 0.4); s.still(rect(0.62, 0.15, C.goldDk, { r: 0.06, th: 0.08, seed: 7 }), 0, -4.55, 0.53, 0.5); s.still(rect(1.0, 0.4, C.night, { r: 0.1, th: 0.03, seed: 8 }), 0, -5.2, 0.36); });
+  // 2: school shoes and medicine.
+  const shoe = (c, seed) => group(poly([[-1.5, -0.55], [-1.55, 0.35], [-1.4, 0.95], [-0.75, 1.0], [-0.55, 0.55], [0.1, 0.4], [0.7, 0.0], [1.35, -0.1], [1.65, -0.35], [1.65, -0.55]], c, { th: 0.2, seed, wob: 0.01 }), at(rect(3.4, 0.3, C.snow, { r: 0.12, th: 0.26, seed: seed + 1 }), 0.05, -0.66, -0.02), ...[0, 1, 2].map((i) => at(rect(0.5, 0.1, C.snow, { r: 0.04, th: 0.05, seed: seed + 3 + i }), -0.35 + i * 0.36, 0.42 - i * 0.17, 0.2, 0.75)), at(oval(0.3, 0.1, C.gold, { th: 0.03, seed: seed + 7 }), -1.1, 0.1, 0.2, 0.1));
+  page(2, C.mint, (s) => { s.still(X.pillBottle(), 2.55, -3.45, 0, 0.06, 1.02); s.still(shoe(C.deep, 5), -1.6, -2.75, 0, 0.05, 1.15); s.still(shoe(C.green, 15), -1.25, -4.4, 0.5, -0.03, 1.15); });
+  // 3: not much in the fridge.
+  page(3, CREAM, (s) => { s.still(rect(3.9, 5.4, C.pale, { r: 0.25, th: 0.3, seed: 2 }), -0.95, -2.85, -0.2); s.still(rect(3.3, 4.8, '#e6f1ec', { r: 0.12, th: 0.03, seed: 3 }), -0.95, -2.85, 0.11); [-1.75, -3.2, -4.6].forEach((y, i) => s.still(rect(3.3, 0.14, C.mid, { th: 0.2, seed: 4 + i }), -0.95, y, 0.14));
+    s.still(poly([[0, 2.7], [1.9, 2.35], [1.9, -3.0], [0, -2.7]], C.mid, { th: 0.12, seed: 8 }), 1.05, -2.85, 0.15); s.still(rect(0.14, 1.3, C.gold, { r: 0.05, th: 0.12, seed: 9 }), 2.6, -2.7, 0.3); [-2.0, -3.9].forEach((y, i) => s.still(poly([[0, 0], [1.25, -0.08], [1.25, -0.6], [0, -0.5]], '#cfe6dd', { th: 0.06, seed: 10 + i }), 1.25, y, 0.29));
+    s.still(group(rect(0.72, 1.0, C.snow, { th: 0.14, seed: 12 }), at(poly([[-0.36, 0], [0.36, 0], [0.22, 0.32], [-0.22, 0.32]], C.pale, { th: 0.14, seed: 13 }), 0, 0.5), at(rect(0.71, 0.28, C.green, { th: 0.02, seed: 14 }), 0, 0.05, 0.14)), -1.75, -2.62, 0.3); s.still(oval(0.26, 0.34, '#f3e2c2', { th: 0.16, seed: 15 }), -0.1, -4.2, 0.3, 0.1); });
+  // 4: one truck, both coins, one toll.
+  const wheel = (x) => group(disc(0.55, C.night, { th: 0.16, seed: 10 + x }), at(disc(0.24, C.snow, { th: 0.04, seed: 11 }), 0, 0, 0.16));
+  page(4, C.mint, (s) => { s.still(rect(11, 1.0, '#6d7f78', { th: 0.05, seed: 2 }), 0, -5.35, -0.2); for (let i = 0; i < 5; i++) s.still(rect(0.9, 0.12, C.snow, { th: 0.02, seed: 3 + i }), -3.8 + i * 1.9, -5.25, -0.13); s.still(buck(1, 0.92), -2.95, -3.05, 0, 0.05); s.still(buck(2, 0.92), -1.15, -3.05, 0, -0.05); s.still(rect(4.3, 0.55, C.gold, { th: 0.25, seed: 4 }), -2.05, -4.1, 0.1);
+    s.still(poly([[0, -0.3], [1.95, -0.3], [1.95, 0.75], [1.35, 0.95], [1.0, 1.85], [0, 1.85]], C.green, { th: 0.25, seed: 5 }), 0.15, -4.1, 0.1); s.still(poly([[0, 0], [0.85, 0], [0.58, 0.72], [0, 0.72]], '#dfeee7', { th: 0.03, seed: 6 }), 0.4, -3.2, 0.36); s.still(wheel(1), -3.05, -4.65, 0.3); s.still(wheel(2), 1.1, -4.65, 0.3);
+    s.still(rect(0.3, 3.3, C.deep, { th: 0.2, seed: 7 }), 3.4, -3.75, 0); s.still(group(disc(0.92, RED, { th: 0.12, seed: 8 }), at(P.say('$5', 0.76, C.snow), 0, 0, 0.12)), 3.35, -1.75, 0.2, 0.05); });
+  // 5: a rooster on a weather vane.
+  page(5, C.gold, (s) => { s.still(poly([[-3.4, -1.6], [3.4, -1.6], [0, 0.35]], C.deep, { th: 0.2, seed: 2 }), 0, -4.6, 0); s.still(rect(0.2, 3.0, C.night, { th: 0.12, seed: 3 }), 0, -3.2, -0.1); const g = group(rect(5.6, 0.2, C.night, { th: 0.1, seed: 4 }), at(poly([[0, 0.5], [0.95, 0], [0, -0.5]], C.night, { th: 0.1, seed: 5 }), 2.5, 0), at(poly([[-0.75, 0.42], [0.2, 0.12], [0.2, -0.12], [-0.75, -0.42]], C.night, { th: 0.1, seed: 6 }), -2.5, 0));
+    g.add(at(poly([[-0.2, 0.05], [0.2, 0.05], [0.95, 0.75], [1.15, 1.7], [1.35, 2.0], [0.95, 2.35], [0.6, 2.2], [0.4, 1.45], [-0.3, 1.2], [-0.95, 1.55], [-1.3, 2.35], [-1.75, 2.3], [-1.95, 1.75], [-1.7, 0.95], [-1.1, 0.45]], C.green, { th: 0.12, seed: 7 }), 0, 0, 0.05), at(poly([[-0.3, -0.05], [-0.35, 0.3], [-0.14, 0.18], [-0.02, 0.42], [0.12, 0.18], [0.32, 0.26], [0.25, -0.1]], RED, { th: 0.08, seed: 8 }), 0.85, 2.32, 0.03), at(poly([[0, 0.14], [0.42, 0], [0, -0.14]], C.snow, { th: 0.08, seed: 9 }), 1.24, 1.98, 0.06), at(disc(0.09, C.snow, { th: 0.03 }), 0.98, 2.06, 0.18), at(poly([[-0.8, 0.45], [0.35, 0.3], [0.1, -0.2], [-0.45, -0.2]], C.mid, { th: 0.05, seed: 10 }), -0.05, 0.85, 0.17)); s.still(g, 0, -3.1, 0.2, 0.05, 1.0); });
+  app(6);
+  return done;
+}

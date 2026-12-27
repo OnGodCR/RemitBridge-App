@@ -1,0 +1,27 @@
+// The paper pictures behind the "sent isn't there yet" carousel (D258), one second a slide. The shared props are in story303.js and story401.js.
+import { kit } from './story303.js';
+import { props } from './story401.js';
+export const cue = { words: [[0, 0.01, '', 0]], count: 90, end: 90, dur: 12 };
+export function tell(k) {
+  const { THREE, C, cut, rect, disc, oval, poly, group, at, X, WHO, inHand } = k, { CREAM, RED, page, buck, app, done } = kit(k), { env, check, lock, shape } = props(k);
+  WHO.waiter = { skin: '#9c6a45', style: 'short', top: C.snow, vest: C.night, seed: 6 };
+  // 0: the phone has a check mark, and her purse is empty.
+  page(0, C.green, (s) => { const ph = X.phone(5.0, { seed: 4, screen: C.mint }); ph.add(at(disc(0.8, C.green, { th: 0.08, seed: 5 }), 0, 0.35, 0.2), at(check(0.5, C.snow, 6), 0, 0.3, 0.29), at(rect(1.3, 0.16, C.pale, { th: 0.03, seed: 7 }), 0, -0.95, 0.2), at(rect(0.85, 0.16, C.pale, { th: 0.03, seed: 8 }), 0, -1.3, 0.2)); s.still(ph, -2.35, -3.3, 0, 0.06);
+    s.who('mama', 1.95, -3.85, 0.96, 0.1, [[-1, { ls: 22, le: -58, rs: 22, re: -58, lx: -0.1, ly: -1, mouth: 'sad', tiltB: -0.8, lift: 0.5 }]]); s.still(group(rect(2.3, 1.15, C.gold, { r: 0.25, th: 0.25, seed: 9 }), at(rect(2.0, 0.55, C.night, { r: 0.2, th: 0.05, seed: 10 }), 0, 0.42, 0.24), at(rect(2.36, 0.2, C.goldDk, { r: 0.08, th: 0.33, seed: 11 }), 0, 0.1, 0)), 1.95, -4.55, 1.0, -0.02); });
+  // One page for each section of the blog post. 1: a waiter reading the order back.
+  page(1, CREAM, (s) => { s.who('waiter', -1.2, -4.1, 1.05, 0.1, [[-1, { ls: 12, le: -112, rs: 70, re: 60, lx: 0.8, ly: -0.2, mouth: 'talk', lift: 0.5 }]]); s.still(poly([[-0.05, 0], [-0.5, 0.26], [-0.5, -0.26]], RED, { th: 0.1, seed: 3 }), -1.2, -4.35, 0.5); s.still(poly([[0.05, 0], [0.5, 0.26], [0.5, -0.26]], RED, { th: 0.1, seed: 4 }), -1.2, -4.35, 0.5); s.still(disc(0.13, '#7d2417', { th: 0.14, seed: 5 }), -1.2, -4.35, 0.5);
+    const n = group(rect(2.5, 3.6, C.snow, { th: 0.12, seed: 6 }), at(rect(2.5, 0.4, C.green, { th: 0.15, seed: 7 }), 0, 1.65, 0)); [0.85, 0.05, -0.75].forEach((y, i) => { n.add(at(rect([1.15, 1.35, 0.95][i], 0.15, C.mint2, { th: 0.02, seed: 8 + i }), 0.32, y, 0.12), at(check(0.26, C.green, 12 + i), -0.8, y, 0.12)); }); s.still(n, 2.75, -2.9, 0.9, -0.08); });
+  // 2: out of one jar and into the other one.
+  page(2, C.mint, (s) => { s.still(rect(11, 1.2, C.pale, { th: 0.1, seed: 2 }), 0, -5.6, -0.3); const jar = (n) => group(rect(2.5, 3.0, '#eef6f2', { r: 0.45, th: 0.06, seed: n }), at(rect(2.2, 2.7, '#d3e8df', { r: 0.35, th: 0.02, seed: n + 1 }), 0, 0, 0.06), at(rect(2.1, 0.3, C.snow, { r: 0.1, th: 0.16, seed: n + 2 }), 0, 1.55, 0));
+    s.still(jar(3), 2.15, -3.6, 0); for (let i = 0; i < 9; i++) s.still(buck(i, 0.4), 1.4 + (i % 3) * 0.75, -4.6 + Math.floor(i / 3) * 0.72, 0.12 + 0.02 * i, 0.1 * (i % 3 - 1)); s.still(jar(9), -2.45, -2.1, 0.1, -1.05); [[-2.0, -2.35], [-1.25, -1.85]].forEach(([x, y], i) => s.still(buck(20 + i, 0.4), x, y, 0.3, 0.3)); [[0.15, -1.0], [1.2, -0.75], [1.95, -1.35]].forEach(([x, y], i) => s.still(buck(30 + i, 0.4), x, y, 0.5, 0.2 * i)); });
+  // 3: cutting the string that could pull it back.
+  page(3, CREAM, (s) => { const rope = (pts, n) => { for (let i = 0; i < pts.length - 1; i++) { const [a, b] = [pts[i], pts[i + 1]], d = Math.hypot(b[0] - a[0], b[1] - a[1]); s.still(rect(d + 0.08, 0.13, i % 2 ? C.goldDk : C.gold, { r: 0.05, th: 0.08, seed: n + i, wob: 0.01 }), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.1 + 0.002 * (i % 2), Math.atan2(b[1] - a[1], b[0] - a[0])); } };
+    rope(Array.from({ length: 8 }, (_, i) => [-5 + i * 0.62, -2.35 - 0.35 * Math.sin(i * 0.55)]), 3); rope([[0.35, -2.6], [0.75, -2.55], [1.15, -2.7], [1.5, -2.9]], 13); s.still(buck(3, 1.35), 2.4, -3.4, 0.05, -0.08); s.still(disc(0.17, C.night, { th: 0.03, seed: 15 }), 1.5, -2.72, 0.2); const sc = X.scissors(); sc.userData.open(0.5); s.still(sc, -0.15, -4.35, 0.5, 0.0, 0.72); });
+  // 4: she's at the pharmacy, and he can't hand it to her yet.
+  page(4, C.gold, (s) => { s.still(rect(11, 0.28, C.goldDk, { th: 0.2, seed: 2 }), 0, -1.75, -0.35); [[-3.7, C.snow], [-2.95, C.mid], [-0.5, C.pale], [0.25, C.snow], [1.0, C.green], [3.6, C.mid]].forEach(([x, c], i) => s.still(group(rect(0.55, 0.8, c, { r: 0.08, th: 0.12, seed: 3 + i }), at(rect(0.42, 0.2, '#fdf3cf', { r: 0.05, th: 0.13, seed: 9 + i }), 0, 0.5)), x, -1.2, -0.2));
+    s.who('waiter', 2.05, -3.75, 0.8, 0, [[-1, { ls: 14, le: -30, rs: 26, re: -58, lx: -0.8, ly: -0.1, mouth: 'flat', tiltB: -0.4 }]]); s.who('mama', -2.1, -4.15, 0.86, 1.1, [[-1, { ls: 10, le: 8, rs: 60, re: 78, lx: 0.8, ly: 0.05, mouth: 'sad', tiltB: -0.7, lift: 0.5 }]], undefined, inHand(1, k.phoneBack(), -0.1, 0, 0.35)); s.still(rect(7.2, 2.0, C.deep, { th: 0.3, seed: 15 }), 3.0, -5.75, 0.8); s.still(X.pillBottle(), 2.05, -4.35, 1.1, 0.03, 0.46); });
+  // 5: three steps up to a lock.
+  page(5, C.mint, (s) => { [[-2.75, 1.0, C.pale], [0, 2.0, C.mid], [2.75, 3.0, C.green]].forEach(([x, h, c], i) => s.still(rect(2.85, h + 0.6, c, { th: 0.25, seed: 2 + i }), x, -5.9 + (h + 0.6) / 2, 0.05 * i)); s.still(group(rect(1.5, 1.7, C.snow, { th: 0.08, seed: 6 }), at(rect(0.9, 0.12, C.mint2, { th: 0.02, seed: 7 }), 0, 0.5, 0.08), at(check(0.4, C.green, 8), 0, -0.2, 0.08)), -2.75, -3.4, 0.3, 0.05); s.still(buck(4, 0.85), 0, -2.4, 0.4, -0.05); s.still(lock(C.gold, C.goldDk, 9), 2.75, -1.6, 0.5, 0.03, 0.98); });
+  app(6);
+  return done;
+}

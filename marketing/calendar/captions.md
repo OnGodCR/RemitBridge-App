@@ -67,7 +67,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-01-10-3: Don't get fooled by the big speed number, look at how they got it. #crypto #blockchain #fintech
 2027-01-10-4: Find an old receipt and try this, and your name gets covered on your phone first. #sendingmoney #appdev #moneytips
 2027-01-11-2: If your family was waiting on $200, what would you want most? #blockchain #fintech #remittance
-2027-01-11-3: This is the blockchain trilemma for people who send money home. #blockchain #crypto #remittance
+2027-01-11-3: Check these 7 things before you use a new crypto way to send money home. #blockchain #crypto #remittance
 2027-01-11-4: Which one do you use, a wire, an app, a counter, a friend with an envelope or crypto? #sendingmoney #moneytips #remittance
 2027-01-12-1: Nobody calls it a fee, so you have to go looking for it. #exchangerate #wordoftheday #moneytips
 2027-01-12-2: Everybody uses $200 as the example, me too, but the real average to Mexico is $488. #remittance #fintech #mexico
@@ -119,3 +119,41 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-01-24-2: The numbers are made up, but the one with the fee really can win. #zerofees #sendingmoney #exchangerate
 2027-01-24-3: A flat fee or a percent, which one is better for what you send? #moneytips #sendingmoney #immigrantfamily
 2027-01-24-4: Have you ever added up a whole year of it? #sendingmoney #moneytips #appdev
+2027-01-25-3: Do you know what all the numbers on your money transfer receipt mean? #moneytransfer #immigrantfamily #moneytips
+2027-01-26-3: Google and your money transfer app have different exchange rates, and here’s why. #exchangerate #sendingmoney #immigrantfamily
+2027-01-27-3: Somebody paid $9.95 to send $200 to Mexico, and the fee was only $6 of it. #mexico #sendingmoney #remittances
+2027-01-28-3: Check these 5 things before you press send on money for your family. #sendingmoney #immigrantfamily #moneytips
+2027-01-29-3: Check these 5 things before you send money to the Philippines. #philippines #ofw #sendingmoney
+2027-01-30-3: The World Bank says sending $200 home costs 6.36% on average, and that’s $12.72. #remittances #sendingmoney #immigrantfamily
+2027-01-31-3: Do you use your bank or an app when you send money home? #sendingmoney #banking #immigrantfamily
+2027-02-01-3: You can check if your app’s exchange rate is fair in like a minute. #exchangerate #sendingmoney #moneytips
+2027-02-02-3: Sending $50 home can cost the same $5 as sending $500, so the small ones hurt more. #sendingmoney #moneytips #immigrantfamily
+2027-02-03-3: A $0 fee can still cost your family money, and here’s where it goes. #hiddenfees #sendingmoney #immigrantfamily
+2027-02-04-3: Did you ever see an ad that says you can send money home for $0? #hiddenfees #sendingmoney #moneytips
+2027-02-05-3: Tết is on Saturday, so check if your family can get the money before you send it. #tet #vietnam #vietnameseamerican
+2027-02-06-3: The World Bank says sending $200 cost 4.85% on a phone and 7.16% at a counter in early 2025. #remittances #sendingmoney #moneytips
+2027-02-07-3: Do you pay with your debit card or your bank account when you send money home? #sendingmoney #debitcard #moneytips
+2027-02-08-3: Get these 5 things ready before you send money home for the first time. #sendingmoney #immigrantfamily #moneytips
+2027-02-09-3: If your app says the fee is $0, it could be making money off your exchange rate. #hiddenfees #exchangerate #sendingmoney
+2027-02-10-3: Do you send your family a little every month, or a lot at once? #sendingmoney #immigrantfamily #remittances
+2027-02-11-3: Save this for when somebody back home needs money really fast. #immigrantfamily #sendingmoney #scamawareness
+2027-02-12-3: These 5 things can make the money you send to family in Mexico late, or make it less. #mexico #sendmoneyhome #remittances
+2027-02-13-3: In 2023 the average person sent money to Mexico 16 times, says the Inter-American Dialogue, so what do the fees add up to? #mexico #moneytips #remittances
+2027-02-14-3: Should the money you send home go in your mom’s bank account, or should she pick up cash? #sendmoneyhome #immigrantfamily #remittances
+2027-02-15-3: Do these 5 things before you send home a lot of money, like for a wedding or a hospital bill. #sendmoneyhome #moneytips #remittances
+2027-02-16-3: If you send $200 home, how much does your mom actually get? #exchangerate #sendmoneyhome #remittances
+2027-02-17-3: When somebody back home gets sick or loses their job, the money you send is kinda their insurance. #immigrantfamily #sendmoneyhome #remittances
+2027-02-18-3: Do these 5 things and your mom or dad can send money home without calling you every time. #immigrantparents #sendmoneyhome #moneytips
+2027-02-19-3: What do IFSC, NEFT and UTR even mean when you send money to India? #india #sendmoneytoindia #remittances
+2027-02-20-3: The average person sending money to Mexico sent $488 in 2023, says the Inter-American Dialogue, so check that amount. #mexico #moneytips #remittances
+2027-02-21-3: When you send money home, is it worth paying more for it to get there fast? #sendmoneyhome #moneytips #remittances
+2027-02-22-3: You sent money home and it’s still not there, so what do you do first? #sendmoneyhome #moneytips #remittances
+2027-02-23-3: Why does the app say sent when your mom’s bank says there’s no money? #moneyexplained #sendmoneyhome #remittances
+2027-02-24-3: Why can it take 5 days for money to get from your bank to your mom’s bank? #moneyexplained #sendmoneyhome #remittances
+2027-02-25-3: Check these 5 things before your mom goes to pick up the cash you sent home. #cashpickup #sendmoneyhome #remittances
+2027-02-26-3: What do InstaPay and PESONet even mean when you send money to the Philippines? #philippines #ofw #remittances
+2027-02-27-3: If you send money home from your bank on a Friday, it could sit there for 72 hours. #moneytips #sendmoneyhome #remittances
+2027-02-28-3: That really good exchange rate might only be for the first time you send money home. #exchangerate #moneytips #remittances
+2027-03-01-3: Ask your mom these 5 questions before you pick cash pickup or a bank deposit. #cashpickup #sendmoneyhome #remittances
+2027-03-02-3: Why can sending $200 to one country cost more than sending it to another one? #sendmoneyhome #moneyexplained #remittances
+2027-03-03-3: If SWIFT only sends a message, who actually moves the money to your mom’s bank? #swift #moneyexplained #remittances
