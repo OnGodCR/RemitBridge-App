@@ -36,7 +36,7 @@ Links to the old tabs still work.
   one marked `elsewhere`, because nobody gets a DM there.
 - **YouTube:** only the title from `calendar/youtube.md` (D268): one short line, no period, no hashtags, no link, and an empty description. An OK doesn't cover the title,
   so if one changes after he approves the post, tell him.
-- **His face:** every video with him in it ends on his "comment REMIT" line and gets angad.buildz as a collaborator on Instagram and YouTube (never on Facebook). **On TikTok it goes up from angad.buildz itself**, with @remitbridgelabs added (D285).
+- **His face:** every video with him in it ends on his "comment REMIT" line and gets angad.buildz as a collaborator on Instagram and YouTube (never on Facebook). **On TikTok it goes up from angad.buildz itself**, with RemitBridge as a full collaborator (D285, D286).
 - **Songs:** a scheduled task in the Claude app, `refresh-song-list`, redoes `songs.json` on the 1st and 15th.
 - **What the numbers say:** `dashboard.py insights` prints the usual views on each platform, how each time of day, weekday and kind of post does
   next to that, and when every post went up. Run `live` first, so the numbers are today's. It names a winner only once five posts share a time.
@@ -75,7 +75,7 @@ The browser tools take 10 MB a file, so a bigger video goes up in pieces and is 
 3. Join them in order as one `File`, compare its SHA-256 with `shasum -a 256`, and only then hand it to the site's own file input with a `change` event.
 
 - **Facebook and Instagram:** Meta Business Suite's reel page posts a video to both at once, and its post page does the same for a carousel of up to 10 pictures.
-- **TikTok:** the Studio page takes videos, and carousels on its Photos tab. It has no setting for a collaborator: that's only in the phone app, before posting. Videos with his face go up from angad.buildz, signed in to TikTok in a second Chrome profile, and @remitbridgelabs goes in the caption unless he posts it from his phone with the invite. Everything else goes up from remitbridgelabs in his usual Chrome (D285). TikTok's website can't switch accounts, only log out, so never swap them in one profile. Look at the account name before pressing Post.
+- **TikTok:** the Studio page takes videos, and carousels on its Photos tab. It has no setting for a collaborator: that's only in the phone app, before posting. Videos with his face go up from angad.buildz, signed in to TikTok in a second Chrome profile, and RemitBridge has to be a full collaborator, never only a tag in the caption (D286), so the last step happens in the phone app. Everything else goes up from remitbridgelabs in his usual Chrome (D285). TikTok's website can't switch accounts, only log out, so never swap them in one profile. Look at the account name before pressing Post.
 - One agent per platform, all at once, each in its own tab (Angad, December 26: "it just needs to be a lot faster").
 
 ## Where it runs

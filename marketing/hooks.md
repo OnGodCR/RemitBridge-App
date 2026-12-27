@@ -4,6 +4,15 @@ Read this before writing any post. A hook is the first few seconds, the part tha
 
 Every view count below was read that day and has moved since. A hit has some luck in it, so treat these as strong hints. I add our own numbers here once we have enough posts to learn from.
 
+0) The rule that beats the others: overexplain, right from the first sentence
+   _Angad, December 27, 2026, about the finished AI videos: they "underexplain, esp in the hook", and clarity is "ABSOLUTELY NEEDED"._
+   a) Somebody scrolling has no idea who we are. The first sentence says what the video is about, and that it's for them: "If you send money back home, your mom could be getting less money than you think."
+   b) Reach immigrants in the first two seconds. "If you moved to America", "your mom back home", "you send money home every month".
+   c) Name the thing every time. Less money, the app's exchange rate, the five dollar fee. If somebody could ask "less what?", it isn't clear yet.
+   d) If it's a scam video, say it's a scam and who it goes after before you read the message.
+   e) Put that first sentence on the screen from the first frame.
+   f) Where a rule below says to hold something back or start in the middle, this one wins. Hold back the answer, never the topic.
+
 1) The five rules
    a) Start with a person in trouble. A family, a phone, a decision. The fee, the word or the app comes after.
    b) Say one thing that doesn't add up, inside three seconds. Everybody should get it with no background.
@@ -89,7 +98,7 @@ Every view count below was read that day and has moved since. A hit has some luc
    f) I skipped the percentages all over marketing blogs, like how many people leave in three seconds. They disagree with each other and I couldn't trace them.
 
 12) Check this before anything gets made
-   a) Would somebody who has never sent money home still want to know what happens?
+   a) Read only the first sentence to a stranger. Do they know it's about sending money home to family?
    b) Cover the sound. Does the first frame make sense? Now cover the picture. Does the first sentence?
    c) Can you say the problem in one breath?
    d) Is it true? A made-up example says so, and a real number has its source and date.
