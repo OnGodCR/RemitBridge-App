@@ -26,3 +26,4 @@ STILLS = [
 ]
 # The build-up starts on "And that's exactly" and lands on the app's name.
 SOUNDS = [(at(71), 'rise'), (at(71), 'hit')]
+MUSIC = 'warm'

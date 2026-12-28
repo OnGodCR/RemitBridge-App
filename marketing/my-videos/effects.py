@@ -28,5 +28,8 @@ track = np.zeros(int(length*SR)+SR); last = {}
 for at, kind, _ in sorted(json.loads((work/'over.json').read_text())):
     if at < .3 or at-last.get(kind, -9) < .5: continue
     y, lead = KIND[kind][0](); y = y/np.abs(y).max()*db(KIND[kind][1]); s = max(0, int((at-lead)*SR)); track[s:s+len(y)] += y; last[kind] = at; print(f'{at:5.1f} s  {kind}')
+if getattr(day, 'MUSIC', None):
+    import music
+    voice = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32); bed = music.under(voice, day.MUSIC); track[:len(bed)] += bed[:len(track)]; print('music:', day.MUSIC)
 fx = work/'fx.f32'; fx.write_bytes(track[:int(length*SR)].astype(np.float32).tobytes())
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', fx, '-filter_complex', '[0:a][1:a]amix=inputs=2:normalize=0:duration=first,alimiter=limit=.84:level=0[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', str(SR), '-movflags', '+faststart', out], check=True); fx.unlink(); print(out)
