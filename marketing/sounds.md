@@ -28,3 +28,5 @@ I read 82 of his TikToks on December 27, 2026, and 71 of those were from this ye
 4. **Instagram and YouTube:** from the phone app, where you can pick songs like these.
 5. **Facebook:** Claude adds it in Meta Business Suite, which only puts music on the Facebook copy.
 6. A song may be missing on a business account. Then it goes up without one, or with one of our own quiet instrumentals (`my-videos/music.py`).
+
+The dashboard's Music tab shows the same list from `dashboard/music.json`, so change both.

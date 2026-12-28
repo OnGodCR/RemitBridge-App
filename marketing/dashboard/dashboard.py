@@ -19,7 +19,7 @@ it there, and runs a copy here for trying changes.
   dashboard.py read <platform> < reading.json               save numbers that were read by hand. The platform "website" takes {"sites": ..., "people": ..., "stores": ...}
 
 Claude's side is in git: calendar.json is the plan (../calendar/plan.py makes it), posts.json is what got made and where it's up, and
-docs.json is the list of Google Docs, jobs.json is what Claude does over and over, and songs.json is the songs to pick from. Angad's
+docs.json is the list of Google Docs, jobs.json is what Claude does over and over, songs.json is the trending songs, and music.json is the ones for his own videos. Angad's
 side is marks.json: what he filmed, approved, rewrote or wants changed, and when Claude last read it. That, the numbers and the pictures are in data/ here and in a
 private database on the live site (store.py). The live site never holds a video: data/drive.json has the Google Drive link of each one that isn't up yet ({id: link}). A reading is {"followers": 1, "posts": {"<id>": {"views": 4, "likes": 2}}}. Leave a number out when the platform
 doesn't show it: a blank is honest, a made-up 0 isn't."""
@@ -138,7 +138,7 @@ def build(today=None):
         p['late'] = p['state'] not in ('posted', 'skipped') and p['date'] < today
         p['face'] = p.get('face', 'film' in p or 'of' in p)
     every = marks.get('all', {})
-    return {'talk': every.get('talk', []), 'seen': None if every.get('unread') else every.get('read'), 'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'insights': insights(out, numbers), 'platforms': list(PLATFORMS), 'connected': on, 'ends': {'instagram': ends}, 'web': web, 'docs': load(HERE / 'docs.json', []), 'jobs': load(HERE / 'jobs.json', []), 'songs': load(HERE / 'songs.json', {})}
+    return {'talk': every.get('talk', []), 'seen': None if every.get('unread') else every.get('read'), 'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'insights': insights(out, numbers), 'platforms': list(PLATFORMS), 'connected': on, 'ends': {'instagram': ends}, 'web': web, 'music': load(HERE / 'music.json', {}), 'docs': load(HERE / 'docs.json', []), 'jobs': load(HERE / 'jobs.json', []), 'songs': load(HERE / 'songs.json', {})}
 
 
 PARTS = [(5, 'Early morning', '5 to 8 am'), (8, 'Morning', '8 to 11 am'), (11, 'Midday', '11 am to 2 pm'), (14, 'Afternoon', '2 to 5 pm'), (17, 'Evening', '5 to 9 pm'), (21, 'Late night', '9 pm to 5 am')]

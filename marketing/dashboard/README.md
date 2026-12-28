@@ -15,8 +15,9 @@ Five places (Angad, 2026-12-26: "there's a lot of tabs right now"). Don't add a 
   go back to Claude's version. A half-written one stays in his browser until he saves or cancels.
 - **Analytics:** Overall (every impact number on one page, with text to paste into applications, D277), Social, Website (both websites, D275), App (downloads from both stores, D279) and Posts (every post that is up).
   Each opens with one plain sentence, and the rest folds away. Keep it that way: he wants to get it at a glance.
-- **Claude:** Docs is every Google Doc Claude has written for Angad (`docs.json`), Jobs is the jobs Claude does over and over, with when each was last done (`jobs.json`), and Songs is 30 to 50 to pick from (`songs.json`), so he can
+- **Claude:** Docs is every Google Doc Claude has written for Angad (`docs.json`), Jobs is the jobs Claude does over and over, with when each was last done (`jobs.json`), so he can
   see it's happening (D265).
+- **Music:** the songs for the videos he talks in, with how to add one (`music.json`, D305), and Trending, the 30 to 50 for carousels (`songs.json`). Asked for on December 28, 2026.
 
 Links to the old tabs still work.
 

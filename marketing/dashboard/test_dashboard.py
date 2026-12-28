@@ -113,6 +113,7 @@ class Dashboard(unittest.TestCase):
     def test_songs_and_jobs(self):
         got = json.loads(self.call('GET', '/data')[1]); s = got['songs']; self.assertTrue(30 <= len(s['list']) <= 50); self.assertEqual(len({x['title'] for x in s['list']}), len(s['list'])); self.assertRegex(s['checked'], r'^2\d{3}-\d\d-\d\d$')
         for x in s['list']: self.assertTrue(x['title'] and x['artist'] and x['why'] and x['for'] in s['uses'] and x['from'] in s['from'])
+        m = got['music']; self.assertEqual(len(m['list']), 8); self.assertTrue(m['steps'] and not m['list'][0]['sings'] and all(x['title'] and x['artist'] and x['where'] and x['use'] for x in m['list']))  # the songs for his own videos (D305)
         for j in got['jobs']: self.assertTrue(j['title'] and j['about'] and j['when'] and j['kind'] in ('auto', 'post'))
 
     def state(self, i): return next(p['state'] for p in d.build('2026-12-25')['posts'] if p['id'] == i)
