@@ -1,7 +1,7 @@
 // The page. Everything it shows comes from /data, and it draws again after every change.
 const $ = (s, el = document) => el.querySelector(s), main = $('#main');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const NAMES = { tiktok: 'TikTok', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', website: 'Vercel', apple: 'App Store', google: 'Google Play' }, SLOTS = { ai: 'AI video', camera: 'You explain', carousel: 'Carousel', misc: 'Misc' };
+const NAMES = { tiktok: 'TikTok', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', website: 'Vercel', apple: 'App Store', google: 'Google Play' }, SLOTS = { ai: 'AI video', camera: 'You explain', carousel: 'Carousel', misc: 'Misc', trial: 'Trial reel' };
 const STATES = { posted: 'Posted', review: 'Needs your OK', changes: 'You asked for a change', approved: 'Approved', editing: 'Claude is editing it', idea: 'Not made yet', script: 'Script needs your OK', waiting: 'Waits for the long video', needs: 'Needs you to film it', skipped: 'Skipped' };
 // Five places (Angad, 2026-12-26: "a lot of tabs"). Approvals are on Home, filming is in Scripts, every number is in Analytics, and Claude's own side is in Claude.
 const TABS = { home: 'Home', calendar: 'Calendar', scripts: 'Scripts', music: 'Music', results: 'Analytics', claude: 'Claude' };

@@ -731,5 +731,30 @@
  },
  "2027-01-27-1": {
   "made": "2026-12-27T19:07:47-08:00"
+ },
+ "trial-1": {
+  "date": "2026-12-28",
+  "title": "Trial: Sending $200 to family can cost you $13",
+  "links": {
+   "instagram": "https://www.instagram.com/reel/DhfTne9B0yR/",
+   "facebook": "https://www.facebook.com/reel/2179556599338093"
+  },
+  "caption": "How much did you lose the last time you sent $200? The app is free, just look up RemitBridge. #sendingmoney #exchangerate #fintech",
+  "slot": "trial",
+  "series": "Trial reel",
+  "about": "An older video of his with a new first line, shown on Instagram only to people who don't follow us. It also went up on the Facebook Page by accident.",
+  "face": true
+ },
+ "trial-2": {
+  "date": "2026-12-28",
+  "title": "Trial: A free app? What's the catch?",
+  "links": {
+   "instagram": "https://www.instagram.com/reel/DhfT5EeBTpP/"
+  },
+  "caption": "What would you ask me about it? The app is free, just look up RemitBridge. #buildinpublic #sendingmoney #appdevelopment",
+  "slot": "trial",
+  "series": "Trial reel",
+  "about": "An older video of his with a new first line, shown on Instagram only to people who don't follow us.",
+  "face": true
  }
 }

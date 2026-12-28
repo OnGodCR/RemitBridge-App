@@ -36,6 +36,9 @@ class Feed(unittest.TestCase):
     def test_no_comment_remit_in_the_app(self):
         self.assertEqual(feed.line("So who wins? Comment REMIT to get the lab's website. #fintech"), 'So who wins?')
 
+    def test_trial_reels_stay_out(self):
+        p = {'title': 'T', 'date': '2027-01-01', 'links': UP}; self.posts(a=p, b={**p, 'slot': 'trial'}); self.assertEqual([v['id'] for v in feed.make()], ['a'])
+
     def test_a_video_that_came_down_leaves(self):
         p = {'title': 'T', 'date': '2027-01-01', 'links': UP}; self.posts(a=p, b=p); feed.make(); self.posts(a=p); feed.make()
         self.assertEqual(sorted(f.name for f in feed.OUT.iterdir()), ['a.jpg', 'a.mp4', 'feed.json'])

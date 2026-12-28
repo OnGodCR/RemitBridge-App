@@ -78,6 +78,10 @@ class Dashboard(unittest.TestCase):
         self.assertEqual(d.insights(posts, read, tt['0']['up'] + 3600)['by']['time'], [])  # an hour up is too short to judge
         self.assertEqual(d.insights({}, [])['airings'], [])
 
+    def test_trial_reels(self):
+        at = 1800000000; p = lambda slot: {'slot': slot, 'links': {'instagram': 'x'}}; got = d.insights({'a': p('ai'), 'b': p('trial')}, [{'platform': 'instagram', 'posts': {'a': {'views': 10, 'up': at}, 'b': {'views': 900, 'up': at}}}], at + 2 * 86400)
+        self.assertEqual(got['usual'], {'instagram': 10}); self.assertEqual(d.targets(p('trial')), ['instagram'])
+
     def test_times_come_from_the_platforms(self):
         self.assertEqual({pull.when('2026-12-26T00:00:03Z'), pull.when('2026-12-26T00:00:03+0000')}, {1798243203.0}); self.assertIsNone(pull.when(None))
 

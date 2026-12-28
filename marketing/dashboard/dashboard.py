@@ -85,6 +85,7 @@ if LIVE:  # no Keychain there
 # ---- the posts ----
 def targets(p):
     """Where a post has to be before it counts as up everywhere. YouTube Shorts takes no pictures, and TikTok on a computer takes only videos."""
+    if p['slot'] == 'trial': return [x for x in PLATFORMS if x in p.get('links', {})] or ['instagram']  # Instagram's own test on people who don't follow us, so it isn't owed anywhere else
     return ['instagram', 'facebook'] if p['slot'] == 'carousel' else [x for x in PLATFORMS if x != 'facebook'] if p.get('account') else list(PLATFORMS)  # angad.buildz has no Facebook, and the Page can't lead back to him (D303)
 
 
@@ -158,9 +159,9 @@ ENOUGH = 5  # posts at one time before it says anything about that time
 
 
 def insights(posts, readings, now=None):
-    """What the numbers say about when to post. Each platform is measured against its own middle post, because 60 views is slow on Instagram and huge on TikTok."""
+    """What the numbers say about when to post. Each platform is measured against its own middle post, because 60 views is slow on Instagram and huge on TikTok. Trial reels are left out, because only strangers see them."""
     now = now or datetime.now().timestamp(); last = {r['platform']: r['posts'] for r in readings}
-    air = [{'id': i, 'platform': x, 'up': m['up'], 'views': m.get('views')} for i, p in posts.items() for x in p.get('links', {}) if (m := last.get(x, {}).get(i)) and 'up' in m]
+    air = [{'id': i, 'platform': x, 'up': m['up'], 'views': m.get('views')} for i, p in posts.items() if p.get('slot') != 'trial' for x in p.get('links', {}) if (m := last.get(x, {}).get(i)) and 'up' in m]
     old = [a for a in air if now - a['up'] >= 86400 and a['views'] is not None]; usual = {x: median([a['views'] for a in old if a['platform'] == x]) for x in {a['platform'] for a in old}}
     names = {'ai': 'AI videos', 'camera': 'You explaining', 'carousel': 'Carousels', 'misc': 'Misc'}
     def part(a): h = datetime.fromtimestamp(a['up'], PACIFIC).hour; return next(n for s, n, _ in reversed(PARTS) if h >= s) if h >= 5 else 'Late night'
