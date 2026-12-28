@@ -10,7 +10,8 @@ resume. Update it at the end of every working session.
 
 - Day three and "Who do you send money to?" are posted on Instagram, Facebook and YouTube (Angad does TikTok for videos with his face).
 - Scheduled on the platforms, December 28 to January 1 (D298): the 8 am AI videos on all four, the noon carousels on Instagram, Facebook and TikTok. Not scheduled: the December 28 carousel on Instagram and Facebook, because it has 11 slides and Meta's page takes 10. Notes: `marketing/dashboard/data/scheduled.json` (this Mac only).
-- Still by hand when each post goes live: the REMIT reply, the angad.buildz collaborator, `dashboard.py posted`, then `feed.py`.
+- The REMIT reply is one message for every post now, the app and the website (D299), so leave it alone.
+- Still by hand when each post goes live: the angad.buildz collaborator, `dashboard.py posted`, then `feed.py`.
 - Waiting for his OK: day four with sound effects and music (December 28, 4 pm), and the January 27 AI video.
 - Next: schedule from January 2 on and draw story 35 (January 28), once the weekly usage limit resets on January 2.
 
@@ -55,7 +56,7 @@ The website has the same since ffaf011: 2x, likes and comments are live on remit
 A power outage took out the 8 am, noon and 4 pm times, so everything went up in the evening instead. **All of December 26 is up:** the prize video, day one, the $200 carousel (not on YouTube), "What's the catch?" and day two.
 Links are in `posts.json`, and the videos are in RemitTok. Day two was cut again before it went up, because four of his seven clips, his real hook among them, had been missed in Drive: **list every clip in Drive before cutting.**
 **Next:** "Did you eat?" at 8 am December 27 (approved), the carousel at noon (approved), then day three at 4 pm and "Who do you send money to?" at 7 pm, which he still has to film. He approved every post that was finished by the evening of December 26, through January 8's AI video and three later ones.
-The REMIT message in Meta follows the newest post, so change it with each one. Meta Business Suite takes at most 10 pictures, and December 28's carousel has 11. Instagram is signed out in his Chrome but signed in as remitbridgelabs in Claude's built-in browser, so invites to angad.buildz go from there (the reel's menu, Manage post, Edit, Add collaborators).
+Meta Business Suite takes at most 10 pictures, and December 28's carousel has 11. Instagram is signed out in his Chrome but signed in as remitbridgelabs in Claude's built-in browser, so invites to angad.buildz go from there (the reel's menu, Manage post, Edit, Add collaborators).
 
 ## 2026-12-26: website numbers on the dashboard (D275, D276)
 
@@ -84,7 +85,7 @@ platforms, the film on TikTok without the brand label as a test (D270). The $905
 sentences (D267), so the nine finished posts left needed his OK again; he gave it on all nine that evening. December 26's AI video ends on the scam check (D264). Days one and two were rewritten
 again, less about him (D263). The AI videos for December 27, 29, 30 and 31 are made (stories 10 to 13, endings 95 to 97) and wait for his OK on the dashboard; nobody has listened to them yet, only measured the sound. Next to make: January 2.
 **Carousels are 1080 by 1350 now (D272).** The $905 billion one went up on Instagram and Facebook together on December 26, without a song. The two older copies in the old size went to Facebook's trash the same night, at Angad's word (kept there 30 days). December 26's carousel was redrawn, so it needs his OK again.
-**REMIT comments** get one line and one link on Facebook and Instagram, about the post they're on (D263, D266). Swap Meta's message each time a post goes up: the steps are in
+**REMIT comments** get the same message on every Facebook and Instagram post, the app and the website (D299). The steps to change it are in
 `marketing/dashboard/README.md`. Tested with a real comment on Instagram on December 25: the DM came in about ten seconds. Facebook's hasn't been tried, because a comment there would show his own account. The Google Doc of captions has the old, longer ones and says so.
 **How his own videos look:** real paper in his hands (D271, `marketing/filming.md`, days one and two piece by piece). He approved it on December 25 after a mockup, and rewrote day one's script himself, twice; it now opens on the torn $200.
 The dashboard now has six tabs (Claude has the repeating jobs and the song list, D265), and Angad can rewrite any script he films on it (D259). Keep `dashboard.py watch` running while a session is open, or his notes

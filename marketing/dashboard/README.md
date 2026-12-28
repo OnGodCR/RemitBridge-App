@@ -27,10 +27,9 @@ Links to the old tabs still work.
 - **Before posting anything:** bring his marks down (`live`, below), then run `dashboard.py ok <id>`. If it fails, don't post. After posting, run
   `dashboard.py posted <id> <platform> <link>`, which refuses a post he hasn't approved. If he said
   yes to that exact post in the chat instead of pressing the button, add `himself` at the end.
-  Then put that post's REMIT reply into Meta (below), and run `feed.py`, which puts the video in RemitTok, in the app and on the website (D246). `feed.py learn <id>` shows it in Learn too.
-- **The REMIT reply (D263):** each post has its own, on its page under "If somebody comments REMIT". `../calendar/replies.py` writes them: one line and
-  the link, never longer (the first one was "way too long"). Meta keeps one message for every post, so each time a post goes up, open Meta Business Suite, Inbox,
-  Automations, "REMIT sends the links", and swap the private message for that post's. Its box doesn't take Cmd+A or typed line breaks: select it
+  Then run `feed.py`, which puts the video in RemitTok, in the app and on the website (D246). `feed.py learn <id>` shows it in Learn too.
+- **The REMIT reply (D299):** one message for every post, with the app and the website. Leave it alone when a post goes up. If Angad wants other words, change `DM` in
+  `../calendar/replies.py` and Meta Business Suite, Inbox, Automations, "REMIT sends the links". Its box doesn't take Cmd+A or typed line breaks: select it
   with a script, press Backspace, then type a line, press Return, type the next. Reload the page to see that it saved.
 - **Captions:** two sentences and the hashtags, never more (D267). `captions.md` holds the first one, and the plan adds the second. On TikTok use the
   one marked `elsewhere`, because nobody gets a DM there.

@@ -3150,3 +3150,5 @@ What it still has to remember (his approvals, notes, script edits and the number
 **D297. We make our own instrumentals** (Angad, 2026-12-27: "just make instrumentals then"). He first asked for downloads of popular songs under his talking videos. Turning a platform's own sound down to 0 gives no rights to a copy inside the file, so `marketing/my-videos/music.py` writes a quiet piano piece instead. It gets quieter while he talks. A trending sound can still be added inside each app, at volume 0.
 
 **D298. Approved posts go through each platform's scheduler** (Angad, 2026-12-27). Only posts with his OK, at their usual times. The REMIT reply, the collaborator and the dashboard links are still done when each one goes live.
+
+**D299. One REMIT message for every post** (Angad, 2026-12-27). It has the app and the lab's website, and nobody changes it post by post any more. Meta's tool sends one message for the whole account, and swapping it several times a day used up the plan. This replaces the one-link, post-by-post replies of D263 and D266.

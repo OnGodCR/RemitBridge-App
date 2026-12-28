@@ -91,11 +91,11 @@ class Dashboard(unittest.TestCase):
         d.fits('2027-01-02-3', [draw('ok.jpg', 1080, 1350)]); d.fits('2027-01-02-1', [draw('ok.mp4', 1080, 1920)]); d.fits('2027-01-02-4', [draw('wide.mp4', 1920, 1080)])
         for i, files in (('2027-01-02-3', [draw('ok.jpg', 1080, 1350), draw('tall.jpg', 1080, 1440)]), ('2027-01-02-1', [draw('wide.mp4', 1920, 1080)]), ('2027-01-02-1', [])): self.assertRaises(d.Wrong, d.fits, i, files)
 
-    def test_every_post_has_its_own_reply(self):
+    def test_every_post_sends_the_same_reply(self):
         plan = json.loads((HERE / 'calendar.json').read_text())
-        for p in plan: self.assertTrue(p['reply']['dm'].startswith("Here's ") and len(p['reply']['dm']) <= 220 and p['reply']['dm'].count('http') == 1, p['title'])  # the first was "way too long", and "2 links can get confusing"
+        self.assertEqual(len({p['reply']['dm'] for p in plan}), 1)  # one message for every post, with the app and the website (D299)
+        for link in ('https://app.remitbridgelabs.org/get', 'https://www.remitbridgelabs.org'): self.assertIn(link, plan[0]['reply']['dm'].split('\n'))
         for p in plan:
-            if 'read' in p: self.assertIn(p['read'], p['reply']['dm'])
             if p.get('film'): self.assertIn('REMIT', p['script'], p['title'])  # anywhere: he says it near the start of day one
 
     def test_captions_are_two_sentences(self):

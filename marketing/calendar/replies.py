@@ -1,11 +1,12 @@
 """What somebody gets in their DMs after they comment REMIT, for each post, and the line Angad says about it at the end (D263).
 
-One word everywhere, REMIT, and the reply is about the post it's under (Angad, 2026-12-25): a blog post sends that blog post, one about the app sends the app.
-Meta's tool answers every post with the same message, so Claude puts a post's message in there when the post goes up (../dashboard/README.md)."""
+One word everywhere, REMIT, and one message for every post: the app and the website (Angad, 2026-12-27, D299). Meta's tool can't tell posts apart, and changing
+the message for each one cost too much. What he says at the end, and the caption, still go with the post."""
 import re
 
 SITE = 'https://www.remitbridgelabs.org'
 APP = 'https://app.remitbridgelabs.org/get'  # opens the right store for the phone it's tapped on (D266)
+DM = f"Here's the app, it's free!\n{APP}\n\nAnd our website, with the blog posts, the money words and our free tools:\n{SITE}"  # exactly what Meta sends
 # kind: (what they get, its page, how the message starts, what he can say at the end)
 KINDS = {
     'app': ('the app', 'https://app.remitbridgelabs.org', "Here's the app, it's free!",
@@ -44,11 +45,9 @@ def kind(row):
 
 def reply(row, blog, turn=0):
     """{gets, page, dm, say} for one post. blog is {number: (title, address)}, and turn changes which way he says it."""
-    k = kind(row); gets, page, hello, says = KINDS[k]
+    k = kind(row); gets, page, _, says = KINDS[k]
     if k == 'blog': page = row['read'] if 'read' in row else blog[AGAIN[row['title']]][1]
-    dm = f'{hello}\n{APP if k == "app" else page}'  # one line and the link: the first version was "way too long" (Angad, 2026-12-25)
-    assert len(dm) <= 220 and not re.search(r'[\u2014\u2013]', dm), (len(dm), row['title'])
-    return dict(gets=gets, page=page, dm=dm, say=says[turn % len(says)])
+    return dict(gets=gets, page=page, dm=DM, say=says[turn % len(says)])
 
 
 def caption(line, reply):
