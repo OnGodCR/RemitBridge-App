@@ -160,6 +160,15 @@ function toReadPage(nav) {
 const teleprompter = (p) => `${p.title}\n\n${p.script}`;
 
 // ---- one post ----
+function tuneOf(p) {
+  const t = p.tune; if (!t) return '';
+  const song = `<p class="tune"><b>${esc(t.title)}</b> by ${esc(t.artist)}. ${t.title ? find1(t) : ''}</p>`;
+  const says = t.kind === 'own' ? '<p>Our own tune, made for this video and already inside it. Nothing to add.</p>'
+    : t.kind === 'booked' ? "<p>No song. It was scheduled without one.</p>"
+    : t.kind === 'talk' ? `${song}<p class="soft">Your voice stays at 100, and the song goes ${t.sings ? 'to about 5, because it has singing' : 'around 5 to 10'}. It isn't in the video file. It gets added with the music button in the app.</p>`
+    : `${song}<p class="soft">A trending one for the pictures. On Instagram it only goes on from your phone. The song can change on ${nextOf([1, 15])}, when the list is redone.</p>`;
+  return `<section><div class="head"><h2>Music</h2>${t.title ? `<a class="btn" href="#/music${t.kind === 'pictures' ? '/trending' : ''}">See all the songs</a>` : ''}</div>${says}</section>`;
+}
 const TAKE = ['Hold the phone upright, about an arm away, and face a window.', 'Clap once at the start, so Claude can find the cut. One or two takes is plenty.'];
 const noteForm = (p) => `<form class="note" hidden><label for="note">What should change?</label><textarea id="note" name="text" rows="3" maxlength="2000" required>${p.state === 'changes' ? esc(p.note) : ''}</textarea>${p.state === 'approved' ? '<p class="soft">Sending this takes back your OK until you see the new version.</p>' : ''}<button class="btn main">Send it to Claude</button></form>`;
 function needs(p) {
@@ -223,7 +232,7 @@ function onePost(id) {
   return `<a class="back" href="${esc(from.at || '#/' + tab)}">${arrow('M10 3 5 8l5 5')}${TABS[tab]}</a><article class="one${wide ? ' flat' : ''}">
     <div class="media">${p.video ? `<video controls playsinline preload="metadata"${p.picture ? ` poster="${esc(p.picture)}"` : ''} src="${esc(p.video)}"></video>` : watchAt(p) ? `${picture(p, false)}<a class="btn main watch" href="${esc(watchAt(p)[1])}" target="_blank" rel="noopener">Watch it on ${watchAt(p)[0]}</a>` : p.strip ? `<div class="slides" tabindex="0" role="group" aria-label="${p.count} slides, scroll sideways">${Array.from({ length: p.count }, (_, i) => `<i role="img" aria-label="Slide ${i + 1}" style="background:url('${esc(p.strip)}') ${i / (p.count - 1) * 100}% 0 / ${p.count * 100}% 100%"></i>`).join('')}</div><p class="soft">${p.count} slides. Scroll sideways to see them all.</p>` : p.slides?.length > 1 ? `<div class="slides" tabindex="0" role="group" aria-label="${p.slides.length} slides, scroll sideways">${p.slides.map((s, i) => `<img src="${esc(s)}" alt="Slide ${i + 1}"${i > 1 ? ' loading="lazy"' : ''}>`).join('')}</div><p class="soft">${p.slides.length} slides. Scroll sideways to see them all.</p>` : picture(p, false)}${real ? '' : '<p class="soft">No picture yet, because this post isn\'t made yet.</p>'}</div>
     <div class="about"><header><h1>${esc(p.title)}</h1><p>${full(p.date)}${done || !p.time ? '' : ` at ${clock(mins(p))}`}. ${sort(p)}${SLOTS[p.slot] === kind(p) ? '' : `, ${esc(kind(p).toLowerCase())}`}${/[?!.]$/.test(kind(p)) ? '' : '.'}</p></header>
-    ${done ? results(p) : steps(p) + needs(p)}
+    ${done ? results(p) : steps(p) + needs(p) + tuneOf(p)}
     ${scriptOf(p)}
     ${p.script && !done ? talk(p, 'Ask Claude to change the script', 'Like: make the start funnier, or cut it to 30 seconds') : talk(p, 'Send Claude feedback', done ? 'What worked, what didn\'t, what you want more of' : 'Anything you want this one to do, say or look like')}
     ${p.part ? `<section><h2>What you say in this clip</h2><div class="script">${esc(p.part)}</div></section>` : ''}
@@ -232,7 +241,7 @@ function onePost(id) {
     ${p.youtube && !done ? `<section><div class="head"><h2>YouTube title</h2>${button('copy', 'Copy', 'data-what="youtube"')}</div><p class="caption">${esc(p.youtube)}</p><p class="soft">The title with two hashtags. No link and no description.</p></section>` : ''}
     ${p.reply ? `<section><div class="head"><h2>If somebody comments REMIT</h2></div><p class="soft">Every post sends the same message, with the app and the website. Instagram and Facebook only.</p><p class="caption">${esc(p.reply.dm)}</p></section>` : ''}
     <section><h2>What it's about</h2><p>${esc(p.about)}</p>${done ? '' : `<p>It goes on ${p.need.map((x) => NAMES[x]).join(', ').replace(/, ([^,]*)$/, ' and $1')}.${p.slot === 'carousel' ? ' YouTube Shorts takes no pictures.' : ''}</p>`}${p.facts ? `<p><b>Where the facts come from:</b> ${esc(p.facts)}</p>` : ''}${p.blog ? `<p><a href="${esc(p.read)}" target="_blank" rel="noopener">Read blog post ${p.blog} on the website</a></p>` : ''}
-      ${p.face && !done ? `<p><b>Music:</b> start with "${esc(D.music.list[0].title)}" by ${esc(D.music.list[0].artist)}, turned down low. <a href="#/music">See all the songs</a></p>` : ''}${p.account && !done ? `<p>It goes up from ${esc(p.account)} everywhere, with RemitBridge added as a collaborator.</p>` : p.face && !done ? `<p>Your face is in it, so on TikTok it goes up from angad.buildz, with RemitBridge added to it. On Instagram and YouTube it goes up from RemitBridge, with angad.buildz as a collaborator.</p>` : ''}
+      ${p.account && !done ? `<p>It goes up from ${esc(p.account)} everywhere, with RemitBridge added as a collaborator.</p>` : p.face && !done ? `<p>Your face is in it, so on TikTok it goes up from angad.buildz, with RemitBridge added to it. On Instagram and YouTube it goes up from RemitBridge, with angad.buildz as a collaborator.</p>` : ''}
       ${other.length ? `<ul class="others">${other.map(([w, x]) => `<li><span class="soft">${esc(w)}:</span> <a href="#/post/${esc(x.id)}">${esc(x.title)}</a> <span class="soft">${short(x.date)}</span></li>`).join('')}</ul>` : ''}</section>
     <nav class="turn" aria-label="More posts">${before ? `<a href="#/post/${esc(before.id)}">Previous<b>${esc(before.title)}</b></a>` : ''}${after ? `<a href="#/post/${esc(after.id)}">Next<b>${esc(after.title)}</b></a>` : ''}</nav></div></article>`;
 }

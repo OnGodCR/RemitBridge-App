@@ -17,6 +17,7 @@ Five places (Angad, 2026-12-26: "there's a lot of tabs right now"). Don't add a 
   Each opens with one plain sentence, and the rest folds away. Keep it that way: he wants to get it at a glance.
 - **Claude:** Docs is every Google Doc Claude has written for Angad (`docs.json`), Jobs is the jobs Claude does over and over, with when each was last done (`jobs.json`), so he can
   see it's happening (D265).
+- **The song on each post** is under the approve box: `picks` in `music.json`, one per day in turn, and `booked` for posts scheduled without one. AI videos have our own tune in them.
 - **Music:** the songs for the videos he talks in, with how to add one (`music.json`, D305), and Trending, the 30 to 50 for carousels (`songs.json`). Asked for on December 28, 2026.
 
 Links to the old tabs still work.

@@ -65,5 +65,36 @@
   "Leave your voice at 100 and put the song around 5 to 10.",
   "Play it once with the phone held away from you. If you miss a word, turn the song down more.",
   "If a song doesn't show up for the account, skip it and try the next one."
+ ],
+ "picks": {
+  "camera": [
+   "Fallen Down",
+   "Chamber Of Reflection"
+  ],
+  "misc": [
+   "midnight vice city",
+   "How So by TwoTimeVae slowed"
+  ],
+  "carousel": [
+   "Mr. Brightside",
+   "Human Nature",
+   "Coming Up Roses",
+   "SHINE YOUR LIGHT",
+   "Mambo No. 5",
+   "Time",
+   "Phone, Keys, Wallet",
+   "I'm With You",
+   "The Feeling",
+   "deja vu",
+   "Earrings",
+   "Great Expectation"
+  ]
+ },
+ "booked": [
+  "2026-12-28-3",
+  "2026-12-29-3",
+  "2026-12-30-3",
+  "2026-12-31-3",
+  "2027-01-01-3"
  ]
 }

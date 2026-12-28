@@ -114,6 +114,9 @@ class Dashboard(unittest.TestCase):
         got = json.loads(self.call('GET', '/data')[1]); s = got['songs']; self.assertTrue(30 <= len(s['list']) <= 50); self.assertEqual(len({x['title'] for x in s['list']}), len(s['list'])); self.assertRegex(s['checked'], r'^2\d{3}-\d\d-\d\d$')
         for x in s['list']: self.assertTrue(x['title'] and x['artist'] and x['why'] and x['for'] in s['uses'] and x['from'] in s['from'])
         m = got['music']; self.assertEqual(len(m['list']), 8); self.assertTrue(m['steps'] and not m['list'][0]['sings'] and all(x['title'] and x['artist'] and x['where'] and x['use'] for x in m['list']))  # the songs for his own videos (D305)
+        left = [p for p in got['posts'] if p['state'] not in ('posted', 'skipped')]; known = {x['title'] for x in m['list']} | {x['title'] for x in s['list']}
+        for p in left: self.assertTrue(p['tune']['kind'] in ('own', 'booked') or p['tune']['title'] in known, p['id'])  # every post says its song
+        self.assertTrue(all(t in {x['title'] for x in m['list']} for k in ('camera', 'misc') for t in m['picks'][k]))
         for j in got['jobs']: self.assertTrue(j['title'] and j['about'] and j['when'] and j['kind'] in ('auto', 'post'))
 
     def state(self, i): return next(p['state'] for p in d.build('2026-12-25')['posts'] if p['id'] == i)

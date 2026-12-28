@@ -108,6 +108,15 @@ def files():
     return {k: {f.stem: f'/{k}/{f.name}?v={int(f.stat().st_mtime)}' for f in (DATA / k).glob(f'*.{end}')} for k, end in (('media', 'mp4'), ('thumbs', 'jpg'))} | {'drive': load(DATA / 'drive.json', {})}
 
 
+def tune(p, music, songs):
+    """The song on this post. The day picks it, so it stays put until songs.json is redone."""
+    if p['slot'] == 'ai': return {'kind': 'own'}
+    if p['id'] in music.get('booked', []): return {'kind': 'booked'}
+    turn = (datetime.fromisoformat(p['date']) - datetime(2026, 12, 28)).days; mine = p['slot'] != 'carousel'
+    every = {s['title']: s for s in (music if mine else songs).get('list', [])}; names = [t for t in music.get('picks', {}).get(p['slot'], []) if t in every] or list(every)
+    if not names: return None
+    s = every[names[turn % len(names)]]; return {'kind': 'talk' if mine else 'pictures', 'title': s['title'], 'artist': s['artist'], 'sings': s.get('sings', False)}
+
 def build(today=None):
     with ThreadPoolExecutor(6) as pool: marks, numbers, web, have, on, ends = [f.result() for f in (pool.submit(kept, 'marks', dict), pool.submit(kept, 'numbers', list), pool.submit(kept, 'web', dict), pool.submit(files), pool.submit(lambda: pull.connected()), pool.submit(lambda: pull.instagram_ends()))]
     today = today or datetime.now(PACIFIC).date().isoformat(); done = load(POSTS, {}); planned = {p['id']: p for p in load(CALENDAR, [])}; out = {}
@@ -137,8 +146,11 @@ def build(today=None):
         if p.get('toread'): p['w'] = words(p['script'])
         p['late'] = p['state'] not in ('posted', 'skipped') and p['date'] < today
         p['face'] = p.get('face', 'film' in p or 'of' in p)
+    music, songs = load(HERE / 'music.json', {}), load(HERE / 'songs.json', {})
+    for p in out.values():
+        if p['state'] not in ('posted', 'skipped'): p['tune'] = tune(p, music, songs)
     every = marks.get('all', {})
-    return {'talk': every.get('talk', []), 'seen': None if every.get('unread') else every.get('read'), 'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'insights': insights(out, numbers), 'platforms': list(PLATFORMS), 'connected': on, 'ends': {'instagram': ends}, 'web': web, 'music': load(HERE / 'music.json', {}), 'docs': load(HERE / 'docs.json', []), 'jobs': load(HERE / 'jobs.json', []), 'songs': load(HERE / 'songs.json', {})}
+    return {'talk': every.get('talk', []), 'seen': None if every.get('unread') else every.get('read'), 'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'insights': insights(out, numbers), 'platforms': list(PLATFORMS), 'connected': on, 'ends': {'instagram': ends}, 'web': web, 'music': music, 'docs': load(HERE / 'docs.json', []), 'jobs': load(HERE / 'jobs.json', []), 'songs': songs}
 
 
 PARTS = [(5, 'Early morning', '5 to 8 am'), (8, 'Morning', '8 to 11 am'), (11, 'Midday', '11 am to 2 pm'), (14, 'Afternoon', '2 to 5 pm'), (17, 'Evening', '5 to 9 pm'), (21, 'Late night', '9 pm to 5 am')]
