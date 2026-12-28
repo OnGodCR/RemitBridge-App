@@ -24,7 +24,7 @@ resume. Update it at the end of every working session.
 
 The missing code was a typo (`gmail.con`), and the app now asks about those. The code screen and email are redrawn. Seen in a web render in light and dark; pasting and autofill haven't been tried on a phone.
 1.2.0 (16) was built before this, so **don't submit build 16**: use 17 (both finished 2026-12-27). The guest sessions migration is live (2026-12-27). The new email is live too (Supabase, Authentication, Emails: Confirm signup and Magic link), and a real code arrived with the code in its subject.
-Store status: **1.2.0 (17) is waiting for Apple's review** (2026-12-27; it releases itself). Google Play: 17, the new pictures and the new content rating were sent together the same day, and also go live by themselves.
+Store status: **1.2.0 (17) is live on the App Store, and 1.2.1 (20) is waiting for Apple's review** (2026-12-27; it releases itself). 1.2.1 stops RemitTok playing two videos at once (D302): never set `playbackRate` on a video that isn't playing, because on an iPhone that starts it. Builds need about 500 MB free on the Mac, or the upload fails. Google Play: 17, the new pictures and the new content rating were sent together the same day, and also go live by themselves.
 
 ## 2026-12-27: carousels for January to March (D286, D287)
 

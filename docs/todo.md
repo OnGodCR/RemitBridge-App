@@ -53,7 +53,10 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] Claude: new builds, 1.2.0 (17), 2026-12-27. Apple's age rating answers are saved.
 - [x] **1.2.0 (17) sent to Apple for review**, 2026-12-27. It goes live by itself once approved.
 - [x] **1.2.0 (17) sent to Google Play for review**, with the new pictures and content rating, 2026-12-27. It also goes live by itself.
-- [ ] **You: once 1.2.0 is live, sign in with your email on a phone** and try the new code screen.
+- [x] **1.2.0 is live on the App Store**, 2026-12-27.
+- [x] **1.2.1 (20) sent to Apple**, 2026-12-27: stops RemitTok playing two videos at once on iPhones (D302). It goes live by itself.
+- [ ] **You: once 1.2.1 is on your iPhone, open RemitTok, scroll a few videos and hold one for 2x.** Only one should ever play.
+- [ ] **You: sign in with your email on a phone** (1.2.0 or later) and try the new code screen.
 - [ ] Hindi: 7 new rows on the sign-in screens (`docs/translation-review/hi.md`, marked NEW 2026-12-27).
 
 ## Making January to March (D241, 2026-12-24)
