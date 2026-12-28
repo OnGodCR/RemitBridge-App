@@ -8,6 +8,10 @@ resume. Update it at the end of every working session.
 
 ## Marketing, night of 2026-12-27
 
+- **The fourth post of the day is now a software video on angad.buildz** (D303): 87 ideas and 14 scripts in `marketing/calendar/software.md`, on the dashboard under Scripts, Software videos. The first one, December 28 at 7 pm, still has to be filmed. Next to write: January 11 on, before each filming day.
+- YouTube titles have two hashtags now (D304), and `marketing/sounds.md` lists the songs Angad wants, turned down low (D305).
+- The three trial reels have his OK, but the Trial switch is only in Instagram's phone app, so he posts them.
+- TikTok support, checked 11 pm: the low views ticket went to a specialist team, and the collaborator ticket has no answer yet. Nudge them December 30.
 - Day three and "Who do you send money to?" are posted on Instagram, Facebook and YouTube (Angad does TikTok for videos with his face).
 - Scheduled on the platforms, December 28 to January 1 (D298): the 8 am AI videos on all four, the noon carousels on Instagram, Facebook and TikTok. Not scheduled: the December 28 carousel on Instagram and Facebook, because it has 11 slides and Meta's page takes 10. Notes: `marketing/dashboard/data/scheduled.json` (this Mac only).
 - The REMIT reply is one message for every post now, the app and the website (D299), so leave it alone.
@@ -25,7 +29,7 @@ Store status: **1.2.0 (17) is waiting for Apple's review** (2026-12-27; it relea
 ## 2026-12-27: carousels for January to March (D286, D287)
 
 Angad wants all 83 carousels from January 1 to March 24 made before anything else. Words are in `marketing/stills/posts/*.mjs`, pictures in `marketing/dilemmas/story4NN.js` (400 plus the day of the year), and `marketing/stills/sheet.sh <id>` lays a finished one out on one page to check.
-Each goes to the dashboard for his OK. December 28's long video stays, not filmed yet, and he wants its script done differently later. A finished fintech news carousel (`news-western-union`) has no day yet.
+Each goes to the dashboard for his OK. A finished fintech news carousel (`news-western-union`) has no day yet.
 After the carousels: new voices and new pictures for the 7 AI videos he hasn't approved (January 9, 10, 12, 13, 14, 16, 17), then the other 65. The disk is nearly full, mostly from memory swap, so check `df -h` before drawing: a full disk cuts files off.
 
 ## 2026-12-26: a cleaner look for the app, going out as 1.2.0 (D284)

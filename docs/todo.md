@@ -13,13 +13,15 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
 - [ ] **Watch one paper video to the end**, with the sound on: the last 8 seconds are the new RemitBridge outro, and Claude can't hear it.
 - [x] **Film 3 short videos**: day one, day two and "Is it free? What's the catch?", 2026-12-26.
-- [ ] **Film 11 short videos and the first long one** (due 2026-12-26): the long one sideways, about five minutes.
+- [ ] **Film 11 short videos** (due 2026-12-26).
 - [ ] **Film 16 short videos** (due 2026-12-27): the rest of the blog posts.
 - [ ] **Film 11 short videos** (due 2026-12-28).
 - [ ] **Film 16 short videos** (due 2026-12-29).
 - [ ] **Film 16 short videos** (due 2026-12-30).
 - [ ] **Film 19 short videos** (due 2026-12-31).
-- [ ] **Film the second long video** (due 2027-01-02): sideways, about five minutes. After that, one every Saturday.
+- [ ] **Film the first software video, "The button that ignored everybody"** (due 2026-12-28): about 70 seconds, for 7 pm. The script is on the dashboard.
+- [ ] **Post the three trial reels** (due 2026-12-30): in the Instagram app on RemitBridge, one a day, with Trial switched on. The videos are Trial 1, 2 and 3 in the Drive folder, 04 Videos.
+- [ ] **Say whether you want to talk about how the app gets built** (AI and all). Videos about that do well with this crowd, and the scripts leave it out until you decide.
 - [x] **Press OK on the 9 finished posts**: all nine, 2026-12-25. They go up on their days, starting with December 26 at 8 am.
 - [x] **OK the finished videos on the dashboard**: all of them, 2026-12-26.
 - [ ] **Look for "Invite collaborators" on your phone**, in TikTok as angad.buildz: start a post, and look on the last page before Post (D286). TikTok doesn't give it to every account.

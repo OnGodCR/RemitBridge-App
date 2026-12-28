@@ -11,7 +11,7 @@ Five places (Angad, 2026-12-26: "there's a lot of tabs right now"). Don't add a 
 - **Calendar:** a month, a week and a day view, laid out like Google Calendar. Red needs him, yellow is approved and waiting for its time, green is
   up, and gray is still Claude's to make. Each color has its own small sign too. Search looks through every post. A post that isn't
   made shows its blog post's own picture, or a plain drawing of what kind of post it is: never a pretend thumbnail.
-- **Scripts:** what to film, by filming day, plus the 13 long videos and what he has filmed. **He can rewrite any script he records** ("Edit it"), and
+- **Scripts:** what to film, by filming day, plus the 87 software videos and what he has filmed. **He can rewrite any script he records** ("Edit it"), and
   go back to Claude's version. A half-written one stays in his browser until he saves or cancels.
 - **Analytics:** Overall (every impact number on one page, with text to paste into applications, D277), Social, Website (both websites, D275), App (downloads from both stores, D279) and Posts (every post that is up).
   Each opens with one plain sentence, and the rest folds away. Keep it that way: he wants to get it at a glance.
@@ -33,9 +33,10 @@ Links to the old tabs still work.
   with a script, press Backspace, then type a line, press Return, type the next. Reload the page to see that it saved.
 - **Captions:** two sentences and the hashtags, never more (D267). `captions.md` holds the first one, and the plan adds the second. On TikTok use the
   one marked `elsewhere`, because nobody gets a DM there.
-- **YouTube:** only the title from `calendar/youtube.md` (D268): one short line, no period, no hashtags, no link, and an empty description. An OK doesn't cover the title,
+- **YouTube:** only the title from `calendar/youtube.md` (D268, D304): one short line with no period, then two hashtags, no link, and an empty description. An OK doesn't cover the title,
   so if one changes after he approves the post, tell him.
 - **His face:** every video with him in it ends on his "comment REMIT" line and gets angad.buildz as a collaborator on Instagram and YouTube (never on Facebook). **On TikTok it goes up from angad.buildz itself**, with RemitBridge as a full collaborator (D285, D286).
+- **The software videos** (the fourth post, D303) go up from angad.buildz on TikTok, Instagram and YouTube, with RemitBridge as a collaborator. Not on Facebook, not in RemitTok, and no REMIT line, because the message only works on RemitBridge's own account.
 - **Songs:** a scheduled task in the Claude app, `refresh-song-list`, redoes `songs.json` on the 1st and 15th.
 - **What the numbers say:** `dashboard.py insights` prints the usual views on each platform, how each time of day, weekday and kind of post does
   next to that, and when every post went up. Run `live` first, so the numbers are today's. It names a winner only once five posts share a time.
@@ -51,10 +52,10 @@ Links to the old tabs still work.
 - **When he asks for something:** every post has a box for it, Home has one for anything else, and "Ask for a change" is on finished posts. Do it, then answer
   in a sentence or two with `dashboard.py reply '<share link>' <id> "..."`, which shows under his note (`all` for the one on Home). If he had rewritten that
   script himself, start from his words, and add `rewrote` once the new one is in the plan and live, or his older version keeps showing.
-- **When he rewrites a script:** his words are used at once. `dashboard.py script <id>` prints them. Put them in `../calendar/scripts.md` or `long.md`
+- **When he rewrites a script:** his words are used at once. `dashboard.py script <id>` prints them. Put them in `../calendar/scripts.md` or `software.md`
   and in the Google Doc, word for word, and rebuild the plan; once they match, the "You changed this" line goes away. Never write over his version.
 - **Before writing any script, caption or carousel:** read `../hooks.md`, the master guide on how posts should open (D248).
-- **The plan:** `../calendar/plan.py` makes `calendar.json` here. What Angad says is in `../calendar/scripts.md` and `long.md`, what the AI voice
+- **The plan:** `../calendar/plan.py` makes `calendar.json` here. What Angad says is in `../calendar/scripts.md` and `software.md`, what the AI voice
   says is in `voice.md`, and captions are in `captions.md`. Change those, never the JSON, then run
   `python3 plan.py <website repo>/src/data/posts.js` in that folder.
 - **A new Google Doc for Angad:** add it to `docs.json` (group, title, the ID from its link, date, one line about it) and push. Update the date and

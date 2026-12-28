@@ -62,3 +62,10 @@ def caption(line, reply):
 def ending(script, say):
     """What he films always ends by asking for the word. A script that already says REMIT keeps its own line."""
     return script if 'REMIT' in script else f'{script.rstrip()} {say}'
+
+
+def lookup(line):
+    """The caption for a software video, which goes up from angad.buildz: nobody can comment REMIT there."""
+    first, tags = re.fullmatch(r'(.+?[.?])((?: #\w+)+)', line).groups()
+    assert len(re.findall(r'[.?!](?=\s|$)', first)) == 1 and not re.search(r'[\u2014\u2013]', first), line
+    return f'{first} My app is free, just look up RemitBridge.{tags}'

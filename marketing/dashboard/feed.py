@@ -39,7 +39,7 @@ def wanted():
     """Every video that is up, newest first."""
     planned = {p['id']: p for p in d.load(d.CALENDAR, [])}
     posts = [{**planned.get(i, {}), **p, 'id': i} for i, p in d.load(d.POSTS, {}).items() if p.get('links')]
-    return sorted((p for p in posts if p.get('slot') != 'carousel'), key=lambda p: (p['date'], p['id']), reverse=True)
+    return sorted((p for p in posts if p.get('slot') != 'carousel' and not p.get('account')), key=lambda p: (p['date'], p['id']), reverse=True)
 
 
 def shrink(source, out):

@@ -1,7 +1,8 @@
-# The long videos
+# The long videos, saved for later
 
-One a week, up on Mondays, about four minutes. Each part has to make sense on its own, because it also goes up as a clip from Tuesday to
-Saturday. `plan.py` matches these by title. `Facts:` and `Opens:` lines are never read out.
+These were the plan for the fourth post of the day until Angad moved that one to videos about software (2026-12-27, D303). Nothing here is on the calendar.
+They're all still true and ready to film: one long video of about four minutes, whose five parts each work as a clip too. The Sunday ideas and the finished captions and YouTube titles are at the bottom.
+`Facts:` and `Opens:` lines are never read out. The same scripts are in Google Drive.
 
 ## What it really costs to send money home
 
@@ -663,3 +664,80 @@ And if it was a scam, that's a different one, it's reportfraud.ftc.gov.
 So screenshot this. You don't need it today. But one day somebody in your family's going to call you, really upset, and you'll just know what to do.
 Opens: a plain instruction
 Facts: 180 days to report and 90 days to investigate, 12 CFR 1005.33(b) and (c). Consumer Financial Protection Bureau complaints; Federal Trade Commission fraud reports. Open both sites the week this goes up.
+
+# Sunday ideas, saved for later
+
+- Ask Remmy: What's a mid-market rate?
+- In the app: Scan an old receipt
+- Ask Remmy: Can you send my money? (No)
+- In the app: What a year of transfers costs you
+- In the app: Set a rate alert
+- Ask Remmy: Is zero fees real?
+- In the app: Is this rate fair?
+- Behind the paper: How one scene is made
+- In the app: Check if something is a scam
+- Ask Remmy: Talk to me in Hindi
+- Behind the paper: Paper Remmy, take one
+- In the app: One lesson in Learn
+
+# Captions and YouTube titles, saved for later
+
+The date is the day each one was planned for.
+
+- 2026-12-28-4: This is everything a transfer costs, including the parts they don't put on the front page. #sendingmoney #moneytips #remittance
+- 2026-12-29-4: The fee is the part they want you to look at. #sendingmoney #moneytips #zerofees
+- 2026-12-30-4: My rates here are made up, but there's really no line on the screen for this one. #exchangerate #sendingmoney #moneytips
+- 2026-12-31-4: She's probably not going to tell you how much she actually got, so ask her. #immigrantparents #familyabroad #sendingmoney
+- 2027-01-01-4: The World Bank's average for sending $200 is $12.72, which doesn't sound like a lot until you do it every month. #sendingmoney #moneytips #remittance
+- 2027-01-02-4: Try this on the app you already use and tell me what you find. #sendingmoney #moneytips #exchangerate
+- 2027-01-03-4: I asked Remmy so you don't have to look it up, but he's an AI so he can still get things wrong. #ai #exchangerate #appdev
+- 2027-01-04-4: I followed $200 from the US to Mexico with World Bank data from August 2025, and I was wrong about who would win. #mexico #sendingmoney #remittance
+- 2027-01-05-4: The World Bank found 2 places with the same $6 fee and 34 pesos between them in August 2025. #mexico #exchangerate #sendingmoney
+- 2027-01-06-4: Sometimes the money never crosses the border at all, and I think that's really clever. #howitworks #fintech #sendingmoney
+- 2027-01-07-4: Send it by Thursday, that's the whole tip. #sendingmoney #banking #moneytips
+- 2027-01-08-4: Has "sent" ever scared you, because it only means it left you? #sendingmoney #familyabroad #immigrantfamily
+- 2027-01-09-4: The answer is different every time, but you always ask how much arrives. #sendingmoney #moneytips #mexico
+- 2027-01-10-4: Find an old receipt and try this, and your name gets covered on your phone first. #sendingmoney #appdev #moneytips
+- 2027-01-11-4: Which one do you use, a wire, an app, a counter, a friend with an envelope or crypto? #sendingmoney #moneytips #remittance
+- 2027-01-12-4: A wire is great if you're buying your parents a house, and not so great for $200. #banking #sendingmoney #moneytips
+- 2027-01-13-4: If your family has a bank account and you're not in a rush, I'd start here. #sendingmoney #moneytips #remittance
+- 2027-01-14-4: If you get paid in cash this one makes sense, just know about the 1% tax. #sendingmoney #immigrantfamily #moneytips
+- 2027-01-15-4: Have you ever sent cash home with somebody you know? #familyabroad #immigrantfamily #sendingmoney
+- 2027-01-16-4: Your mom can't buy tomatoes with it, so count the whole trip. #crypto #stablecoin #sendingmoney
+- 2027-01-17-4: He can't send your money, and I built him that way on purpose. #ai #appdev #studentdeveloper
+- 2027-01-18-4: After this you can read any of these apps. #sendingmoney #moneytips #remittance
+- 2027-01-19-4: Start at the bottom of the screen, because that number already has everything in it. #sendingmoney #moneytips #exchangerate
+- 2027-01-20-4: The crossed out price is the one you'll be living with. #zerofees #moneytips #sendingmoney
+- 2027-01-21-4: Everybody skips this line because it looks like math, and yes, my rates are made up. #exchangerate #sendingmoney #moneytips
+- 2027-01-22-4: Take a screenshot of the date, because you'll want it if it's late. #sendingmoney #moneytips #familyabroad
+- 2027-01-23-4: Nobody reads the receipt, so just look for these 3 things. #moneytips #sendingmoney #receipt
+- 2027-01-24-4: Have you ever added up a whole year of it? #sendingmoney #moneytips #appdev
+
+- YouTube, 2026-12-28-4: What it really costs to send money home
+- YouTube, 2026-12-29-4: The fee is the part they want you to look at
+- YouTube, 2026-12-30-4: The cost that never shows up on the screen
+- YouTube, 2026-12-31-4: Ask your mom how much she actually got
+- YouTube, 2027-01-01-4: What sending money costs you in a year
+- YouTube, 2027-01-02-4: How to check your transfer in one minute
+- YouTube, 2027-01-03-4: I asked Remmy what a mid-market rate is
+- YouTube, 2027-01-04-4: I followed $200 from the US to Mexico
+- YouTube, 2027-01-05-4: Same fee and a different price
+- YouTube, 2027-01-06-4: Sometimes the money never crosses the border
+- YouTube, 2027-01-07-4: Send your money by Thursday
+- YouTube, 2027-01-08-4: What sent really means
+- YouTube, 2027-01-09-4: What I'd do differently next time
+- YouTube, 2027-01-10-4: Scan an old receipt and see what it cost you
+- YouTube, 2027-01-11-4: Every way to send money home
+- YouTube, 2027-01-12-4: When a bank wire is worth it
+- YouTube, 2027-01-13-4: The way I'd send money home first
+- YouTube, 2027-01-14-4: Sending cash at a counter isn't dumb
+- YouTube, 2027-01-15-4: Would you send cash with a friend
+- YouTube, 2027-01-16-4: Your mom can't buy tomatoes with crypto
+- YouTube, 2027-01-17-4: My app can't send your money on purpose
+- YouTube, 2027-01-18-4: How to read any transfer screen
+- YouTube, 2027-01-19-4: Start at the bottom of the screen
+- YouTube, 2027-01-20-4: The crossed out price is your real price
+- YouTube, 2027-01-21-4: The line on the screen everybody skips
+- YouTube, 2027-01-22-4: Screenshot the date before you send
+- YouTube, 2027-01-23-4: The only three things to read on a receipt
+- YouTube, 2027-01-24-4: Add up a whole year of sending money
