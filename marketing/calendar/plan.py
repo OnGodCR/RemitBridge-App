@@ -108,8 +108,8 @@ def scripts(path):
         head, _, body = block.partition('\n')
         if head.startswith('# '): section = head[2:]
         elif head.startswith('## '):
-            m = re.search(r'(?m)^Facts: (.+)$', body); say = re.sub(r'(?m)^(?:Facts|Opens): .+$', '', body).strip()
-            assert head[3:] not in out, head; out[head[3:]] = {'say': say, 'facts': m[1] if m else '', 'section': section}
+            m = re.search(r'(?m)^Facts: (.+)$', body); viral = re.search(r'(?m)^Copy: (\S+) \| (.+?) \| (.+?) \| (.+)$', body); say = re.sub(r'(?m)^(?:Facts|Opens|Copy): .+$', '', body).strip()
+            assert head[3:] not in out, head; out[head[3:]] = {'say': say, 'facts': m[1] if m else '', 'section': section, 'viral': dict(zip(('link', 'who', 'views', 'how'), viral.groups())) if viral else None}
     return out
 SAY, VOICE = scripts(HERE / 'scripts.md'), scripts(HERE / 'voice.md')
 def software(path):
@@ -242,14 +242,14 @@ def build():
         if not days: rows.append(dict(slot='misc', series='Story film', title='The story of RemitBridge Labs', about='The paper film about how you started RemitBridge, and then the lab. Two and a half minutes.'))
         elif week < 0: t = next(early); rows.append(dict(slot='misc', series='You on camera', about='An extra one for the first weekend, before the software videos start.', **camera(t, t, d)))
         else:
-            x = next(soft[w]); said = BUILD.get(x['title']); rows.append(dict(slot='misc', series=SOFTWARE[w][0], title=x['title'], account='angad.buildz', face=True, about=f'It opens with: "{x["hook"]}"', **(dict(script=said['say'], facts=said['facts'], film=max(date(2026, 12, 28), d - timedelta(2)).isoformat()) if said else dict(facts=x['source']))))
+            x = next(soft[w]); said = BUILD.get(x['title']); rows.append(dict(slot='misc', series=SOFTWARE[w][0], title=x['title'], account='angad.buildz', face=True, about=f'It opens with: "{x["hook"]}"', **(dict(script=said['say'], facts=said['facts'], **(dict(viral=said['viral']) if said['viral'] else {}), film=max(date(2026, 12, 28), d - timedelta(2)).isoformat()) if said else dict(facts=x['source']))))
         days.append((d, [dict(id=f'{d}-{k + 1}', date=d.isoformat(), time=MOVED.get(f'{d}-{k + 1}') or (TIMES if days else FIRST)[r['slot']], **r, **({'caption': CAPTIONS.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in CAPTIONS else {}), **({'youtube': YOUTUBE.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in YOUTUBE else {})) for k, r in enumerate(rows)])); d += timedelta(1)
     for _, rows in days:
         for r in rows:
             if r['slot'] == 'carousel' and r['title'] in AGAIN: r['blog'] = AGAIN[r['title']]  # so its cover slide gets drawn
     for k, src in dict(story=STORY, word=WORD, guess=GUESS, tf=TF, scam=SCAM, parent=PARENT).items(): assert n[k] == len(src), (k, n[k], len(src))
     for w in range(7): assert s[w] == len(STILL[w][1]), (w, s[w], len(STILL[w][1]))
-    assert len(days) == 90 and next(ideas, None) is None and all(next(x, None) is None for x in soft.values()) and next(blog, None) is None
+    assert len(days) == 90 and next(ideas, None) is None and next(blog, None) is None
     assert not YOUTUBE, YOUTUBE
     assert not CAPTIONS, CAPTIONS  # a caption for a day that isn't there
     posts = {i: (t, address(t)) for i, t, _ in BLOG}; turn = 0

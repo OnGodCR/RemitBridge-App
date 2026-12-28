@@ -8,7 +8,7 @@ resume. Update it at the end of every working session.
 
 ## Marketing, night of 2026-12-27
 
-- **The fourth post of the day is now a software video on angad.buildz** (D303): 87 ideas and 14 scripts in `marketing/calendar/software.md`, on the dashboard under Scripts, Software videos. The first one, December 28 at 7 pm, still has to be filmed. Next to write: January 11 on, before each filming day.
+- **The fourth post of the day is now a software video on angad.buildz** (D303): `marketing/calendar/software.md`, on the dashboard under Scripts, Software videos. December 28 to January 10 each copy a viral TikTok, with its link (D306); scripts are written through February 7, except February 4. The first one, December 28 at 7 pm, still has to be filmed. Next: find more viral ones for January 11 on, once the weekly usage resets on January 2.
 - YouTube titles have two hashtags now (D304), and `marketing/sounds.md` lists the songs Angad wants, turned down low (D305).
 - The three trial reels have his OK, but the Trial switch is only in Instagram's phone app, so he posts them.
 - TikTok support, checked 11 pm: the low views ticket went to a specialist team, and the collaborator ticket has no answer yet. Nudge them December 30.

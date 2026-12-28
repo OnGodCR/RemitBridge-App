@@ -119,7 +119,7 @@ class Dashboard(unittest.TestCase):
 
     def test_filming(self):
         i = '2027-01-01-2'; self.assertEqual(self.state(i), 'needs'); d.mark(i, 'filmed'); self.assertEqual(self.state(i), 'editing'); d.mark(i, 'unfilmed'); self.assertEqual(self.state(i), 'needs'); self.assertNotIn('filmed', d.kept('marks', dict)[i])
-        self.assertEqual((self.state('2027-01-05-4'), self.state('2027-02-02-4')), ('needs', 'idea'))
+        self.assertEqual((self.state('2027-01-05-4'), self.state('2027-02-16-4')), ('needs', 'idea'))
 
     def test_nothing_goes_up_without_his_ok(self):
         i, link = '2027-01-02-1', 'https://www.tiktok.com/@r/video/5'; see = lambda: d.find(i)

@@ -19,9 +19,9 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Film 16 short videos** (due 2026-12-29).
 - [ ] **Film 16 short videos** (due 2026-12-30).
 - [ ] **Film 19 short videos** (due 2026-12-31).
-- [ ] **Film the first software video, "The button that ignored everybody"** (due 2026-12-28): about 70 seconds, for 7 pm. The script is on the dashboard.
+- [ ] **Film the first software video, "Your family gets less than you sent"** (due 2026-12-28): about a minute, for 7 pm. It copies a video with 6.3 million views, and the link and script are on the dashboard.
 - [ ] **Post the three trial reels** (due 2026-12-30): in the Instagram app on RemitBridge, one a day, with Trial switched on. The videos are Trial 1, 2 and 3 in the Drive folder, 04 Videos.
-- [ ] **Say whether you want to talk about how the app gets built** (AI and all). Videos about that do well with this crowd, and the scripts leave it out until you decide.
+- [x] **Say whether you want to talk about how the app gets built**: yes, he says he uses AI, 2026-12-28 (D306).
 - [x] **Press OK on the 9 finished posts**: all nine, 2026-12-25. They go up on their days, starting with December 26 at 8 am.
 - [x] **OK the finished videos on the dashboard**: all of them, 2026-12-26.
 - [ ] **Look for "Invite collaborators" on your phone**, in TikTok as angad.buildz: start a post, and look on the last page before Post (D286). TikTok doesn't give it to every account.
