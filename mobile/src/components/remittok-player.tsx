@@ -66,14 +66,15 @@ export function RemitTokPlayer({
     // eslint-disable-next-line react-hooks/immutability -- a native player is told what to do by setting it
     player.muted = muted;
   }, [player, muted]);
+  // One effect for both, because on an iPhone giving a player a speed also starts it: set on a
+  // hidden neighbour, that played two videos at once (D302). Only the one playing gets a speed.
   useEffect(() => {
-    if (playing) player.play();
-    else player.pause();
-  }, [player, playing]);
-  useEffect(() => {
+    if (!playing) return player.pause();
+    const speed = fast ? 2 : 1;
     // eslint-disable-next-line react-hooks/immutability -- as above
-    player.playbackRate = fast ? 2 : 1;
-  }, [player, fast]);
+    if (player.playbackRate !== speed) player.playbackRate = speed;
+    player.play();
+  }, [player, playing, fast]);
   // Scrolled away: back to the start, so it begins again if they come back to it.
   useEffect(() => {
     // eslint-disable-next-line react-hooks/immutability -- as above

@@ -72,6 +72,12 @@ It never sends or holds your money, and there's no send button. There are no aff
 RemitBridge is made by RemitBridge Labs, a nonprofit corporation. Prices change, so check the final amount with the provider before you send.
 ```
 
+**What's New** (1.2.1, iPhone only):
+
+```
+Fixed RemitTok playing two videos at once. Now you only hear the one you're watching.
+```
+
 **What's New** (1.2.0):
 
 ```

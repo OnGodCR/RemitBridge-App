@@ -10,7 +10,7 @@ import { refusal, shortCount } from '@/lib/remittok-social';
 
 const mockPush = jest.fn();
 const mockOpenPage = jest.fn();
-const mockPlayers: { src: string; play: jest.Mock; pause: jest.Mock; muted: boolean; playbackRate: number; currentTime: number; status: string }[] = [];
+const mockPlayers: { src: string; play: jest.Mock; pause: jest.Mock; muted: boolean; playbackRate: number; currentTime: number; status: string; going: boolean }[] = [];
 jest.mock('expo-router', () => ({
   router: { push: (...a: unknown[]) => mockPush(...a), canGoBack: () => true, back: jest.fn() },
   useFocusEffect: () => undefined,
@@ -23,7 +23,24 @@ jest.mock('expo-video', () => {
     VideoView: () => null,
     useVideoPlayer: (src: string, setup: (p: unknown) => void) =>
       useState(() => {
-        const p = { src, play: jest.fn(), pause: jest.fn(), muted: false, playbackRate: 1, currentTime: 0, status: 'readyToPlay' };
+        let rate = 1;
+        const p = {
+          src,
+          going: false,
+          play: jest.fn(() => void (p.going = true)),
+          pause: jest.fn(() => void (p.going = false)),
+          muted: false,
+          // As on an iPhone, where giving a player a speed also starts it, paused or not.
+          get playbackRate() {
+            return rate;
+          },
+          set playbackRate(to: number) {
+            rate = to;
+            p.going = true;
+          },
+          currentTime: 0,
+          status: 'readyToPlay',
+        };
         setup(p);
         mockPlayers.push(p);
         return p;
@@ -128,6 +145,35 @@ it('plays at 2x while held down, and goes back when let go', async () => {
   // The same for a screen reader, which can't hold.
   fireEvent(video(), 'accessibilityAction', { nativeEvent: { actionName: 'speed' } });
   expect(on.playbackRate).toBe(2);
+});
+
+it('never has two videos going at once, on opening, on scrolling or after 2x', async () => {
+  const on = await open();
+  const going = () => mockPlayers.filter((p) => p.going).map((p) => p.src);
+  // The list draws the neighbours only once it knows its size and where it is.
+  const scroll = async (page: number) => {
+    const list = screen.UNSAFE_root.findAll((n) => typeof n.type === 'string' && !!n.props.onScroll)[0];
+    fireEvent(list, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 400, height: 800 } } });
+    fireEvent(list, 'contentSizeChange', 400, 80000);
+    fireEvent.scroll(list, { nativeEvent: { contentOffset: { x: 0, y: 800 * page }, contentSize: { height: 80000, width: 400 }, layoutMeasurement: { height: 800, width: 400 } } });
+    await act(() => new Promise((done) => setTimeout(done, 120)));
+  };
+  const at = shorts(readFeed(published)).findIndex((v) => v.id === 'clip-3');
+  const to = at ? at - 1 : 1;
+  await scroll(at);
+  expect(mockPlayers.length).toBeGreaterThan(1);
+  expect(going()).toEqual([on.src]);
+
+  await scroll(to);
+  const next = shorts(readFeed(published))[to];
+  expect(going()).toEqual([next.video]);
+
+  const video = () => screen.getByRole('button', { name: `Pause: ${next.title}` });
+  fireEvent(video(), 'longPress');
+  fireEvent(video(), 'pressOut');
+  expect(going()).toEqual([next.video]);
+  fireEvent.press(video());
+  expect(going()).toEqual([]);
 });
 
 /** The database, as far as this screen can tell. */
