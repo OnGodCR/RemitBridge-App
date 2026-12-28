@@ -5,6 +5,15 @@ resume. Update it at the end of every working session.
 
 **Last updated:** 2026-12-27 (see the sections just below; the older status after them is kept for history)
 
+
+## Marketing, night of 2026-12-27
+
+- Day three and "Who do you send money to?" are posted on Instagram, Facebook and YouTube (Angad does TikTok for videos with his face).
+- Scheduled on the platforms, December 28 to January 1 (D298): the 8 am AI videos on all four, the noon carousels on Instagram, Facebook and TikTok. Not scheduled: the December 28 carousel on Instagram and Facebook, because it has 11 slides and Meta's page takes 10. Notes: `marketing/dashboard/data/scheduled.json` (this Mac only).
+- Still by hand when each post goes live: the REMIT reply, the angad.buildz collaborator, `dashboard.py posted`, then `feed.py`.
+- Waiting for his OK: day four with sound effects and music (December 28, 4 pm), and the January 27 AI video.
+- Next: schedule from January 2 on and draw story 35 (January 28), once the weekly usage limit resets on January 2.
+
 ## 2026-12-27: email sign-in fixed, and guest sessions counted (D288, D289)
 
 The missing code was a typo (`gmail.con`), and the app now asks about those. The code screen and email are redrawn. Seen in a web render in light and dark; pasting and autofill haven't been tried on a phone.
