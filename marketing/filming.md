@@ -9,7 +9,7 @@ rate board, the actual blog post. It's stock video or photos, never AI-made, and
 
 1. **Mostly him.** Same place, same light, every time. That's what people should recognize.
 2. **Paper is a bonus.** Tearing a strip that says $200 worked really well in day one, so do something like that when it fits. Skip it when it doesn't. No real bills.
-3. **Say the first line first.** The hook is the first thing out of his mouth, before "day three" or anything else.
+3. **Say the first line first.** The hook is the first thing out of his mouth, before "day three" or anything else. The first frame has to work with the sound off too: he's already doing the odd thing, like holding up the $200, and the hook is written on screen (`hooks.md`, part 16).
 4. **End on "comment REMIT for the blog post",** out loud. Day two forgot it, so it had to go on the screen.
 5. **Leave some of it messy.** He laughs, he starts over, that's fine.
 

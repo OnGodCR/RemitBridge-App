@@ -42,7 +42,7 @@ Every view count below was read that day and has moved since. A hit has some luc
    c) The picture changes every two to four seconds at the start, and it always shows what the voice is saying right then.
    d) Two to four words on screen at a time, right in the middle, often with the important word in another color.
    e) Something new goes wrong around eight seconds, and again near the middle.
-   f) They run 40 to 70 seconds, longer than I expected. Ours can be 35 to 60 if the story earns it.
+   f) They run 40 to 70 seconds, longer than I expected. Ours are as long as the story needs and not a second more. There's no magic length (part 16).
 
 5) What flopped, from the same people
    a) [Your brother's money in a box](https://www.tiktok.com/@oddlylogicalwhatifs/video/7720991515438353697) got 6,400 views from the same account as the train video. It opens on a box in a closet with nobody in it, and you need three facts before you understand the problem. It is also newer, so some of the gap is time.
@@ -99,16 +99,17 @@ Every view count below was read that day and has moved since. A hit has some luc
 
 12) Check this before anything gets made
    a) Read only the first sentence to a stranger. Do they know it's about sending money home to family?
-   b) Cover the sound. Does the first frame make sense? Now cover the picture. Does the first sentence?
+   b) Cover the sound and look at the very first frame. Can you tell what's going on, and why it's strange? If not, the frame changes before anything else does. Now cover the picture. Does the first sentence?
    c) Can you say the problem in one breath?
    d) Is it true? A made-up example says so, and a real number has its source and date.
    e) No strangers' faces, no kids, no emojis, nothing copied from the videos above. We take the idea of how they open, never their story, art or music.
 
 13) How we find out what works for us
    a) Every new post opens one of five ways: a problem, something that doesn't add up, a message on a phone, a question, or a plain instruction. I write down which one.
-   b) After two weeks in January I compare them on each platform by itself, by how long people stayed and how many sent it on. Views come second.
-   c) We make more of the two best and drop the worst.
-   d) Our 9 posts so far are too few to learn from, so nothing here is based on them.
+   b) Every Sunday I line up the last 20 posts on each platform by itself. The one in the middle is our normal there, and anything at three times that is a hit. How long people stayed and how many sent it on still matter more than views.
+   c) After a hit, the next five of that kind copy what made it work: same format, same kind of idea, a new twist.
+   d) No kind of post gets judged on its first 10. If one is 20 to 30 posts in and never had a hit, we change the idea, not the posting time.
+   e) Where we are on December 27: part 16.
 
 14) What I couldn't check
    a) I watched the pictures and read the words on screen. I didn't listen to the sound, so there's nothing here about voices or music.
@@ -125,3 +126,18 @@ Every view count below was read that day and has moved since. A hit has some luc
    f) How ours work: the first sentence is about money in a way anybody gets, like owing a friend or a store sign. The rule is the real money problem with a costume on. Mina is in all of them. The last part says how it works in real life. They stay cut paper, not blocks that look like Roblox.
    g) The first eight are on March 3, 7, 9, 11, 16, 17, 18 and 20. If they beat the others in our own numbers, we make more.
    h) From February 26 on, AI scripts are for everybody, and not only for people who already send money home (Angad, December 27). Start with something anyone knows, like a trip with a friend, a brother studying abroad, a new job or a mom on a video call. Then explain it just as slowly as before, and say plainly when the money is going to another country.
+
+16) What 3,098 Shorts showed (added December 27, 2026)
+   _From [a video Angad sent](https://www.youtube.com/watch?v=mq-lTGn-ykM), by Tested for Creators. They compared 47 channels that make AI cartoon Shorts, on YouTube only. They say it's a pattern and not proof, so I treat it as strong advice for our AI videos and a hint for the rest._
+   a) **The idea decides most of it.** Which channel posted a Short explained 77% of the difference in views. Part of that is just how big the channel already was, but channels using the same kind of animation did completely differently. The good ones have a format you get in one second and repeat it with a new idea each time. The bad ones jump between topics and change their style every week.
+   b) For us that means the look never changes: cut paper, Mina, the same caption strips. We have six kinds of AI video (what would you do, things parents say, word of the week, guess, true or false, spot the scam), and that's plenty. A new kind only comes in when an old one goes.
+   c) **Look at the first frame with the sound off.** Somebody should see what's going on and why it's strange before a word is said. The strangest moment of the story goes there and gets explained after. We still say right away that it's about money (rule 0), we just show the weird part of it first.
+   d) **About 1,000 views is a wall.** Almost one in ten Shorts stopped around there. A new one gets shown to a small group first, and if they swipe away, it ends. The maker blames the first second and the idea. "Did you eat?" was at 1,075 on YouTube when I wrote this, so we'll see.
+   e) **Things that barely mattered:** the time of day, the day of the week, three posts a day instead of one, and taking a week off. Being 35 to 60 seconds long did slightly worse than usual. So we don't move posts around to find a better hour, even when our own dashboard says evenings or Saturdays win. That's from about 25 readings.
+   f) Hashtags in a Short's title did about 5% better, which is tiny. Angad wants YouTube titles to be one clean sentence, so ours stay without them.
+   g) **Hits come in a row.** After a really big one, the next five were twice as likely to be hits too. After a flop, about half as likely.
+   h) **When to give up on an idea.** Half the channels that ever passed 100,000 views did it within 7 Shorts, and only three needed more than 30. One channel posted 174 and never got close.
+   i) **Our own hits so far,** at three times our normal, on December 27. YouTube, where normal is 18 views: "Did you eat?" (1,075), "Is it free? What's the catch?" (448) and day three (106). Instagram, where normal is 187: day one (1,236) and "Is it free?" (755). Facebook, where normal is 10: "The prize you have to pay for" (125), day three (108), "Did you eat?" (71) and "How I built it" (42). TikTok's normal is 2 views, so nothing there means anything yet.
+   j) What they share: a thing everybody has heard, like their mom asking if they ate, or a question people really have, like what the catch is. "Is it free?" hit on two platforms, so the next misc videos should answer more blunt questions about the app. Some of these were only hours old when I counted, so I check again on Sunday.
+   k) **Take the recipe and never the video.** If you copy somebody's Short and swap the words, you're one of a hundred. The maker says YouTube also won't pay for videos that look mass-produced. Ours have our own people, paper and voice.
+   l) The part about earning money from Shorts I left out, since we don't run ads or make money from any of this.

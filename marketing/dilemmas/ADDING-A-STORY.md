@@ -11,7 +11,8 @@ UI cards, no emoji, no printed receipts, no price tags on strings, no chart bars
 (greens, gold, cream), plus the one dark red `#a83c2e` for something that matters. No provider names or logos.
 
 - Something new to look at every 1 to 4 seconds: a new shot, or a prop landing on the word that names it. Cut on the word.
-- The first second must already show the story, with the hook readable. No fade in, no logo.
+- The first second must already show the story, with the hook readable. No fade in, no logo. Look at the very first frame with the sound off: somebody should see what's going on and
+  why it's strange. Put the strangest moment of the story there and explain it after (`../hooks.md`, part 16). Keep the look the same from story to story, and only as long as the story needs.
 - Act the joke. When the narrator says something dry, the picture is where the joke is.
 - Faces do the work: a look sideways, brows up, a held pause. Change the face when the feeling changes.
 - Show the thing the narrator names, on that word (`w(i)`), and make it big enough for a phone.

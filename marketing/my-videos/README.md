@@ -25,4 +25,4 @@ uv run --no-project --python 3.12 --with numpy --with pillow python -B cut.py da
 
 After the cut, `uv run --no-project --python 3.12 --with numpy python -B effects.py <day>` adds the sounds and writes `<day>-fx.mp4`, which is the one that goes on the dashboard. `SOUNDS` in the day's file says where the build-up lands. Transcribe the result before showing it to Angad.
 
-`MUSIC = 'warm'` or `'curious'` in the day's file puts one of our own instrumentals under his voice (`music.py`, D297).
+`MUSIC = 'warm'` or `'curious'` in the day's file puts one of our own instrumentals under his voice (`music.py`, D297). Leave it out unless Angad asks: he had it removed from day four (D301).

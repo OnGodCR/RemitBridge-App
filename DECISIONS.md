@@ -3152,3 +3152,7 @@ What it still has to remember (his approvals, notes, script edits and the number
 **D298. Approved posts go through each platform's scheduler** (Angad, 2026-12-27). Only posts with his OK, at their usual times. The REMIT reply, the collaborator and the dashboard links are still done when each one goes live.
 
 **D299. One REMIT message for every post** (Angad, 2026-12-27). It has the app and the lab's website, and nobody changes it post by post any more. Meta's tool sends one message for the whole account, and swapping it several times a day used up the plan. This replaces the one-link, post-by-post replies of D263 and D266.
+
+**D300. Advice from a test of 3,098 Shorts** (Angad, 2026-12-27, who sent [the video](https://www.youtube.com/watch?v=mq-lTGn-ykM) and asked for every doc to follow it). The first frame has to make sense and look strange with the sound off, videos are as long as they need to be, and the look and the six kinds of AI video stay put. Every Sunday the middle of the last 20 posts on a platform is our normal, three times that is a hit, and the next five copy a hit. A kind with no hit after 20 to 30 posts gets a new idea. Posts don't move for a better hour. It's one creator's study of cartoon Shorts on YouTube, so it's a hint elsewhere. YouTube titles still have no hashtags (D268). Details: `marketing/hooks.md`, part 16.
+
+**D301. No music under his videos unless he asks** (default, 2026-12-27). Angad had it taken out of day four ("get rid of music") after hearing it. The sound effects stay (D296).

@@ -49,6 +49,5 @@ STILLS = [
     ((('10', 16), 0), (('10', 22), -.05), 'footage', dict(path=B+'texting-d2.mp4')),
     ((('10', 33), .1), (('10', 41), 1), 'words', [(TOP, 'REMIT', 184), (SMALL, 'comment it and I’ll send you the post', 54, 10)]),
 ]
-MUSIC = 'curious'
 # The build-up lands on "competition", which is the answer to why the prices are so different.
 SOUNDS = [((('06', 16), 0), 'rise'), ((('06', 16), 0), 'hit')]

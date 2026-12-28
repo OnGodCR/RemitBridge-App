@@ -12,7 +12,8 @@ resume. Update it at the end of every working session.
 - Scheduled on the platforms, December 28 to January 1 (D298): the 8 am AI videos on all four, the noon carousels on Instagram, Facebook and TikTok. Not scheduled: the December 28 carousel on Instagram and Facebook, because it has 11 slides and Meta's page takes 10. Notes: `marketing/dashboard/data/scheduled.json` (this Mac only).
 - The REMIT reply is one message for every post now, the app and the website (D299), so leave it alone.
 - Still by hand when each post goes live: the angad.buildz collaborator, `dashboard.py posted`, then `feed.py`.
-- Waiting for his OK: day four with sound effects and music (December 28, 4 pm), and the January 27 AI video.
+- Waiting for his OK: day four with sound effects and no music, at his request (December 28, 4 pm), and the January 27 AI video.
+- The hooks guide has a new part 16 from a test of 3,098 Shorts (D300). On Sunday, January 3, work out our normal and our hits again.
 - Next: schedule from January 2 on and draw story 35 (January 28), once the weekly usage limit resets on January 2.
 
 ## 2026-12-27: email sign-in fixed, and guest sessions counted (D288, D289)
