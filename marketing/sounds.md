@@ -16,7 +16,7 @@ I read 82 of his TikToks on December 27, 2026, and 71 of those were from this ye
 
 # Which one to use
 
-1. Start with "Fallen Down". It's an instrumental, so it fights his voice the least. Listen to it once first.
+1. His talking videos get "GONE, GONE / THANK YOU" by Tyler, The Creator (Angad, 2026-12-28: "do the one i used on my angad buildz account", D307). It's on most of his own videos from September 2025, where TikTok calls it "som original" by luccs'. "Fallen Down" was tried first on day four and he said it "doesnt fit the vibe of the video". Pick by the feel of the video, and use another one when the story is a sad one.
 2. "midnight vice city" for the videos about building.
 3. The ones with singing are harder to talk over, so keep those very low or skip them.
 
@@ -27,6 +27,8 @@ I read 82 of his TikToks on December 27, 2026, and 71 of those were from this ye
 3. **TikTok:** from his phone, on his own videos, because he posts those himself.
 4. **Instagram and YouTube:** from the phone app, where you can pick songs like these.
 5. **Facebook:** Claude adds it in Meta Business Suite, which only puts music on the Facebook copy.
-6. A song may be missing on a business account. Then it goes up without one, or with one of our own quiet instrumentals (`my-videos/music.py`).
+6. A business account only gets royalty-free songs. RemitBridge's Instagram became a creator profile on 2026-12-28 for that reason, and the full library showed up right away.
+7. Instagram allows 90 seconds of one song. On a longer video, split the song at 1:28, delete the rest and give it a fade out of about 7 seconds. The app only says so once you go back into a saved draft.
+8. Claude does the Instagram part through the Mac's iPhone Mirroring app: the song at 8, the caption, angad.buildz as collaborator, then Save draft. That screen has no way to schedule, so the draft is shared by hand when it's time.
 
 The dashboard's Music tab shows the same list from `dashboard/music.json`, so change both.
