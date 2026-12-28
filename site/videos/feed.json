@@ -1,6 +1,23 @@
 {
  "videos": [
   {
+   "id": "2026-12-27-2",
+   "title": "The advertised fee is not the true price",
+   "line": "The ad tells you about 1 cost and there are at least 4, so which one surprised you?",
+   "date": "2026-12-27",
+   "seconds": 91,
+   "tall": true,
+   "learn": true,
+   "blog": 3,
+   "video": "https://app.remitbridgelabs.org/videos/2026-12-27-2.mp4?v=b45353ae",
+   "poster": "https://app.remitbridgelabs.org/videos/2026-12-27-2.jpg?v=3a01fe07",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/VL19QZPMkY8",
+    "instagram": "https://www.instagram.com/reel/DheKlAjKGSK/",
+    "facebook": "https://www.facebook.com/reel/1727541212255074/"
+   }
+  },
+  {
    "id": "2026-12-27-1",
    "title": "Did you eat?",
    "line": "She's asking a lot more than that, so what does yours say instead?",
