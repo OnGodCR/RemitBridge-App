@@ -61,7 +61,7 @@ class Dashboard(unittest.TestCase):
     def test_calendar(self):
         posts = d.build('2026-12-25')['posts']; plan = [p for p in posts if p['id'] != 'a']; self.assertEqual(len(plan), 360)
         self.assertTrue(all(p.get('script') for p in plan if p['slot'] == 'camera')); made = json.loads((HERE / 'posts.json').read_text()); self.assertEqual([p['title'] for p in plan if p['slot'] == 'ai' and not (p.get('voice') or p.get('script')) and p['id'] not in made], []); by = {p['id']: p for p in plan}
-        soft = [p for p in plan if p.get('software')]; self.assertEqual(len(soft), 87); self.assertTrue(all(p['face'] and p['slot'] == 'misc' and p['need'] == list(d.PLATFORMS) and p['about'].startswith('It opens with: ') for p in soft)); self.assertEqual({p['date'] for p in soft if p.get('script')} >= {f'2027-01-{n:02}' for n in range(1, 11)}, True); self.assertEqual(sum(p['late'] for p in d.build('2026-12-27')['posts']), 8)
+        soft = [p for p in plan if p.get('software')]; self.assertEqual(len(soft), 87); self.assertTrue(all(p['face'] and p['slot'] == 'misc' and p['need'] == [x for x in d.PLATFORMS if x != 'facebook' or not p.get('account')] and p['about'].startswith('It opens with: ') for p in soft)); self.assertEqual({p['date'] for p in soft if p.get('script')} >= {f'2027-01-{n:02}' for n in range(1, 11)}, True); self.assertEqual(sum(p['late'] for p in d.build('2026-12-27')['posts']), 8)
 
     def test_dated_posts_land_on_their_day(self):
         on = {p['title']: p['date'] for p in d.build('2026-12-25')['posts'] if p['slot'] in ('ai', 'camera')}

@@ -86,7 +86,7 @@ if LIVE:  # no Keychain there
 def targets(p):
     """Where a post has to be before it counts as up everywhere. YouTube Shorts takes no pictures, and TikTok on a computer takes only videos."""
     if p['slot'] == 'trial': return [x for x in PLATFORMS if x in p.get('links', {})] or ['instagram']  # Instagram's own test on people who don't follow us, so it isn't owed anywhere else
-    return ['instagram', 'facebook'] if p['slot'] == 'carousel' else list(PLATFORMS)
+    return ['instagram', 'facebook'] if p['slot'] == 'carousel' else [x for x in PLATFORMS if x != 'facebook'] if p.get('account') else list(PLATFORMS)  # one he moved to angad.buildz, which has no Facebook, and the Page can't lead back to him (D310)
 
 
 def version(p):
