@@ -8,7 +8,7 @@ resume. Update it at the end of every working session.
 
 ## 2026-12-29: version 1.3.0 is ready to build (D319)
 
-1.2.1 is live on the App Store and 1.2.0 (17) on Google Play (both seen in the consoles, 2026-12-29). `main` is set to 1.3.0, with the new store text in `mobile/store.config.json` and `docs/store/listing.md`. All tests pass (333 app, 228 packages). Not built or sent yet, and not tried on a phone.
+1.2.1 is live on the App Store and 1.2.0 (17) on Google Play (both seen in the consoles, 2026-12-29). `main` is set to 1.3.0, with the new store text in `mobile/store.config.json` and `docs/store/listing.md`. All tests pass (333 app, 228 packages). Not built or sent yet, and not tried on a phone. The 1.3.0 draft in App Store Connect has its text and review notes saved in all four languages; it only needs the build. The builds wait on an Expo sign-in in Chrome.
 
 ## 2026-12-29: Apple ads on the dashboard (D317)
 
