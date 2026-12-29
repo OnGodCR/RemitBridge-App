@@ -30,7 +30,7 @@ Merged as PR 8. Its SQL is run and `whatsapp` and `remmy` are redeployed (2026-1
 
 ## 2026-12-29: amounts typed with a decimal comma (D43)
 
-Merged as PR 11. "250,50" was read as 25050 in Compare, the calculators, Add a price and receipt corrections, on any phone set to a region with a decimal comma. All of them now read numbers through `mobile/src/lib/typed-number.ts`. It needs the next app build, and a try on a phone with its region set to Germany. The WhatsApp bot and Remmy read them too (`plainNumbers` in `packages/bot/src/parse.ts`), typed receipt answers included; both are live (2026-12-29), and "250,50 to India" opened Compare at 250.5 on the live Remmy.
+Merged as PR 11. "250,50" was read as 25050 in Compare, the calculators, Add a price and receipt corrections, on any phone set to a region with a decimal comma. All of them now read numbers through `mobile/src/lib/typed-number.ts`. It needs the next app build, and a try on a phone with its region set to Germany. The WhatsApp bot and Remmy read them too (`plainNumbers` in `packages/bot/src/parse.ts`), typed receipt answers included, live since both were redeployed on 2026-12-29. Checked on the live Remmy; no real WhatsApp message sent yet.
 
 ## Marketing, night of 2026-12-27
 
