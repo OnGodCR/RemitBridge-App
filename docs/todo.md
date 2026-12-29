@@ -20,7 +20,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Film 16 short videos** (due 2026-12-30).
 - [ ] **Film 19 short videos** (due 2026-12-31).
 - [x] **Allow Claude to record the screen** (2026-12-28): 12 of the 13 app recordings are made and in Drive.
-- [ ] **Say yes or no to RemitBridge seeing your photos** (due 2026-12-29): the question is open on your iPhone. The receipt scan recording, clip 42, needs it.
+- [ ] **Check that RemitBridge should see your photos** (due 2026-12-29): it says Full Access on your iPhone now (Settings, Privacy & Security, Photos), and Claude may have set that by accident on December 28. The receipt scan recording, clip 42, waits for your yes.
 - [x] **Film the first software video, "Your family gets less than you sent"** (2026-12-28): about a minute, for 7 pm. It copies a video with 6.3 million views, and the link and script are on the dashboard.
 - [ ] **Post the three trial reels** (due 2026-12-30): in the Instagram app on RemitBridge, one a day, with Trial switched on. The videos are Trial 1, 2 and 3 in the Drive folder, 04 Videos.
 - [x] **Say whether you want to talk about how the app gets built**: yes, he says he uses AI, 2026-12-28 (D306).
