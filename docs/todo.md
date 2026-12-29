@@ -23,6 +23,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Check that RemitBridge should see your photos** (due 2026-12-29): it says Full Access on your iPhone now (Settings, Privacy & Security, Photos), and Claude may have set that by accident on December 28. The receipt scan recording, clip 42, waits for your yes.
 - [x] **Film the first software video, "Your family gets less than you sent"** (2026-12-28): about a minute, for 7 pm. It copies a video with 6.3 million views, and the link and script are on the dashboard.
 - [ ] **Post the three trial reels** (due 2026-12-30): in the Instagram app on RemitBridge, one a day, with Trial switched on. The videos are Trial 1, 2 and 3 in the Drive folder, 04 Videos.
+- [ ] **Give the two handoff messages to ChatGPT and Claude Duet** (due 2026-12-28): ChatGPT edits, Claude Duet posts. The pages are in `docs/handoffs/`.
 - [x] **Say whether you want to talk about how the app gets built**: yes, he says he uses AI, 2026-12-28 (D306).
 - [x] **Press OK on the 9 finished posts**: all nine, 2026-12-25. They go up on their days, starting with December 26 at 8 am.
 - [x] **OK the finished videos on the dashboard**: all of them, 2026-12-26.

@@ -3176,3 +3176,5 @@ What it still has to remember (his approvals, notes, script edits and the number
 **D310. The first software video goes up from RemitBridge after all** (Angad, 2026-12-28). For a few minutes he wanted this one on angad.buildz with RemitBridge tagged, then said "I still want you to post on RemitBridge." So D309 holds with no exceptions. A post can still be moved with an `account` on it in `marketing/dashboard/posts.json`; none has one now.
 
 **D311. GONE, GONE / THANK YOU starts at 4:37, as an instrumental** (Angad, 2026-12-28: "you're not using the right part of the song", then "4 minutes 37 seconds" and "find an instrumental and use that"). He looked for a song that makes people curious and came back to this one. The time is from the full 6:18 song. It still gets added inside each app, never in the video file (D297).
+
+**D312. ChatGPT edits and Claude Duet posts for now** (Angad, 2026-12-28). Claude Code was at 98% of its weekly limit, which resets January 2. Each has its own page in `docs/handoffs/`. The next three trial reels come from day one, day three and day four, the first two because they have the most views on Instagram.
