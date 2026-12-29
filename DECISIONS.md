@@ -3180,3 +3180,26 @@ What it still has to remember (his approvals, notes, script edits and the number
 **D312. ChatGPT edits and Claude Duet posts for now** (Angad, 2026-12-28). Claude Code was at 98% of its weekly limit, which resets January 2. Each has its own page in `docs/handoffs/`. The next three trial reels come from day one, day three and day four, the first two because they have the most views on Instagram.
 
 **D313. The screen behind a price card is a picture of the price, with a link to the provider** (Rahul, 2026-12-29: "Don't show when the price was checked and how it was checked. Don't include the estimated part. reduce the amount of text and make it more easily understandable through visuals"). It shows what arrives, a button to the provider's own website, a thick bar of where the money goes, the cost against the UN's 3% goal, and four short facts. This replaces PRD 14.3 rule 3 and 14.7 on that screen, and D211's "labelled as Wise's" in the app. The address comes from the `providers` table, so a new provider's link needs no app update, and it is never an affiliate link. Defaults Claude picked: the recent-prices chart and the "Is this rate fair?" row went too, because the chart plotted check dates at the checked amount rather than the one typed; "This price looks wrong" and "What this does not tell you" stayed; the Compare cards still say "Estimated from the $500 check", which the terms promise; and the terms, the site's FAQ and the store review notes no longer say a tap shows the source and check time. The terms keep their date, since nobody's rights changed, so nobody is asked to agree again.
+
+**D314. Wise's API before hand checks, and every provider at every amount** (Angad, 2026-12-29: "if you enter an amount
+that's bigger than $500, only one of the providers shows up", then "Rather than relying on hand measurements, the WISE API
+should be used for as many paths as possible"). Hand prices exist only at about $200 and $500, so from $1,000 up a route had
+only what Wise's API gave it, and on India that was refused: Wise's live rate and the once-a-day references were 0.58% apart
+on December 28, over the 0.5% limit of D211. Changes D43, D166 and D211. Defaults picked by Claude:
+- **The live rate in Wise's answer is the mid-market rate for prices from that answer**, as long as Frankfurter or
+  open.er-api is within 1.5% of it. This isn't the 1.5% that D166 turned down: that would have measured prices against an
+  old rate, and this measures them against the rate they were worked out from. Nigeria, 5.8% apart, is still held.
+  Where Wise has no price of its own, the rate is worked back from its estimates (rate / (1 - markup)).
+- **Estimates are saved about twice a day per route**, not once. A bank's markup may be up to 10 days old, because Wise reads
+  those about weekly but prices them from the live rate each time (Chase and Wells Fargo). Everyone else keeps 48 hours. The
+  saved time is when Wise worked the price out; when it read the markup is in the archived answer.
+- **Any provider in Wise's answers is added by itself**, joined by name to one we already have. New ones must name the
+  sending country. This includes Instarem if Wise lists it: no request goes to Instarem.
+- **Compare hides a hand price while Wise has one** for the same provider and amount (migration
+  `20261229000000_wise_before_hand_prices`). Hand prices remain for what Wise doesn't list.
+- **A provider with no price at an amount is listed from its nearest one**, below first, through the one formula and labelled
+  as an estimate, in the app, WhatsApp and Remmy alike (`mobile/src/lib/pick-quotes.ts`). The known cost: a fee that changes
+  with the amount is off until that amount is priced. First-transfer offers are never carried over.
+- **For more routes:** rates are keyed by currency pair, countries sharing a currency share one request, a route can ask for
+  fewer amounts or a slower refresh (`RouteConfig`), and a run stops at 300 requests, longest wait first.
+Live test on four routes that evening: India went from Wise alone to 8 providers at $1,000 and $2,000, Mexico to 7, Pakistan to 6.

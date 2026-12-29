@@ -147,8 +147,8 @@ async def test_a_full_run_publishes_all_four_routes_through_the_gate(tmp_path, n
         archive=LocalArchive(tmp_path / "archive"),
         http=PoliteClient(sleep=no_sleep),
         mid_rates={
-            "INR": mid("INR", 95.99), "MXN": mid("MXN", 18.11),
-            "PHP": mid("PHP", 62.69), "VND": mid("VND", 25967.0),
+            ("USD", "INR"): mid("INR", 95.99), ("USD", "MXN"): mid("MXN", 18.11),
+            ("USD", "PHP"): mid("PHP", 62.69), ("USD", "VND"): mid("VND", 25967.0),
         },
     )
     assert report.status == RunStatus.SUCCESS and report.published == 20

@@ -12,24 +12,27 @@ Wise adapter; each price here also archives the part it was read from.
 Wise doesn't say when a rate is a first-transfer offer. A rate better than mid-market almost
 always is one, so it is refused rather than ranked as if everyone could get it.
 
-An estimate is only as good as the mid-market rate Wise builds it on. Where that is further
-from our cross-checked rate than two sources may be (Nigeria, 3% on 2026-12-23), every
-estimate is off by the same amount and is refused.
+An estimate is only as good as the mid-market rate Wise builds it on, so it is measured
+against that same rate, and only while a daily source is within LIVE_MID_MAX_GAP_PCT of it
+(D314). Further off (Nigeria, 3% on 2026-12-23), every estimate is refused.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import re
 from datetime import UTC, datetime, timedelta
 
 from .. import config as C
+from ..fx import wise_live_mid
 from ..http import PoliteClient
 from ..models import ParsedQuote, QuoteRequest, RawResponse, Source, Strategy
 from .base import Adapter, AdapterMeta, RouteSupport
 from .wise import WiseAdapter, _delivery
 
-# Our provider id, Wise's alias for it, the name, the type.
+# Our provider id, Wise's alias for it, the name, the type. Any other provider in Wise's
+# answers is picked up on its own (see estimate_adapters).
 PROVIDERS: tuple[tuple[str, str, str, str], ...] = (
     ("remitly", "remitly", "Remitly", "mto"),
     ("western-union", "western-union", "Western Union", "mto"),
@@ -40,23 +43,28 @@ PROVIDERS: tuple[tuple[str, str, str, str], ...] = (
     ("wells-fargo", "wells-fargo", "Wells Fargo", "bank"),
     ("chase", "chase", "Chase", "bank"),
 )
+# Wise's own type -> ours. Anything else in an answer isn't a provider people can use.
+TYPES = {"bank": "bank", "moneyTransferProvider": "mto"}
 
 
 class WiseEstimateAdapter(Adapter):
     source = Source.WISE_ESTIMATE
     strategies = (Strategy.JSON_ENDPOINT,)
+    needs_live_mid = True
 
-    def __init__(self, wise: WiseAdapter, provider_id: str, alias: str, name: str, kind: str) -> None:
+    def __init__(self, wise: WiseAdapter, provider_id: str, alias: str, name: str, kind: str,
+                 *, listed: bool = True, routes: set[str] | None = None) -> None:
         self.wise = wise
         self.alias = alias
-        self.mids: dict[str, float] = {}  # our cross-checked rates by currency, set by the run
+        self.listed = listed  # False: found in an answer, not in PROVIDERS
+        self.routes = routes  # the routes to save this run; None means all of them
         self.meta = AdapterMeta(
             adapter_id=f"wise-estimate-{provider_id}",
             provider_id=provider_id,
             provider_name=name,
             provider_type=kind,
             website="",  # nothing is requested
-            version="1",
+            version="2",
             maintainer="angad",
             last_verified="2026-12-23",
             robots_note="n/a: read from the Wise adapter's answers",
@@ -68,19 +76,25 @@ class WiseEstimateAdapter(Adapter):
 
     def requests(self) -> list[QuoteRequest]:
         """What Wise's answers from this run hold for this provider and is still recent."""
-        return [req for req, (body, _) in self.wise.answers.items() if self._recent(body, req)]
+        return [req for req, (body, _) in self.wise.answers.items()
+                if (self.routes is None or req.route_id in self.routes) and self._recent(body, req)]
 
     def _quotes(self, body: bytes, req: QuoteRequest) -> list[dict]:
-        country = C.ROUTES_BY_ID[req.route_id].receive_country
+        """This provider's quotes for the route's own two countries. A listed provider may leave
+        the sending country out; one we haven't looked at has to name it, so a bank from
+        another country that shares the currency can't slip in."""
+        route = C.ROUTES_BY_ID[req.route_id]
+        senders = (None, route.send_country) if self.listed else (route.send_country,)
         return [
             q
             for p in json.loads(body).get("providers", []) if p.get("alias") == self.alias
             for q in p.get("quotes", [])
-            if q.get("sourceCountry") in (None, "US") and q.get("targetCountry") in (None, country)
+            if q.get("sourceCountry") in senders and q.get("targetCountry") in (None, route.receive_country)
         ]
 
     def _recent(self, body: bytes, req: QuoteRequest) -> bool:
-        limit = timedelta(seconds=C.DROP_FROM_RANKINGS_AFTER_S)  # Compare drops it past this anyway
+        limit = timedelta(seconds=C.WISE_ESTIMATE_MAX_AGE_S.get(
+            self.meta.provider_type, C.DROP_FROM_RANKINGS_AFTER_S))
         return any(datetime.now(UTC) - datetime.fromisoformat(q["dateCollected"]) < limit
                    for q in self._quotes(body, req))
 
@@ -90,9 +104,13 @@ class WiseEstimateAdapter(Adapter):
         part = {
             "sourceCurrency": d.get("sourceCurrency"), "targetCurrency": d.get("targetCurrency"),
             "amount": d.get("amount"), "amountType": d.get("amountType"), "alias": self.alias,
-            "quotes": self._quotes(body, req), "midMarketRate": _wise_mid(d),
+            "estimatedAt": datetime.now(UTC).isoformat(),
+            "quotes": self._quotes(body, req), "midMarketRate": wise_live_mid(d),
         }
         return RawResponse(json.dumps(part).encode(), "application/json", url, 200, strategy)
+
+    def live_mid(self, raw: RawResponse) -> float | None:
+        return json.loads(raw.body)["midMarketRate"]
 
     def parse(self, raw: RawResponse, req: QuoteRequest) -> ParsedQuote:
         d = json.loads(raw.body)
@@ -106,10 +124,6 @@ class WiseEstimateAdapter(Adapter):
         rate, mid = float(q["rate"]), d["midMarketRate"]
         if mid is None:
             raise ValueError("no mid-market rate in the answer to check the estimate against")
-        ours = self.mids.get(req.receive_currency)
-        if ours and abs(mid - ours) / ours * 100 > C.FX_MAX_DISAGREEMENT_PCT:
-            raise ValueError(f"{self.alias} {req.route_id}: estimated from a mid-market rate of {mid}, "
-                             f"too far from the cross-checked {ours}")
         if rate > mid:
             raise ValueError(f"{self.alias} {req.route_id}: {rate} beats mid-market {mid}, "
                              "so it's probably a first-transfer offer Wise doesn't label")
@@ -119,7 +133,10 @@ class WiseEstimateAdapter(Adapter):
             offered_rate=rate,
             amount_received=float(q["receivedAmount"]),
             delivery_time=_delivery(q.get("deliveryEstimation") or {}),
-            captured_at=datetime.fromisoformat(q["dateCollected"]),
+            # When Wise worked this price out, which is when we asked: the rate is its live
+            # mid-market rate less the provider's markup. When it read that markup
+            # (dateCollected) stays in the archived answer.
+            captured_at=datetime.fromisoformat(d["estimatedAt"]),
             source_url=raw.url,
         )
 
@@ -129,15 +146,31 @@ class WiseEstimateAdapter(Adapter):
         return hashlib.sha256(",".join(names).encode()).hexdigest()[:16]
 
 
-def _wise_mid(d: dict) -> float | None:
-    """Wise's own rate in the same answer, only while Wise calls it the mid-market rate."""
-    rates = {
-        float(q["rate"])
-        for p in d.get("providers", []) if p.get("alias") == "wise"
-        for q in p.get("quotes", []) if q.get("isConsideredMidMarketRate") is True
-    }
-    return rates.pop() if len(rates) == 1 else None
+def name_key(name: str) -> str:
+    """'Money Gram' and 'MoneyGram' are one provider."""
+    return re.sub(r"[^a-z0-9]", "", name.lower())
 
 
-def estimate_adapters(wise: WiseAdapter) -> list[WiseEstimateAdapter]:
-    return [WiseEstimateAdapter(wise, *p) for p in PROVIDERS]
+def estimate_adapters(
+    wise: WiseAdapter, known: dict[str, str] | None = None, routes: set[str] | None = None
+) -> list[WiseEstimateAdapter]:
+    """One adapter per provider in this run's answers, the listed ones first.
+
+    `known` maps the name_key of each provider we already have to its id, so one Wise calls
+    by another alias joins its existing entry instead of appearing twice.
+    """
+    out = [WiseEstimateAdapter(wise, *p, routes=routes) for p in PROVIDERS]
+    taken = {a.alias for a in out} | {"wise"}
+    ids = {a.meta.provider_id for a in out} | {"wise"}
+    for body, _ in wise.answers.values():
+        for p in json.loads(body).get("providers", []):
+            alias, name, kind = p.get("alias"), p.get("name"), TYPES.get(p.get("type"))
+            if not alias or not name or not kind or alias in taken:
+                continue
+            taken.add(alias)
+            provider_id = (known or {}).get(name_key(name), alias)
+            if provider_id in ids:
+                continue
+            ids.add(provider_id)
+            out.append(WiseEstimateAdapter(wise, provider_id, alias, name, kind, listed=False, routes=routes))
+    return out

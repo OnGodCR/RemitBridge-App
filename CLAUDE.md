@@ -244,6 +244,9 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [x] **Wise's estimates of other providers (D211):** live 2026-12-23, migration run, 344 prices on 20
       routes, smoke test 83/83. No Wise token until the API stops answering (D212).
 
+- [ ] **More providers at every amount (D314, 2026-12-29):** Wise's API before hand prices. Built on a branch. Left: the
+      merge, the `wise_before_hand_prices` migration, `whatsapp` and `remmy` redeployed, and the next app build.
+
 - [ ] **Instarem blocked us (HTTP 403) on 2026-12-04**, so it has no prices in Compare. Left alone for
       now (Angad, 2026-12-23): the engine retries one request per cooldown; never work around it.
 

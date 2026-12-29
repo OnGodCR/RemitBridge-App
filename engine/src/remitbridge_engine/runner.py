@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import logging
 import traceback
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from urllib.parse import urlsplit
 
@@ -20,7 +20,7 @@ from . import config as C
 from .adapters.base import Adapter
 from .adapters.manual import ManualAdapter
 from .archive import Archive
-from .fx import FxUnavailable, fetch_mid_market
+from .fx import FxUnavailable, fetch_mid_market, with_live_mid
 from .gate import run_gate
 from .http import AdapterError, PoliteClient
 from .models import (
@@ -38,6 +38,18 @@ from .normalize import normalize
 from .store import Store
 
 log = logging.getLogger(__name__)
+
+# (send currency, receive currency) -> its rate, or why there isn't one.
+MidRates = dict[tuple[str, str], MidMarketRate | FxUnavailable]
+
+
+async def mid_rates_for(pairs: set[tuple[str, str]]) -> MidRates:
+    """The cross-checked daily rates, looked up once per send currency."""
+    out: MidRates = {}
+    for base in sorted({b for b, _ in pairs}):
+        found = await fetch_mid_market(base, sorted(q for b, q in pairs if b == base))
+        out.update({(base, q): m for q, m in found.items()})
+    return out
 
 
 @dataclass
@@ -77,7 +89,7 @@ async def run_adapter(
     store: Store,
     archive: Archive,
     http: PoliteClient,
-    mid_rates: dict[str, MidMarketRate | FxUnavailable] | None = None,
+    mid_rates: MidRates | None = None,
 ) -> RunReport:
     meta = adapter.meta
     now = datetime.now(UTC)
@@ -118,11 +130,9 @@ async def run_adapter(
                 work.append((pid, req, obs))
     else:
         work = [(meta.provider_id, req, None) for req in adapter.requests()]
-    pairs = sorted({(req.send_currency, req.receive_currency) for _, req, _ in work})
+    own_rates = mid_rates is None
     if mid_rates is None:
-        mid_rates = {}
-        for base in sorted({b for b, _ in pairs}):
-            mid_rates.update(await fetch_mid_market(base, [q for b, q in pairs if b == base]))
+        mid_rates = await mid_rates_for({(req.send_currency, req.receive_currency) for _, req, _ in work})
         await store.save_mid_market([m for m in mid_rates.values() if isinstance(m, MidMarketRate)])
 
     quotes: list[Quote] = []
@@ -137,6 +147,12 @@ async def run_adapter(
         if obs and obs.get("row_id") is not None:
             outcomes.append((int(obs["row_id"]), status, notes))
 
+    def no_mid(why: MidMarketRate | FxUnavailable | None, req: QuoteRequest) -> None:
+        report.failed_requests += 1
+        report.error_class = report.error_class or ErrorClass.FX_UNAVAILABLE
+        report.errors.append(str(why) if isinstance(why, FxUnavailable)
+                             else f"no mid-market rate for {req.send_currency}/{req.receive_currency}")
+
     past_mids: dict[tuple[str, str, str], MidMarketRate | None] = {}
 
     async def mid_when_read(req: QuoteRequest, at: datetime) -> MidMarketRate | None:
@@ -146,12 +162,14 @@ async def run_adapter(
             past_mids[k] = await store.mid_market_near(*k[:2], at)
         return past_mids[k]
 
+    live_mids: dict[tuple[str, str], MidMarketRate] = {}  # the first live rate used per pair
     drifted: set[int] = set()
     fingerprints = dict(state.get("fingerprints") or {})
     blocked = False
 
     for provider_id, req, obs in work:
-        mid = mid_rates.get(req.receive_currency)
+        pair = (req.send_currency, req.receive_currency)
+        mid = mid_rates.get(pair)
         read_at = datetime.fromisoformat(obs["observed_at"]) if obs else None
         if read_at and read_at.tzinfo and (now - read_at).total_seconds() > C.MID_NOW_S:
             # An older reading is measured against the mid-market rate of its own time, or
@@ -159,10 +177,8 @@ async def run_adapter(
             mid = await mid_when_read(req, read_at) or FxUnavailable(
                 f"no cross-checked {req.send_currency}/{req.receive_currency} rate on file "
                 f"near {read_at:%Y-%m-%d}")
-        if not isinstance(mid, MidMarketRate):
-            report.failed_requests += 1
-            report.error_class = report.error_class or ErrorClass.FX_UNAVAILABLE
-            report.errors.append(str(mid) if mid else f"no mid-market rate for {req.receive_currency}")
+        if not isinstance(mid, MidMarketRate) and type(adapter).live_mid is Adapter.live_mid:
+            no_mid(mid, req)
             continue
         try:
             raw, parsed = await _fetch_and_parse(adapter, http, req, obs, run_id, archive)
@@ -181,6 +197,15 @@ async def run_adapter(
             log.debug(traceback.format_exc())
             outcome(obs, ValidationStatus.REJECTED, [f"could not read the entry: {e}"])
             continue
+
+        live = adapter.live_mid(raw)
+        mid = with_live_mid(mid, live, *pair)
+        if not isinstance(mid, MidMarketRate) or (adapter.needs_live_mid and mid.rate != live):
+            no_mid(FxUnavailable(f"{req.send_currency}/{req.receive_currency}: the live rate {live} "
+                                 "isn't close enough to a daily source") if live else mid, req)
+            continue
+        if mid.source == "Wise" and own_rates:
+            live_mids.setdefault(pair, mid)
 
         q = normalize(parsed, req, mid, provider_id=provider_id, source=adapter.source,
                       raw=raw, run_id=run_id)
@@ -215,6 +240,8 @@ async def run_adapter(
         quotes[i].validation_notes.append("drift: response shape changed; held until accepted")
 
     await store.save_quotes(quotes)
+    # The daily sources' rows were saved above; add the live rates prices were measured against.
+    await store.save_mid_market([replace(m, checks=(("Wise", m.rate),)) for m in live_mids.values()])
     for q, obs in zip(quotes, quote_obs, strict=True):
         outcome(obs, q.validation_status, list(q.validation_notes))
     if outcomes:

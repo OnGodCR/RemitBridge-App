@@ -61,7 +61,7 @@ def setup(tmp_path, no_sleep):
         "store": LocalStore(tmp_path / "store.json"),
         "archive": LocalArchive(tmp_path / "archive"),
         "http": PoliteClient(sleep=no_sleep),
-        "mid_rates": {"INR": mid()},
+        "mid_rates": {("USD", "INR"): mid()},
     }
 
 

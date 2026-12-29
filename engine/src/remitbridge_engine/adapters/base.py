@@ -18,7 +18,7 @@ import json
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
-from ..config import AMOUNT_GRID, ROUTES_BY_ID
+from ..config import ROUTES_BY_ID
 from ..http import PoliteClient
 from ..models import (
     DeliveryMethod,
@@ -63,13 +63,13 @@ class Adapter(ABC):
         """Which routes, delivery methods and payment methods this provider serves."""
 
     def requests(self) -> list[QuoteRequest]:
-        """Every quote to ask for this run: supported routes x methods x the amount grid."""
+        """Every quote to ask for this run: supported routes x methods x the route's amounts."""
         out = []
         for support in self.corridors():
             route = ROUTES_BY_ID[support.route_id]
             for dm in support.delivery_methods:
                 for pm in support.payment_methods:
-                    for amount in AMOUNT_GRID:
+                    for amount in route.amounts:
                         out.append(
                             QuoteRequest(
                                 route_id=route.id,
@@ -91,6 +91,13 @@ class Adapter(ABC):
     @abstractmethod
     def parse(self, raw: RawResponse, req: QuoteRequest) -> ParsedQuote:
         """Read a raw response into what the provider said. Raise ValueError if it can't."""
+
+    # True when a price can only be measured against the rate in its own answer (live_mid).
+    needs_live_mid: bool = False
+
+    def live_mid(self, raw: RawResponse) -> float | None:
+        """The live mid-market rate the answer itself carries, if this source gives one."""
+        return None
 
     async def health_check(self, http: PoliteClient) -> bool:
         """One cheap known-good request. Default: the first quote this adapter would ask for."""

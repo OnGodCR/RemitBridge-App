@@ -63,6 +63,8 @@ class Store(Protocol):
     async def pending_manual_observations(self) -> list[dict[str, Any]]: ...
     async def record_manual_outcomes(self, outcomes: list[tuple[int, str, list[str]]]) -> None: ...
     async def takes_wise_estimates(self) -> bool: ...
+    async def providers(self) -> dict[str, str]: ...  # id -> name
+    async def add_provider(self, provider_id: str, name: str, kind: str) -> None: ...
 
 
 def _nearest_mid(rows: list[dict[str, Any]], at: datetime) -> MidMarketRate | None:
@@ -153,6 +155,13 @@ class LocalStore:
 
     async def takes_wise_estimates(self) -> bool:
         return True
+
+    async def providers(self) -> dict[str, str]:
+        return dict(self.data.get("providers", {}))
+
+    async def add_provider(self, provider_id: str, name: str, kind: str) -> None:
+        self.data.setdefault("providers", {})[provider_id] = name
+        self._flush()
 
 
 class SupabaseStore:
@@ -291,3 +300,17 @@ class SupabaseStore:
         )
         r.raise_for_status()
         return bool(r.json())
+
+    async def providers(self) -> dict[str, str]:
+        r = await self.client.get(
+            f"{self.rest}/providers", params={"select": "id,name"}, headers=self.headers,
+        )
+        r.raise_for_status()
+        return {row["id"]: row["name"] for row in r.json()}
+
+    async def add_provider(self, provider_id: str, name: str, kind: str) -> None:
+        """A provider Wise's answers name for the first time. Its website is left empty."""
+        await self._post("providers", {
+            "id": provider_id, "name": name, "type": kind, "website": "",
+            "terms_note": "Never visited. Wise's estimates only (D211, D314).",
+        }, upsert_on="id")

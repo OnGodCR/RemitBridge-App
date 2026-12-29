@@ -41,8 +41,10 @@ Thresholds are in `config.py` and recorded in DECISIONS.md D36.
 - `wise`: Wise's own quote from its Comparison API, with Wise's written permission
   (DECISIONS.md D91). Bank transfer in, bank deposit out. The Scrape workflow runs it every
   6 hours; `uv run rb-engine run --adapter wise` runs it into the local store.
-- `wise-estimate-*`: eight other providers as Wise estimates them, read from the `wise` answers
-  with no request of their own, once a day (DECISIONS.md D211).
+- `wise-estimate-*`: other providers as Wise estimates them, read from the `wise` answers
+  with no request of their own, about twice a day per route (DECISIONS.md D211, D314). Any other
+  provider in those answers is added by itself. A new route needs only its row in `config.py`
+  (with `amounts` and `refresh_every_s` if it should be lighter) and its migration.
 - `instarem`: Instarem's public quote endpoint; its terms and robots.txt allow it
   (DECISIONS.md D115, D118). Publishes the standing price, never the first-transfer
   offer. Bank account in, bank deposit out, on the same schedule.

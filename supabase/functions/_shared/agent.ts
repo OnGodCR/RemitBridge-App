@@ -16,6 +16,7 @@ import {
   type ToolSpec,
 } from '../../../packages/bot/src/index.ts';
 import { RECEIVING } from '../../../mobile/src/lib/countries.ts';
+import { pickQuotes } from '../../../mobile/src/lib/pick-quotes.ts';
 import { money } from '../../../mobile/src/lib/format.ts';
 import { checkedAmountFor, DELIVERY_LABELS, ROUTES, routeFor, type Route } from '../../../mobile/src/lib/routes.ts';
 import { computeTransferCost } from '../../../packages/formula/src/index.ts';
@@ -56,22 +57,12 @@ export async function quotes(routeId: string, amount: number, method: string): P
     .select('*')
     .eq('route_id', routeId)
     .eq('payment_method', 'bank_account')
-    .eq('delivery_method', method)
-    .gte('send_amount', amount)
-    .lt('send_amount', amount * 1.05);
+    .eq('delivery_method', method);
   let { data, error } = await query('compare_quotes');
   if (error?.code === 'PGRST205') ({ data, error } = await query('latest_quotes'));
   if (error) return [];
-  // Match Compare: current rows first, then nearest checked amount, then newest.
-  const best = new Map<string, NonNullable<typeof data>[number]>();
-  for (const q of data ?? []) {
-    const key = q.provider_id ?? q.provider_name;
-    const held = best.get(key);
-    if (!held || (!!q.is_older !== !!held.is_older ? !q.is_older :
-      Number(q.send_amount) !== Number(held.send_amount) ? Number(q.send_amount) < Number(held.send_amount) :
-      q.captured_at > held.captured_at)) best.set(key, q);
-  }
-  return [...best.values()].map((q) => ({
+  // The same choice Compare makes, one per provider (D314).
+  return pickQuotes(data ?? [], amount).map((q) => ({
     ...q,
     send_amount: Number(q.send_amount),
     fee: Number(q.fee),

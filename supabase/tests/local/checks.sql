@@ -239,6 +239,19 @@ update public.rate_alerts set last_notified_at = now();
 select pg_temp.ok((select count(*) = 0 from public.due_rate_alerts()), 'alerts: not again within a day of being sent');
 reset role;
 
+-- Wise's estimate stands in for a hand price at the same amount, however recent, and only there (D314).
+insert into public.quotes (dedupe_key, provider_id, route_id, send_currency, receive_currency, send_amount, delivery_method,
+  payment_method, fee, offered_rate, mid_market_rate, mid_market_source, amount_received, computed_amount_received,
+  markup_pct, total_cost, total_cost_pct, source, strategy, captured_at, validation_status)
+select k, 'xoom', 'us-gt', 'USD', 'GTQ', amt, 'bank_deposit', 'bank_account', 0, 7.6, 7.7, 'check', 7.6 * amt, 7.6 * amt,
+  1.3, 1.3, 1.3, src, 'check', at, 'published'
+from (values ('d314-hand-500', 501.99, 'manual', now()), ('d314-hand-200', 200, 'manual', now() - interval '60 days'),
+  ('d314-est-500', 500, 'Wise estimate', now() - interval '20 hours'),
+  ('d314-est-200', 200, 'Wise estimate', now() - interval '50 hours')) v (k, amt, src, at);
+select pg_temp.ok((select array_agg(source || ' ' || trim_scale(send_amount) order by send_amount) = array['manual 200', 'Wise estimate 500']
+  from public.compare_quotes where route_id = 'us-gt' and provider_id = 'xoom'),
+  'compare: Wise''s estimate before a hand price, which returns when the estimate expires');
+
 -- Deleting an account takes its requests and saved comparisons with it (D19).
 delete from auth.users where id = '00000000-0000-4000-8000-0000000000b2';
 select pg_temp.ok((select count(*) = 0 from public.route_requests where user_id = '00000000-0000-4000-8000-0000000000b2')

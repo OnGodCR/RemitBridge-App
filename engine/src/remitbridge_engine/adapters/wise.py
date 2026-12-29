@@ -22,9 +22,11 @@ import hashlib
 import json
 import math
 import re
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
-from ..config import ROUTES_BY_ID
+from ..config import ROUTES_BY_ID, WISE_MAX_REQUESTS_PER_RUN
+from ..fx import wise_live_mid
 from ..http import PoliteClient
 from ..models import DeliveryMethod, ParsedQuote, QuoteRequest, RawResponse, Source, Strategy
 from .base import Adapter, AdapterMeta, RouteSupport, _shape
@@ -61,13 +63,38 @@ class WiseAdapter(Adapter):
     strategies = (Strategy.JSON_ENDPOINT,)
 
     def __init__(self) -> None:
+        self.due: set[str] | None = None  # this run's routes; None means every route (see plan)
         # This run's answers, body and address, for wise_estimates.py to read.
         self.answers: dict[QuoteRequest, tuple[bytes, str]] = {}
+        # One request per currency pair and amount: the answer covers every country that
+        # shares the currency, so the euro area costs what one country does.
+        self._by_pair: dict[tuple[str, str, float], RawResponse] = {}
 
     def corridors(self) -> list[RouteSupport]:
-        return [RouteSupport(route_id, (DeliveryMethod.BANK_DEPOSIT,)) for route_id in ROUTES_BY_ID]
+        return [RouteSupport(route_id, (DeliveryMethod.BANK_DEPOSIT,)) for route_id in ROUTES_BY_ID
+                if self.due is None or route_id in self.due]
+
+    def plan(self, asked: dict[str, str], now: datetime) -> None:
+        """Choose this run's routes: those due by their own refresh time, longest wait first,
+        until the run's request limit is reached. `asked` is when each route was last asked."""
+        def waited(route_id: str) -> float:
+            at = asked.get(route_id)
+            return (now - datetime.fromisoformat(at)).total_seconds() if at else math.inf
+
+        self.due, requests = set(), set()
+        for r in sorted(ROUTES_BY_ID.values(), key=lambda r: -waited(r.id)):
+            if waited(r.id) < r.refresh_every_s:
+                continue
+            more = requests | {(r.send_currency, r.receive_currency, a) for a in r.amounts}
+            if len(more) <= WISE_MAX_REQUESTS_PER_RUN:
+                requests = more
+                self.due.add(r.id)
 
     async def fetch_quote(self, http: PoliteClient, strategy: Strategy, req: QuoteRequest) -> RawResponse:
+        key = (req.send_currency, req.receive_currency, req.send_amount)
+        if (seen := self._by_pair.get(key)) is not None:
+            self.answers[req] = (seen.body, seen.url)
+            return replace(seen)  # a copy: the run gives each route's response its own archive path
         r = await http.get(
             API,
             params={
@@ -77,7 +104,12 @@ class WiseAdapter(Adapter):
             },
         )
         self.answers[req] = (r.content, str(r.url))
-        return RawResponse(r.content, r.headers.get("content-type", ""), str(r.url), r.status_code, strategy)
+        raw = RawResponse(r.content, r.headers.get("content-type", ""), str(r.url), r.status_code, strategy)
+        self._by_pair[key] = raw
+        return replace(raw)
+
+    def live_mid(self, raw: RawResponse) -> float | None:
+        return wise_live_mid(json.loads(raw.body))
 
     def parse(self, raw: RawResponse, req: QuoteRequest) -> ParsedQuote:
         d = json.loads(raw.body)
