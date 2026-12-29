@@ -28,7 +28,7 @@ import { saveComparison } from '@/lib/comparisons';
 import { availableRoutes, methodsFor, useAvailability } from '@/lib/availability';
 import { RECEIVING, SENDING } from '@/lib/countries';
 import { agoIn, useCopy, useLanguage } from '@/i18n';
-import { money } from '@/lib/format';
+import { currencySymbol, money } from '@/lib/format';
 import { prefs } from '@/lib/prefs';
 import { fundingWord } from '@/lib/receipt-format';
 import { atAmount, fetchQuotes, type QuotesResult, type ShownQuote } from '@/lib/quotes';
@@ -78,6 +78,8 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
   // A country whose prices expired while the screen was open gives way to the first one left.
   const to = receiving.some((c) => c.code === picked) ? picked : (receiving[0]?.code ?? picked);
   const route = routeFor(from, to);
+  const sendCurrency = route?.sendCurrency ?? SENDING.find((c) => c.code === from)?.currency ?? 'USD';
+  const symbol = currencySymbol(sendCurrency);
   const methods = route ? methodsFor(availability, route) : [];
   const [amountText, setAmountText] = useState(() => cleanAmount(initial.amount ?? '') || '500');
   const amount = Math.min(Number(amountText) || 0, MAX_AMOUNT);
@@ -85,7 +87,7 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
   const activeMethod = methods.length && !methods.includes(method) ? methods[0] : method;
   // Compare offers verified bank-account-funded quotes only.
   const funding: FundingMethod = 'bank_account';
-  const checked = checkedAmountFor(amount);
+  const checked = checkedAmountFor(amount, route);
   const quotes = useQuotes(route, checked, activeMethod);
   const large = useLargeText();
 
@@ -139,7 +141,7 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
               {copy.compare.youSend}
             </AppText>
             <View style={styles.amountRow}>
-              <AppText style={[styles.amountSymbol, { color: t.textSecondary }]}>$</AppText>
+              {symbol ? <AppText style={[styles.amountSymbol, { color: t.textSecondary }]}>{symbol}</AppText> : null}
               <TextInput
                 value={amountText}
                 onChangeText={(v) => setAmountText(cleanAmount(v))}
@@ -157,7 +159,7 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
                 style={[styles.amountInput, { color: t.text }]}
               />
               <AppText variant="label" muted>
-                {route?.sendCurrency ?? 'USD'}
+                {sendCurrency}
               </AppText>
             </View>
           </View>
@@ -521,6 +523,7 @@ const styles = StyleSheet.create({
   amountSymbol: { fontFamily: Fonts.medium, fontSize: 28, lineHeight: 44 },
   amountInput: {
     flex: 1,
+    minWidth: 0,
     fontFamily: Fonts.semibold,
     fontSize: 36,
     letterSpacing: -1.2,

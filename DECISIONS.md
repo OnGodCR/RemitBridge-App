@@ -3203,3 +3203,21 @@ on December 28, over the 0.5% limit of D211. Changes D43, D166 and D211. Default
 - **For more routes:** rates are keyed by currency pair, countries sharing a currency share one request, a route can ask for
   fewer amounts or a slower refresh (`RouteConfig`), and a run stops at 300 requests, longest wait first.
 Live test on four routes that evening: India went from Wise alone to 8 providers at $1,000 and $2,000, Mexico to 7, Pakistan to 6.
+
+**D315. 109 more routes: every US one we can price, and ten other sending countries** (Angad, 2026-12-29: "add more routes.
+start with all USA routes and add other commonly remitted from countries as well"). 123 pairs were asked of Wise's API that day
+(`engine/scripts/probe_wise_routes.py`), one request each. Extends D158; D190 still decides what shows. Defaults picked by Claude:
+- **From the US:** 45 more countries, 71 in all: everywhere Wise answered with its own price and the rate could be checked. Left
+  out: Senegal and Ivory Coast (Wise has no price of its own), Jordan (no answer) and Botswana (the rate sources are 3.7% apart).
+- **From elsewhere, 64 routes:** Canada 13, the UK 13, Australia 9, Germany 8, Singapore 7, Spain 5, Italy 4, New Zealand 3,
+  France 1, Hong Kong 1. The UK and Canada start with their largest destinations (Migration Observatory, Statistics Canada);
+  the rest of the picks are Claude's judgment. A route needed at least two providers, or there is nothing to compare.
+- **Not added: the UAE and Japan** (Wise was the only provider on every route asked), **Saudi Arabia and South Korea** (Wise
+  doesn't price sending from there).
+- **Lighter than the first 26:** checked at 500 and 2,000 once a day, about 200 requests to Wise in all. 500 is what
+  Compare opens on. `checkedAmountFor` takes the route, so estimates and rate alerts use an amount that is really checked.
+- **Banks abroad come with it:** Barclays, HSBC, Lloyds, ANZ, RBC, Deutsche Bank and others, 34 in all, as Wise estimates (D211).
+- **Receipts:** a receipt names currencies, not countries, so one in euros isn't matched to a route: prices can differ by country.
+- **`available_routes`,** a view with one row per route and method, replaces reading every price: the API stops at 1,000 rows.
+- **The code can arrive before the migration:** the engine leaves out routes the database doesn't know, and says so.
+Live test on 12 of the new routes that day: every one had prices, from 3 providers (Canada to Jamaica) to 14 (the UK to Poland).

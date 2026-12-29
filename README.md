@@ -27,7 +27,8 @@ for where things stand and what's next.
 ## Launch routes
 
 The launch routes all send from the US to: India (INR), Mexico (MXN), the
-Philippines (PHP), and Vietnam (VND). More follow in tiers (see
+Philippines (PHP), and Vietnam (VND). There are 135 now: 71 countries from the US,
+and 64 routes from ten other sending countries (D158, D315). They came in tiers (see
 [`docs/PRD.md`](docs/PRD.md), section 6).
 
 ## Layout

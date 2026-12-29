@@ -41,6 +41,18 @@ def _backends(kind: str, client: httpx.AsyncClient):
     return LocalStore(ENGINE_DIR / ".local" / "store.json"), LocalArchive(ENGINE_DIR / ".archive")
 
 
+def drop_unknown_routes(known: set[str] | None) -> list[str]:
+    """Leaves out routes config.py has and the database doesn't yet (D315).
+
+    Migrations are run by hand, so the code can arrive first. One price on a route the
+    database doesn't know would fail the whole save, the other routes' prices included.
+    """
+    missing = [] if known is None else sorted(set(C.ROUTES_BY_ID) - known)
+    for route_id in missing:
+        del C.ROUTES_BY_ID[route_id]
+    return missing
+
+
 async def _run(args) -> int:
     adapters = [a for a in all_adapters() if not args.adapter or a.meta.adapter_id in args.adapter]
     if args.skip_manual:
@@ -54,6 +66,8 @@ async def _run(args) -> int:
         return 2
     async with httpx.AsyncClient(timeout=C.REQUEST_TIMEOUT_S) as backend_client:
         store, archive = _backends(args.store, backend_client)
+        if waiting := drop_unknown_routes(await store.route_ids()):
+            print(f"{len(waiting)} routes wait for their migration: {', '.join(waiting)}")
         # The manual adapter also takes prices entered in the app that are waiting to be
         # checked (DECISIONS.md D54).
         adapters = [

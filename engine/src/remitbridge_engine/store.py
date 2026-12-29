@@ -65,6 +65,7 @@ class Store(Protocol):
     async def takes_wise_estimates(self) -> bool: ...
     async def providers(self) -> dict[str, str]: ...  # id -> name
     async def add_provider(self, provider_id: str, name: str, kind: str) -> None: ...
+    async def route_ids(self) -> set[str] | None: ...
 
 
 def _nearest_mid(rows: list[dict[str, Any]], at: datetime) -> MidMarketRate | None:
@@ -158,6 +159,9 @@ class LocalStore:
 
     async def providers(self) -> dict[str, str]:
         return dict(self.data.get("providers", {}))
+
+    async def route_ids(self) -> set[str] | None:
+        return None  # no routes table: every route in config.py
 
     async def add_provider(self, provider_id: str, name: str, kind: str) -> None:
         self.data.setdefault("providers", {})[provider_id] = name
@@ -307,6 +311,11 @@ class SupabaseStore:
         )
         r.raise_for_status()
         return {row["id"]: row["name"] for row in r.json()}
+
+    async def route_ids(self) -> set[str] | None:
+        r = await self.client.get(f"{self.rest}/routes", params={"select": "id"}, headers=self.headers)
+        r.raise_for_status()
+        return {row["id"] for row in r.json()}
 
     async def add_provider(self, provider_id: str, name: str, kind: str) -> None:
         """A provider Wise's answers name for the first time. Its website is left empty."""

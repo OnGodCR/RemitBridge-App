@@ -67,7 +67,7 @@ def test_every_route_is_a_bank_deposit_paid_from_a_bank_account():
     assert {(r.delivery_method, r.payment_method) for r in reqs} == {
         (DeliveryMethod.BANK_DEPOSIT, PaymentMethod.BANK_ACCOUNT)
     }
-    assert len(reqs) == 26 * 5  # every route (D158) x the 5-amount grid
+    assert len(reqs) == 26 * 5 + 109 * 2  # D158's routes x the 5-amount grid, D315's x two
 
 
 def test_an_answer_for_another_pair_or_amount_is_refused():

@@ -78,7 +78,7 @@ class InstaremAdapter(Adapter):
         return [
             RouteSupport(route_id, (DeliveryMethod.BANK_DEPOSIT,))
             for route_id, route in ROUTES_BY_ID.items()
-            if route.receive_currency in CURRENCIES
+            if route.send_country == "US" and route.receive_currency in CURRENCIES
         ]
 
     async def fetch_quote(self, http: PoliteClient, strategy: Strategy, req: QuoteRequest) -> RawResponse:

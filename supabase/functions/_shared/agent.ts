@@ -15,7 +15,7 @@ import {
   type QuoteRow,
   type ToolSpec,
 } from '../../../packages/bot/src/index.ts';
-import { RECEIVING } from '../../../mobile/src/lib/countries.ts';
+import { RECEIVING, SENDING } from '../../../mobile/src/lib/countries.ts';
 import { pickQuotes } from '../../../mobile/src/lib/pick-quotes.ts';
 import { money } from '../../../mobile/src/lib/format.ts';
 import { checkedAmountFor, DELIVERY_LABELS, ROUTES, routeFor, type Route } from '../../../mobile/src/lib/routes.ts';
@@ -34,6 +34,17 @@ export function countryOf(v: unknown): { code: string; name: string } | null {
   if (byCode) return { code: byCode.code, name: byCode.name };
   const { to } = findPlaces(normalize(`to ${raw}`));
   const found = to ? RECEIVING.find((c) => c.code === to) : undefined;
+  return found ? { code: found.code, name: found.name } : null;
+}
+
+/** The sending country as the model wrote it; the US when none was named. Null when we don't know it. */
+export function senderOf(v: unknown): { code: string; name: string } | null {
+  if (typeof v !== 'string' || !v.trim()) return { code: 'US', name: 'United States' };
+  const raw = v.trim();
+  const byCode = SENDING.find((c) => c.code === raw.toUpperCase());
+  if (byCode) return { code: byCode.code, name: byCode.name };
+  const { from } = findPlaces(normalize(`from ${raw}`));
+  const found = from ? SENDING.find((c) => c.code === from) : undefined;
   return found ? { code: found.code, name: found.name } : null;
 }
 
@@ -118,39 +129,41 @@ async function providersFor(db: SupabaseClient, cloudflareModel?: string): Promi
  */
 export function dataTools(db: SupabaseClient, hooks: ToolHooks): ToolSpec[] {
   const { touched } = hooks;
-  const usd = (n: number) => money(n, 'USD');
-  const rate = (n: number, cur: string) => `1 USD = ${n.toLocaleString('en-US', { maximumFractionDigits: 4 })} ${cur}`;
+  const rate = (n: number, send: string, cur: string) => `1 ${send} = ${n.toLocaleString('en-US', { maximumFractionDigits: 4 })} ${cur}`;
 
   return [
     {
       name: 'get_prices',
-      about: "Checked prices from the US, most received first: each provider's fee, rate, cost hidden in the rate, total cost; plus the mid-market rate. For any cost, rate, fee or provider question.",
-      args: { country: 'name or 2-letter code', amount: 'USD, default 500', method: `optional, ${Object.keys(DELIVERY_LABELS).join('/')}` },
+      about: "Checked prices from the US or another sending country, most received first: each provider's fee, rate, cost hidden in the rate, total cost; plus the mid-market rate. For any cost, rate, fee or provider question.",
+      args: { country: 'receiving country, name or 2-letter code', from: 'sending country, default US', amount: 'in the sending currency, default 500', method: `optional, ${Object.keys(DELIVERY_LABELS).join('/')}` },
       run: async (args) => {
         const country = countryOf(args.country);
         if (!country) return { error: 'Which country? Ask the person.' };
-        const route = routeFor('US', country.code);
-        if (!route) return { country: country.name, covered: false, note: 'Not covered yet. Offer request_route.' };
+        const sender = senderOf(args.from);
+        if (!sender) return { error: 'Which country are they sending from? Ask the person.' };
+        const route = routeFor(sender.code, country.code);
+        if (!route) return { country: country.name, from: sender.name, covered: false, note: 'Not covered yet. Offer request_route.' };
+        const paid = (n: number) => money(n, route.sendCurrency);
         const amount = typeof args.amount === 'number' && args.amount > 0 ? Math.min(args.amount, MAX_AMOUNT) : 500;
         const method = route.deliveryMethods.find((d) => d === args.method) ?? route.deliveryMethods[0];
         touched.route = route;
         touched.method = method;
-        const checked = checkedAmountFor(amount);
+        const checked = checkedAmountFor(amount, route);
         const rows = await quotes(route.id, checked, method);
         const { standing, promotions } = rankFor(rows, amount);
         await hooks.track('comparison_run', { route: route.id, checked_amount: checked, method, quotes: standing.length });
         const cur = route.receiveCurrency;
-        if (!standing.length) return { country: route.country, amount: usd(amount), method: DELIVERY_LABELS[method], providers: [], note: 'No checked prices yet.' };
+        if (!standing.length) return { country: route.country, amount: paid(amount), method: DELIVERY_LABELS[method], providers: [], note: 'No checked prices yet.' };
         // One line per provider: far fewer tokens than repeating JSON keys (D163).
         const others = route.deliveryMethods.filter((d) => d !== method).map((d) => DELIVERY_LABELS[d]);
         return {
-          sent: `${usd(amount)} to ${route.country}, ${DELIVERY_LABELS[method]}`,
+          sent: `${paid(amount)} from ${sender.name} to ${route.country}, ${DELIVERY_LABELS[method]}`,
           ...(others.length ? { other_ways: others.join(', ') } : {}),
-          mid_market: rate(standing[0].mid_market_rate, cur),
-          ...(standing[0].basedOn ? { estimated_from: usd(standing[0].basedOn) } : {}),
+          mid_market: rate(standing[0].mid_market_rate, route.sendCurrency, cur),
+          ...(standing[0].basedOn ? { estimated_from: paid(standing[0].basedOn) } : {}),
           providers: standing.map((q) => {
             const c = computeTransferCost({ sent: amount, fee: q.fee, quotedRate: q.offered_rate, midRate: q.mid_market_rate, pickupCharge: q.pickup_charge });
-            return `${q.provider_name}: receives ${money(q.amount_received, cur)}; fee ${usd(q.fee)}; rate ${q.offered_rate.toLocaleString('en-US', { maximumFractionDigits: 4 })} ${cur} per USD; hidden in rate ${usd(Math.max(0, c.markupCost))}; total ${usd(c.totalCost)} (${q.total_cost_pct.toFixed(1)}%)${q.delivery_time ? `; ${q.delivery_time}` : ''}`;
+            return `${q.provider_name}: receives ${money(q.amount_received, cur)}; fee ${paid(q.fee)}; rate ${q.offered_rate.toLocaleString('en-US', { maximumFractionDigits: 4 })} ${cur} per ${route.sendCurrency}; hidden in rate ${paid(Math.max(0, c.markupCost))}; total ${paid(c.totalCost)} (${q.total_cost_pct.toFixed(1)}%)${q.delivery_time ? `; ${q.delivery_time}` : ''}`;
           }),
           ...(promotions ? { first_transfer_offers_not_shown: promotions } : {}),
           all: 'https://app.remitbridgelabs.org',
@@ -159,20 +172,25 @@ export function dataTools(db: SupabaseClient, hooks: ToolHooks): ToolSpec[] {
     },
     {
       name: 'get_routes',
-      about: 'The countries we cover from the US, and how money can arrive in each.',
-      args: {},
+      about: 'The countries we cover from one sending country (default US), how money can arrive in each, and which sending countries we cover.',
+      args: { from: 'optional sending country, default US' },
       // What has prices today, as Compare offers (D190); every route as written if the read fails.
-      run: async () => {
-        const { data } = await db.from('compare_quotes').select('route_id, delivery_method').eq('payment_method', 'bank_account').limit(10000);
+      run: async (args) => {
+        const sender = senderOf(args?.from) ?? { code: 'US', name: 'United States' };
+        let { data, error } = await db.from('available_routes').select('route_id, delivery_method');
+        // Until its migration is applied.
+        if (error?.code === 'PGRST205') ({ data, error } = await db.from('compare_quotes').select('route_id, delivery_method').eq('payment_method', 'bank_account').limit(10000));
         const seen = new Map<string, Set<string>>();
         for (const r of (data ?? []) as { route_id: string; delivery_method: string }[]) {
           if (!seen.has(r.route_id)) seen.set(r.route_id, new Set());
           seen.get(r.route_id)!.add(r.delivery_method);
         }
-        const live = seen.size ? ROUTES.filter((r) => seen.has(r.id)) : ROUTES;
+        const offered = seen.size ? ROUTES.filter((r) => seen.has(r.id)) : ROUTES;
+        const live = offered.filter((r) => r.id.startsWith(`${sender.code.toLowerCase()}-`));
+        const senders = SENDING.filter((c) => offered.some((r) => r.id.startsWith(`${c.code.toLowerCase()}-`)));
         const ways = (r: (typeof ROUTES)[number]) =>
           (Object.keys(DELIVERY_LABELS) as (keyof typeof DELIVERY_LABELS)[]).filter((d) => (seen.size ? seen.get(r.id)!.has(d) : r.deliveryMethods.includes(d)));
-        return { countries: live.map((r) => `${r.country} (${ways(r).map((d) => DELIVERY_LABELS[d]).join(', ')})`), count: live.length };
+        return { from: sender.name, sending_countries: senders.map((c) => c.name).join(', '), countries: live.map((r) => `${r.country} (${ways(r).map((d) => DELIVERY_LABELS[d]).join(', ')})`), count: live.length };
       },
     },
     {
@@ -184,14 +202,17 @@ export function dataTools(db: SupabaseClient, hooks: ToolHooks): ToolSpec[] {
     {
       name: 'request_route',
       about: "Counts a request for a country we don't cover; requests decide what we add next.",
-      args: { country: 'name or 2-letter code' },
+      args: { country: 'receiving country, name or 2-letter code', from: 'sending country, default US' },
       run: async (args) => {
         const country = countryOf(args.country);
         if (!country) return { error: 'Unknown country.' };
-        if (routeFor('US', country.code)) return { country: country.name, already_covered: true };
+        const sender = senderOf(args.from);
+        if (!sender) return { error: 'Unknown sending country.' };
+        if (sender.code === country.code) return { error: 'Same country twice.' };
+        if (routeFor(sender.code, country.code)) return { country: country.name, already_covered: true };
         // A repeat request from the same chat hits the unique index: already counted.
-        await db.from('route_requests').insert({ send_country: 'US', receive_country: country.code, source: hooks.source, install_id: hooks.installId });
-        await hooks.track('route_requested', { route: `us-${country.code.toLowerCase()}` });
+        await db.from('route_requests').insert({ send_country: sender.code, receive_country: country.code, source: hooks.source, install_id: hooks.installId });
+        await hooks.track('route_requested', { route: `${sender.code}-${country.code}`.toLowerCase() });
         return { country: country.name, request_counted: true };
       },
     },

@@ -70,7 +70,9 @@ def test_standing_fees_come_off_the_amount_sent_before_the_rate():
 
 def test_every_route_is_a_bank_deposit_paid_from_a_bank_account():
     reqs = InstaremAdapter().requests()
-    assert {r.route_id for r in reqs} == {rid for rid, r in ROUTES_BY_ID.items() if r.receive_currency in CURRENCIES}
+    assert {r.route_id for r in reqs} == {
+        rid for rid, r in ROUTES_BY_ID.items() if r.send_country == "US" and r.receive_currency in CURRENCIES
+    }
     assert {(r.delivery_method, r.payment_method) for r in reqs} == {
         (DeliveryMethod.BANK_DEPOSIT, PaymentMethod.BANK_ACCOUNT)
     }

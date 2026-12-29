@@ -67,7 +67,7 @@ import {
   type ScanRequest,
   type ScanResponse,
 } from '../../../packages/receipt/src/index.ts';
-import { checkedAmountFor, ROUTES } from '../../../mobile/src/lib/routes.ts';
+import { checkedAmountFor, ROUTES, routeForCurrencies } from '../../../mobile/src/lib/routes.ts';
 
 const DEFAULT_CAP = 2000;
 const DEFAULT_DAILY_CAP = 200;
@@ -176,7 +176,7 @@ async function scan(db: SupabaseClient, request: ScanRequest, ip: string | null)
   const fields = result.fields;
   const send = fields.send_currency?.value;
   const receive = fields.receive_currency?.value;
-  const routeId = ROUTES.find((r) => r.sendCurrency === send && r.receiveCurrency === receive)?.id ?? null;
+  const routeId = routeForCurrencies(send, receive)?.id ?? null;
   const id = crypto.randomUUID();
   const expiresAt = expiry(request.research_consent, new Date()).toISOString();
 
@@ -271,7 +271,7 @@ async function confirm(
   fields = validation.fields;
 
   const providerId = templateFor(v.provider).providerId;
-  const routeId = ROUTES.find((r) => r.sendCurrency === v.send_currency && r.receiveCurrency === v.receive_currency)?.id ?? null;
+  const routeId = routeForCurrencies(v.send_currency, v.receive_currency)?.id ?? null;
   const comparison = await compare(db, v, providerId, routeId, mid?.rate ?? null);
   const best = await cheapest(db, v, providerId, routeId, mid?.rate ?? null);
   const tax = taxCheck(v, mid?.rate ?? null);
@@ -325,7 +325,7 @@ async function cheapest(
 ): Promise<BestResult> {
   if (!routeId) return { best: null, reason: 'no_route' };
   if (v.amount_sent === undefined) return { best: null, reason: 'missing_values' };
-  const amount = checkedAmountFor(v.amount_sent);
+  const amount = checkedAmountFor(v.amount_sent, ROUTES.find((r) => r.id === routeId));
   const columns = 'id, provider_id, route_id, send_amount, delivery_method, payment_method, fee, offered_rate, mid_market_rate, pickup_charge, is_promotional, captured_at';
   let thatDay: PriceCandidate[] = [];
   if (v.transfer_date) {
@@ -387,7 +387,7 @@ async function compare(
     .select('id, provider_id, route_id, send_amount, delivery_method, payment_method, fee, offered_rate, mid_market_rate, pickup_charge, is_promotional, captured_at')
     .eq('provider_id', providerId)
     .eq('route_id', routeId)
-    .eq('send_amount', checkedAmountFor(v.amount_sent))
+    .eq('send_amount', checkedAmountFor(v.amount_sent, ROUTES.find((r) => r.id === routeId)))
     .eq('validation_status', 'published')
     .gte('captured_at', new Date(day - 86_400_000).toISOString())
     .lte('captured_at', new Date(day + 2 * 86_400_000).toISOString());
