@@ -33,6 +33,12 @@ describe('the agent', () => {
     expect(model.seen[1].at(-1)).toContain('Result of get_prices')
   })
 
+  it('hands the model amounts with a decimal point, and leaves a rate alone', async () => {
+    const model = scripted('{"reply":"Hi."}')
+    await runAgent(model, [prices], 'and 1.250,50 at a rate of 1.085?', { language: 'en', lastCountry: null, history: [{ role: 'user', text: '250,50 to India' }] })
+    expect(model.seen[0].slice(1)).toEqual(['250.50 to India', 'and 1250.50 at a rate of 1.085?'])
+  })
+
   it('sends back a reply with an invented number once, then gives up', async () => {
     const invented = '{"reply":"Instarem gets ₹49,000 to your family."}'
     const fixed = await runAgent(scripted('{"tool":"get_prices","args":{}}', invented, '{"reply":"Instarem gets *₹48,041*."}'), [prices], 'india', {

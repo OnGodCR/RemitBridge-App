@@ -287,6 +287,8 @@ region's own mark is the decimal one. The other mark groups thousands when exact
 digits follow it, so "1,000" is a thousand on a US phone and "1.000" is on a German one;
 otherwise it's a decimal. In a receipt correction "13,000" is thirteen thousand
 everywhere, since that's how receipts print it. Results keep the American style (D8).
+A chat carries no region, so in WhatsApp and Remmy exactly three digits after a lone mark
+mean thousands ("1.000" is 1000) in an amount, while an exchange rate keeps its point.
 *Touches:* PRD 5.1 and 14.6 (route picker, amount input).
 
 **D44. Visual direction: restrained, like the website.** Angad said the app looked

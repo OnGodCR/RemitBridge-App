@@ -14,7 +14,7 @@ import type { ExtractedFields, FieldName, FieldValues } from '../../receipt/src/
 import { FUNDING_METHODS } from '../../formula/src/index.ts'
 import { DELIVERY_METHODS } from '../../receipt/src/fields.ts'
 import { LINK } from './messages.ts'
-import type { Language } from './parse.ts'
+import { plainAmount, plainNumbers, type Language } from './parse.ts'
 
 /** At most this many values are checked with the person; the rest are marked unconfirmed. */
 export const MAX_QUESTIONS = 4
@@ -181,8 +181,9 @@ export function readReceiptReply(text: string, field: FieldName, today: string):
     case 'money':
     case 'rate': {
       if (spec.zeroAllowed && /^(none|no fee|no|nothing|zero|free|कुछ नहीं|नहीं)$/.test(t)) return checked(0)
-      const m = t.replace(/(usd|us\$|\$|inr|₹|mxn|php|₱|vnd|₫|gtq|[a-z]{3}\b)/g, ' ').replace(/,/g, '').trim()
-      return /^\d+(\.\d+)?$/.test(m) ? checked(Number(m)) : { kind: 'unclear' }
+      const m = t.replace(/(usd|us\$|\$|€|£|inr|₹|mxn|php|₱|vnd|₫|gtq|[a-z]{3}\b)/g, ' ').trim().replace(/[.,]$/, '')
+      const n = spec.kind === 'money' ? plainAmount(plainNumbers(m)) : plainNumbers(m)
+      return /^\d+(\.\d+)?$/.test(n) ? checked(Number(n)) : { kind: 'unclear' }
     }
     case 'currency':
       return /^[a-z]{3}$/.test(t) ? checked(t.toUpperCase()) : { kind: 'unclear' }

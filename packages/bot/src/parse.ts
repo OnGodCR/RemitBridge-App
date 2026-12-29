@@ -32,13 +32,34 @@ export type Command =
   | { kind: 'save' }
   | { kind: 'unknown' }
 
+/**
+ * Every number in a text, written the US way without commas: "250,50" and "1.250,50" as
+ * people in Germany, Spain or Vietnam type them, "1,250.50", "1,00,000". A chat carries no
+ * region, so only the digits can say which mark is the decimal one. "1.250" is left alone,
+ * because it could be an exchange rate; plainAmount settles it where it can only be money.
+ */
+export function plainNumbers(text: string): string {
+  return text.replace(/\d[\d.,]*\d/g, (n) => {
+    if (/^[1-9]\d{0,2}(,\d{2,3})*,\d{3}(\.\d+)?$/.test(n)) return n.replace(/,/g, '')
+    if (/^[1-9]\d{0,2}(\.\d{3})+,\d+$/.test(n) || /^[1-9]\d{0,2}(\.\d{3}){2,}$/.test(n)) return n.replace(/\./g, '').replace(',', '.')
+    if (/^\d+,(\d{1,2}|\d{4,})$/.test(n) || /^0+,\d+$/.test(n)) return n.replace(',', '.')
+    return n
+  })
+}
+
+/** "1.250" as 1250: an amount of money has no third decimal. Takes one plain number. */
+export function plainAmount(n: string): string {
+  return /^[1-9]\d{0,2}\.\d{3}$/.test(n) ? n.replace('.', '') : n
+}
+
 /** Lower-case, no accents, Devanagari digits as ASCII, symbols as currency codes. */
 export function normalize(text: string): string {
-  return text
+  const digits = text
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
     .replace(/[०-९]/g, (d) => String('०१२३४५६७८९'.indexOf(d)))
+  return plainNumbers(digits)
     .replace(/₹/g, ' inr ')
     .replace(/₱/g, ' php ')
     .replace(/₫/g, ' vnd ')
@@ -163,12 +184,12 @@ export function parse(text: string): Command {
 
 const THOUSAND = words(['k', 'hazar', 'hazaar', 'हज़ार', 'हजार', 'thousand', 'grand'])
 
-/** The first number, with "1,000", "1.5k" and "2 hazar" understood. */
+/** The first number, with "1,000", "250,50", "1.5k" and "2 hazar" understood. */
 export function findAmount(s: string): number | undefined {
   const m = s.match(/(?:^|\s)(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(?:\s(\S+))?/u)
   if (!m) return undefined
-  let n = Number(`${m[1].replace(/,/g, '')}${m[2] ? `.${m[2]}` : ''}`)
-  if (m[3] && THOUSAND.has(m[3])) n *= 1000
+  const typed = `${m[1].replace(/,/g, '')}${m[2] ? `.${m[2]}` : ''}`
+  const n = m[3] && THOUSAND.has(m[3]) ? Number(typed) * 1000 : Number(plainAmount(typed))
   return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : undefined
 }
 

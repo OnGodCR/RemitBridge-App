@@ -17,7 +17,7 @@
  */
 import { CORE, isOurLink } from './knowledge.ts'
 import type { AiClient, ChatMessage } from './ai.ts'
-import type { Language } from './parse.ts'
+import { plainNumbers, type Language } from './parse.ts'
 
 export interface ToolSpec {
   name: string
@@ -215,14 +215,16 @@ export function strayLinks(reply: string): string[] {
  */
 export async function runAgent(client: AiClient, tools: ToolSpec[], message: string, ctx: AgentContext): Promise<AgentResult | null> {
   const byName = new Map(tools.map((t) => [t.name, t]))
-  const history = (ctx.history ?? []).slice(-HISTORY_TURNS).map((h) => ({ role: h.role, content: h.text.slice(0, HISTORY_CHARS) }))
+  const history = (ctx.history ?? []).slice(-HISTORY_TURNS).map((h) => ({ role: h.role, content: (h.role === 'user' ? plainNumbers(h.text) : h.text).slice(0, HISTORY_CHARS) }))
+  // "250,50 to India" reaches the model as "250.50", so it can't pass 25050 to a tool.
+  const asked = plainNumbers(message).slice(0, 1000)
   const messages: ChatMessage[] = [
     { role: 'system', content: systemPrompt(tools, ctx) },
     ...history,
-    { role: 'user', content: message.slice(0, 1000) },
+    { role: 'user', content: asked },
   ]
   // Numbers from earlier in the conversation came from tools or the person, so they may recur.
-  const sources = [message, ...history.map((h) => h.content), ...CORE.map((n) => `${n.title} ${n.text}`)]
+  const sources = [asked, ...history.map((h) => h.content), ...CORE.map((n) => `${n.title} ${n.text}`)]
   const called: string[] = []
   let corrected = false
   let nudged = false
