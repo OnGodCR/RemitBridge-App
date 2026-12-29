@@ -14,16 +14,21 @@ from Oct 9, India from Oct 12). If Wise agrees with one of the two within the sa
 that one is used and both checks are kept; if it agrees with neither, or isn't available,
 or no longer calls its rate mid-market, the pair is held as before: no quote in it can be
 published, because its markup would be measured against a number we can't vouch for.
+
+Prices that come from Wise's API don't need the daily rates to agree with each other: each
+answer carries the live rate it was worked out from, and with_live_mid uses that one as long
+as a daily source is within LIVE_MID_MAX_GAP_PCT of it (D314).
 """
 
 from __future__ import annotations
 
 import asyncio
+import statistics
 from datetime import UTC, datetime
 
 import httpx
 
-from .config import FX_MAX_DISAGREEMENT_PCT, REQUEST_TIMEOUT_S, USER_AGENT
+from .config import FX_MAX_DISAGREEMENT_PCT, LIVE_MID_MAX_GAP_PCT, REQUEST_TIMEOUT_S, USER_AGENT
 from .models import MidMarketRate
 
 FRANKFURTER = "https://api.frankfurter.dev/v2/rates"
@@ -33,6 +38,10 @@ WISE_COMPARISONS = "https://api.wise.com/v4/comparisons/"
 
 class FxUnavailable(Exception):
     """No trustworthy mid-market rate for a pair right now."""
+
+    def __init__(self, message: str, checks: tuple[tuple[str, float], ...] = ()) -> None:
+        super().__init__(message)
+        self.checks = checks  # the daily rates that were found, for with_live_mid
 
 
 async def _frankfurter(client: httpx.AsyncClient, base: str, quotes: list[str]) -> dict:
@@ -58,16 +67,60 @@ async def _wise_mid(client: httpx.AsyncClient, base: str, quote: str) -> float |
             WISE_COMPARISONS, params={"sourceCurrency": base, "targetCurrency": quote, "sendAmount": "1000"}
         )
         r.raise_for_status()
-        wise = [p for p in r.json().get("providers", []) if p.get("alias") == "wise"]
-        rates = {
-            float(q["rate"])
-            for p in wise
-            for q in p.get("quotes", [])
-            if q.get("isConsideredMidMarketRate") is True and float(q.get("markup") or 0) == 0
-        }
+        return wise_own_mid(r.json())
     except (httpx.HTTPError, ValueError, KeyError, TypeError):  # no third opinion: the pair is held
         return None
+
+
+def wise_own_mid(answer: dict) -> float | None:
+    """Wise's own rate in a Comparison API answer, only while Wise calls it mid-market."""
+    rates = {
+        float(q["rate"])
+        for p in answer.get("providers", []) if p.get("alias") == "wise"
+        for q in p.get("quotes", [])
+        if q.get("isConsideredMidMarketRate") is True and float(q.get("markup") or 0) == 0
+    }
     return rates.pop() if len(rates) == 1 else None
+
+
+def wise_live_mid(answer: dict) -> float | None:
+    """The live mid-market rate behind a Comparison API answer (D314).
+
+    Wise's own rate when it quotes the route. When it doesn't, the rate its estimates were
+    built from: Wise takes a provider's markup off the mid-market rate, so rate / (1 - markup)
+    gives it back. The estimates are collected minutes to hours apart, so they agree closely
+    but not exactly; if they are further apart than two sources may be, none is trusted.
+    """
+    if (own := wise_own_mid(answer)) is not None:
+        return own
+    implied = [
+        float(q["rate"]) / (1 - float(q["markup"]) / 100)
+        for p in answer.get("providers", []) if p.get("alias") != "wise"
+        for q in p.get("quotes", [])
+        if q.get("rate") and q.get("markup") is not None and float(q["markup"]) < 100
+    ]
+    if not implied:
+        return None
+    middle = statistics.median(implied)
+    return middle if all(_pct(middle, r) <= FX_MAX_DISAGREEMENT_PCT for r in implied) else None
+
+
+def with_live_mid(
+    daily: MidMarketRate | FxUnavailable | None, live: float | None, base: str, quote: str
+) -> MidMarketRate | FxUnavailable | None:
+    """The live rate, if a daily source backs it up; otherwise whatever the daily check said."""
+    checks = tuple(c for c in (daily.checks if daily else ()) if c[0] != "Wise")
+    if live is None or not checks:
+        return daily
+    gap = min(_pct(rate, live) for _, rate in checks)
+    if gap > LIVE_MID_MAX_GAP_PCT:
+        return daily
+    now = datetime.now(UTC)
+    return MidMarketRate(
+        send_currency=base, receive_currency=quote, rate=live, source="Wise",
+        rate_date=now.date().isoformat(), fetched_at=now,
+        checks=(*checks, ("Wise", live)), disagreement_pct=gap,
+    )
 
 
 def _pct(a: float, b: float) -> float:
@@ -100,11 +153,15 @@ async def _cross_check(
     out: dict[str, MidMarketRate | FxUnavailable] = {}
     for q in quotes:
         if isinstance(ref, BaseException) or q not in ref:
-            out[q] = FxUnavailable(f"Frankfurter has no {base}/{q}: {ref if isinstance(ref, BaseException) else 'missing'}")
+            out[q] = FxUnavailable(
+                f"Frankfurter has no {base}/{q}: {ref if isinstance(ref, BaseException) else 'missing'}",
+                () if isinstance(chk, BaseException) or q not in chk else (("open.er-api", chk[q][0]),),
+            )
             continue
         if isinstance(chk, BaseException) or q not in chk:
             # One source is not a cross-check. Hold rather than trust it alone.
-            out[q] = FxUnavailable(f"open.er-api has no {base}/{q}, so Frankfurter can't be cross-checked")
+            out[q] = FxUnavailable(f"open.er-api has no {base}/{q}, so Frankfurter can't be cross-checked",
+                                   (("Frankfurter", ref[q][0]),))
             continue
         ref_rate, ref_date = ref[q]
         chk_rate, chk_date = chk[q]
@@ -118,7 +175,8 @@ async def _cross_check(
             if len(agree) != 1:
                 out[q] = FxUnavailable(
                     f"{base}/{q} sources disagree by {disagreement:.2f}% "
-                    f"(Frankfurter {ref_rate}, open.er-api {chk_rate}, Wise {wise_rate if wise_rate is not None else 'unavailable'})"
+                    f"(Frankfurter {ref_rate}, open.er-api {chk_rate}, Wise {wise_rate if wise_rate is not None else 'unavailable'})",
+                    (("Frankfurter", ref_rate), ("open.er-api", chk_rate)),
                 )
                 continue
             name, rate, date = agree[0]

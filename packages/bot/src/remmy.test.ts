@@ -221,7 +221,7 @@ it('still opens a screen when past the day limit', async () => {
 it('puts the top checked prices on the Compare card, ranked by amount received, even when the model fails', async () => {
   const at = new Date(Date.now() - 2 * 3600e3).toISOString()
   const row = (provider_name: string, amount_received: number, total_cost_pct: number) => ({
-    route_id: 'us-in', delivery_method: 'bank_deposit', payment_method: 'bank_account', provider_name, send_amount: 500, send_currency: 'USD', receive_currency: 'INR',
+    route_id: 'us-in', delivery_method: 'bank_deposit', payment_method: 'bank_account', provider_id: provider_name, provider_name, send_amount: 500, send_currency: 'USD', receive_currency: 'INR',
     fee: 0, offered_rate: 95, mid_market_rate: 96, pickup_charge: 0, amount_received, total_cost_pct, delivery_time: null, is_promotional: false, captured_at: at,
   })
   reset({ compare_quotes: [row('Wise', 46694, 2.5), row('Instarem', 47307, 1.2)] })

@@ -1,6 +1,7 @@
 import { computeTransferCost, remittanceTax, type FundingMethod } from '@remitbridge/formula';
 
 import { isoDay } from '@/lib/fx';
+import { pickQuotes } from '@/lib/pick-quotes';
 import { type DeliveryMethod } from '@/lib/routes';
 import { supabase } from '@/lib/supabase';
 
@@ -100,49 +101,23 @@ export async function fetchQuotes(
 ): Promise<QuotesResult> {
   if (!supabase) return { kind: 'not_connected' };
   const key = `rb.quotes.${routeId}.${amount}.${method}`;
-  // Up to 5% above the checked amount: hand prices are stored at the total paid, so $500
-  // with a $1.99 fee on top is a $501.99 row (D142). The one formula then works it out at
-  // the amount asked for, labelled as an estimate (atAmount).
+  // Every amount this route has prices for, because a provider checked only at $500 still
+  // belongs in the list at $1,000 (D314). pickQuotes chooses one per provider, and atAmount
+  // works it out at the amount asked for, labelled as an estimate.
   const query = (view: 'compare_quotes' | 'latest_quotes') =>
     supabase!
       .from(view)
       .select('*')
       .eq('route_id', routeId)
-      .eq('delivery_method', method)
-      .gte('send_amount', amount)
-      .lt('send_amount', amount * NEAR);
+      .eq('delivery_method', method);
   let { data, error } = await query('compare_quotes');
   // Until the compare_quotes migration is applied, PostgREST doesn't know the view
   // (PGRST205); latest_quotes has the same columns but is_older, so Compare still works.
   if (error?.code === 'PGRST205') ({ data, error } = await query('latest_quotes'));
   if (error) return fromCache(key) ?? { kind: 'error', message: error.message };
-  const rows = nearest((data ?? []) as LatestQuote[], amount);
+  const rows = pickQuotes((data ?? []) as LatestQuote[], amount);
   remember(key, rows);
   return { kind: 'ok', ...rank(rows) };
-}
-
-/** How far above the checked amount a price still counts as checked at it. */
-const NEAR = 1.05;
-
-/**
- * One price per provider and way of paying: a current one over an older one, then the one
- * checked nearest the amount, then the newest.
- */
-export function nearest(rows: LatestQuote[], amount: number): LatestQuote[] {
-  const best = new Map<string, LatestQuote>();
-  const better = (a: LatestQuote, b: LatestQuote) => {
-    if (!!a.is_older !== !!b.is_older) return !a.is_older;
-    const da = Math.abs(Number(a.send_amount) - amount);
-    const db = Math.abs(Number(b.send_amount) - amount);
-    if (da !== db) return da < db;
-    return a.captured_at > b.captured_at;
-  };
-  for (const q of rows) {
-    const key = `${q.provider_id}|${q.payment_method}`;
-    const held = best.get(key);
-    if (!held || better(q, held)) best.set(key, q);
-  }
-  return [...best.values()];
 }
 
 /**

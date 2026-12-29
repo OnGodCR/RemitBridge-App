@@ -23,13 +23,13 @@ import httpx
 from . import config as C
 from .adapters.manual import ManualAdapter
 from .adapters.wise import WiseAdapter
-from .adapters.wise_estimates import estimate_adapters
+from .adapters.wise_estimates import WiseEstimateAdapter, estimate_adapters, name_key
 from .archive import LocalArchive, SupabaseArchive
-from .fx import FxUnavailable, fetch_mid_market
+from .fx import FxUnavailable
 from .http import PoliteClient
 from .models import MidMarketRate, RunStatus
 from .registry import MANUAL_DIR, all_adapters
-from .runner import RunReport, run_adapter
+from .runner import RunReport, mid_rates_for, run_adapter
 from .store import LocalStore, SupabaseStore
 
 ENGINE_DIR = Path(__file__).resolve().parents[2]
@@ -63,52 +63,85 @@ async def _run(args) -> int:
         ]
         http = PoliteClient()
         try:
-            reports = []
+            reports, estimates = [], []
             for adapter in adapters:  # isolated: one adapter's failure never stops another
                 try:
+                    if isinstance(adapter, WiseAdapter):
+                        adapter.plan(await _schedule(store, "asked"), datetime.now(UTC))
                     reports.append(await run_adapter(adapter, store=store, archive=archive, http=http))
                 except Exception as e:  # noqa: BLE001
                     print(f"{adapter.meta.adapter_id}: crashed: {e!r}", file=sys.stderr)
                     reports.append(None)
                 if isinstance(adapter, WiseAdapter):
-                    reports += await _run_estimates(adapter, store, archive, http)
+                    await _mark(store, "asked", {q.route_id for q in adapter.answers})
+                    estimates = await _run_estimates(adapter, store, archive, http)
         finally:
             await http.aclose()
-    for r in reports:
+    for r in reports + estimates:
         if r:
             print(r.line())
     bad = [r for r in reports if r is None or r.status in (RunStatus.FAILED, RunStatus.BLOCKED)]
-    return 1 if bad else 0
+    # One provider with nothing usable today is normal among Wise's estimates (a refused price
+    # is the check working). All of them failing, or a crash, is not.
+    stuck = estimates and all(r is None or r.status == RunStatus.FAILED for r in estimates)
+    return 1 if bad or stuck or None in estimates else 0
+
+
+SCHEDULE = "wise-schedule"  # an adapter_state row that remembers when each route was last done
+
+
+async def _schedule(store, kind: str) -> dict[str, str]:
+    """When each route was last asked for ("asked") or had its estimates saved ("estimates")."""
+    return ((await store.get_adapter_state(SCHEDULE)).get("fingerprints") or {}).get(kind) or {}
+
+
+async def _mark(store, kind: str, routes: set[str]) -> None:
+    if not routes:
+        return
+    kept = (await store.get_adapter_state(SCHEDULE)).get("fingerprints") or {}
+    at = datetime.now(UTC).isoformat()
+    done = {**(kept.get(kind) or {}), **dict.fromkeys(routes, at)}
+    await store.set_adapter_state(SCHEDULE, fingerprints={**kept, kind: done})
 
 
 async def _run_estimates(wise: WiseAdapter, store, archive, http: PoliteClient) -> list[RunReport | None]:
-    """The other providers in the answers Wise just gave (D211), once a day, no new requests."""
-    due = []
+    """The other providers in the answers Wise just gave (D211), about twice a day for each
+    route (D314), with no new requests."""
     try:
         if not await store.takes_wise_estimates():
             print("wise estimates: waiting for migration 20261224000000_wise_estimates")
             return []
-        for a in estimate_adapters(wise):
-            last = (await store.get_adapter_state(a.meta.adapter_id)).get("last_success_at")
-            age = (datetime.now(UTC) - datetime.fromisoformat(last)).total_seconds() if last else None
-            if a.requests() and (age is None or age >= C.WISE_ESTIMATES_EVERY_S):
-                due.append(a)
+        now, last = datetime.now(UTC), await _schedule(store, "estimates")
+        routes = {
+            r for r in {q.route_id for q in wise.answers}
+            if r not in last
+            or (now - datetime.fromisoformat(last[r])).total_seconds() >= C.WISE_ESTIMATES_EVERY_S
+        }
+        known = await store.providers()
+        due: list[WiseEstimateAdapter] = [
+            a for a in estimate_adapters(wise, {name_key(n): i for i, n in known.items()}, routes)
+            if a.requests()
+        ]
         if not due:
             return []
+        for a in due:
+            if a.meta.provider_id not in known:
+                await store.add_provider(a.meta.provider_id, a.meta.provider_name, a.meta.provider_type)
+                print(f"wise estimates: new provider {a.meta.provider_name} ({a.meta.provider_id})")
         # One set of mid-market rates for all of them, rather than one lookup each.
-        rates = await fetch_mid_market("USD", sorted({r.receive_currency for a in due for r in a.requests()}))
+        rates = await mid_rates_for({(r.send_currency, r.receive_currency) for a in due for r in a.requests()})
         await store.save_mid_market([m for m in rates.values() if isinstance(m, MidMarketRate)])
     except Exception as e:  # noqa: BLE001 - never costs Wise's own prices or the next adapter
         print(f"wise estimates: crashed: {e!r}", file=sys.stderr)
         return [None]
     reports: list[RunReport | None] = []
     for a in due:
-        a.mids = {ccy: m.rate for ccy, m in rates.items() if isinstance(m, MidMarketRate)}
         try:
             reports.append(await run_adapter(a, store=store, archive=archive, http=http, mid_rates=rates))
         except Exception as e:  # noqa: BLE001
             print(f"{a.meta.adapter_id}: crashed: {e!r}", file=sys.stderr)
             reports.append(None)
+    await _mark(store, "estimates", routes)
     return reports
 
 
@@ -129,13 +162,13 @@ async def _health(args) -> int:
 
 
 async def _fx(args) -> int:
-    rates = await fetch_mid_market("USD", sorted({r.receive_currency for r in C.ALL_ROUTES}))
-    for ccy, r in rates.items():
+    rates = await mid_rates_for({(r.send_currency, r.receive_currency) for r in C.ALL_ROUTES})
+    for (base, ccy), r in rates.items():
         if isinstance(r, FxUnavailable):
-            print(f"USD/{ccy}: HELD  {r}")
+            print(f"{base}/{ccy}: HELD  {r}")
         else:
             checks = ", ".join(f"{s} {v}" for s, v in r.checks)
-            print(f"USD/{ccy}: {r.rate} ({r.source}, {r.rate_date}) | {checks} | "
+            print(f"{base}/{ccy}: {r.rate} ({r.source}, {r.rate_date}) | {checks} | "
                   f"disagree {r.disagreement_pct:.3f}%")
     return 0
 
