@@ -62,7 +62,7 @@ const open = async (website: string | null) => {
 it('shows the amount typed, without the check time, the source or an estimate line', async () => {
   await open('https://www.ofx.com');
   expect(screen.getByText('$1,000 to India')).toBeTruthy();
-  expect(screen.getByText('about 2 days')).toBeTruthy();
+  expect(screen.getByText('About 2 days')).toBeTruthy();
   expect(screen.queryByText(/Checked|Estimated|Frankfurter|mid-market/i)).toBeNull();
 });
 

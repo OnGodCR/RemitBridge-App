@@ -156,7 +156,7 @@ export default function QuoteDetail() {
       </View>
 
       <View style={styles.tiles}>
-        {q.delivery_time ? <Tile icon="clock" label={copy.quoteDetail.arrivesIn} value={q.delivery_time} /> : null}
+        {q.delivery_time ? <Tile icon="clock" label={copy.quoteDetail.arrivesIn} value={sentenceCase(q.delivery_time)} /> : null}
         <Tile
           icon="arrow.left.arrow.right"
           label={copy.quoteDetail.rate}
@@ -221,6 +221,9 @@ function Tile({ icon, label, value }: { icon: SFSymbol; label: string; value: st
     </View>
   );
 }
+
+/** The engine stores speeds in lower case ("under an hour"). */
+const sentenceCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const rate = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: n >= 100 ? 2 : 4 });
 
