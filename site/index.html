@@ -168,6 +168,24 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     </div>
   </section>
 
+  <section class="news" id="newsletter" aria-labelledby="newsletter-heading">
+    <div class="wrap">
+      <h2 id="newsletter-heading">Get the RemitBridge newsletter</h2>
+      <p class="lead">An email now and then about new countries, price changes and new guides.</p>
+      <!-- The newsletter sign-up (D322). Nobody is on the list until they confirm from their inbox. -->
+      <form class="signup" id="signup" novalidate hidden>
+        <label for="signup-email">Email address</label>
+        <div class="row">
+          <input id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" aria-describedby="signup-status" required>
+          <button class="button" type="submit">Sign up</button>
+        </div>
+      </form>
+      <p class="signup-status" id="signup-status" role="status"></p>
+      <p class="signup-note">For people 13 and older. Unsubscribe in one tap. <a href="/privacy#newsletter">How we handle your address</a></p>
+      <noscript><p class="signup-note">The form needs JavaScript. You can also email <a href="mailto:{{CONTACT_EMAIL}}?subject=Newsletter">{{CONTACT_EMAIL}}</a> and we’ll sign you up.</p></noscript>
+    </div>
+  </section>
+
   <section class="get" id="get" aria-labelledby="get-heading">
     <div class="wrap">
       <img class="remmy3d" src="/screens/remmy-proud.webp" alt="" width="900" height="881" loading="lazy">
@@ -190,6 +208,38 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   play.addEventListener('click', function () {
     play.hidden = true; video.controls = true; video.focus({ preventScroll: true });
     var p = video.play(); if (p) p.catch(function () {});
+  });
+})();
+</script>
+<script>
+// The newsletter form (D322). The function emails a link; pressing its button is what signs up.
+(function () {
+  var form = document.getElementById('signup'), input = document.getElementById('signup-email');
+  var button = form.querySelector('button'), status = document.getElementById('signup-status');
+  form.hidden = false;
+  var say = function (text, bad) { status.textContent = text; status.classList.toggle('bad', !!bad); };
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var email = input.value.trim();
+    input.removeAttribute('aria-invalid');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(email)) {
+      input.setAttribute('aria-invalid', 'true'); input.focus();
+      return say('Enter an email address, like you@example.com.', true);
+    }
+    button.disabled = true; say('Sending…');
+    fetch('https://gmzljjdnwndvqciqicbx.supabase.co/functions/v1/newsletter-signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email }),
+    })
+      .then(function (r) {
+        if (r.ok) { form.hidden = true; return say('Check your inbox, and spam too. Press the button in our email to finish. If you’re already signed up, you won’t get another one.'); }
+        if (r.status === 400) { input.setAttribute('aria-invalid', 'true'); input.focus(); return say('That doesn’t look like an email address. Check it and try again.', true); }
+        if (r.status === 429) return say('Too many sign-ups right now. Try again tomorrow.', true);
+        say('That didn’t work, and you’re not signed up yet. Try again in a minute.', true);
+      })
+      .catch(function () { say('That didn’t work, and you’re not signed up yet. Check your connection and try again.', true); })
+      .finally(function () { button.disabled = false; });
   });
 })();
 </script>

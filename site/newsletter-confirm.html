@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Confirm your address | RemitBridge</title>
+<meta name="description" content="Finish signing up for the RemitBridge newsletter.">
+<script>
+// The link's ?c= code can sign someone up, so analytics gets this page's address without it (D274).
+window.va = function () { (window.vaq = window.vaq || []).push(arguments); };
+window.va('beforeSend', function (event) { return Object.assign({}, event, { url: event.url.split(/[?#]/)[0] }); });
+</script>
+<!--HEAD-->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preload" href="/fonts/PlusJakartaSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>RemitBridge</a><nav><a href="/about">About</a><a href="/lab">Full lab</a><a href="/blog">Blog</a><a href="/support">Support</a><a class="cta" href="/#get">Get the app</a></nav></div></header>
+<main class="wrap">
+<h1>Confirm your address</h1>
+<!-- Where the link in the confirmation email leads (D322). It carries a random code (?c=...); the
+     button sends it to the newsletter-signup function, which puts that address on the list.
+     Nothing happens until the button is pressed, so a mail app or link scanner opening the page
+     signs nobody up. -->
+<div id="ask" hidden>
+<p>Press the button to start getting the RemitBridge newsletter: an email now and then about new countries, price changes and new guides. Every one has a one-tap unsubscribe link.</p>
+<p class="actions"><button id="go" class="button" type="button" style="border:0; font:inherit; font-weight:700; cursor:pointer;">Confirm my address</button></p>
+</div>
+<p id="done" hidden role="status">You’re signed up. The next issue will come to your inbox.</p>
+<p id="used" hidden role="alert">This link has expired or was already used. If you pressed the button before, you’re signed up. If not, <a href="/#newsletter">sign up again</a> to get a new link.</p>
+<p id="failed" hidden role="alert">That didn’t work. Try the link again in a minute, or email <a href="mailto:{{CONTACT_EMAIL}}?subject=Newsletter">{{CONTACT_EMAIL}}</a> and we’ll help.</p>
+<p id="nolink" hidden>To confirm, use the button in the email we sent you. No email? <a href="/#newsletter">Sign up here</a>.</p>
+<noscript><p>This page needs JavaScript. You can also email <a href="mailto:{{CONTACT_EMAIL}}?subject=Newsletter">{{CONTACT_EMAIL}}</a> from the address you signed up with, and we’ll confirm it.</p></noscript>
+<script>
+(function () {
+  var c = new URLSearchParams(location.search).get('c') || '';
+  var show = function (id) { ['ask', 'done', 'used', 'failed', 'nolink'].forEach(function (x) { document.getElementById(x).hidden = x !== id; }); };
+  if (!/^[0-9a-f-]{36}$/i.test(c)) return show('nolink');
+  show('ask');
+  var button = document.getElementById('go');
+  button.addEventListener('click', function () {
+    button.disabled = true;
+    fetch('https://gmzljjdnwndvqciqicbx.supabase.co/functions/v1/newsletter-signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: c }),
+    })
+      .then(function (r) { show(r.ok ? 'done' : r.status === 410 ? 'used' : 'failed'); })
+      .catch(function () { show('failed'); })
+      .finally(function () { button.disabled = false; });
+  });
+})();
+</script>
+</main>
+<!--FOOTER-->
+</body>
+</html>

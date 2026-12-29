@@ -1,5 +1,5 @@
 {
-  "version": "terms December 26, 2026; privacy December 26, 2026",
+  "version": "terms December 26, 2026; privacy December 29, 2026",
   "terms": {
     "title": "Terms of use",
     "updated": "Last updated December 26, 2026",
@@ -363,7 +363,7 @@
   },
   "privacy": {
     "title": "Privacy policy",
-    "updated": "Last updated December 26, 2026",
+    "updated": "Last updated December 29, 2026",
     "blocks": [
       {
         "kind": "paragraph",
@@ -624,7 +624,31 @@
         "kind": "paragraph",
         "spans": [
           {
-            "text": "The newsletter is off unless you turn it on, either on the sign-in step when you first set up the app or later under Account. If you do, we send an email now and then about new countries, price changes and new guides, to the address your account already uses (for Sign in with Apple's \"Hide My Email\", Apple's relay address). We keep only that you turned it on, when, your app language, and a random code for the unsubscribe link. Every issue has a one-tap unsubscribe link; using it, turning the newsletter off in the app, or deleting your account removes all of that. We don't track whether you open an issue or click its links."
+            "text": "The newsletter is an email now and then about new countries, price changes and new guides. You only get it if you sign up, in the app or on this site."
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "In the app, it's off unless you turn it on, either on the sign-in step when you first set up the app or later under Account. It goes to the address your account already uses (for Sign in with Apple's \"Hide My Email\", Apple's relay address). We keep only that you turned it on, when, your app language, and a random code for the unsubscribe link."
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "On this site, you type your email address and we send it an email with a link to confirm. Until you confirm, the address isn't on the list, and if you don't confirm, we delete it after 7 days. Once you do, we keep the address, when you confirmed, and a random code for the unsubscribe link, and use them only to send the newsletter. If the address belongs to an account in the app, we turn the newsletter on for that account instead. To stop someone from flooding the form, we count sign-ups by email address and network address, kept only in scrambled form and deleted within two days."
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "Every issue has a one-tap unsubscribe link, and using it removes all of that. So does turning the newsletter off in the app or deleting your account, if you signed up with one. We don't track whether you open an issue or click its links."
           }
         ]
       },
@@ -922,7 +946,7 @@
         "kind": "item",
         "spans": [
           {
-            "text": "To send the newsletter, only if you turned it on."
+            "text": "To send the newsletter, only if you signed up for it."
           }
         ]
       },
@@ -966,7 +990,7 @@
             "bold": true
           },
           {
-            "text": " sends the sign-in code email, if you sign in with email, and the newsletter, if you turned it on."
+            "text": " sends the sign-in code email, if you sign in with email, and the newsletter and its confirmation email, if you signed up."
           }
         ]
       },

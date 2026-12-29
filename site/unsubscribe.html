@@ -26,13 +26,13 @@ window.va('beforeSend', function (event) { return Object.assign({}, event, { url
      person's opt-in. Nothing happens until the button is pressed, so a mail app or link
      scanner opening the page removes nobody. -->
 <div id="ask" hidden>
-<p>Stop getting the RemitBridge newsletter? You can turn it back on any time in the app, under Account, Newsletter.</p>
+<p>Stop getting the RemitBridge newsletter? You can sign up again any time, on <a href="/#newsletter">our home page</a> or in the app under Account, Newsletter.</p>
 <p class="actions"><button id="go" class="button" type="button" style="border:0; font:inherit; font-weight:700; cursor:pointer;">Unsubscribe</button></p>
 </div>
-<p id="done" hidden role="status">You're unsubscribed. You won't get the newsletter again unless you turn it back on in the app.</p>
-<p id="failed" hidden role="alert">That didn't work. Try again, or turn the newsletter off in the app under Account, Newsletter. You can also email <a href="mailto:{{CONTACT_EMAIL}}?subject=Unsubscribe">{{CONTACT_EMAIL}}</a> and we'll take you off.</p>
-<p id="nolink" hidden>To stop the newsletter, use the unsubscribe link at the bottom of any issue, or turn it off in the app under Account, Newsletter. You can also email <a href="mailto:{{CONTACT_EMAIL}}?subject=Unsubscribe">{{CONTACT_EMAIL}}</a> and we'll take you off.</p>
-<noscript><p>To stop the newsletter, turn it off in the app under Account, Newsletter, or email <a href="mailto:{{CONTACT_EMAIL}}?subject=Unsubscribe">{{CONTACT_EMAIL}}</a>.</p></noscript>
+<p id="done" hidden role="status">You're unsubscribed. You won't get the newsletter again unless you sign up again.</p>
+<p id="failed" hidden role="alert">That didn't work. Try again. If you signed up in the app, you can turn it off there under Account, Newsletter. You can also email <a href="mailto:{{CONTACT_EMAIL}}?subject=Unsubscribe">{{CONTACT_EMAIL}}</a> and we'll take you off.</p>
+<p id="nolink" hidden>To stop the newsletter, use the unsubscribe link at the bottom of any issue. If you signed up in the app, you can turn it off there under Account, Newsletter. You can also email <a href="mailto:{{CONTACT_EMAIL}}?subject=Unsubscribe">{{CONTACT_EMAIL}}</a> and we'll take you off.</p>
+<noscript><p>To stop the newsletter, turn it off in the app under Account, Newsletter, if you signed up there, or email <a href="mailto:{{CONTACT_EMAIL}}?subject=Unsubscribe">{{CONTACT_EMAIL}}</a>.</p></noscript>
 <script>
 (function () {
   var t = new URLSearchParams(location.search).get('t') || '';
