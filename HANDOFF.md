@@ -3,7 +3,7 @@
 This file shows where the project stands right now. Read it first when you
 resume. Update it at the end of every working session.
 
-**Last updated:** 2026-12-27 (see the sections just below; the older status after them is kept for history)
+**Last updated:** 2026-12-28 (see the sections just below; the older status after them is kept for history)
 
 
 ## Marketing, night of 2026-12-27
@@ -12,6 +12,10 @@ resume. Update it at the end of every working session.
 - YouTube titles have two hashtags now (D304), and `marketing/sounds.md` lists the songs Angad wants, turned down low (D305).
 - Instagram is a creator profile now, so songs work there, and Claude adds them on his iPhone through iPhone Mirroring (D307).
 - **Trial reels (D308):** 1 and 2 went up December 28 and are on the dashboard as their own kind, Trial reel. Trial 1 also went to the Facebook Page by mistake (Instagram's "Also share on" was on), and its song fades out over 38 seconds. Trial 3 is a draft on his iPhone with its caption: he picks the song and shares it, with Facebook turned off. Then add its link.
+- **Day four is up on Instagram and Facebook** (December 28, 4:35 pm), shared from the draft on his iPhone with GONE, GONE at 8, the approved "over 16%" cover and angad.buildz invited as collaborator. He posts the TikTok copy.
+- **B-roll:** what he films goes in Drive under RemitBridge, 04 Videos, B-roll, named with the number on the "B-roll to film" list. Copies to cut from are in `marketing/my-videos/work/broll-own/` (this Mac only). Clips 1 to 6 are done. The October recordings in "CAC Video" show the old dark green app and his email, so don't use them for clips 38 to 50.
+- **Clips 38 to 50 are screen recordings he asked Claude to make on his iPhone** (December 28). Not started: his iPhone's camera was in use, and macOS doesn't let the Claude app record the screen yet (System Settings, Privacy & Security, Screen & System Audio Recording).
+- RemitBridge's TikTok is already a personal account (checked December 28: the business switch is off), so the full music library is open to it and the account type isn't why views are low.
 - TikTok support, checked December 28, 4:15 pm: the low views ticket was closed at 5:08 am with a stock answer about appealing a suspension, which isn't what was asked, so it needs a new ticket. The collaborator ticket (angad.buildz, the other Chrome profile) is still In progress with no reply. Nudge that one December 30.
 - Day three and "Who do you send money to?" are posted on Instagram, Facebook and YouTube (Angad does TikTok for videos with his face).
 - Scheduled on the platforms, December 28 to January 1 (D298): the 8 am AI videos on all four, the noon carousels on Instagram, Facebook and TikTok. The December 28 carousel has 11 slides and Meta's page takes 10, so it went up from his iPhone at 4:03 pm that day. His iCloud is full, so files reach the phone by dragging them onto the iPhone Mirroring window with Photos open, never through iCloud. Notes: `marketing/dashboard/data/scheduled.json` (this Mac only).

@@ -28,7 +28,7 @@ I read 82 of his TikToks on December 27, 2026, and 71 of those were from this ye
 4. **Instagram:** from the phone app, where you can pick songs like these.
 5. **YouTube:** its app only adds a sound to videos of 60 seconds or less (it said so on day four, which is 2:14, on 2026-12-28). His longer ones go up there without a song. The app can schedule and invite a collaborator, and it's allowed to see only the videos picked for it.
 6. **Facebook:** Claude adds it in Meta Business Suite, which only puts music on the Facebook copy.
-7. A business account only gets royalty-free songs. RemitBridge's Instagram became a creator profile on 2026-12-28 for that reason, and the full library showed up right away.
+7. A business account only gets royalty-free songs. RemitBridge's Instagram became a creator profile on 2026-12-28 for that reason, and the full library showed up right away. RemitBridge's TikTok was already a personal account when checked that day, so it has the full library too.
 8. Instagram allows 90 seconds of one song. On a longer video, split the song at 1:28, delete the rest and give it a fade out of about 7 seconds. The app only says so once you go back into a saved draft.
 9. Claude does the Instagram part through the Mac's iPhone Mirroring app: the song at 8, the caption, angad.buildz as collaborator, then Save draft. That screen has no way to schedule, so the draft is shared by hand when it's time.
 
