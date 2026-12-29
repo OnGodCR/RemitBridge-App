@@ -27,9 +27,9 @@ ChatGPT edits and Claude Duet posts, because Claude Code used 98% of its week (i
 
 Merged 2026-12-29 (PR 10). No SQL to run. The notification wording works from the next Scrape run; the alert screen needs the next app build. Alerts people already made keep their targets, so one made from an old hand price may still never fire. Tested with a stand-in for the database and Expo; no real alert was sent.
 
-## 2026-12-29: faster price reads (D318), waiting for a yes
+## 2026-12-29: faster price reads (D318)
 
-`20261229030000_faster_price_reads.sql` is written and passes the local checks, but is **not run on Supabase yet**. It adds three indexes and changes no data. Until then a reader can now and then hit the 3 second limit (seen once in about 25 reads); the app keeps its last list when that happens.
+`20261229030000_faster_price_reads.sql` is run on Supabase and recorded in the migration history (Rahul's yes, 2026-12-29). Three indexes, no data changed. Reading the whole list now takes 24 ms in the database instead of 182, with the same rows, and 40 loads in a row had no timeout.
 
 ## 2026-12-29: 109 more routes (D315)
 

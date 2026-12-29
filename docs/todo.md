@@ -100,7 +100,6 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 ## Wise's estimates of other providers (D211, 2026-12-23)
 
 - [x] **Migration and first live run**, done by Claude at Angad's request, 2026-12-23: 344 estimated prices on 20 routes, smoke test 83/83.
-- [ ] **Turn on the faster price reads** (D318): Claude runs one SQL file in Supabase once Rahul or Angad says yes.
 - [ ] **Say the app covers more than the US** in the store listing and on the site, when the build with the new routes ships (D315).
 - [ ] **Instarem is blocking our price checks** (HTTP 403 since 2026-12-04), so it has no prices in Compare. Left as is (Angad, 2026-12-23): the engine stays paused and tries one request per cooldown.
 - [ ] **If Wise starts refusing requests** (D212): a token from a Wise account. Nothing to do until then.

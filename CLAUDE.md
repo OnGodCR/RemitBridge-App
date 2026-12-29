@@ -251,8 +251,6 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       turned on in Supabase 2026-12-29 (SQL, Max rows 10000, four functions). Left: the next app build, and the store and
       site wording that still says "from the US".
 
-- [ ] **Faster price reads (D318, 2026-12-29):** three indexes, tested locally. Left: a yes, then run `20261229030000_faster_price_reads.sql`.
-
 - [ ] **Rate alerts that could never fire (D316, 2026-12-29):** merged the same day, and notifications
       use the right names from the next price check. Left: the next app build, his mother's Hindi for `alerts.latest`, and one real alert arriving on a phone.
 
