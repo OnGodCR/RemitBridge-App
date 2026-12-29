@@ -19,8 +19,9 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Film 16 short videos** (due 2026-12-29).
 - [ ] **Film 16 short videos** (due 2026-12-30).
 - [ ] **Film 19 short videos** (due 2026-12-31).
-- [ ] **Allow Claude to record the screen** (due 2026-12-28): System Settings, Privacy & Security, Screen & System Audio Recording, turn Claude on. Then leave your iPhone locked near the Mac, so the 13 app recordings can be made.
-- [ ] **Film the first software video, "Your family gets less than you sent"** (due 2026-12-28): about a minute, for 7 pm. It copies a video with 6.3 million views, and the link and script are on the dashboard.
+- [x] **Allow Claude to record the screen** (2026-12-28): 12 of the 13 app recordings are made and in Drive.
+- [ ] **Say yes or no to RemitBridge seeing your photos** (due 2026-12-29): the question is open on your iPhone. The receipt scan recording, clip 42, needs it.
+- [x] **Film the first software video, "Your family gets less than you sent"** (2026-12-28): about a minute, for 7 pm. It copies a video with 6.3 million views, and the link and script are on the dashboard.
 - [ ] **Post the three trial reels** (due 2026-12-30): in the Instagram app on RemitBridge, one a day, with Trial switched on. The videos are Trial 1, 2 and 3 in the Drive folder, 04 Videos.
 - [x] **Say whether you want to talk about how the app gets built**: yes, he says he uses AI, 2026-12-28 (D306).
 - [x] **Press OK on the 9 finished posts**: all nine, 2026-12-25. They go up on their days, starting with December 26 at 8 am.

@@ -16,7 +16,7 @@ I read 82 of his TikToks on December 27, 2026, and 71 of those were from this ye
 
 # Which one to use
 
-1. His talking videos get "GONE, GONE / THANK YOU" by Tyler, The Creator (Angad, 2026-12-28: "do the one i used on my angad buildz account", D307). It's on most of his own videos from September 2025, where TikTok calls it "som original" by luccs'. "Fallen Down" was tried first on day four and he said it "doesnt fit the vibe of the video". Pick by the feel of the video, and use another one when the story is a sad one. **Start it at 4:37 of the full 6:18 song, and use an instrumental** (Angad, 2026-12-28, D311): the 4 pm video that day had the beginning of the song, which was the wrong part.
+1. His talking videos get "GONE, GONE / THANK YOU" by Tyler, The Creator (Angad, 2026-12-28: "do the one i used on my angad buildz account", D307). It's on most of his own videos from September 2025, where TikTok calls it "som original" by luccs'. "Fallen Down" was tried first on day four and he said it "doesnt fit the vibe of the video". Pick by the feel of the video, and use another one when the story is a sad one. **Start it at 4:37 of the full 6:18 song, and use an instrumental** (Angad, 2026-12-28, D311): the 4 pm video that day had the beginning of the song, which was the wrong part. Instagram has no instrumental of it (three searches, December 28), so the real song from 4:37 goes on there.
 2. "midnight vice city" for the videos about building.
 3. The ones with singing are harder to talk over, so keep those very low or skip them.
 
