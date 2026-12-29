@@ -431,7 +431,8 @@ insert into public.events (install_id, name) select '30000000-0000-4000-8000-000
 reset role;
 select pg_temp.ok((select hits = 7 from private.rate_limit_hits where bucket = 'events'),
   'rate limit: hits counted per address');
-select pg_temp.ok((select client !~ '203' and length(client) = 64 from private.rate_limit_hits where bucket = 'events'),
+-- Check the hash's shape, not for '203': about one correct random hash in 65 contains those digits.
+select pg_temp.ok((select client ~ '^[0-9a-f]{64}$' from private.rate_limit_hits where bucket = 'events'),
   'rate limit: the address is kept only as a keyed hash');
 -- The limit itself, made tiny for the test.
 select pg_temp.ok((select private.take_hit('test', '198.51.100.7', 2, interval '1 hour')
