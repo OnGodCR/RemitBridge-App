@@ -108,6 +108,17 @@ main li::before { content: ""; position: absolute; left: 4px; top: 0.68em; width
 .play img { display: block; margin: -11px; }
 .appstore img { display: block; }
 
+/* A table of prices in a document page: rules between rows, figures lined up on the right. It
+   slides sideways inside its own box on a phone, so the page never does. */
+.table { overflow-x: auto; margin: 20px 0 8px; }
+.table table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.table caption { padding-bottom: 8px; text-align: left; font-weight: 600; }
+.table th, .table td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+.table th { color: var(--muted); font-weight: 600; }
+.table tbody th { color: var(--foreground); }
+.table .n { text-align: right; }
+.table tr > :last-child { padding-right: 0; }
+
 /* Footer: the website's dark ink. */
 footer { background: var(--ink); color: var(--ink-foreground); }
 footer .wrap { padding-top: 48px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; }
