@@ -1,6 +1,39 @@
 {
  "videos": [
   {
+   "id": "2026-12-28-2",
+   "title": "Why the same transfer can cost more on one corridor than another",
+   "line": "What country do you send to, because the same $200 can cost you 1.5% or over 16%?",
+   "date": "2026-12-28",
+   "seconds": 134,
+   "tall": true,
+   "learn": true,
+   "blog": 4,
+   "video": "https://app.remitbridgelabs.org/videos/2026-12-28-2.mp4?v=b729b026",
+   "poster": "https://app.remitbridgelabs.org/videos/2026-12-28-2.jpg?v=453937c0",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/acqnfa_jI7k"
+   }
+  },
+  {
+   "id": "2026-12-28-1",
+   "title": "Dad says stop sending",
+   "line": "Dad says stop sending, so would you pick A or B?",
+   "date": "2026-12-28",
+   "seconds": 59,
+   "tall": true,
+   "learn": false,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/2026-12-28-1.mp4?v=3aec5efe",
+   "poster": "https://app.remitbridgelabs.org/videos/2026-12-28-1.jpg?v=558223cf",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/Dhf4fHqxxBQ/",
+    "facebook": "https://www.facebook.com/reel/1845044176727881",
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7724175406366002445",
+    "youtube": "https://www.youtube.com/shorts/foMzh4tdc2s"
+   }
+  },
+  {
    "id": "2026-12-27-4",
    "title": "Who do you send money to?",
    "line": "Who is it for you, and when did you last call them?",
