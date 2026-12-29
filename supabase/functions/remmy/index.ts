@@ -27,7 +27,7 @@ import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { DEFAULT_ANSWER_MODEL, parse, rankFor, runAgent, type ToolSpec } from '../../../packages/bot/src/index.ts';
 import { REMMY_MODES, REMMY_MODULES, REMMY_SCREENS, matchIntent, validAction, type RemmyAction, type RemmyReply } from '../../../mobile/src/lib/remmy-actions.ts';
 import { checkedAmountFor, ROUTES, routeFor, type Route } from '../../../mobile/src/lib/routes.ts';
-import { countryOf, dataTools, modelChain, quotes, tryModel } from '../_shared/agent.ts';
+import { countryOf, dataTools, modelChain, quotes, senderOf, tryModel } from '../_shared/agent.ts';
 import { money } from '../../../mobile/src/lib/format.ts';
 import { secretKey } from '../_shared/keys.ts';
 import { clientIp } from '../_shared/client-ip.ts';
@@ -180,18 +180,19 @@ function actionTools(actions: RemmyAction[], prices?: ToolSpec): ToolSpec[] {
     if (valid) actions.push(valid);
     return valid;
   };
-  const routeOf = (country: unknown) => {
+  const routeOf = (country: unknown, from: unknown) => {
     const c = countryOf(country);
-    const route = c ? routeFor('US', c.code) : null;
+    const sender = senderOf(from);
+    const route = c && sender ? routeFor(sender.code, c.code) : null;
     return { c, route };
   };
   return [
     {
       name: 'open_compare',
       about: "Opens Compare in the app on a route, an amount and a way of receiving, and returns today's prices for it (the same as get_prices). Use it for every price or cost question, instead of get_prices.",
-      args: { country: 'name or 2-letter code', amount: 'USD, default 500', method: 'optional: bank_deposit, cash_pickup, mobile_wallet, upi, debit_card, home_delivery', now: 'true only if they asked to go there' },
+      args: { country: 'receiving country, name or 2-letter code', from: 'sending country, default US', amount: 'in the sending currency, default 500', method: 'optional: bank_deposit, cash_pickup, mobile_wallet, upi, debit_card, home_delivery', now: 'true only if they asked to go there' },
       run: async (args) => {
-        const { c, route } = routeOf(args.country);
+        const { c, route } = routeOf(args.country, args.from);
         if (!c) return { error: 'Which country? Ask the person.' };
         if (!route) return { country: c.name, covered: false, note: 'Not covered yet. Offer request_route.' };
         const amount = typeof args.amount === 'number' && args.amount > 0 ? Math.min(args.amount, MAX_AMOUNT) : 500;
@@ -199,8 +200,8 @@ function actionTools(actions: RemmyAction[], prices?: ToolSpec): ToolSpec[] {
         const done = add({ type: 'compare', routeId: route.id, amount, method, now: args.now === true });
         if (!done) return { error: 'could not open' };
         // The prices come back with the card, so one call gives the model real figures to quote.
-        const today = prices ? await prices.run({ country: args.country, amount, method }).catch(() => null) : null;
-        return { shown: `Compare is ready for ${amount} USD to ${route.country}`, opened: 'now' in done && done.now === true, ...(today ? { prices: today } : {}) };
+        const today = prices ? await prices.run({ country: args.country, from: args.from, amount, method }).catch(() => null) : null;
+        return { shown: `Compare is ready for ${amount} ${route.sendCurrency} to ${route.country}`, opened: 'now' in done && done.now === true, ...(today ? { prices: today } : {}) };
       },
     },
     {
@@ -226,9 +227,9 @@ function actionTools(actions: RemmyAction[], prices?: ToolSpec): ToolSpec[] {
     {
       name: 'save_comparison',
       about: "Offers to save a route and amount to the person's Saved list; they confirm with one tap.",
-      args: { country: 'name or 2-letter code', amount: 'USD', method: 'optional' },
+      args: { country: 'receiving country, name or 2-letter code', from: 'sending country, default US', amount: 'in the sending currency', method: 'optional' },
       run: async (args) => {
-        const { c, route } = routeOf(args.country);
+        const { c, route } = routeOf(args.country, args.from);
         if (!route) return { error: c ? 'Not covered yet.' : 'Which country? Ask the person.' };
         const amount = typeof args.amount === 'number' && args.amount > 0 ? Math.min(args.amount, MAX_AMOUNT) : 500;
         const method = route.deliveryMethods.find((d) => d === args.method) ?? route.deliveryMethods[0];
@@ -274,7 +275,7 @@ async function withPrices(actions: RemmyAction[]): Promise<RemmyAction[]> {
   return Promise.all(
     actions.map(async (a) => {
       if (a.type !== 'compare') return a;
-      const rows = await quotes(a.routeId, checkedAmountFor(a.amount), a.method).catch(() => []);
+      const rows = await quotes(a.routeId, checkedAmountFor(a.amount, ROUTES.find((r) => r.id === a.routeId)), a.method).catch(() => []);
       const top = rankFor(rows, a.amount).standing.slice(0, 3);
       if (!top.length) return a;
       return {

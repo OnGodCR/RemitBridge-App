@@ -7,7 +7,7 @@ import 'expo-sqlite/localStorage/install';
  * and nowhere else: one entry per receipt, so a receipt never counts twice, and deleting
  * the receipt in the app takes it back out.
  *
- * Amounts are in the sending currency, which is US dollars on every route today; anything
+ * Amounts are in the sending currency, and only US dollars are counted; anything
  * else is left out rather than added to dollars.
  */
 const KEY = 'rb.savings';

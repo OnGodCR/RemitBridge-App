@@ -5,7 +5,7 @@ import { Lit } from '@/components/surface';
 import { AppText, Card } from '@/components/ui';
 import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { useCopy, useLanguage } from '@/i18n';
+import { useCopy } from '@/i18n';
 import { money, moneySpoken } from '@/lib/format';
 import type { LatestQuote, ShownQuote } from '@/lib/quotes';
 import { GrowIn } from '@/components/motion-views';
@@ -120,7 +120,9 @@ export function CostBreakdownBar({ quote: q }: { quote: LatestQuote }) {
       <View style={[styles.bar, { backgroundColor: t.muted }]}>
         <GrowIn style={styles.barParts}>
           {parts.map((p) => (
-            <View key={p.key} style={{ flex: p.amount, backgroundColor: p.color }} />
+            // A cost is often under 1% of the amount, too thin to see, so each part gets a
+            // minimum width. The figures under the bar are exact.
+            <View key={p.key} style={{ flex: p.amount, minWidth: 10, backgroundColor: p.color }} />
           ))}
         </GrowIn>
       </View>
@@ -128,30 +130,12 @@ export function CostBreakdownBar({ quote: q }: { quote: LatestQuote }) {
         {parts.map((p) => (
           <View key={p.key} style={styles.legendItem}>
             <View style={[styles.dot, { backgroundColor: p.color }]} />
-            <AppText variant="small" muted>
-              {p.label} {money(p.amount, q.send_currency)}
-            </AppText>
+            <AppText style={styles.legendLabel}>{p.label}</AppText>
+            <AppText style={styles.legendValue}>{money(p.amount, q.send_currency)}</AppText>
           </View>
         ))}
       </View>
     </View>
-  );
-}
-
-/** Collection date, time and source, shown after opening a quote. */
-export function FreshnessBadge({ quote, showSource = true }: { quote: LatestQuote; showSource?: boolean }) {
-  const t = useTheme();
-  const copy = useCopy();
-  const { language } = useLanguage();
-  const checked = copy.time.checked(new Date(quote.captured_at).toLocaleString(language.locale));
-  const source = copy.quote.sources[quote.source] ?? quote.source;
-  return (
-    <AppText
-      variant="small"
-      style={{ color: t.textSecondary }}
-      accessibilityLabel={copy.quote.spokenFreshness(false, checked, source, quote.mid_market_source)}>
-      {showSource ? `${checked} · ${source}` : checked}
-    </AppText>
   );
 }
 
@@ -162,9 +146,11 @@ const styles = StyleSheet.create({
   flex: { flex: 1, gap: 2 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: Spacing.two },
   tag: { fontFamily: Fonts.semibold },
-  bar: { height: 8, borderRadius: Radius.sm, overflow: 'hidden' },
-  barParts: { flex: 1, flexDirection: 'row', gap: 1 },
-  legend: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.three, marginTop: Spacing.two },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one },
-  dot: { width: 8, height: 8, borderRadius: 2 },
+  bar: { height: 28, borderRadius: Radius.sm, overflow: 'hidden' },
+  barParts: { flex: 1, flexDirection: 'row', gap: 2 },
+  legend: { gap: Spacing.two, marginTop: Spacing.three },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
+  legendLabel: { flex: 1, fontSize: 16, lineHeight: 22 },
+  legendValue: { fontFamily: Fonts.semibold, fontSize: 16, lineHeight: 22, fontVariant: ['tabular-nums'] },
+  dot: { width: 12, height: 12, borderRadius: 4 },
 });

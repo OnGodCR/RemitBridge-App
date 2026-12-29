@@ -12,7 +12,7 @@ research built from the collected price data.
 Remmy can explain costs, open comparisons or screens, start lessons and offer saves
 that require a tap. Chat uses Cloudflare or Groq after permission; replies can be reported
 inside the app. Compare shows bank-account-funded prices and labels the highest listed
-standard payout RemitBridge choice. Open a quote for its source and collection time.
+standard payout RemitBridge choice. Open a quote for its cost breakdown and the provider's website.
 
 Publication status and remaining gates: [launch checklist](docs/launch-checklist.md).
 
@@ -27,7 +27,8 @@ for where things stand and what's next.
 ## Launch routes
 
 The launch routes all send from the US to: India (INR), Mexico (MXN), the
-Philippines (PHP), and Vietnam (VND). More follow in tiers (see
+Philippines (PHP), and Vietnam (VND). There are 135 now: 71 countries from the US,
+and 64 routes from ten other sending countries (D158, D315). They came in tiers (see
 [`docs/PRD.md`](docs/PRD.md), section 6).
 
 ## Layout

@@ -52,6 +52,7 @@ echo "--- public reads"
 check "routes are readable (26: 4 + 22 in D158)"    "26"  "$(count "${H[@]}" "$REST/routes?select=id")"
 check "providers are readable (13: 8 seeded, Instarem, 4 from D211)" "13"   "$(count "${H[@]}" "$REST/providers?select=id")"
 check "latest_quotes view is readable"            "200" "$(pg "${H[@]}" "$REST/latest_quotes?select=id")"
+check "available_routes view is readable (D315)" "200" "$(pg "${H[@]}" "$REST/available_routes?select=route_id")"
 check "compare_quotes view is readable (D144)"   "200" "$(pg "${H[@]}" "$REST/compare_quotes?select=id")"
 
 echo "--- private reads return nothing"

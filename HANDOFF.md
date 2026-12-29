@@ -6,9 +6,18 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-28 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-29: the provider screen redrawn, with website links (D313)
+
+On branch `claude/project-thread-wq0rey`, not in `main` or a store build yet. Tapping a price card opens a shorter screen: what arrives, a button to the provider's website, a cost bar, a cost meter and four facts. No check time, source or estimate line. Checked in a web render with made-up prices only. Left: a look on both phones, a new store build, and three Hindi rows for Angad's mother.
+
 ## Who does what until January 2 (D312)
 
 ChatGPT edits and Claude Duet posts, because Claude Code used 98% of its week (it resets January 2, 1 am Pacific). Their instructions: `docs/handoffs/chatgpt-editing.md` and `docs/handoffs/claude-duet-posting.md`. Trial reels 4 to 6 are planned there, with their first lines and captions, but not made or approved.
+
+## 2026-12-29: 109 more routes (D315)
+
+On branch `claude/project-thread-n1nn0y`, not merged yet. After the merge, in this order: run `20261229010000_available_routes.sql` and `20261229020000_more_routes.sql` in the Supabase SQL editor, set Max rows to 10000 (Project Settings, Data API), then redeploy `remmy`, `whatsapp`, `scan-receipt` and `notify-route-launch`. Prices for the new routes arrive over the next Scrape run or two. People see them with the next app build, because the route list is in the app. Until the first SQL runs, everything works as before. To add another route: `engine/scripts/probe_wise_routes.py`, then `config.py`, `routes.ts`, `countries.ts` and a migration; `engine/tests/test_routes.py` checks that they agree.
+Checked in a web render with real prices from the live test, not on a phone. The store listing and site still say "from the US": change them when the build ships.
 
 ## 2026-12-29: more providers at every amount (D314)
 

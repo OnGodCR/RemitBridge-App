@@ -247,6 +247,10 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **More providers at every amount (D314, 2026-12-29):** Wise's API before hand prices. Built on a branch. Left: the
       merge, the `wise_before_hand_prices` migration, `whatsapp` and `remmy` redeployed, and the next app build.
 
+- [ ] **109 more routes (D315, 2026-12-29):** 71 countries from the US, and 64 routes from ten other sending countries. Built on a
+      branch. Left: the merge, two migrations, Max rows at 10000, four functions redeployed, the next app build, and the store and
+      site wording that still says "from the US".
+
 - [ ] **Instarem blocked us (HTTP 403) on 2026-12-04**, so it has no prices in Compare. Left alone for
       now (Angad, 2026-12-23): the engine retries one request per cooldown; never work around it.
 
@@ -601,7 +605,7 @@ constants/theme.ts, never a hex value.
   *corridor* in docs and research.
 - Plain words and short sentences. No hype: never "Best deal!". The top standard result
   is "RemitBridge choice" (D179), ranked only by amount received.
-- Every figure names its source and when it was checked. Every tool gets a
+- Every figure names its source and when it was checked, except on a provider's price screen (D313). Every tool gets a
   "What this does not tell you" section.
 
 ## Stack
