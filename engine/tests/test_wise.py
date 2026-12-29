@@ -9,9 +9,11 @@ import httpx
 import pytest
 import respx
 
+from remitbridge_engine.adapters import wise as wise_module
 from remitbridge_engine.adapters.wise import API, WiseAdapter, _delivery
 from remitbridge_engine.archive import LocalArchive
-from remitbridge_engine.config import ROUTES_BY_ID
+from remitbridge_engine.config import ROUTES_BY_ID, RouteConfig
+from remitbridge_engine.fx import wise_live_mid
 from remitbridge_engine.http import PoliteClient
 from remitbridge_engine.models import (
     DeliveryMethod,
@@ -136,8 +138,8 @@ async def test_a_full_run_publishes_all_four_routes_through_the_gate(tmp_path, n
         archive=LocalArchive(tmp_path / "archive"),
         http=PoliteClient(sleep=no_sleep),
         mid_rates={
-            "INR": mid("INR", 95.95), "MXN": mid("MXN", 18.07),
-            "PHP": mid("PHP", 62.80), "VND": mid("VND", 25960.0),
+            ("USD", "INR"): mid("INR", 95.95), ("USD", "MXN"): mid("MXN", 18.07),
+            ("USD", "PHP"): mid("PHP", 62.80), ("USD", "VND"): mid("VND", 25960.0),
         },
     )
     assert report.status == RunStatus.SUCCESS and report.published == 20
@@ -157,3 +159,39 @@ class _FourRoutes(WiseAdapter):
     def corridors(self):
         return [c for c in super().corridors() if c.route_id in PAIRS]
 
+
+
+def test_the_live_rate_can_be_read_from_the_estimates_when_wise_has_no_quote():
+    body = fixture("INR")
+    assert wise_live_mid(body) == 95.9588
+    body["providers"] = [p for p in body["providers"] if p["alias"] != "wise"]
+    assert wise_live_mid(body) == pytest.approx(95.9588, rel=0.0005)  # OFX's rate, its markup taken off
+    [ofx] = body["providers"]
+    odd = {**ofx, "quotes": [{**ofx["quotes"][0], "markup": 0.0}]}
+    assert wise_live_mid({"providers": [ofx, odd]}) is None  # two that disagree prove nothing
+
+
+@respx.mock
+async def test_countries_sharing_a_currency_share_one_request(no_sleep):
+    route = respx.get(API).mock(return_value=httpx.Response(200, json=fixture("INR")))
+    wise, http = WiseAdapter(), PoliteClient(sleep=no_sleep)
+    twin = QuoteRequest("us-np", "USD", "INR", 500.0, DeliveryMethod.BANK_DEPOSIT)
+    for r in (req(), twin):
+        await wise.fetch_quote(http, wise.strategies[0], r)
+    assert route.call_count == 1 and set(wise.answers) == {req(), twin}
+
+
+def test_a_run_asks_for_due_routes_longest_wait_first_within_the_limit(monkeypatch):
+    now = datetime.now(UTC)
+    def r(c, ccy, **kw):
+        return RouteConfig("US", "USD", c, ccy, 2, (DeliveryMethod.BANK_DEPOSIT,), **kw)
+    routes = [r("AA", "AAA"), r("BB", "BBB", amounts=(500,), refresh_every_s=72000),
+              r("CC", "CCC", amounts=(500,)), r("DD", "AAA")]
+    monkeypatch.setattr(wise_module, "ROUTES_BY_ID", {x.id: x for x in routes})
+    asked = {"us-aa": (now - timedelta(hours=6)).isoformat(), "us-bb": (now - timedelta(hours=7)).isoformat()}
+    a = WiseAdapter()
+    a.plan(asked, now)
+    assert a.due == {"us-aa", "us-cc", "us-dd"}  # bb was asked under 20 hours ago
+    monkeypatch.setattr(wise_module, "WISE_MAX_REQUESTS_PER_RUN", 5)
+    a.plan(asked, now)
+    assert a.due == {"us-cc"}  # never asked before, so ahead of aa; dd's five don't fit

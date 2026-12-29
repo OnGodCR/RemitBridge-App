@@ -19,6 +19,10 @@ CONTACT_EMAIL: str = json.loads(_SITE_CONFIG.read_text(encoding="utf-8"))["CONTA
 USER_AGENT = f"RemitBridgeResearch/0.1 (+mailto:{CONTACT_EMAIL}; non-commercial price research)"
 
 
+# PRD 9.11. Kept small on purpose: every amount multiplies request volume.
+AMOUNT_GRID: tuple[int, ...] = (100, 200, 500, 1000, 2000)
+
+
 @dataclass(frozen=True)
 class RouteConfig:
     send_country: str
@@ -27,6 +31,11 @@ class RouteConfig:
     receive_currency: str
     tier: int
     delivery_methods: tuple[DeliveryMethod, ...]
+    # Lighter settings for a quieter route (D314): fewer amounts, always a subset of
+    # AMOUNT_GRID, and Wise asked no more often than this. 0 means every run. Prices leave
+    # Compare at 48 hours, so nothing above about 20 hours.
+    amounts: tuple[int, ...] = AMOUNT_GRID
+    refresh_every_s: int = 0
 
     @property
     def id(self) -> str:
@@ -66,9 +75,6 @@ TIER2_ROUTES: tuple[RouteConfig, ...] = tuple(
 ALL_ROUTES: tuple[RouteConfig, ...] = TIER1_ROUTES + TIER2_ROUTES
 ROUTES_BY_ID = {r.id: r for r in ALL_ROUTES}
 
-# PRD 9.11. Kept small on purpose: every amount multiplies request volume.
-AMOUNT_GRID: tuple[int, ...] = (100, 200, 500, 1000, 2000)
-
 # --- Conduct (PRD 9.12) --------------------------------------------------------------
 MIN_DELAY_PER_DOMAIN_S = 3.0  # raised per adapter when robots.txt asks for more
 REQUEST_TIMEOUT_S = 20.0
@@ -81,6 +87,11 @@ BREAKER_COOLDOWN_S = 6 * 60 * 60  # then one health check per cooldown
 
 # --- Mid-market rates (PRD 9.7 check 3) -----------------------------------------------
 FX_MAX_DISAGREEMENT_PCT = 0.5  # sources further apart than this hold the run
+# Wise's answers carry its live mid-market rate, and its prices and estimates are worked out
+# from that rate, so they are measured against it (D314). It has to be this close to at least
+# one of the two daily sources. Wider than the limit above because a live rate moves away
+# from a daily one between fixings and over weekends; Nigeria, 4.6% apart, is still refused.
+LIVE_MID_MAX_GAP_PCT = 1.5
 # Hand-checked prices have no age limit (Angad, 2026-12-23, D201): the newest reading stays
 # up until a newer one replaces it, and a rate pairs with the newest fee on file however old.
 # What an old reading does need is a mid-market rate from when it was read. Past
@@ -120,7 +131,13 @@ PROMO_KEYWORDS = (
 # --- Freshness (PRD 9.5) --------------------------------------------------------------
 STALE_AFTER_S = 24 * 60 * 60
 DROP_FROM_RANKINGS_AFTER_S = 48 * 60 * 60
-# Wise's estimates of other providers (D211) are kept once a day, not on all four runs: about
-# 400 rows each time, and the free database has 500 MB. Just under a day, so a run that
-# starts a little early still counts.
-WISE_ESTIMATES_EVERY_S = 20 * 60 * 60
+# Wise's estimates of other providers (D211) are kept on every other run, about twice a day
+# (D314; once a day before). Not on all four: the free database has 500 MB.
+WISE_ESTIMATES_EVERY_S = 10 * 60 * 60
+# How old Wise's reading of a provider's markup may be. Wise works the price out again from the
+# live rate for every answer, but reads a bank's markup only about once a week (Chase was 6 days
+# old, Wells Fargo 4, on 2026-12-29). Banks change theirs rarely; everyone else gets two days.
+WISE_ESTIMATE_MAX_AGE_S = {"bank": 10 * 24 * 60 * 60}
+# At 5 seconds apart, 25 minutes. When more routes are due than fit, the ones waiting longest
+# go first and the rest wait for the next run.
+WISE_MAX_REQUESTS_PER_RUN = 300

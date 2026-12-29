@@ -10,6 +10,10 @@ resume. Update it at the end of every working session.
 
 ChatGPT edits and Claude Duet posts, because Claude Code used 98% of its week (it resets January 2, 1 am Pacific). Their instructions: `docs/handoffs/chatgpt-editing.md` and `docs/handoffs/claude-duet-posting.md`. Trial reels 4 to 6 are planned there, with their first lines and captions, but not made or approved.
 
+## 2026-12-29: more providers at every amount (D314)
+
+On branch `claude/project-thread-m7s9y1`, not merged yet. The engine half works with the app already on phones, from the first Scrape run after the merge. Then: run `supabase/migrations/20261229000000_wise_before_hand_prices.sql`, redeploy `whatsapp` and `remmy`, and put the app half in the next build. Not seen on a phone yet.
+
 ## Marketing, night of 2026-12-27
 
 - **The fourth post of the day is now a software video** (D303), from RemitBridge like the rest (D309): `marketing/calendar/software.md`, on the dashboard under Scripts, Software videos. December 28 to January 10 each copy a viral TikTok, with its link (D306); scripts are written through February 7, except February 4. The first one, December 28 at 7 pm, is filmed and approved. Next: find more viral ones for January 11 on, once the weekly usage resets on January 2.
