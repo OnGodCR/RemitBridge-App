@@ -132,8 +132,8 @@ If the Congressional App Challenge goes well, that's the day to email all of the
 
 ### Long shots worth an hour each
 
-- **Apple featuring:** a [nomination form](https://developer.apple.com/app-store/getting-featured/) in App Store Connect, sent at least two weeks ahead. Pitch the Learn games and languages, timed to Mother's Day.
-- **Google Play featuring:** [its form](https://support.google.com/googleplay/contact/featuring_review?hl=en) is for launches, so check soon whether the app still counts.
+- **Apple featuring:** a nomination for Eid, Holi and Easter is saved as a draft in App Store Connect (2026-12-29). Angad submits it once 1.3.0 is live.
+- **Google Play featuring:** [its form](https://support.google.com/googleplay/contact/featuring_review?hl=en) is for new apps only and asks for a rating of 3.0 or higher, which the app doesn't have yet.
 - **Hacker News and Product Hunt:** good for feedback and other builders, not for senders. Never ask friends to upvote.
 - **Reddit:** answer questions first, say you made it, and read each community's rules.
 - **Small creators** who talk about money in Spanish, Hindi or Tagalog: offer data and an interview, since there's no budget to pay.
@@ -159,7 +159,7 @@ Remitly's [annual report](https://www.sec.gov/Archives/edgar/data/1782170/000162
 | **January** | Tax-help sites, the first Facebook groups, follow-ups to the nine organizations, Spanish and Vietnamese store drafts, three reels a week |
 | **Around Feb 6 (Tết)** | Vietnam reel and Vietnamese newspaper pitch. Contact the consulate |
 | **Early March (Eid)** | Pakistan, Bangladesh and Egypt reels |
-| **April** | Apple nomination, consulate, Yakima |
+| **April** | Consulate, Yakima |
 | **May 9 and 10 (Mother's Day in the US and Mexico)** | The biggest push: Mexico, Guatemala and the Philippines |
 | **Oct 29 (Diwali), then December** | India, then everyone |
 

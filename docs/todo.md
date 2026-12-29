@@ -58,6 +58,15 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] Hindi: the new store text (`mobile/store.config.json`, What's New and two lines of the description) for Angad's mother.
 - [ ] Claude, once 1.3.0 is live: the site's FAQ still says 26 countries from the US.
 
+## Getting featured in the stores (2026-12-29)
+
+The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
+
+- [x] Claude: Apple's featuring nomination is saved as a draft in App Store Connect, for February 22 to March 28.
+- [ ] **You: read Apple's draft and press Submit Nomination** once 1.3.0 is live, because the text says what 1.3.0 adds. (due 2027-01-15)
+- [ ] **You: decide on Google Play's form.** It asks if the app meets every requirement, and it has no rating yet.
+- [ ] The Eid, Holi and Easter videos go up in RemitTok in March: Apple's text promises them.
+
 ## Version 1.2.0
 
 - [x] **The new sign-in email is live in Supabase** (D289), 2026-12-27, and a real code arrived in our inbox.
