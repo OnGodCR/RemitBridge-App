@@ -146,7 +146,8 @@ const day = (iso) => iso.slice(0, 10);
 export function pages(held) {
   const p = held ? loadPrices(JSON.parse(readFileSync(join(held, 'prices.json'), 'utf8'))) : null;
   const dirs = [join(HERE, 'posts'), ...(held ? [join(held, 'posts')] : [])];
-  const files = dirs.flatMap((dir) => readdirSync(dir).filter((f) => f.endsWith('.html')).map((file) => [dir, file]));
+  // A held post replaces the public one with the same name: the same page, now with prices.
+  const files = [...new Map(dirs.flatMap((dir) => readdirSync(dir).filter((f) => f.endsWith('.html')).map((file) => [file, dir]))).entries()].map(([file, dir]) => [dir, file]);
   const posts = files.map(([dir, file]) => {
     const text = readFileSync(join(dir, file), 'utf8');
     const m = text.match(/^<!--(\{[\s\S]*?\})-->\n([\s\S]*)$/);

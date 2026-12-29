@@ -17,7 +17,7 @@ Tested on a throwaway database with the real functions and pages in a browser; n
 
 ## 2026-12-29: a blog on the app's site (D321)
 
-Seven pages and an index at app.remitbridgelabs.org/blog: RemitBridge vs Monito, Remitly vs Western Union for Mexico, and five about the app. Write or change a post in `marketing/blog/posts/`, run `node marketing/blog/make.mjs`, and never edit `site/blog/` by hand (CI checks). No company's price is on any of them until Wise says yes. The pages with prices wait in the project's shared files, under `blog-preview/`: `node marketing/blog/make.mjs held <that folder>` builds them.
+Thirteen pages and an index at app.remitbridgelabs.org/blog: four comparisons (RemitBridge vs Monito, Remitly vs Western Union for Mexico, Wise vs Remitly, MoneyGram vs Western Union) and nine about the app. The priced Wise vs Remitly replaces the public one if Wise says yes. Write or change a post in `marketing/blog/posts/`, run `node marketing/blog/make.mjs`, and never edit `site/blog/` by hand (CI checks). No company's price is on any of them until Wise says yes. The pages with prices wait in the project's shared files, under `blog-preview/`: `node marketing/blog/make.mjs held <that folder>` builds them.
 
 ## 2026-12-29: search and AI answers for the app's site (D320)
 
