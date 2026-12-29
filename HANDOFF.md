@@ -10,6 +10,11 @@ resume. Update it at the end of every working session.
 
 Merged as PR 7, not in a store build yet. Tapping a price card opens a shorter screen: what arrives, a button to the provider's website, a cost bar, a cost meter and four facts. No check time, source or estimate line. Checked in a web render with made-up prices only. Left: a look on both phones, a new store build, and three Hindi rows for Angad's mother.
 
+## 2026-12-29: Product Hunt draft, and the site's share picture
+
+The Product Hunt launch page is a finished draft, not scheduled (suggested: January 12). Left: Angad's own first comment, his or Rahul's yes, and a fresh look at the prices in `marketing/product-hunt/2-compare-and-remmy.png`, which are from December 26.
+`site/og-image.png`, the picture people see when somebody shares a link to app.remitbridgelabs.org, said "Coming soon to iPhone and Android". It now says "On iPhone and Android". Its address ends in `?v=2` in `site/build.mjs`, so apps that saved the old picture fetch the new one: raise the number whenever the picture changes.
+
 ## Who does what until January 2 (D312)
 
 ChatGPT edits and Claude Duet posts, because Claude Code used 98% of its week (it resets January 2, 1 am Pacific). Their instructions: `docs/handoffs/chatgpt-editing.md` and `docs/handoffs/claude-duet-posting.md`. Trial reels 4 to 6 are planned there, with their first lines and captions, but not made or approved.

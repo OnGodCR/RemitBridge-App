@@ -154,14 +154,14 @@ export function shareTags(html, pagePath) {
     `<meta property="og:title" content="${title}">`,
     description && `<meta property="og:description" content="${description}">`,
     canonical && `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${ORIGIN}/og-image.png">`,
+    `<meta property="og:image" content="${ORIGIN}/og-image.png?v=2">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
     '<meta property="og:image:alt" content="RemitBridge: see what your family really receives.">',
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${title}">`,
     description && `<meta name="twitter:description" content="${description}">`,
-    `<meta name="twitter:image" content="${ORIGIN}/og-image.png">`,
+    `<meta name="twitter:image" content="${ORIGIN}/og-image.png?v=2">`,
   ].filter(Boolean).join('\n');
 }
 
