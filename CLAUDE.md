@@ -251,8 +251,8 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       branch. Left: the merge, two migrations, Max rows at 10000, four functions redeployed, the next app build, and the store and
       site wording that still says "from the US".
 
-- [ ] **Rate alerts that could never fire (D316, 2026-12-29):** fixed on a branch. Left: the merge (notifications then use the
-      right names at once), the next app build, his mother's Hindi for `alerts.latest`, and one real alert arriving on a phone.
+- [ ] **Rate alerts that could never fire (D316, 2026-12-29):** merged the same day, and notifications
+      use the right names from the next price check. Left: the next app build, his mother's Hindi for `alerts.latest`, and one real alert arriving on a phone.
 
 - [ ] **Instarem blocked us (HTTP 403) on 2026-12-04**, so it has no prices in Compare. Left alone for
       now (Angad, 2026-12-23): the engine retries one request per cooldown; never work around it.

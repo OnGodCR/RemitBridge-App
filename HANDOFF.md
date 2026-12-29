@@ -16,7 +16,7 @@ ChatGPT edits and Claude Duet posts, because Claude Code used 98% of its week (i
 
 ## 2026-12-29: rate alerts that could never fire (D316)
 
-On branch `claude/project-thread-wtpawq`, not merged yet. No SQL to run. The notification wording works from the next Scrape run after the merge; the alert screen needs the next app build. Alerts people already made keep their targets, so one made from an old hand price may still never fire. Tested with a stand-in for the database and Expo; no real alert was sent.
+Merged 2026-12-29 (PR 10). No SQL to run. The notification wording works from the next Scrape run; the alert screen needs the next app build. Alerts people already made keep their targets, so one made from an old hand price may still never fire. Tested with a stand-in for the database and Expo; no real alert was sent.
 
 ## 2026-12-29: 109 more routes (D315)
 
