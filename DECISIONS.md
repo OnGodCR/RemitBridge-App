@@ -3262,3 +3262,13 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **The store text says "more than 50 countries" from the US.** The app has 71, but it shows a country only once it has a price (D190), and 17 of the new routes were still waiting for their first check.
 - **The pictures stay**: they show Compare, which looks the same.
 - **Nobody has tried this version on a phone yet.** It has only been seen in web renders and tests.
+
+**D320. The app's site tells search engines and AI assistants what the app is** (Rahul, 2026-12-29: "Figure out how RemitBridgelabs.org can also be incoprorated more in AI answers, and how more and more AI chatbots can continue to scrape our websites"). remitbridgelabs.org has done this since 2026-12-24; this brings app.remitbridgelabs.org level. Defaults picked by Claude:
+- **The home page's title and description say what the app does.** The title was only "RemitBridge", so nothing told a search that it compares remittance apps.
+- **A new page, `/how-it-works`:** how prices are ranked, where they come from and what they can't tell you, in plain words with a made-up example. Linked from the footer, the home page's questions and Support.
+- **Structured data on every page** (`site/search.mjs`): the app, its publisher and the questions a page answers. No ratings or user numbers. The lab's site uses the same ID for the organization, so both read as one publisher.
+- **Every page is in the sitemap by itself** unless it says `noindex`, so `PUBLIC_PATHS` is gone. The build stops when two pages share a title or description.
+- **`robots.txt` names the AI crawlers and lets them in, and there is an `llms.txt`.** Google says it ignores `llms.txt`. It costs nothing and other assistants may read it.
+- **Bing hears about new pages once a day** through IndexNow (`.github/workflows/indexnow.yml`), for both sites.
+- **"26 countries" became "more than 20 countries"**, the store listing's words, because the count changes as routes get prices (D315).
+- **Not promised:** being named in an AI answer. Google says there is no special trick beyond good pages it can read, and mentions on other sites matter too.

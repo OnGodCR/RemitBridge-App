@@ -1,0 +1,47 @@
+// node --test site/search.test.mjs
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { pagesIn } from '../.github/scripts/indexnow.mjs';
+import { isListed, questionsOf, sitemapXml, structuredData } from './search.mjs';
+
+const page = (extra = '', body = '') =>
+  `<head><title>A &amp; B | RemitBridge</title><meta name="description" content="What it is.">${extra}</head>${body}`;
+const graphOf = (html, path) =>
+  JSON.parse(structuredData(html, path, 'RemitBridge Labs').replace(/^<script[^>]*>|<\/script>$/g, ''))['@graph'];
+
+test('a page is listed unless it says noindex', () => {
+  assert.equal(isListed(page()), true);
+  assert.equal(isListed(page('<meta name="robots" content="index, follow">')), true);
+  assert.equal(isListed(page('<meta name="robots" content="noindex">')), false);
+});
+
+test('only the .qa list counts as questions', () => {
+  const html = `<details><summary>Read the trailer</summary><p>x</p></details><section><div class="qa">
+    <details id="q"><summary>Is it free?</summary><p>Yes. See <a href="/x">this</a>.</p></details></div></section>`;
+  assert.deepEqual(questionsOf(html), [{ question: 'Is it free?', answer: 'Yes. See this.' }]);
+});
+
+test('a dated page carries its date, and a made-up one is refused', () => {
+  const dated = page('<meta property="article:published_time" content="2026-12-29">');
+  const xml = sitemapXml([{ path: '/a', html: dated }, { path: '/b', html: page() }]);
+  assert.match(xml, /\/a<\/loc><lastmod>2026-12-29</);
+  assert.match(xml, /\/b<\/loc><\/url>/);
+  assert.deepEqual(pagesIn(xml, '2026-12-28'), ['https://app.remitbridgelabs.org/a']);
+  assert.equal(pagesIn(xml).length, 2);
+  assert.throws(() => sitemapXml([{ path: '/c', html: page('<meta property="article:modified_time" content="today">') }]));
+});
+
+test('blog posts are marked as posts, and no page claims a rating', () => {
+  const dated = page('<meta property="article:published_time" content="2026-12-29">');
+  const post = graphOf(dated, '/blog/x').find((n) => n['@type'] === 'BlogPosting');
+  assert.equal(post.headline, 'A & B');
+  assert.equal(post.datePublished, '2026-12-29');
+  assert.ok(!graphOf(dated, '/x').some((n) => n['@type'] === 'BlogPosting'));
+  assert.ok(!JSON.stringify(graphOf(page(), '/')).match(/aggregateRating|"review/i));
+});
+
+test('text in a page cannot close the script tag early', () => {
+  const html = page('', '<div class="qa"><details><summary>q</summary><p>&lt;/script&gt;</p></details></div></section>');
+  assert.equal(structuredData(html, '/', 'x').match(/<\/script>/g).length, 1);
+});

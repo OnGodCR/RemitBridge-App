@@ -135,6 +135,7 @@ the site redeploys itself on push, the app with its next build, the functions wi
 ```bash
 node site/build.mjs          # writes site/dist/, as Vercel does
 node site/build.mjs check    # checks the config and every page, writes nothing
+node --test site/search.test.mjs   # what search engines and AI assistants read (site/search.mjs)
 ```
 
 More detail is in [`engine/README.md`](engine/README.md) and [`mobile/README.md`](mobile/README.md).

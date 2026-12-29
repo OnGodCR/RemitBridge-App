@@ -1,0 +1,24 @@
+name: Tell Bing about new pages
+
+# Once a day, sends Bing the pages of both sites whose sitemap date is from the last two days
+# (D320). Run it by hand with "all" after a change to every page.
+on:
+  schedule:
+    - cron: "37 14 * * *"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Send every page, not only the new ones
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/scripts/indexnow.mjs ${{ inputs.all && '--all' || '' }}

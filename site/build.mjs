@@ -9,7 +9,8 @@
 //
 // In a page:
 //   <!--HEAD-->                  Meta's domain verification tag, when the value is set, the
-//                                share tags, and Vercel Web Analytics (D274)
+//                                share tags, and Vercel Web Analytics (D274). The finished page
+//                                also gets its structured data here (search.mjs, D320)
 //   <!--FOOTER-->                the footer: links, the © line, the email and the address
 //   {{LEGAL_NAME}}               RemitBridge Labs
 //   {{LEGAL_ENTITY}}             RemitBridge Labs, a Washington nonprofit corporation (the
@@ -23,12 +24,13 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { APP_LEGAL, appLegalText, checkAppLegal } from './legal-for-app.mjs';
+import { ORIGIN, isListed, llmsTxt, robotsTxt, sitemapXml, structuredData } from './search.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
 /** Kept out of the published site, with every other dotfile except .well-known (Apple's
  *  apple-app-site-association for universal links, D48). */
-const SKIP = new Set(['build.mjs', '_png', 'site.config.json', 'vercel.json', 'dist', 'node_modules', '.vercel']);
+const SKIP = new Set(['_png', 'site.config.json', 'vercel.json', 'dist', 'node_modules', '.vercel']);
 
 export function loadConfig(text = readFileSync(join(root, 'site.config.json'), 'utf8')) {
   const c = JSON.parse(text);
@@ -70,7 +72,7 @@ export function render(html, c, pagePath = '/') {
   const head = [verify, shareTags(html, pagePath), ANALYTICS].filter(Boolean).join('\n');
   const footer = [
     '<footer><div class="wrap">',
-    '<nav><a href="/">Home</a><a href="/about">About</a><a href="/lab">Full lab</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/licenses">Licenses</a><a href="/support">Contact</a><a href="https://www.remitbridgelabs.org">remitbridgelabs.org</a></nav>',
+    '<nav><a href="/">Home</a><a href="/how-it-works">How it works</a><a href="/about">About</a><a href="/lab">Full lab</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/licenses">Licenses</a><a href="/support">Contact</a><a href="https://www.remitbridgelabs.org">remitbridgelabs.org</a></nav>',
     `<p class="legal">${escape(copyrightLine(c))}<br><a href="mailto:${email}">${email}</a>${address ? `<br>${escape(address)}` : ''}</p>`,
     '</div></footer>',
   ].join('\n');
@@ -128,26 +130,23 @@ export function docLayout(html) {
   ].filter(Boolean).join('\n'));
 }
 
-const ORIGIN = 'https://app.remitbridgelabs.org';
-
 /** The address a page is served at: privacy.html is /privacy (cleanUrls), index.html is /. */
 const pathFor = (file) => '/' + file.replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '');
 
-/** Pages that should be in the sitemap and carry a canonical; the rest are utility pages. */
-export const PUBLIC_PATHS = ['/', '/about', '/lab', '/support', '/privacy', '/terms', '/licenses'];
-
 /**
  * Canonical, Open Graph and Twitter tags for a page, read from its own <title> and
- * description so each page previews as itself when a link to it is shared. The 404 and
- * partner pages get the image and title but no canonical.
+ * description so each page previews as itself when a link to it is shared. Pages marked
+ * noindex get the image and title but no canonical.
  */
 export function shareTags(html, pagePath) {
   const title = (html.match(/<title>(.*?)<\/title>/) || [])[1] || 'RemitBridge';
   const description = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || '';
   const url = ORIGIN + (pagePath === '/' ? '/' : pagePath);
-  const canonical = PUBLIC_PATHS.includes(pagePath);
+  const canonical = isListed(html);
   return [
     canonical && `<link rel="canonical" href="${url}">`,
+    // Without this Google may show a small picture and decides itself how much text it can quote.
+    canonical && '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="RemitBridge">',
@@ -165,23 +164,9 @@ export function shareTags(html, pagePath) {
   ].filter(Boolean).join('\n');
 }
 
-/** robots.txt and sitemap.xml, from PUBLIC_PATHS, so a new page is listed by adding it there. */
-function crawlerFiles() {
-  return {
-    'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`,
-    'sitemap.xml': [
-      '<?xml version="1.0" encoding="UTF-8"?>',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-      ...PUBLIC_PATHS.map((p) => `  <url><loc>${ORIGIN}${p}</loc></url>`),
-      '</urlset>',
-      '',
-    ].join('\n'),
-  };
-}
-
 function files(dir) {
   return readdirSync(dir).flatMap((name) => {
-    if (SKIP.has(name) || (name.startsWith('.') && name !== '.well-known')) return [];
+    if (SKIP.has(name) || name.endsWith('.mjs') || (name.startsWith('.') && name !== '.well-known')) return [];
     const path = join(dir, name);
     return statSync(path).isDirectory() ? files(path) : [path];
   });
@@ -193,6 +178,7 @@ function build({ write }) {
     rmSync(out, { recursive: true, force: true });
     mkdirSync(out, { recursive: true });
   }
+  const built = [];
   for (const path of files(root)) {
     const target = join(out, relative(root, path));
     if (path.endsWith('.html')) {
@@ -200,7 +186,12 @@ function build({ write }) {
       if (!html.includes('<!--HEAD-->') || !html.includes('<!--FOOTER-->')) {
         throw new Error(`${relative(root, path)}: needs <!--HEAD--> and <!--FOOTER-->`);
       }
-      const page = docLayout(render(html, config, pathFor(relative(root, path))));
+      const pagePath = pathFor(relative(root, path));
+      let page = docLayout(render(html, config, pagePath));
+      if (isListed(page)) {
+        page = page.replace('</head>', () => `${structuredData(page, pagePath, legalEntity(config))}\n</head>`);
+        built.push({ path: pagePath, html: page });
+      }
       if (write) {
         mkdirSync(dirname(target), { recursive: true });
         writeFileSync(target, page);
@@ -210,14 +201,26 @@ function build({ write }) {
       copyFileSync(path, target);
     }
   }
+  checkSearchText(built);
+  built.sort((a, b) => a.path.localeCompare(b.path));
+  const crawlerFiles = { 'robots.txt': robotsTxt(), 'sitemap.xml': sitemapXml(built), 'llms.txt': llmsTxt(built, legalEntity(config)) };
+  if (write) for (const [name, text] of Object.entries(crawlerFiles)) writeFileSync(join(out, name), text);
+}
+
+/** Two pages with the same title or description compete with each other in a search. */
+function checkSearchText(pages) {
+  for (const tag of [/<title>(.*?)<\/title>/, /<meta name="description" content="([^"]*)">/]) {
+    const seen = new Map();
+    for (const { path, html } of pages) {
+      const text = (html.match(tag) || [])[1];
+      if (!text) throw new Error(`${path}: needs a <title> and a <meta name="description" content="...">`);
+      if (seen.has(text)) throw new Error(`${path} and ${seen.get(text)} share a title or description: "${text}"`);
+      seen.set(text, path);
+    }
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  if (process.argv[2] !== 'check') {
-    process.on('exit', () => {
-      for (const [name, text] of Object.entries(crawlerFiles())) writeFileSync(join(out, name), text);
-    });
-  }
   build({ write: process.argv[2] !== 'check' });
   // The app carries the terms and privacy policy as text (D188): keep it the same words.
   // Skipped where only site/ is checked out (Vercel's project root), which has no app.

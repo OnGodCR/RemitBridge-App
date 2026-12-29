@@ -40,6 +40,8 @@ jobs:
       - run: npm test -w @remitbridge/mobile
       # What a rate alert notification says, on the app's own country names (D316).
       - run: node --test .github/scripts/rate-alert-text.test.mjs
+      # What search engines and AI assistants read on app.remitbridgelabs.org (D320).
+      - run: node site/build.mjs check && node --test site/search.test.mjs
       - run: npm run typecheck
       - run: npx expo lint
         working-directory: mobile
