@@ -25,8 +25,8 @@ Repo: `/Users/vintibangkochar/Documents/GitHub/RemitBridge-App`, branch `main`. 
 ## Tonight, December 28, 7 pm (`2026-12-28-4`)
 
 - **YouTube** is scheduled for 7 pm: https://www.youtube.com/shorts/AqMhD55PNV8
-- **Instagram** is a finished draft on his iPhone, called 1228-2. Instagram has no schedule button for it. Angad said "Yes, share it", and Claude Code is set to share it at 7. **Look at the profile before you touch it, so it doesn't go up twice.**
-- If it isn't up and Claude Code has stopped: open the draft, check the cover is the first frame ("an app for people who send money home"), the collaborator is angad.buildz, Trial is off and "Also share on" says RemitBridge Labs, then press Share. Don't open Edit, because that moves the cover. Sharing it also puts it on Facebook.
+- **Instagram** is a finished draft on his iPhone, called 1228-2. Instagram has no schedule button for it. **Sharing it at 7 is your job.** Angad approved the video, and at about 6:15 pm he chose "Let Duet share it". Claude Code has cancelled its own reminder and won't post it.
+- Look at the profile first, in case he shared it himself. Then open the draft, check the cover is the first frame ("an app for people who send money home"), the collaborator is angad.buildz, Trial is off and "Also share on" says RemitBridge Labs, then press Share. Don't open Edit, because that moves the cover. Sharing it also puts it on Facebook.
 - Instagram may show "You've reached your daily limit". He said yes to getting past it tonight. Use "Remind me in 5 minutes" and leave his limit on.
 - **TikTok** is his, for this one and for day four (`2026-12-28-2`).
 
