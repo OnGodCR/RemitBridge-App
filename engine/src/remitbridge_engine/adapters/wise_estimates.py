@@ -124,7 +124,7 @@ class WiseEstimateAdapter(Adapter):
         rate, mid = float(q["rate"]), d["midMarketRate"]
         if mid is None:
             raise ValueError("no mid-market rate in the answer to check the estimate against")
-        if rate > mid:
+        if rate > mid * 1.0001:  # past rounding: a provider at the mid-market rate itself is fine
             raise ValueError(f"{self.alias} {req.route_id}: {rate} beats mid-market {mid}, "
                              "so it's probably a first-transfer offer Wise doesn't label")
         return ParsedQuote(

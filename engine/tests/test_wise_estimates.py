@@ -59,6 +59,10 @@ def test_a_bank_read_last_week_still_counts_and_one_read_before_that_does_not():
     assert adapter(wise_with(provider("chase", 5, 92.9, hours=11 * 24)), "chase").requests() == []
 
 
+async def test_a_rate_equal_to_mid_market_but_for_rounding_is_kept():
+    assert (await read(adapter(wise_with(provider("western-union", 0, 95.9501)), "western-union"))).offered_rate == 95.9501
+
+
 async def test_two_prices_for_one_country_are_not_guessed_between():
     p = provider("xoom", 1, 95.0)
     p["quotes"] *= 2
