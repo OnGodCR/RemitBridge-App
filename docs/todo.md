@@ -39,7 +39,8 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **TikTok account check** on your phone: Profile, the menu, TikTok Studio, Account check under More tools. Tell Claude if anything has a warning sign.
 - [x] **Say if the paper look is right for your videos**: yes, 2026-12-25 (D271).
 - [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.
-- [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza goes through its web form.
+- [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza is done: it went through its web form 2026-12-28.
+- [ ] **Write the first comment for Product Hunt** (due 2027-01-11): in your own words, because Product Hunt bans AI-written ones. The page is saved as a draft at producthunt.com/posts/remitbridge/edit. Then say yes or no to launching Tuesday, January 12.
 - [ ] **Send the 10 pilot emails** (due 2027-01-04): read them first and skip any you don't want.
 - [x] **Say yes to sending version 1.1.0 to both stores**: yes, 2026-12-25 (D250).
 - [ ] **Try version 1.1.0 on your phone**: once the update shows up in the App Store or Google Play. Swipe through RemitTok, then check a price, a scan and Remmy.
