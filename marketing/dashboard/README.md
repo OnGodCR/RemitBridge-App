@@ -13,7 +13,7 @@ Five places (Angad, 2026-12-26: "there's a lot of tabs right now"). Don't add a 
   made shows its blog post's own picture, or a plain drawing of what kind of post it is: never a pretend thumbnail.
 - **Scripts:** what to film, by filming day, plus the 87 software videos and what he has filmed. **He can rewrite any script he records** ("Edit it"), and
   go back to Claude's version. A half-written one stays in his browser until he saves or cancels.
-- **Analytics:** Overall (every impact number on one page, with text to paste into applications, D277), Social, Website (both websites, D275), App (downloads from both stores, D279) and Posts (every post that is up).
+- **Analytics:** Overall (every impact number on one page, with text to paste into applications, D277), Social, Website (both websites, D275), App (downloads from both stores, D279, and the Apple ads, D317) and Posts (every post that is up).
   Each opens with one plain sentence, and the rest folds away. Keep it that way: he wants to get it at a glance.
 - **Claude:** Docs is every Google Doc Claude has written for Angad (`docs.json`), Jobs is the jobs Claude does over and over, with when each was last done (`jobs.json`), so he can
   see it's happening (D265).
@@ -115,6 +115,10 @@ local copy, the Mac's Keychain), and never into git or the chat.
   visit (`x-vercel-oidc-token`), Google swaps it for ten minutes as `remitbridge-dashboard`, and that account may only view app information. Google Cloud project `remittances-benchmarking`, workload identity
   pool and provider `vercel`, which accept only `remitbridge-posts` in production. Renaming the Vercel team or project breaks it. It can't run on this Mac. Signing Apple's pass needs `cryptography`
   (`requirements.txt`).
+- **Apple ads (D317):** `ads()` reads Apple's new Ads Platform API (the old one stops January 26, 2027): times shown, taps, downloads after a tap, and spending for each day, all campaigns together.
+  The dashboard makes the key itself: he pastes the public half into Apple Ads, and the secret half never leaves the private store. Apple only takes a key from a user with an API role, so
+  he invites one with API Account Read Only, which can't change an ad. Written from Apple's pages and tested against a fake answer; not yet tried with a real key. Without one,
+  `{"ads": {"2027-01-04": [shown, taps, downloads, cents]}}` goes up through `dashboard.py web`.
 - **Overall (D277):** `facts()` counts published prices, routes and companies with the app's public key, and blog posts from the website's sitemap. No key of his is needed. `growth()` counts the prices published by the end of each day, for the main graph, and only asks for days it doesn't have.
 - **App accounts:** counted by hand in Supabase (a total, never names) and sent the same way, as `{"people": {"accounts": 9}}`. Not shown on Overall.
   Never put the `events` table's installs on Overall: they include the stores' test phones. Use the stores' own numbers.

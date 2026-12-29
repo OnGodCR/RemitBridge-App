@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 
 SERVICE, CHANNEL, PAGE = 'RemitBridge dashboard', 'UC1X4PqWoOw5WNRM4CamW90g', 'RemitBridge Labs'
 IG, FB, TT = 'https://graph.instagram.com', 'https://graph.facebook.com/v27.0', 'https://open.tiktokapis.com/v2'
-ASKS = {'youtube': ['key'], 'instagram': ['token'], 'facebook': ['token'], 'tiktok': ['key', 'secret'], 'website': ['token'], 'apple': ['issuer', 'id', 'vendor', 'key']}
+ASKS = {'youtube': ['key'], 'instagram': ['token'], 'facebook': ['token'], 'tiktok': ['key', 'secret'], 'website': ['token'], 'apple': ['issuer', 'id', 'vendor', 'key'], 'ads': ['client', 'team', 'id']}
 VERCEL, TEAM = 'https://api.vercel.com/v1/query/web-analytics/visits', 'team_gaDcxoRAA9vxUwM41Q1I2rO1'
 SITES = {'main': 'prj_epLaetvsPG5Tu7FGWjTKQ3oyyuit', 'app': 'prj_NAydfKbdmZSOQdRnLAz7D9mkOuLP'}  # remitbridgelabs.org and app.remitbridgelabs.org
 APP, APP_KEY = 'https://gmzljjdnwndvqciqicbx.supabase.co/rest/v1', 'sb_publishable_nL6FCgvhgd7_PkvVG_yNIQ_n6tctgr5'  # the app's public key, the same one site/p.html carries: it reads only what anyone can
@@ -22,6 +22,7 @@ PASS = ''  # what Vercel hands the live dashboard with each visit, to prove who 
 APPLE_APP, PACKAGE = '6828251107', 'org.remitbridgelabs.app'
 FIRST = {'1', '1F', '1T'}  # Apple's codes for a first download. 3 is the same person getting it again, 7 is an update
 COUNTED = {'app': '2026-12-26'}  # Vercel says the day the project was made, but this one's pages had no counter until then
+ADS, ADS_START = 'https://api.ads.apple.com/v1', '2026-12-28'  # Apple's new ads API. The old one stops on January 26, 2027. The start is the day before our ads account existed
 LISTS = {'countries': 'country', 'pages': 'requestPath', 'from': 'referrerHostname', 'devices': 'deviceType'}
 
 
@@ -43,7 +44,7 @@ def remember(platform, value):
 
 
 def forget(platform):
-    if platform in (*ASKS, 'tiktok-waiting'): subprocess.run(['security', 'delete-generic-password', '-s', SERVICE, '-a', platform], capture_output=True)
+    if platform in (*ASKS, 'tiktok-waiting', 'ads-waiting'): subprocess.run(['security', 'delete-generic-password', '-s', SERVICE, '-a', platform], capture_output=True)
 
 
 def connected():
@@ -225,6 +226,40 @@ def google():
     return days
 
 
+def ads_key():
+    """The half of a new key that he pastes into Apple Ads. The other half stays in here and is never shown. Asked again before it's connected, it's the same key."""
+    from cryptography.hazmat.primitives import serialization as s
+    from cryptography.hazmat.primitives.asymmetric import ec
+    have = recall('ads-waiting')
+    if not have: have = {'key': ec.generate_private_key(ec.SECP256R1()).private_bytes(s.Encoding.PEM, s.PrivateFormat.PKCS8, s.NoEncryption()).decode()}; remember('ads-waiting', have)
+    return s.load_pem_private_key(have['key'].encode(), None).public_key().public_bytes(s.Encoding.PEM, s.PublicFormat.SubjectPublicKeyInfo).decode()
+
+
+def ads(k=None, today=None):
+    """What the ads did each day, all campaigns together: [times shown, taps, downloads after a tap, cents spent]. Apple changes the last few days as late downloads come in, so it reads them all again."""
+    k = k or need('ads'); today = today or datetime.now(timezone(timedelta(hours=-8))).date(); now = int(time.time())
+    secret = signed({'kid': k['id']}, {'sub': k['client'], 'iss': k['team'], 'aud': 'https://appleid.apple.com', 'iat': now, 'exp': now + 600}, k['key'])
+    h = {'Authorization': 'Bearer ' + ask('Apple Ads', 'https://appleid.apple.com/auth/oauth2/token', form={'grant_type': 'client_credentials', 'client_id': k['client'], 'client_secret': secret, 'scope': 'searchadsorg'})['access_token']}
+    start = max(date.fromisoformat(ADS_START), today - timedelta(89)); days = {}  # 90 days is the most it gives by day
+    try:
+        accounts = [str(a['adAccount']['id']) for a in ask('Apple Ads', f'{ADS}/acls', headers=h)['result']['acls']]
+        if not accounts: raise Failed("That key can't see an ads account. Check that its user has an API role in Apple Ads.")
+        for account in accounts:
+            offset = 0
+            while True:
+                rows = ask('Apple Ads', f'{ADS}/reports/apps/campaigns/query', headers={**h, 'X-AP-Context': f'adAccountId={account}'}, body={'pagination': {'offset': offset, 'pageSize': 20}, 'timeRange': {'start': f'{start}', 'end': f'{today}', 'timeZone': 'ORTZ', 'granularity': 'DAILY'}})['result']['rows']
+                for row in rows:
+                    for m in row['granularMetrics']:
+                        paid = m.get('localSpend') or {'amount': '0', 'currency': 'USD'}
+                        if paid['currency'] != 'USD': raise Failed('Apple Ads gave the spending in another currency, so nothing was counted.')
+                        days[m['date']] = [a + b for a, b in zip(days.get(m['date'], [0] * 4), [int(m.get('impressions') or 0), int(m.get('taps') or 0), int(m.get('tapInstalls') or 0), round(float(paid['amount']) * 100)])]
+                if len(rows) < 20: break
+                offset += 20
+    except (KeyError, TypeError, ValueError): raise Failed('Apple Ads answered in a way this dashboard does not know.') from None
+    first = min((d for d, n in days.items() if any(n)), default=None)  # from the first day anybody saw one, with the quiet days after it as 0
+    return {d: days.get(d, [0] * 4) for n in range((today - start).days + 1) if first and (d := f'{start + timedelta(n)}') >= first}
+
+
 def store_keys(platform, keys):
     """What he typed and the key file, checked before anything is asked."""
     v = {n: str(keys.get(n, '')).strip() for n in ASKS[platform]}
@@ -272,7 +307,10 @@ def connect(platform, keys, home):
         return remember(platform, k)
     k = {n: str(keys.get(n, '')).strip() for n in ASKS[platform]}
     if not all(re.fullmatch(r'[\w.|~+/=-]{8,600}', v) for v in k.values()): raise Failed("That doesn't look like a whole key. Copy it again and paste all of it.")
-    if platform == 'youtube': youtube({}, k['key']); remember(platform, k)
+    if platform == 'ads':
+        if not (made := recall('ads-waiting')): raise Failed('Press Make the key first, and give that key to Apple Ads.')
+        k |= made; ads(k); remember(platform, k); forget('ads-waiting')
+    elif platform == 'youtube': youtube({}, k['key']); remember(platform, k)
     elif platform == 'website': website(k['token']); remember(platform, k)
     elif platform == 'instagram': instagram({}, k['token']); remember(platform, {**k, 'since': time.time()})
     elif platform == 'facebook':  # a personal token: swap it for the Page's own, which doesn't run out

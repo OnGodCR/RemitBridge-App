@@ -34,6 +34,11 @@ def platform(name, url, params=None, headers=None, form=None, body=None, raw=Fal
         KEYS['days'] = KEYS.get('days', []) + [p['filter[reportDate]']]; KEYS['bearer'] = headers['Authorization']
         if p['filter[reportDate]'] != '2026-11-10': no = pull.Failed('Apple said no (404).'); no.code = 404; raise no
         return gzip.compress(('Units\tProduct Type Identifier\tApple Identifier\n' + ''.join(f'{u}\t{t}\t{a}\n' for u, t, a in ((3, '1F', '6828251107'), (2, '1', '6828251107'), (9, '7F', '6828251107'), (4, '3F', '6828251107'), (5, '1F', '1')))).encode())
+    if 'appleid.apple.com' in url: KEYS['ads-form'] = form; return {'access_token': 'ads-pass'}
+    if url.endswith('/v1/acls'): return {'result': {'acls': [{'adAccount': {'id': 77, 'name': 'R', 'orgId': 1}, 'roles': ['API_ACCOUNT_READ_ONLY']}] if KEYS.get('account', True) else []}}
+    if url.endswith('/campaigns/query'):
+        KEYS['asked'] = body, headers; day = lambda at, *n: {'date': at, 'localSpend': {'amount': n[3], 'currency': KEYS.get('money', 'USD')}, 'impressions': n[0], 'taps': n[1], 'tapInstalls': n[2]}
+        return {'result': {'rows': [{'metadata': {'id': 1}, 'granularMetrics': [day('2027-01-03', 0, 0, 0, '0'), day('2027-01-04', 90, 4, 1, '7.35')]}, {'metadata': {'id': 2}, 'granularMetrics': [day('2027-01-04', 10, 1, 1, '1.20'), day('2027-01-06', 5, 0, 0, '0')]}]}}
     if 'sts.googleapis' in url: KEYS['pass'] = body['subjectToken']; return {'access_token': 'lent'}
     if 'iamcredentials' in url: assert headers['Authorization'] == 'Bearer lent' and body['scope'] == ['https://www.googleapis.com/auth/devstorage.read_only']; return {'accessToken': 'g'}
     if raw: return ('Date,Package Name,Daily User Installs\n2026-10-20,x,7\n2026-11-05,x,1\n2026-11-06,x,0\n' if KEYS.get('good', True) else 'Date,Other\n').encode('utf-16')
@@ -289,6 +294,24 @@ class Dashboard(unittest.TestCase):
         for p, k in (('apple', {**mine, 'key': pem(g)}), ('apple', {**mine, 'key': 'x'}), ('apple', {**mine, 'vendor': 'x'})): self.assertRaises(pull.Failed, pull.connect, p, k, 'http://h')
         self.assertEqual({k: d.pull_all()[k] for k in ('apple', 'google')}, {'apple': 'ok', 'google': 'ok'}); page = d.build(); self.assertTrue(page['connected']['google']); self.assertEqual(sum(page['web']['stores']['apple']['days'].values()), 5); self.assertNotIn('PRIVATE', json.dumps(page)); self.assertNotIn('from-vercel', json.dumps(page))
         self.assertEqual(d.pull_all(hours=12), {}); self.assertRaises(d.Wrong, d.web_read, {'stores': {'apple': {'2026-11-10': -1}}})
+
+    def test_ads(self):
+        from cryptography.hazmat.primitives import hashes, serialization as s
+        from cryptography.hazmat.primitives.asymmetric import ec, utils
+        from datetime import date
+        self.addCleanup(lambda: [pull.forget(k) for k in ('ads', 'ads-waiting')]); ids = {'client': 'SEARCHADS.' + 'a' * 36, 'team': 'SEARCHADS.' + 'b' * 36, 'id': 'c' * 36}
+        self.assertRaisesRegex(pull.Failed, 'Make the key first', pull.connect, 'ads', ids, 'http://h')
+        shown = json.loads(self.call('POST', '/adkey', {})[1])['key']; self.assertIn('BEGIN PUBLIC KEY', shown); self.assertNotIn('PRIVATE', shown); self.assertEqual(pull.ads_key(), shown)
+        KEYS['account'] = False; self.assertRaisesRegex(pull.Failed, 'API role', pull.connect, 'ads', ids, 'http://h'); KEYS['account'] = True; self.assertFalse(pull.connected()['ads']); self.assertEqual(pull.ads_key(), shown)
+        pull.connect('ads', ids, 'http://h'); self.assertTrue(pull.connected()['ads']); self.assertIsNone(pull.recall('ads-waiting'))
+        un = lambda x: base64.urlsafe_b64decode(x + '=' * (-len(x) % 4)); h, c, sig = KEYS['ads-form']['client_secret'].split('.'); sig = un(sig)
+        s.load_pem_public_key(shown.encode()).verify(utils.encode_dss_signature(int.from_bytes(sig[:32], 'big'), int.from_bytes(sig[32:], 'big')), f'{h}.{c}'.encode(), ec.ECDSA(hashes.SHA256())); c = json.loads(un(c)); self.assertEqual((c['sub'], c['iss'], c['aud']), (ids['client'], ids['team'], 'https://appleid.apple.com'))
+        want = {'2027-01-04': [100, 5, 2, 855], '2027-01-05': [0, 0, 0, 0], '2027-01-06': [5, 0, 0, 0]}  # both campaigns together, from the first day anybody saw one
+        self.assertEqual(pull.ads(today=date(2027, 1, 6)), want); body, head = KEYS['asked']; self.assertEqual(head['X-AP-Context'], 'adAccountId=77'); self.assertEqual((body['timeRange']['start'], body['timeRange']['end']), ('2026-12-28', '2027-01-06'))
+        pull.ads(today=date(2027, 6, 1)); self.assertEqual(KEYS['asked'][0]['timeRange']['start'], '2027-03-04')
+        KEYS['money'] = 'EUR'; self.addCleanup(KEYS.pop, 'money', None); self.assertRaisesRegex(pull.Failed, 'another currency', pull.ads); KEYS['money'] = 'USD'
+        self.assertEqual(d.pull_all(only='ads'), {'ads': 'ok'}); self.assertNotIn('ads', d.pull_all(hours=12)); self.assertNotIn('PRIVATE', json.dumps(d.build()))
+        d.web_read({'ads': want}); self.assertEqual(d.build()['web']['ads']['days'], want); self.assertRaises(d.Wrong, d.web_read, {'ads': {'2027-01-04': [1, 2, 3]}}); self.assertRaises(d.Wrong, d.web_read, {'ads': {'2027-01-04': [1, 2, 3, 8.5]}})
 
     def test_readings_are_checked(self):
         for bad in ({'views': 3}, {'posts': {'a': {'views': -1}}}, {'posts': {'a': {'views': 1.5}}}, {'posts': {'a': {'smiles': 1}}}, {'posts': {'b': {'views': 1}}}, {'followers': True}): self.assertRaises(d.Wrong, d.read, 'tiktok', bad)

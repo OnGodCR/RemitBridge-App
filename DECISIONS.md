@@ -3241,3 +3241,10 @@ anything `due_rate_alerts()` would ever see. For $500 it could even start from a
 - **Not done:** letting old hand prices or estimates set off an alert. "Now gives" would not be true.
 - **Notifications use the app's own country names, currencies and money format** (`.github/scripts/rate-alert-text.mjs`), so a
   new route needs nothing there. Before D315 only four countries had a name and the rest showed a currency code.
+
+**D317. The Apple ads are on the dashboard, read by a key that can't change them** (Rahul, 2026-12-29: "hook this up to the
+analytics dashboard that we developed as well"). They sit under Analytics, App, below the store downloads: times shown, taps, downloads,
+spending, and what a download cost. Defaults picked by Claude:
+- **Apple's new Ads Platform API**, because the older one stops on January 26, 2027.
+- **The dashboard makes the key**, so the secret half never touches a chat, a file or a person's computer. Its user is read-only.
+- **Downloads after a tap only**, and never added to the App Store total, which already has the same people in it.

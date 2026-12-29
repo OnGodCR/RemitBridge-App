@@ -6,6 +6,10 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-29 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-29: Apple ads on the dashboard (D317)
+
+Analytics, App has a place for the App Store ads, which run January 4 to 14. It stays empty until Apple Ads is connected there: a second Apple Account gets invited with the API Account Read Only role, and pastes in a key the dashboard makes. The steps are on the page. The reading code was written from Apple's documentation and passes against a fake answer; the first real key is its real test.
+
 ## 2026-12-29: the provider screen redrawn, with website links (D313)
 
 Merged as PR 7, not in a store build yet. Tapping a price card opens a shorter screen: what arrives, a button to the provider's website, a cost bar, a cost meter and four facts. No check time, source or estimate line. Checked in a web render with made-up prices only. Left: a look on both phones, a new store build, and three Hindi rows for Angad's mother.
