@@ -3,12 +3,12 @@
 This file shows where the project stands right now. Read it first when you
 resume. Update it at the end of every working session.
 
-**Last updated:** 2026-12-28 (see the sections just below; the older status after them is kept for history)
+**Last updated:** 2026-12-29 (see the sections just below; the older status after them is kept for history)
 
 
 ## 2026-12-29: the provider screen redrawn, with website links (D313)
 
-On branch `claude/project-thread-wq0rey`, not in `main` or a store build yet. Tapping a price card opens a shorter screen: what arrives, a button to the provider's website, a cost bar, a cost meter and four facts. No check time, source or estimate line. Checked in a web render with made-up prices only. Left: a look on both phones, a new store build, and three Hindi rows for Angad's mother.
+Merged as PR 7, not in a store build yet. Tapping a price card opens a shorter screen: what arrives, a button to the provider's website, a cost bar, a cost meter and four facts. No check time, source or estimate line. Checked in a web render with made-up prices only. Left: a look on both phones, a new store build, and three Hindi rows for Angad's mother.
 
 ## Who does what until January 2 (D312)
 
@@ -20,16 +20,17 @@ Merged 2026-12-29 (PR 10). No SQL to run. The notification wording works from th
 
 ## 2026-12-29: 109 more routes (D315)
 
-On branch `claude/project-thread-n1nn0y`, not merged yet. After the merge, in this order: run `20261229010000_available_routes.sql` and `20261229020000_more_routes.sql` in the Supabase SQL editor, set Max rows to 10000 (Project Settings, Data API), then redeploy `remmy`, `whatsapp`, `scan-receipt` and `notify-route-launch`. Prices for the new routes arrive over the next Scrape run or two. People see them with the next app build, because the route list is in the app. Until the first SQL runs, everything works as before. To add another route: `engine/scripts/probe_wise_routes.py`, then `config.py`, `routes.ts`, `countries.ts` and a migration; `engine/tests/test_routes.py` checks that they agree.
+Merged as PR 9 and turned on in Supabase 2026-12-29, by Claude in Angad's Chrome: both SQL files run and recorded in the migration history, Max rows is 10000 (Integrations, Data API, Settings), and `remmy`, `whatsapp`, `scan-receipt` and `notify-route-launch` are live from `main` at 2fa74b7. Prices for the new routes arrive over the next Scrape run or two; each route goes from building to live by itself. People see them with the next app build, because the route list is in the app.
+Those four functions were deployed as one bundled file each (esbuild), through the dashboard's code editor, because there was no terminal. The dashboard shows the bundle, not the source files. The next `supabase functions deploy` from the repo puts the source files back; nothing else is different. To add another route: `engine/scripts/probe_wise_routes.py`, then `config.py`, `routes.ts`, `countries.ts` and a migration; `engine/tests/test_routes.py` checks that they agree.
 Checked in a web render with real prices from the live test, not on a phone. The store listing and site still say "from the US": change them when the build ships.
 
 ## 2026-12-29: more providers at every amount (D314)
 
-On branch `claude/project-thread-m7s9y1`, not merged yet. The engine half works with the app already on phones, from the first Scrape run after the merge. Then: run `supabase/migrations/20261229000000_wise_before_hand_prices.sql`, redeploy `whatsapp` and `remmy`, and put the app half in the next build. Not seen on a phone yet.
+Merged as PR 8. Its SQL is run and `whatsapp` and `remmy` are redeployed (2026-12-29). The engine half works with the app already on phones, from the next Scrape run. The app half needs the next build. Not seen on a phone yet.
 
 ## 2026-12-29: amounts typed with a decimal comma (D43)
 
-Merged as PR 11. "250,50" was read as 25050 in Compare, the calculators, Add a price and receipt corrections, on any phone set to a region with a decimal comma. All of them now read numbers through `mobile/src/lib/typed-number.ts`. It needs the next app build, and a try on a phone with its region set to Germany. The WhatsApp bot and Remmy read them too (`plainNumbers` in `packages/bot/src/parse.ts`), typed receipt answers included, once `whatsapp` and `remmy` are redeployed.
+Merged as PR 11. "250,50" was read as 25050 in Compare, the calculators, Add a price and receipt corrections, on any phone set to a region with a decimal comma. All of them now read numbers through `mobile/src/lib/typed-number.ts`. It needs the next app build, and a try on a phone with its region set to Germany. The WhatsApp bot and Remmy read them too (`plainNumbers` in `packages/bot/src/parse.ts`), typed receipt answers included; both are live (2026-12-29), and "250,50 to India" opened Compare at 250.5 on the live Remmy.
 
 ## Marketing, night of 2026-12-27
 

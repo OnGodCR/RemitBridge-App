@@ -244,11 +244,11 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [x] **Wise's estimates of other providers (D211):** live 2026-12-23, migration run, 344 prices on 20
       routes, smoke test 83/83. No Wise token until the API stops answering (D212).
 
-- [ ] **More providers at every amount (D314, 2026-12-29):** Wise's API before hand prices. Built on a branch. Left: the
-      merge, the `wise_before_hand_prices` migration, `whatsapp` and `remmy` redeployed, and the next app build.
+- [ ] **More providers at every amount (D314, 2026-12-29):** Wise's API before hand prices. Merged, SQL run, `whatsapp` and
+      `remmy` redeployed 2026-12-29. Left: the next app build.
 
-- [ ] **109 more routes (D315, 2026-12-29):** 71 countries from the US, and 64 routes from ten other sending countries. Built on a
-      branch. Left: the merge, two migrations, Max rows at 10000, four functions redeployed, the next app build, and the store and
+- [ ] **109 more routes (D315, 2026-12-29):** 71 countries from the US, and 64 routes from ten other sending countries. Merged and
+      turned on in Supabase 2026-12-29 (SQL, Max rows 10000, four functions). Left: the next app build, and the store and
       site wording that still says "from the US".
 
 - [ ] **Rate alerts that could never fire (D316, 2026-12-29):** merged the same day, and notifications
