@@ -237,7 +237,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Sign in with Apple and Google on the iPhone**
 - [ ] **Delete an Apple-signed-in test account**: checks the Apple revoke (D145).
 - [ ] **A blurry receipt**: a shaky photo is turned back, a sharp one isn't (D131).
-- [ ] **A rate alert notification arrives**: iPhone first, Android once on Play.
+- [ ] **A rate alert notification arrives**: iPhone first, Android once on Play. Make the alert with the build that has D316: before it, an alert could wait for a price that never comes.
 - [ ] **The first tap works right away**: the dropped-tap fix (D136).
 - [ ] **The age screen before an account**: on the phone, not just the simulator (D164).
 - [ ] **A partner link opens the app**: `app.remitbridgelabs.org/p/...` on iPhone and Android.

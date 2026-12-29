@@ -38,6 +38,8 @@ jobs:
       # The benchmark's parser mode on the committed synthetic receipts (no model, no cost).
       - run: npm run benchmark -w @remitbridge/receipt -- --modes parser --out "$RUNNER_TEMP/results.md"
       - run: npm test -w @remitbridge/mobile
+      # What a rate alert notification says, on the app's own country names (D316).
+      - run: node --test .github/scripts/rate-alert-text.test.mjs
       - run: npm run typecheck
       - run: npx expo lint
         working-directory: mobile

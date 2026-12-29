@@ -32,6 +32,7 @@ import { currencySymbol, money } from '@/lib/format';
 import { prefs } from '@/lib/prefs';
 import { fundingWord } from '@/lib/receipt-format';
 import { atAmount, fetchQuotes, type QuotesResult, type ShownQuote } from '@/lib/quotes';
+import { alertStart } from '@/lib/rate-alerts';
 import { checkedAmountFor, ROUTES, routeFor, type DeliveryMethod, type Route } from '@/lib/routes';
 import { askForRating } from '@/lib/rate-app';
 import { track } from '@/lib/track';
@@ -408,7 +409,8 @@ function Notice({
 
 /**
  * "Tell me when it's better" (D113): opens the rate alert screen on this route, the checked
- * amount, the method and how it's paid, starting from today's best standing price.
+ * amount, the method and how it's paid, starting from the best price an alert can count.
+ * Hidden where there is none, because that alert would never fire (D316).
  */
 function AlertLink({
   routeId,
@@ -425,9 +427,7 @@ function AlertLink({
 }) {
   const copy = useCopy();
   if (result?.kind !== 'ok') return null;
-  const best = result.standing
-    .filter((q) => q.payment_method === funding)
-    .reduce<(typeof result.standing)[number] | null>((top, q) => (!top || Number(q.amount_received) > Number(top.amount_received) ? q : top), null);
+  const best = alertStart(result.standing, amount, funding);
   if (!best) return null;
   return (
     <TextLink

@@ -697,7 +697,7 @@ export const es: Copy = {
   alerts: {
     link: 'Avísame cuando mejore',
     intro: (amount: string, country: string) => `Avísame cuando ${amount} a ${country} reciba al menos`,
-    today: (amount: string, provider: string) => `Lo mejor hoy: ${amount} con ${provider}`,
+    latest: (amount: string, provider: string) => `Lo mejor en nuestra última revisión: ${amount} con ${provider}`,
     often: 'Un aviso al llegar, luego como máximo uno al día.',
     less: 'Meta más baja',
     more: 'Meta más alta',
