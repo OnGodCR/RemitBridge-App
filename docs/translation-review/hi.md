@@ -1241,3 +1241,6 @@ The name RemitTok stays in English.
 | remittok.refused.failed | That didn’t go through. Check your connection and try again. | यह नहीं हो पाया। अपना कनेक्शन देखें और फिर कोशिश करें। | | NEW 2026-12-26; review pending |
 | account.comments | Comments | कमेंट | | NEW 2026-12-26; review pending |
 | account.commentsSub | What people wrote on RemitTok | RemitTok पर लोगों ने क्या लिखा | | NEW 2026-12-26; review pending |
+| quoteDetail.heading | {amount} to {country} | {country} के लिए {amount} | | CHANGED 2026-12-29: the way of receiving is left out; review pending |
+| quoteDetail.rate | Exchange rate | एक्सचेंज रेट | | NEW 2026-12-29; review pending |
+| quoteDetail.visitSite | Open {provider}’s website | {provider} की वेबसाइट खोलें | | NEW 2026-12-29; review pending |

@@ -146,7 +146,7 @@ Creating an account first asks for a year of birth (a neutral age screen; accoun
 
 The WhatsApp tab links to our WhatsApp bot (+1 601-980-1089), which answers the same price questions in a chat.
 
-Prices come from providers' public prices (Wise with written permission, Instarem's public quote endpoint) and from prices checked by hand. Tap a price to see its source and original collection time. Compare shows bank-account funding only. RemitBridge choice marks the highest listed standard amount received; promotions are separate. Hand-checked quotes can remain eligible for up to seven days.
+Prices come from providers' public prices (Wise with written permission, Instarem's public quote endpoint) and from prices checked by hand. Tap a price for its cost breakdown and a link to the provider's own website (no affiliate links). Compare shows bank-account funding only. RemitBridge choice marks the highest listed standard amount received; promotions are separate. Hand-checked quotes can remain eligible for up to seven days.
 
 Remmy: tap the assistant, allow the AI disclosure, and ask "open account settings". Return to Remmy: the action must not repeat. Ask "compare 500 to India" or "start a lesson about scams". Saving requires a separate tap and optional sign-in. Use Report reply below an AI answer; cancel sends nothing, confirm submits only that answer for moderation. AI limits can make replies unavailable; ordinary navigation and Compare remain accessible. New chat clears local chat memory, not submitted reports.
 
