@@ -51,7 +51,7 @@ packages/receipt/    The receipt pipeline: redaction, the rule-based parser (ext
 benchmark/           Receipt reading accuracy: real and synthetic receipts with ground truth, results.md
 supabase/            Migrations, row-level security, Edge Functions (delete-account, process-prices,
                      notify-route-launch, whatsapp, scan-receipt, send-newsletter,
-                     newsletter-unsubscribe)
+                     newsletter-unsubscribe, newsletter-signup)
 .github/workflows/   CI, scheduled scrapes, manual price checks, health checks, the WhatsApp photo worker
 marketing/           the intro film (intro-video), the vertical clips (cac-clips), the store pictures (store-pictures), the paper stories (dilemmas), the posting calendar (calendar), the posts dashboard (dashboard, with its own README), and the marketing plan and drafts
 site/                app.remitbridgelabs.org: privacy policy, terms, contact and support, partner links,

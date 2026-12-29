@@ -112,6 +112,9 @@ check "can't file a suggestion (D159)" "42501" "$(post suggestions '{"text":"add
 check "can't turn the newsletter on signed out (D169)" "42501" "$(pg "${H[@]}" -X POST "$REST/rpc/newsletter_subscribe" -d '{"p_language":"en"}')"
 check "can't read newsletter addresses (D169)" "42501" "$(pg "${H[@]}" -X POST "$REST/rpc/newsletter_recipients" -d '{}')"
 check "can't count newsletter subscribers (D169)" "42501" "$(pg "${H[@]}" -X POST "$REST/rpc/newsletter_count" -d '{}')"
+check "addresses waiting to confirm are closed (D322)" "42501" "$(pg "${H[@]}" "$REST/newsletter_signups?select=email")"
+check "can't sign an address up around the function (D322)" "42501" "$(pg "${H[@]}" -X POST "$REST/rpc/newsletter_request" -d '{"p_email":"rls@example.org","p_ip":"1"}')"
+check "can't confirm around the function (D322)" "42501" "$(pg "${H[@]}" -X POST "$REST/rpc/newsletter_confirm" -d '{"p_token":"00000000-0000-4000-8000-000000000000"}')"
 check "can't log a newsletter issue (D169)" "42501" "$(post newsletter_issues '{"subject":"x","body":"y"}')"
 # RemitTok (D281): reading is public, everything else needs an account and goes through a function.
 check "who liked a RemitTok video is closed" "42501" "$(pg "${H[@]}" "$REST/remittok_likes?select=user_id")"

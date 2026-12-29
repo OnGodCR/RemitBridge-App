@@ -6,6 +6,15 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-29 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-29: newsletter sign-ups on the website (D322), built, not live
+
+The app's newsletter (D169) can now take people from app.remitbridgelabs.org too. The saving part is on `main`; the form, the `/newsletter-confirm` page and the privacy wording wait on the branch `claude/project-thread-s8yeiu`, so nobody meets a form that can't save. To turn it on, in this order:
+1. Run `supabase/migrations/20261229040000_newsletter_website.sql`, and record it in the migration history.
+2. Deploy `newsletter-signup` (new, JWT check off) and `send-newsletter` (its footer now fits website readers). `RESEND_API_KEY` is already set.
+3. Run `supabase/tests/rls_smoke.sh` (3 new checks), then merge the branch. If `site/privacy.html` conflicts, set its date to the day it goes live and run `node site/build.mjs`.
+4. Sign up with our own address, confirm, and unsubscribe.
+Tested on a throwaway database with the real functions and pages in a browser; no real email was sent.
+
 ## 2026-12-29: a blog on the app's site (D321)
 
 Seven pages and an index at app.remitbridgelabs.org/blog: RemitBridge vs Monito, Remitly vs Western Union for Mexico, and five about the app. Write or change a post in `marketing/blog/posts/`, run `node marketing/blog/make.mjs`, and never edit `site/blog/` by hand (CI checks). No company's price is on any of them until Wise says yes. The pages with prices wait in the project's shared files, under `blog-preview/`: `node marketing/blog/make.mjs held <that folder>` builds them.

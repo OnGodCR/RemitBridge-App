@@ -323,6 +323,8 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       No postal-address block (opted-in updates, not ads); an opt-in switch on onboarding's
       sign-in step too. Redeployed. Apple's private email relay registered
       (four sources, all SPF) and Resend tracking confirmed off. Left: the new build (520e9e31).
+- [ ] **Newsletter sign-up on the website (D322, 2026-12-29):** built and tested, not live. Left: its SQL, two
+      function deploys, then the form (on branch `claude/project-thread-s8yeiu`). Steps in `HANDOFF.md`.
 - [ ] **Translation reviewers** (D69): Angad's mother reviews Hindi (D117), from
       `docs/translation-review/hi.md` (840 lines, now with the glossary, D125). Hindi, Spanish, Tagalog and Vietnamese
       are Claude's drafts. A fluent speaker reads each, agrees in writing, and is named with

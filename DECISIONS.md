@@ -3279,3 +3279,11 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **Posts are written in `marketing/blog/posts/`**, and `make.mjs` turns them into whole pages in `site/blog/`, because most AI crawlers run no script. A held post takes its prices from a file and lists the claims it makes, so it can't be published with a sentence that is no longer true. A price within 0.1% of another has no winner.
 - **The WhatsApp number is in the post about the bot.** It was already public, in the picture on the home page.
 - Rate alerts aren't promoted until the version that fixes them is out (D316).
+
+**D322. People can sign up for the newsletter on the website** (Rahul, 2026-12-29: "Setup a RemitBridge Newsletter through resend too", "and obviously add it to the website"). It's the same newsletter as the app's switch (D169), with the same composer, sender and unsubscribe link. Defaults picked by Claude:
+- **Confirmed by email first.** The app knows an address is yours because you signed in with it; a web form doesn't. An address waits in `newsletter_signups` until its owner presses a button behind an emailed link, and only then joins the list. Unconfirmed ones are deleted after 7 days. Nobody was added to the list for it.
+- **One person, one issue.** An address that belongs to an account turns on that account's newsletter, and the app's switch shows and stops a website sign-up made with the same address.
+- **The form gives the same answer** for a new address and one already on the list, so it can't be used to look people up.
+- **Limits:** 5 sign-ups an hour from one network address, 3 emails a day to one person, 40 a day in all, because Resend's free plan sends 100 a day and sign-in codes share it. The same plan means an issue to more than about 100 people needs a paid one.
+- **Our own list, not Resend's Audiences**, so addresses stay in one database and the app's rules for deleting them hold.
+- **The form goes live only after its SQL and functions do.** Until then it waits on the branch `claude/project-thread-s8yeiu`.

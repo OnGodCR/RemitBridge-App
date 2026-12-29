@@ -686,6 +686,57 @@ reset role;
 delete from auth.users where id = '00000000-0000-4000-8000-0000000000c3';
 select pg_temp.ok((select count(*) = 0 from public.newsletter_subscribers), 'deleting the account deletes the opt-in');
 
+-- Signing up on the website (D322): nobody is on the list until they confirm.
+set role anon;
+select pg_temp.as_user(null);
+select pg_temp.expect($$select public.newsletter_request('web@example.org', '198.51.100.40')$$, '42501', 'anon: can''t call the sign-up itself');
+select pg_temp.expect($$select public.newsletter_confirm(gen_random_uuid())$$, '42501', 'anon: can''t confirm around the function');
+select pg_temp.expect($$select * from public.newsletter_signups$$, '42501', 'anon: waiting addresses are closed');
+reset role;
+create temp table news (k text primary key, t uuid);
+grant all on news to service_role, authenticated;
+set role service_role;
+insert into news values ('web', public.newsletter_request(' Web@Example.org ', '198.51.100.40'));
+select pg_temp.ok((select count(*) = 0 from public.newsletter_recipients()), 'website: an unconfirmed address is never sent an issue');
+select pg_temp.ok(public.newsletter_request('web@example.org', '198.51.100.40') = (select t from news where k = 'web'), 'website: asking again keeps the first link working');
+select pg_temp.ok(not public.newsletter_confirm(gen_random_uuid()), 'website: an unknown link confirms nothing');
+select pg_temp.ok(public.newsletter_confirm((select t from news where k = 'web')), 'website: the link confirms');
+select pg_temp.ok(not public.newsletter_confirm((select t from news where k = 'web')), 'website: a link works once');
+select pg_temp.ok((select count(*) = 1 and bool_and(email = 'web@example.org') from public.newsletter_recipients()), 'website: a confirmed address gets the next issue');
+select pg_temp.ok(public.newsletter_request('web@example.org', '198.51.100.40') is null, 'website: somebody already on the list isn''t emailed again');
+insert into news values ('late', public.newsletter_request('late@example.org', '198.51.100.41'));
+reset role;
+insert into news select 'web-off', unsubscribe_token from public.newsletter_subscribers where email = 'web@example.org';
+update public.newsletter_signups set requested_at = now() - interval '8 days';
+select pg_temp.ok(not public.newsletter_confirm((select t from news where k = 'late')), 'website: a link stops working after 7 days');
+select public.forget_newsletter_signups();
+select pg_temp.ok((select count(*) = 0 from public.newsletter_signups), 'website: unconfirmed addresses are deleted');
+-- The same person makes an account later.
+insert into auth.users (id, email) values ('00000000-0000-4000-8000-0000000000c4', 'web@example.org'), ('00000000-0000-4000-8000-0000000000c5', 'has-account@example.org');
+set role authenticated;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000c5');
+select pg_temp.ok(not public.newsletter_status(), 'website: somebody else''s address isn''t theirs');
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000c4');
+select pg_temp.ok(public.newsletter_status(), 'website: the app''s switch shows a website sign-up');
+select public.newsletter_subscribe('es');
+reset role;
+select pg_temp.ok((select count(*) = 1 and bool_and(unsubscribe_token = (select t from news where k = 'web-off') and language = 'es' and email = 'web@example.org')
+  from public.newsletter_recipients()), 'website: one person, one issue, and old unsubscribe links still work');
+set role authenticated;
+select public.newsletter_unsubscribe();
+reset role;
+select pg_temp.ok((select count(*) = 0 from public.newsletter_subscribers), 'website: the app''s switch turns it off');
+-- Confirming with an address that has an account uses the account, so deleting it ends both.
+select pg_temp.ok(public.newsletter_confirm(public.newsletter_request('has-account@example.org', '198.51.100.42')), 'website: an account''s address confirms too');
+delete from auth.users where id in ('00000000-0000-4000-8000-0000000000c4', '00000000-0000-4000-8000-0000000000c5');
+select pg_temp.ok((select count(*) = 0 from public.newsletter_subscribers), 'website: and goes with the account');
+select count(*) from (select public.newsletter_request('many' || i || '@example.org', '198.51.100.43') from generate_series(1, 5) i) x;
+select pg_temp.expect($$select public.newsletter_request('many6@example.org', '198.51.100.43')$$, '54000', 'website: five an hour from one address');
+select pg_temp.ok((select count(*) = 3 from (select public.newsletter_request('again@example.org', '198.51.100.' || (50 + i)) t from generate_series(1, 5) i) x where t is not null), 'website: three confirmation emails a day to one person');
+select count(*) from (select public.newsletter_request('d' || i || '@example.org', '203.0.113.' || i) from generate_series(1, 28) i) x;
+select pg_temp.expect($$select public.newsletter_request('d99@example.org', '203.0.113.99')$$, '54000', 'website: forty confirmation emails a day in all');
+delete from public.newsletter_signups;
+
 -- Ceilings on what the public key can write (D197).
 set role anon;
 select pg_temp.expect($$insert into public.events (install_id, name, props)

@@ -1,5 +1,6 @@
 /** The newsletter email (D169): supabase/functions/send-newsletter/email.ts. */
 import { describe, expect, it } from 'vitest'
+import { confirmEmail } from '../../../supabase/functions/newsletter-signup/email.ts'
 import { buildEmail, paragraphs } from '../../../supabase/functions/send-newsletter/email.ts'
 
 describe('the email', () => {
@@ -20,11 +21,20 @@ describe('the email', () => {
   it('ends with why it came, the unsubscribe link, and who sent it', () => {
     const { text, html } = buildEmail({ subject: 'S', body: 'Hello' }, sender, 'https://app.remitbridgelabs.org/unsubscribe?t=abc')
     expect(text).toBe(
-      'Hello\n\n--\nYou get this because you turned on the RemitBridge newsletter in the app.\n' +
-        'To stop it, unsubscribe here in one tap, or turn it off in the app under Account, Newsletter:\n' +
+      'Hello\n\n--\nYou get this because you signed up for the RemitBridge newsletter, in the app or on our website.\n' +
+        'Unsubscribe in one tap. If you signed up in the app, you can also turn it off there under Account, Newsletter.\n' +
         'https://app.remitbridgelabs.org/unsubscribe?t=abc\n\nRemitBridge Labs\nPO Box 1\nhello@remitbridgelabs.org\n',
     )
     expect(html).toContain('href="https://app.remitbridgelabs.org/unsubscribe?t=abc"')
+    expect(html).toContain('RemitBridge Labs<br>PO Box 1<br>hello@remitbridgelabs.org')
+  })
+
+  it('asks for a confirmation with one link, and says what ignoring it does', () => {
+    const { subject, text, html } = confirmEmail(sender, 'https://app.remitbridgelabs.org/newsletter-confirm?c=abc')
+    expect(subject).toBe('Confirm your RemitBridge newsletter')
+    expect(text).toContain('\nhttps://app.remitbridgelabs.org/newsletter-confirm?c=abc\n')
+    expect(text).toContain('ignore this email')
+    expect(html).toContain('href="https://app.remitbridgelabs.org/newsletter-confirm?c=abc"')
     expect(html).toContain('RemitBridge Labs<br>PO Box 1<br>hello@remitbridgelabs.org')
   })
 })
