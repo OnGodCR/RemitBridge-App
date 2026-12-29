@@ -61,7 +61,7 @@ class Dashboard(unittest.TestCase):
     def test_calendar(self):
         posts = d.build('2026-12-25')['posts']; plan = [p for p in posts if p['id'] != 'a']; self.assertEqual(len(plan), 360)
         self.assertTrue(all(p.get('script') for p in plan if p['slot'] == 'camera')); made = json.loads((HERE / 'posts.json').read_text()); self.assertEqual([p['title'] for p in plan if p['slot'] == 'ai' and not (p.get('voice') or p.get('script')) and p['id'] not in made], []); by = {p['id']: p for p in plan}
-        soft = [p for p in plan if p.get('account')]; self.assertEqual(len(soft), 87); self.assertTrue(all(p['face'] and p['slot'] == 'misc' and p['need'] == ['tiktok', 'youtube', 'instagram'] and p['about'].startswith('It opens with: ') for p in soft)); self.assertEqual({p['date'] for p in soft if p.get('script')} >= {f'2027-01-{n:02}' for n in range(1, 11)}, True); self.assertEqual(sum(p['late'] for p in d.build('2026-12-27')['posts']), 8)
+        soft = [p for p in plan if p.get('software')]; self.assertEqual(len(soft), 87); self.assertTrue(all(p['face'] and p['slot'] == 'misc' and p['need'] == list(d.PLATFORMS) and p['about'].startswith('It opens with: ') for p in soft)); self.assertEqual({p['date'] for p in soft if p.get('script')} >= {f'2027-01-{n:02}' for n in range(1, 11)}, True); self.assertEqual(sum(p['late'] for p in d.build('2026-12-27')['posts']), 8)
 
     def test_dated_posts_land_on_their_day(self):
         on = {p['title']: p['date'] for p in d.build('2026-12-25')['posts'] if p['slot'] in ('ai', 'camera')}
@@ -97,17 +97,15 @@ class Dashboard(unittest.TestCase):
 
     def test_every_post_sends_the_same_reply(self):
         plan = json.loads((HERE / 'calendar.json').read_text())
-        for p in plan: self.assertEqual('account' in p, 'reply' not in p, p['id'])  # the software videos go up from angad.buildz, where the message doesn't work (D303)
-        plan = [p for p in plan if 'reply' in p]; self.assertEqual(len({p['reply']['dm'] for p in plan}), 1)  # one message for every post, with the app and the website (D299)
+        self.assertTrue(all('reply' in p for p in plan)); self.assertEqual(len({p['reply']['dm'] for p in plan}), 1)  # one message for every post, with the app and the website (D299)
         for link in ('https://app.remitbridgelabs.org/get', 'https://www.remitbridgelabs.org'): self.assertIn(link, plan[0]['reply']['dm'].split('\n'))
         for p in plan:
-            if p.get('film'): self.assertIn('REMIT', p['script'], p['title'])  # anywhere: he says it near the start of day one
+            if p.get('film') and not p.get('software'): self.assertIn('REMIT', p['script'], p['title'])  # anywhere: he says it near the start of day one
 
     def test_captions_are_two_sentences(self):
         for p in d.build('2026-12-25')['posts']:
             if not p.get('elsewhere'): continue  # what went up before December 25's evening keeps the caption it had
             for words in (p['caption'], p['elsewhere']): self.assertEqual(len(re.findall(r'[.?!](?=\s|$)', words.split(' #')[0])), 2, words)
-            if p.get('account'): self.assertIn('My app is free, just look up RemitBridge.', p['caption']); self.assertNotIn('REMIT', p['caption']); continue
             self.assertIn(f"Comment REMIT to get {p['reply']['gets']}.", p['caption']); self.assertNotIn('REMIT', p['elsewhere'])
 
     def test_youtube_titles_are_one_crisp_line(self):

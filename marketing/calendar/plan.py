@@ -4,7 +4,7 @@ A post's id is its day and its place in that day, and the dashboard keeps links 
 import json, re, sys, time
 from datetime import date, timedelta
 from pathlib import Path
-from replies import AGAIN, caption, ending, reply, lookup
+from replies import AGAIN, DM, KINDS, caption, ending, reply
 
 HERE = Path(__file__).resolve().parent
 BLOG = [(int(i), t, a.replace('\\"', '"')) for i, t, a in re.findall(r'"id": (\d+),.*?"title": "([^"]+)".*?"abstract": "((?:[^"\\]|\\.)*)"', open(sys.argv[1]).read(), re.S)]
@@ -242,7 +242,7 @@ def build():
         if not days: rows.append(dict(slot='misc', series='Story film', title='The story of RemitBridge Labs', about='The paper film about how you started RemitBridge, and then the lab. Two and a half minutes.'))
         elif week < 0: t = next(early); rows.append(dict(slot='misc', series='You on camera', about='An extra one for the first weekend, before the software videos start.', **camera(t, t, d)))
         else:
-            x = next(soft[w]); said = BUILD.get(x['title']); rows.append(dict(slot='misc', series=SOFTWARE[w][0], title=x['title'], account='angad.buildz', face=True, about=f'It opens with: "{x["hook"]}"', **(dict(script=said['say'], facts=said['facts'], **(dict(viral=said['viral']) if said['viral'] else {}), film=max(date(2026, 12, 28), d - timedelta(2)).isoformat()) if said else dict(facts=x['source']))))
+            x = next(soft[w]); said = BUILD.get(x['title']); rows.append(dict(slot='misc', series=SOFTWARE[w][0], title=x['title'], software=True, face=True, about=f'It opens with: "{x["hook"]}"', **(dict(script=said['say'], facts=said['facts'], **(dict(viral=said['viral']) if said['viral'] else {}), film=max(date(2026, 12, 28), d - timedelta(2)).isoformat()) if said else dict(facts=x['source']))))
         days.append((d, [dict(id=f'{d}-{k + 1}', date=d.isoformat(), time=MOVED.get(f'{d}-{k + 1}') or (TIMES if days else FIRST)[r['slot']], **r, **({'caption': CAPTIONS.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in CAPTIONS else {}), **({'youtube': YOUTUBE.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in YOUTUBE else {})) for k, r in enumerate(rows)])); d += timedelta(1)
     for _, rows in days:
         for r in rows:
@@ -255,8 +255,9 @@ def build():
     posts = {i: (t, address(t)) for i, t, _ in BLOG}; turn = 0
     for _, rows in days:
         for r in rows:
-            if 'account' in r:  # these go up from angad.buildz, where the REMIT message doesn't work
-                if 'caption' in r: r['caption'] = r['elsewhere'] = lookup(r['caption'])
+            if 'software' in r:  # from RemitBridge like everything else (D309), so REMIT works. Their scripts keep the ending of the video they copy
+                r['reply'] = dict(gets='the app', page=KINDS['app'][1], dm=DM)
+                if 'caption' in r: r['caption'], r['elsewhere'] = caption(r['caption'], r['reply'])
                 turn += r['series'] == SOFTWARE[0][0]; continue  # Mondays used to be a long video, which took a turn, so his other scripts keep the endings they had
             r['reply'] = reply(r, posts, turn); say = r['reply'].pop('say')
             if 'caption' in r: r['caption'], r['elsewhere'] = caption(r['caption'], r['reply'])

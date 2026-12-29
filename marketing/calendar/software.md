@@ -1,6 +1,6 @@
 # Videos about software and making apps
 
-The fourth post of every day, from December 28 (Angad, 2026-12-27, D303). They go up from **angad.buildz** with RemitBridge as a collaborator, on TikTok, Instagram and YouTube. He's in every one.
+The fourth post of every day, from December 28 (Angad, 2026-12-27, D303). They go up from **RemitBridge** with angad.buildz as a collaborator, like every other post (Angad, 2026-12-28, D309). He's in every one.
 `plan.py` puts these in the dashboard. The lists hold every idea: the title, the first line he says, and where the story comes from. The scripts are at the bottom, matched by title, and an idea without one gets its script before its filming day.
 
 # What the research says
@@ -22,7 +22,7 @@ So a video starts with the problem or the number, and his app is the example. It
 1. Only things that really happened. Another person's story gets looked up, and the source goes in `Facts:`.
 2. Explain every word somebody outside of coding wouldn't know, the same way as the money videos.
 3. Angad says it out loud: he builds the app with AI (his choice, December 28, 2026). He tells it what he wants, it writes the code, and he tries it. Say what was still his to decide or catch, and never say he wrote the code by hand.
-4. Nobody can comment REMIT on these, because that message only works on RemitBridge's own account. The caption says to look up the app.
+4. They go up from RemitBridge, so commenting REMIT works on Instagram and Facebook, and the caption asks for it. The script doesn't have to.
 5. Show the real thing on screen: the bug, the setting, the phone. Real footage, sound effects, no drawn animation. Never show a key, an email address or somebody's data.
 
 Each day has two more ideas than it needs, so the last ones are spares.
