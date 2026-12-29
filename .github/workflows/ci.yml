@@ -42,6 +42,8 @@ jobs:
       - run: node --test .github/scripts/rate-alert-text.test.mjs
       # What search engines and AI assistants read on app.remitbridgelabs.org (D320).
       - run: node site/build.mjs check && node --test site/search.test.mjs
+      # The blog is written from marketing/blog (D321): nobody edits site/blog by hand.
+      - run: node marketing/blog/make.mjs check && node --test marketing/blog/make.test.mjs
       - run: npm run typecheck
       - run: npx expo lint
         working-directory: mobile

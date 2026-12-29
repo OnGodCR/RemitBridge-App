@@ -72,7 +72,7 @@ export function render(html, c, pagePath = '/') {
   const head = [verify, shareTags(html, pagePath), ANALYTICS].filter(Boolean).join('\n');
   const footer = [
     '<footer><div class="wrap">',
-    '<nav><a href="/">Home</a><a href="/how-it-works">How it works</a><a href="/about">About</a><a href="/lab">Full lab</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/licenses">Licenses</a><a href="/support">Contact</a><a href="https://www.remitbridgelabs.org">remitbridgelabs.org</a></nav>',
+    '<nav><a href="/">Home</a><a href="/how-it-works">How it works</a><a href="/about">About</a><a href="/lab">Full lab</a><a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/licenses">Licenses</a><a href="/support">Contact</a><a href="https://www.remitbridgelabs.org">remitbridgelabs.org</a></nav>',
     `<p class="legal">${escape(copyrightLine(c))}<br><a href="mailto:${email}">${email}</a>${address ? `<br>${escape(address)}` : ''}</p>`,
     '</div></footer>',
   ].join('\n');

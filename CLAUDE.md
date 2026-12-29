@@ -302,6 +302,9 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **Version 1.2.0 (D284, D288, D289, 2026-12-27):** the new look, RemitTok comments, and the email sign-in fix. Angad said yes to both stores. The guest sessions migration and the new
       sign-in email are live. **1.2.0 (17) was sent to Apple 2026-12-27** (goes live by itself once approved; never submit 16). Sent to Google Play the same day, with the new pictures and content rating. **Live on the App Store 2026-12-27**, with a bug: RemitTok played two videos at once on iPhones. **1.2.1 (20) fixes it and went to Apple the same day (D302)**; Android doesn't have the bug, so 17 stays in Google's review. Left: both approvals, a try of 1.2.1's RemitTok on an iPhone, and of the email sign-in on a real phone.
 
+- [ ] **Blog on the app's site (D321, 2026-12-29):** promotional posts and comparison pages at app.remitbridgelabs.org/blog, written in
+      `marketing/blog/posts/`. No informational posts there yet (Rahul). Left: Wise's yes, then the comparison pages with prices.
+
 - [ ] **Permission requests:** all 8 sent 2026-09-28; Wise said yes, the rest only
       auto-replies (Xoom's media desk, Xe ticket 26724746). Follow-ups sent 2026-10-04 to
       all seven (Angad's request). **Second follow-ups to all 14 silent providers sent 2026-10-11**

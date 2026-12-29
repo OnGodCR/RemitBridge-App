@@ -1,0 +1,39 @@
+/* The blog (D321): price tables, sources, questions and the list of posts. Everything else is
+   the document page in styles.css. */
+.sheet .scroll { margin: 24px 0; overflow-x: auto; border: 1px solid var(--border); border-radius: 20px; }
+.sheet table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.4; overflow-wrap: normal; }
+.sheet th, .sheet td { padding: 13px 18px; text-align: left; vertical-align: top; border-top: 1px solid var(--border); color: var(--foreground); }
+.sheet thead th { border-top: 0; background: #f3f7f5; font-size: 13px; font-weight: 600; color: var(--muted); }
+.sheet tbody th { font-weight: 600; }
+.sheet td small { display: block; color: var(--muted); font-size: 13px; }
+.sheet td.win { color: var(--primary); font-weight: 700; }
+.sheet td.win small { font-weight: 400; }
+.sheet .prices table { min-width: 520px; }
+/* styles.css gives every list a green dot; a numbered one has its numbers. */
+.sheet ol { padding-left: 24px; }
+.sheet ol li { padding-left: 6px; }
+.sheet ol li::before { display: none; }
+.sheet ol li::marker { color: var(--primary); font-weight: 600; }
+.sheet .source { font-size: 14px; color: var(--muted); }
+.sheet .answer { margin: 0 0 28px; padding: 24px 28px; border-radius: 24px; background: linear-gradient(#0f5a48, #14705a); color: #ffffff; font-size: 19px; line-height: 1.5; font-weight: 500; }
+.sheet .answer a { color: #ffffff; }
+.sheet figure { margin: 28px 0; text-align: center; }
+.sheet figure img { width: 100%; max-width: 280px; height: auto; border: 6px solid #10191a; border-radius: 38px; }
+.sheet figure img.plain { max-width: 340px; border: 0; border-radius: 16px; }
+.sheet figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.sheet .qa details { border-top: 1px solid var(--border); }
+.sheet .qa details:last-child { border-bottom: 1px solid var(--border); }
+.sheet .qa summary { padding: 16px 0; font-weight: 600; cursor: pointer; }
+.sheet .qa p { margin: 0 0 18px; }
+
+.posts { width: 100%; max-width: 800px; padding-top: 8px; padding-bottom: 96px; }
+.posts h2 { margin: 48px 0 6px; padding: 0; border: 0; font-size: 27px; font-weight: 600; letter-spacing: -0.035em; }
+.posts ul { margin: 16px 0 0; border: 1px solid var(--border); border-radius: 24px; overflow: hidden; }
+.posts li { margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.posts li:first-child { border-top: 0; }
+.posts li::before { display: none; }
+.posts li a { display: block; padding: 20px 24px; color: inherit; text-decoration: none; }
+.posts li a:hover { background: #f3f7f5; }
+.posts li b { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; }
+.posts li span { display: block; margin-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+@media (max-width: 640px) { .sheet .answer { padding: 20px 22px; font-size: 17px; } .posts li a { padding: 18px 20px; } .sheet table { font-size: 14px; } .sheet th, .sheet td { padding: 10px 12px; } .sheet table { hyphens: auto; } }

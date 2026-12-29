@@ -1,0 +1,44 @@
+<!--{
+"title": "Scan a money transfer receipt, see what it cost",
+"h1": "Scan your last receipt and see what it really cost",
+"description": "Take a photo of a transfer receipt and RemitBridge adds up the fee, the exchange rate and the pickup charge. A worked example.",
+"published": "2026-12-29",
+"kind": "app", "order": 2,
+"related": ["check-before-you-send", "nobody-pays-us", "remitbridge-vs-monito"]
+}-->
+<p class="answer">Already sent the money? Take a photo of the receipt. RemitBridge shows what the transfer cost you in total, including the part the receipt doesn’t mention.</p>
+
+<h2>What does the receipt leave out?</h2>
+<p>A receipt shows the fee and the exchange rate you got. It doesn’t show the rate you could have had. That gap is money too, and you’d need to look up the market rate for that day to work it out. The app does that for you.</p>
+
+<h2>What does it look like?</h2>
+<p>This receipt is made up, for testing. Someone sends $200 to Mexico for cash pickup on June 26, 2026. The fee says $1.99.</p>
+<figure><img class="plain" src="/review/sample-receipt.jpg" alt="A made-up receipt, marked as a sample: $200 sent, $1.99 fee, 16.5387 pesos per dollar, a 49.62 peso pickup fee, 3,258.12 pesos received" width="600" height="1060" loading="lazy"><figcaption>A sample receipt. The company and the people aren’t real.</figcaption></figure>
+<div class="scroll" role="region" tabindex="0" aria-label="What the sample transfer cost"><table>
+<thead><tr><th scope="col">What it cost</th><th scope="col">How much</th><th scope="col">Where it hides</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fee</th><td>$1.99</td><td>On the receipt</td></tr>
+<tr><th scope="row">Exchange rate</th><td>$11.15</td><td>The receipt gives 16.5387 pesos per dollar. The market rate that day was 17.5156</td></tr>
+<tr><th scope="row">Pickup charge</th><td>$2.83</td><td>On the receipt, in pesos</td></tr>
+<tr><th scope="row">Total</th><td class="win">$15.98</td><td>About eight times the fee</td></tr>
+</tbody></table></div>
+<p class="source">Market rate: <a href="https://frankfurter.dev">Frankfurter</a>, June 26, 2026. The app may use another source for the same day and come out a few cents different. Each line is rounded, so they add up to a cent less.</p>
+
+<h2>What happens to my details?</h2>
+<p>Your phone reads the receipt first and puts black boxes over names, addresses, phone numbers and account numbers. You see the covered version before anything is sent, and you can tap any word to cover it too. Automatic covering can miss something, so do look.</p>
+<p>After that, our server reads the numbers. If its own rules can’t read one, the covered receipt can go to an AI service called Groq, and the app asks you before the first time. We don’t keep the photo unless you turn on “Keep this receipt for research”. The <a href="/privacy">privacy policy</a> has all of it.</p>
+
+<h2>How do I try it?</h2>
+<figure><img src="/screens/scan.webp" alt="The Scan tab in RemitBridge, with buttons to take or choose a photo" width="1100" height="2390" loading="lazy"><figcaption>The Scan tab. Snap the receipt, check what’s covered, see the cost.</figcaption></figure>
+<ol>
+<li>Open the Scan tab and take a photo, or pick one you already have.</li>
+<li>Check what’s covered.</li>
+<li>Tap “Read my receipt”.</li>
+</ol>
+<p>When we have recent prices for the same trip, you’ll also see what you could have kept with another company.</p>
+
+<h2>What this does not tell you</h2>
+<ul>
+<li>Fees your family paid on arrival, if they aren’t on the receipt.</li>
+<li>Whether every number was read right. Compare them with the paper.</li>
+</ul>

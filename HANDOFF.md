@@ -6,6 +6,10 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-29 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-29: a blog on the app's site (D321)
+
+Seven pages and an index at app.remitbridgelabs.org/blog: RemitBridge vs Monito, Remitly vs Western Union for Mexico, and five about the app. Write or change a post in `marketing/blog/posts/`, run `node marketing/blog/make.mjs`, and never edit `site/blog/` by hand (CI checks). No company's price is on any of them until Wise says yes. The pages with prices wait in the project's shared files, under `blog-preview/`: `node marketing/blog/make.mjs held <that folder>` builds them.
+
 ## 2026-12-29: search and AI answers for the app's site (D320)
 
 app.remitbridgelabs.org now has a title that says what the app does, a `/how-it-works` page, structured data, an `llms.txt`, a sitemap that lists every page by itself, and a daily note to Bing (`.github/workflows/indexnow.yml`, by hand with "all" after a change to every page). All of it is made by `site/search.mjs`; its opening comment says what a new page needs. Tests: `node --test site/search.test.mjs`. Left, for a person: ask Search Console and Bing Webmaster Tools to read `https://app.remitbridgelabs.org/sitemap.xml`.
