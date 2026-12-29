@@ -5,7 +5,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { FairRateArt } from '@/components/illustrations';
 import { CurrencySelect } from '@/components/select-field';
-import { Answer, Breakdown, cleanNumber, Field, Fields, Section, Slider, SourceNote, ToolScreen } from '@/components/tool';
+import { Answer, Breakdown, Field, Fields, Section, Slider, SourceNote, ToolScreen } from '@/components/tool';
 import { AppText } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -14,6 +14,7 @@ import { CURRENCIES } from '@/lib/currencies';
 import { money, pct } from '@/lib/format';
 import { useMidRate } from '@/lib/fx';
 import { track } from '@/lib/track';
+import { readTyped } from '@/lib/typed-number';
 
 /**
  * Fair rate (ported from the website's /fair-rate, DECISIONS.md D58). Works forwards from
@@ -30,7 +31,7 @@ export default function FairRateScreen() {
   // Opened from a quote's detail, it starts on that quote (PRD 5.7: "linked from quote
   // detail"); otherwise on the website's example.
   const p = useLocalSearchParams<{ amount?: string; from?: string; to?: string; markup?: string }>();
-  const [amount, setAmount] = useState(() => cleanNumber(p.amount ?? '') || '200');
+  const [amount, setAmount] = useState(() => readTyped(p.amount ?? '', 2, '.').value || '200');
   const [from, setFrom] = useState(() => knownCurrency(p.from) ?? 'USD');
   const [to, setTo] = useState(() => knownCurrency(p.to) ?? 'MXN');
   const [markup, setMarkup] = useState(() => {

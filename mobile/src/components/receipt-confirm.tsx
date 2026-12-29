@@ -250,7 +250,7 @@ function Editor({
         </>
       ) : null}
       <View style={styles.buttons}>
-        {!options ? <Button label={s.save} onPress={() => save(parseTyped(name, text))} /> : null}
+        {!options ? <Button label={s.save} onPress={() => save(text === editText(name, value) ? value : parseTyped(name, text))} /> : null}
         {flagged && value !== undefined ? <Button label={s.looksRight} variant="secondary" onPress={() => save(value)} /> : null}
         <Button label={copy.common.cancel} variant="plain" onPress={onCancel} />
       </View>

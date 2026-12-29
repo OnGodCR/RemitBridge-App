@@ -16,6 +16,7 @@ import {
 import { AppText, Button, Card, Segmented } from '@/components/ui';
 import { Fonts, MinTapTarget, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { useTypedNumber } from '@/hooks/use-typed-number';
 import {
   arithmeticCheck,
   fetchProviders,
@@ -43,12 +44,6 @@ const STATUS_LABEL: Record<EntryStatus, string> = {
   rejected: 'Rejected',
   skipped: 'Too old to check',
 };
-
-function cleanNumber(text: string, decimals: number): string {
-  const [whole, ...rest] = text.replace(/[^\d.]/g, '').split('.');
-  const trimmed = whole.replace(/^0+(?=\d)/, '');
-  return rest.length ? `${trimmed}.${rest.join('').slice(0, decimals)}` : trimmed;
-}
 
 function AddPriceScreen() {
   const t = useTheme();
@@ -226,25 +221,26 @@ function AddPriceScreen() {
 
         <Section title="What the site shows">
           <Card>
-            <Field label="Fee" unit={route.sendCurrency} value={fee} onChange={(v) => setFee(cleanNumber(v, 2))} />
+            <Field label="Fee" unit={route.sendCurrency} value={fee} onChange={setFee} />
             <Field
               label={`Rate (1 ${route.sendCurrency} =)`}
               unit={route.receiveCurrency}
               value={rate}
-              onChange={(v) => setRate(cleanNumber(v, 6))}
+              onChange={setRate}
+              decimals={6}
             />
             <Field
               label="Recipient gets"
               unit={route.receiveCurrency}
               value={received}
-              onChange={(v) => setReceived(cleanNumber(v, 2))}
+              onChange={setReceived}
             />
             {activeMethod === 'cash_pickup' ? (
               <Field
                 label="Pickup charge"
                 unit={route.receiveCurrency}
                 value={pickup}
-                onChange={(v) => setPickup(cleanNumber(v, 2))}
+                onChange={setPickup}
               />
             ) : null}
             <Field
@@ -335,6 +331,7 @@ function Field({
   onChange,
   placeholder = '0',
   keyboardType = 'decimal-pad',
+  decimals = 2,
   last,
 }: {
   label: string;
@@ -343,9 +340,11 @@ function Field({
   onChange: (v: string) => void;
   placeholder?: string;
   keyboardType?: KeyboardTypeOptions;
+  decimals?: number;
   last?: boolean;
 }) {
   const t = useTheme();
+  const number = useTypedNumber(value, onChange, decimals);
   return (
     <View
       style={[
@@ -356,8 +355,7 @@ function Field({
         {label}
       </AppText>
       <TextInput
-        value={value}
-        onChangeText={onChange}
+        {...(keyboardType === 'decimal-pad' ? number : { value, onChangeText: onChange })}
         placeholder={placeholder}
         placeholderTextColor={t.textSecondary}
         keyboardType={keyboardType}

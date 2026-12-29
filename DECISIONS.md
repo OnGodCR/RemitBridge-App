@@ -281,6 +281,12 @@ formula package, so it's the same arithmetic as the engine. Each card then says
 "Estimated from the $500 check". Metrics record the checked amount, never the
 exact figure typed. From lists the PRD 6.5 sending countries and To lists the
 Tier 2 countries, all as "Soon" until they're live.
+**Decimal commas (default picked by Claude, 2026-12-29):** a typed number is read the way
+the phone's region writes it, because dropping commas turned "250,50" into 25050. The
+region's own mark is the decimal one. The other mark groups thousands when exactly three
+digits follow it, so "1,000" is a thousand on a US phone and "1.000" is on a German one;
+otherwise it's a decimal. In a receipt correction "13,000" is thirteen thousand
+everywhere, since that's how receipts print it. Results keep the American style (D8).
 *Touches:* PRD 5.1 and 14.6 (route picker, amount input).
 
 **D44. Visual direction: restrained, like the website.** Angad said the app looked

@@ -4,6 +4,7 @@ import { dayIn } from '@/i18n';
 import type { Copy } from '@/i18n/en';
 import type { Language } from '@/i18n/languages';
 import { money } from '@/lib/format';
+import { asTyped, readTyped } from '@/lib/typed-number';
 
 /**
  * Showing and typing receipt values (Phase 3): amounts with their currency, dates as the
@@ -37,13 +38,20 @@ export function fundingWord(funding: string, copy: Copy, language: Language): st
   return language.code === 'en' || language.code === 'es' ? label.toLowerCase() : label;
 }
 
+/** "250", "250.5", "250,5". */
+const PLAIN_NUMBER = /^(?=.*\d)\d*[.,]?\d*$/;
+/** "13,000,000", "1.000,50", "1 000,50", "1,00,000": one mark for groups, another for decimals. */
+const GROUPED_NUMBER = /^\d{1,3}(?:([.,\s])(?:\d{2,3}\1)*\d{3})(?:(?!\1)[.,]\d+)?$/;
+
 /** What the person typed, as the value checkValue expects; undefined if it can't be read. */
 export function parseTyped(name: FieldName, text: string): unknown {
   const kind = FIELD_SPECS[name].kind;
   const t = text.trim();
   if (kind === 'money' || kind === 'rate') {
-    const n = Number(t.replace(/[,\s]/g, ''));
-    return t && Number.isFinite(n) ? n : undefined;
+    if (!PLAIN_NUMBER.test(t) && !GROUPED_NUMBER.test(t)) return undefined;
+    // Receipts print "13,000" whatever the phone's region, and an amount has no third decimal.
+    if (kind === 'money' && /^[1-9]\d{0,2},\d{3}$/.test(t)) return Number(t.replace(',', ''));
+    return Number(readTyped(t, Infinity).value);
   }
   if (kind === 'currency') return t.toUpperCase();
   if (kind === 'date') return usDate(t);
@@ -66,5 +74,5 @@ export function editText(name: FieldName, value: unknown): string {
     const [y, m, d] = value.split('-');
     return `${Number(m)}/${Number(d)}/${y}`;
   }
-  return String(value);
+  return typeof value === 'number' ? asTyped(String(value)) : String(value);
 }

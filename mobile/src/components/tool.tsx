@@ -16,6 +16,7 @@ import { AppText } from '@/components/ui';
 import { Fonts, MinTapTarget, Radius, Spacing } from '@/constants/theme';
 import { useGutter } from '@/hooks/use-gutter';
 import { useTheme } from '@/hooks/use-theme';
+import { useTypedNumber } from '@/hooks/use-typed-number';
 import { useCopy } from '@/i18n';
 
 /**
@@ -64,14 +65,10 @@ export function Section({ title, children }: { title: string; children: ReactNod
   );
 }
 
-/** Digits and at most one decimal point, with up to `decimals` places. */
-export function cleanNumber(text: string, decimals = 2): string {
-  const [whole, ...rest] = text.replace(/[^\d.]/g, '').split('.');
-  const trimmed = whole.replace(/^0+(?=\d)/, '');
-  return rest.length ? `${trimmed}.${rest.join('').slice(0, decimals)}` : trimmed;
-}
-
-/** A labeled row inside a card: label on the left, value typed on the right, unit after. */
+/**
+ * A labeled row inside a card: label on the left, value typed on the right, unit after. A
+ * number reaches `onChange` with a decimal point, whichever mark the phone types.
+ */
 export function Field({
   label,
   hint,
@@ -96,6 +93,7 @@ export function Field({
   const t = useTheme();
   const copy = useCopy();
   const numeric = keyboardType === 'decimal-pad' || keyboardType === 'number-pad';
+  const number = useTypedNumber(value, onChange, decimals);
   return (
     <View
       style={[styles.field, !last && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.border }]}>
@@ -108,8 +106,7 @@ export function Field({
         ) : null}
       </View>
       <TextInput
-        value={value}
-        onChangeText={(v) => onChange(numeric ? cleanNumber(v, decimals) : v)}
+        {...(numeric ? number : { value, onChangeText: onChange })}
         placeholder={placeholder}
         placeholderTextColor={t.textSecondary}
         keyboardType={keyboardType}

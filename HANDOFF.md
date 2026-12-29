@@ -14,6 +14,10 @@ ChatGPT edits and Claude Duet posts, because Claude Code used 98% of its week (i
 
 On branch `claude/project-thread-m7s9y1`, not merged yet. The engine half works with the app already on phones, from the first Scrape run after the merge. Then: run `supabase/migrations/20261229000000_wise_before_hand_prices.sql`, redeploy `whatsapp` and `remmy`, and put the app half in the next build. Not seen on a phone yet.
 
+## 2026-12-29: amounts typed with a decimal comma (D43)
+
+On branch `claude/project-thread-7mnnbr`, not merged yet. "250,50" was read as 25050 in Compare, the calculators, Add a price and receipt corrections, on any phone set to a region with a decimal comma. All of them now read numbers through `mobile/src/lib/typed-number.ts`. It needs the next app build, and a try on a phone with its region set to Germany. The WhatsApp bot and Remmy still read "250,50" as 250 (`findAmount` in `packages/bot/src/parse.ts`).
+
 ## Marketing, night of 2026-12-27
 
 - **The fourth post of the day is now a software video** (D303), from RemitBridge like the rest (D309): `marketing/calendar/software.md`, on the dashboard under Scripts, Software videos. December 28 to January 10 each copy a viral TikTok, with its link (D306); scripts are written through February 7, except February 4. The first one, December 28 at 7 pm, is filmed and approved. Next: find more viral ones for January 11 on, once the weekly usage resets on January 2.

@@ -23,6 +23,7 @@ import { AppText, Button, Segmented, TextLink, useLargeText } from '@/components
 import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useGutter } from '@/hooks/use-gutter';
 import { useTheme } from '@/hooks/use-theme';
+import { useTypedNumber } from '@/hooks/use-typed-number';
 import { announce } from '@/lib/announce';
 import { saveComparison } from '@/lib/comparisons';
 import { availableRoutes, methodsFor, useAvailability } from '@/lib/availability';
@@ -35,19 +36,13 @@ import { atAmount, fetchQuotes, type QuotesResult, type ShownQuote } from '@/lib
 import { checkedAmountFor, ROUTES, routeFor, type DeliveryMethod, type Route } from '@/lib/routes';
 import { askForRating } from '@/lib/rate-app';
 import { track } from '@/lib/track';
+import { readTyped } from '@/lib/typed-number';
 import { useTabFocus } from '@/lib/current-tab';
 import { FocusRise, RiseIn } from '@/components/motion-views';
 
 
 
 const MAX_AMOUNT = 50000;
-
-/** Digits and at most one decimal point with two places: "1250.5" yes, "12.345" no. */
-function cleanAmount(text: string): string {
-  const [whole, ...rest] = text.replace(/[^\d.]/g, '').split('.');
-  const trimmed = whole.replace(/^0+(?=\d)/, '');
-  return rest.length ? `${trimmed}.${rest.join('').slice(0, 2)}` : trimmed;
-}
 
 /**
  * Compare. It can be opened on a route, amount and method (a saved comparison, TrueCost's
@@ -79,7 +74,7 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
   const to = receiving.some((c) => c.code === picked) ? picked : (receiving[0]?.code ?? picked);
   const route = routeFor(from, to);
   const methods = route ? methodsFor(availability, route) : [];
-  const [amountText, setAmountText] = useState(() => cleanAmount(initial.amount ?? '') || '500');
+  const [amountText, setAmountText] = useState(() => readTyped(initial.amount ?? '', 2, '.').value || '500');
   const amount = Math.min(Number(amountText) || 0, MAX_AMOUNT);
   const [method, setMethod] = useState<DeliveryMethod>(() => (initial.method as DeliveryMethod) ?? 'bank_deposit');
   const activeMethod = methods.length && !methods.includes(method) ? methods[0] : method;
@@ -88,6 +83,7 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
   const checked = checkedAmountFor(amount);
   const quotes = useQuotes(route, checked, activeMethod);
   const large = useLargeText();
+  const amountField = useTypedNumber(amountText, setAmountText);
 
   // Back on Compare is the quiet moment to ask for a rating, never over a price someone is
   // reading. The short wait lets the screen finish sliding back first.
@@ -141,8 +137,7 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
             <View style={styles.amountRow}>
               <AppText style={[styles.amountSymbol, { color: t.textSecondary }]}>$</AppText>
               <TextInput
-                value={amountText}
-                onChangeText={(v) => setAmountText(cleanAmount(v))}
+                {...amountField}
                 keyboardType="decimal-pad"
                 selectTextOnFocus
                 returnKeyType="done"
