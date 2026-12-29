@@ -335,6 +335,10 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       would wipe the reviewer's column. Add new strings as rows by hand instead. The glossary is drafted in
       Hindi (D125); still English in Spanish, Tagalog and Vietnamese.
 
+- [ ] **Search and AI answers (D320, 2026-12-29):** the app's site now says what the app is to search engines and AI
+      assistants (`site/search.mjs`), and both sites tell Bing about new pages daily. Left: the app's sitemap in Search Console
+      and Bing Webmaster Tools, a SourceForge listing, and a look on 2027-01-12 at whether we show up yet.
+
 ### Before launch
 
 - [ ] **Nonprofit setup: `docs/nonprofit-setup.md`** (2026-10-10): only the bylaws (D150);

@@ -67,6 +67,13 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [ ] **You: decide on Google Play's form.** It asks if the app meets every requirement, and it has no rating yet.
 - [ ] The Eid, Holi and Easter videos go up in RemitTok in March: Apple's text promises them.
 
+## Showing up in search and AI answers (D320, 2026-12-29)
+
+- [ ] **Give Google the app site's page list**: in Search Console, remitbridgelabs.org, Sitemaps, add `https://app.remitbridgelabs.org/sitemap.xml`. The property already covers the app's address.
+- [ ] **Give Bing the same list**: in Bing Webmaster Tools, Sitemaps. Its AI Performance page shows which of our pages Copilot quotes.
+- [ ] **Add the app to SourceForge**: free, at sourceforge.net/software/vendors/new. Its money transfer lists come up when someone looks for an app like ours.
+- [ ] **Check again on January 12** (Claude): whether searches for remittance comparison apps show us yet.
+
 ## Version 1.2.0
 
 - [x] **The new sign-in email is live in Supabase** (D289), 2026-12-27, and a real code arrived in our inbox.
