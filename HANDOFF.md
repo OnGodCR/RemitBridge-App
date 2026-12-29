@@ -27,7 +27,13 @@ ChatGPT edits and Claude Duet posts, because Claude Code used 98% of its week (i
 
 Merged 2026-12-29 (PR 10). No SQL to run. The notification wording works from the next Scrape run; the alert screen needs the next app build. Alerts people already made keep their targets, so one made from an old hand price may still never fire. Tested with a stand-in for the database and Expo; no real alert was sent.
 
+## 2026-12-29: faster price reads (D318), waiting for a yes
+
+`20261229030000_faster_price_reads.sql` is written and passes the local checks, but is **not run on Supabase yet**. It adds three indexes and changes no data. Until then a reader can now and then hit the 3 second limit (seen once in about 25 reads); the app keeps its last list when that happens.
+
 ## 2026-12-29: 109 more routes (D315)
+
+The first full price run (52477919890) took 34 minutes and published about 1,400 prices: 89 of the 109 new routes are live, with a middle value of 5 providers. Of the other 20, 17 weren't reached because a run asks Wise at most 300 times (they go first in the next one), and 3 (Nigeria from Canada, the UK and Germany) were asked but not published. At $2,000, Nigeria from the US has none, and Ghana, Haiti, Nicaragua and Ukraine have one.
 
 Merged as PR 9 and turned on in Supabase 2026-12-29, by Claude in Angad's Chrome: both SQL files run and recorded in the migration history, Max rows is 10000 (Integrations, Data API, Settings), and `remmy`, `whatsapp`, `scan-receipt` and `notify-route-launch` are live from `main` at 2fa74b7. Prices for the new routes arrive over the next Scrape run or two; each route goes from building to live by itself. People see them with the next app build, because the route list is in the app.
 Those four functions were deployed as one bundled file each (esbuild), through the dashboard's code editor, because there was no terminal. The dashboard shows the bundle, not the source files. The next `supabase functions deploy` from the repo puts the source files back; nothing else is different. To add another route: `engine/scripts/probe_wise_routes.py`, then `config.py`, `routes.ts`, `countries.ts` and a migration; `engine/tests/test_routes.py` checks that they agree.

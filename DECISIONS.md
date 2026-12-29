@@ -3250,3 +3250,9 @@ spending, and what a download cost. Defaults picked by Claude:
 - **Downloads after a tap only**, and never added to the App Store total, which already has the same people in it.
 Later that day Rahul skipped connecting it, because it needs a second Apple Account ("if all of that setup is needed, then skip it"). Claude
 checks the ads by hand each day instead. The code stays, as one line under Connections, and nothing asks for it.
+
+**D318. Three indexes, so the price list can't run out of time** (default picked by Claude, 2026-12-29). After the first run with 135
+routes, one public read of `compare_quotes` hit the 3 seconds a signed-out reader is allowed. It usually takes 0.2, but it touched about
+174,000 blocks, and prices are never deleted, so it would keep growing. `20261229030000_faster_price_reads.sql` adds indexes only: on a
+local copy the size of the live table it returned the same rows from 5,900 blocks instead of 184,000, and in 21 ms instead of 146.
+- **Not done:** deleting old prices (every number must trace back), or a longer time limit, which would hide the problem.
