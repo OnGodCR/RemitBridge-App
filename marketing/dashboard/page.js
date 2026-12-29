@@ -388,18 +388,17 @@ const STORE = { apple: 'https://apps.apple.com/us/app/remitbridge/id6828251107',
 const downloads = () => Object.fromEntries(Object.keys(STORE).filter((x) => D.web.stores?.[x]).map((x) => [x, Object.values(D.web.stores[x].days).reduce((a, b) => a + b, 0)]));
 function adsPart() {  // what the App Store ads cost and brought in. A day is [times shown, taps, downloads, cents]
   const A = D.web.ads, days = Object.entries(A?.days || {}).sort(), [seen, taps, got, cents] = [0, 1, 2, 3].map((i) => days.reduce((a, [, n]) => a + n[i], 0)), usd = (c) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-  const box = `<section class="connect"><h2>Get the ad numbers on their own</h2><p>Connect Apple Ads once and its numbers come in every 6 hours. It's free, and it can't change an ad or spend anything.</p>${plug('ads')}</section>`;
-  if (!A) return box;
+  if (!A) return '';  // connecting it is one quiet line under Connections, because Rahul skipped it (2026-12-29)
   return `<section class="ads"><h2>Apple ads</h2><p class="says">${!days.length ? "Nobody has seen an ad yet, so nothing is spent." : got ? `${usd(cents)} spent for ${many(got, 'download')}. That's ${usd(cents / got)} each.` : `${usd(cents)} spent, and no downloads yet.`}</p>
   ${days.length ? `<dl class="totals pairs">${figure(seen, 'times shown')}${figure(taps, 'taps')}${figure(got, 'downloads')}<div><dt>spent</dt><dd>${usd(cents)}</dd></div></dl>
   <div class="panels"><div class="panel"><h2>Downloads from ads each day</h2><p class="soft">After a tap on the ad.</p>${chart(days.map(([d, n]) => [d, n[2]]), 'download', 'cols')}</div><div class="panel"><h2>What this doesn't tell you</h2><ul class="limits"><li>These people are in the App Store downloads above too, so don't add them together.</li><li>Somebody getting the app again counts here, but not above.</li><li>Apple can add a download days later, when the person who tapped comes back.</li><li>Spending is before sales tax. The $100 credit doesn't cover the tax.</li></ul></div></div>` : ''}
-  <p class="soft tiny readat">Apple Ads read ${moment(A.at)}.</p></section>${D.connected.ads ? `<details class="fold"><summary>The Apple Ads connection</summary><section class="connect">${plug('ads')}</section></details>` : box}`;
+  <p class="soft tiny readat">Apple Ads read ${moment(A.at)}.</p></section>`;
 }
 function appPage() {
   const S = D.web.stores || {}, got = downloads(), on = Object.keys(STORE).filter((x) => x in got), total = on.reduce((a, x) => a + got[x], 0), days = {};
   for (const x of on) for (const [d, n] of Object.entries(S[x].days)) days[d] = (days[d] || 0) + n;
   let sum = 0; const line = Object.entries(days).sort().map(([at, n]) => ({ x: 'all', at, n: sum += n }));
-  const last = (x) => Object.keys(S[x].days).sort().at(-1), plugs = `<section class="connect"><h2>Get the downloads on their own</h2><p>Connect a store once and its downloads come in every 6 hours. It's free, and it only reads.</p>${Object.keys(STORE).map((x) => plug(x)).join('')}</section>`, every = Object.keys(STORE).every((x) => D.connected[x]);
+  const last = (x) => Object.keys(S[x].days).sort().at(-1), plugs = `<section class="connect"><h2>Get the downloads on their own</h2><p>Connect a store once and its downloads come in every 6 hours. It's free, and it only reads.</p>${[...Object.keys(STORE), 'ads'].map((x) => plug(x)).join('')}</section>`, every = Object.keys(STORE).every((x) => D.connected[x]);
   return `${lead('Analytics', 'How many people downloaded the app.', inside('results', RESULTS, 'app'))}
   ${on.length ? `<p class="says">${many(total, 'download')} so far${on.length === 1 ? ` on ${on[0] === 'apple' ? 'the ' : ''}${NAMES[on[0]]}. The other store isn't connected yet` : ''}.</p>
   <div class="plats">${Object.keys(STORE).map((x) => `<a class="plat" href="${STORE[x]}" target="_blank" rel="noopener"><h3>${NAMES[x]}</h3>${x in got ? `<div class="big">${got[x].toLocaleString('en-US')} <small>${got[x] === 1 ? 'download' : 'downloads'}</small></div>${meter(got[x], Math.max(1, ...Object.values(got)))}<p>${last(x) ? `Counted through ${fmt(last(x), { month: 'long', day: 'numeric' })}` : 'No days in yet'}</p>` : '<p>Not connected yet</p>'}</a>`).join('')}</div>

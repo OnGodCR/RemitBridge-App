@@ -33,7 +33,6 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Give Facebook a new key by March 25** (due 2027-03-18): Facebook stops sharing the numbers after 90 days. The dashboard says so in the last week, and the steps are on its Analytics page.
 - [ ] **Connect Vercel on the dashboard**: Analytics, Website, at the bottom, about 2 minutes. Until then the website numbers stay at December 26's.
 - [ ] **App downloads on the dashboard** (D279, D280): the App Store is connected. Google Play is linked without a key, but still refuses its report files (403, 2026-12-26), probably because the invite is new. The dashboard tries again every day. Claude checks it (due 2026-12-29)
-- [ ] **Connect Apple Ads on the dashboard** (D317): Analytics, App, at the bottom, about 10 minutes. It needs one more Apple Account, invited to Apple Ads with a read-only role. The ads run January 4 to 14.
 - [ ] **Decide about famous songs** (D276): Instagram says its music is for personal use, so choose between using them anyway and keeping to the ones cleared for businesses.
 - [ ] **Say yes or no to counting app accounts automatically**: Claude writes a small database function that only gives totals, and you run it.
 - [ ] **Tell Claude when ElevenLabs' student plan is on** (you applied December 26, it was still checking that night). Then Claude records the 65 scripts from January 19 to March 24 and makes the videos from the real voice (D283).

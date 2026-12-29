@@ -3248,3 +3248,5 @@ spending, and what a download cost. Defaults picked by Claude:
 - **Apple's new Ads Platform API**, because the older one stops on January 26, 2027.
 - **The dashboard makes the key**, so the secret half never touches a chat, a file or a person's computer. Its user is read-only.
 - **Downloads after a tap only**, and never added to the App Store total, which already has the same people in it.
+Later that day Rahul skipped connecting it, because it needs a second Apple Account ("if all of that setup is needed, then skip it"). Claude
+checks the ads by hand each day instead. The code stays, as one line under Connections, and nothing asks for it.
