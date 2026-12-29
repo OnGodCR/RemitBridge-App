@@ -72,7 +72,67 @@ TIER2_ROUTES: tuple[RouteConfig, ...] = tuple(
     RouteConfig("US", "USD", country, currency, 2, (DeliveryMethod.BANK_DEPOSIT,))
     for country, currency in _TIER2
 )
-ALL_ROUTES: tuple[RouteConfig, ...] = TIER1_ROUTES + TIER2_ROUTES
+# Tier 3 (D315, 2026-12-29): the other countries Wise prices from the US, then the most used
+# routes from other sending countries, each checked that day with scripts/probe_wise_routes.py.
+# Two amounts, once a day: about 200 requests to Wise spread over the day, and little storage.
+_TIER3 = {
+    ("US", "USD"): (
+        ("CA", "CAD"), ("GB", "GBP"), ("AU", "AUD"), ("NZ", "NZD"), ("DE", "EUR"), ("FR", "EUR"),
+        ("ES", "EUR"), ("IT", "EUR"), ("PT", "EUR"), ("IE", "EUR"), ("NL", "EUR"), ("GR", "EUR"),
+        ("PL", "PLN"), ("RO", "RON"), ("CZ", "CZK"), ("HU", "HUF"), ("RS", "RSD"), ("AL", "ALL"),
+        ("CH", "CHF"), ("SE", "SEK"), ("NO", "NOK"), ("DK", "DKK"), ("TR", "TRY"), ("GE", "GEL"),
+        ("IL", "ILS"), ("AE", "AED"), ("JP", "JPY"), ("SG", "SGD"), ("HK", "HKD"), ("MY", "MYR"),
+        ("TH", "THB"), ("ID", "IDR"), ("FJ", "FJD"), ("MA", "MAD"), ("TN", "TND"), ("ZA", "ZAR"),
+        ("TZ", "TZS"), ("RW", "RWF"), ("ZM", "ZMW"), ("CR", "CRC"), ("AR", "ARS"), ("CL", "CLP"),
+        ("UY", "UYU"), ("PY", "PYG"), ("BO", "BOB"),
+    ),
+    ("CA", "CAD"): (
+        ("IN", "INR"), ("PH", "PHP"), ("PK", "PKR"), ("BD", "BDT"), ("CN", "CNY"), ("VN", "VND"),
+        ("LK", "LKR"), ("NP", "NPR"), ("NG", "NGN"), ("KE", "KES"), ("JM", "JMD"), ("MX", "MXN"),
+        ("CO", "COP"),
+    ),
+    ("GB", "GBP"): (
+        ("IN", "INR"), ("PK", "PKR"), ("NG", "NGN"), ("BD", "BDT"), ("GH", "GHS"), ("KE", "KES"),
+        ("UG", "UGX"), ("ZA", "ZAR"), ("PH", "PHP"), ("LK", "LKR"), ("NP", "NPR"), ("PL", "PLN"),
+        ("RO", "RON"),
+    ),
+    ("AU", "AUD"): (
+        ("IN", "INR"), ("PH", "PHP"), ("VN", "VND"), ("CN", "CNY"), ("NP", "NPR"), ("LK", "LKR"),
+        ("PK", "PKR"), ("BD", "BDT"), ("ID", "IDR"),
+    ),
+    ("DE", "EUR"): (
+        ("TR", "TRY"), ("PL", "PLN"), ("RO", "RON"), ("UA", "UAH"), ("IN", "INR"), ("VN", "VND"),
+        ("NG", "NGN"), ("GH", "GHS"),
+    ),
+    ("ES", "EUR"): (
+        ("CO", "COP"), ("PE", "PEN"), ("DO", "DOP"), ("BR", "BRL"), ("PK", "PKR"),
+    ),
+    ("IT", "EUR"): (
+        ("BD", "BDT"), ("PH", "PHP"), ("LK", "LKR"), ("EG", "EGP"),
+    ),
+    ("FR", "EUR"): (
+        ("MA", "MAD"),
+    ),
+    ("SG", "SGD"): (
+        ("IN", "INR"), ("PH", "PHP"), ("ID", "IDR"), ("MY", "MYR"), ("BD", "BDT"), ("CN", "CNY"),
+        ("VN", "VND"),
+    ),
+    ("NZ", "NZD"): (
+        ("IN", "INR"), ("PH", "PHP"), ("FJ", "FJD"),
+    ),
+    ("HK", "HKD"): (
+        ("PH", "PHP"),
+    ),
+}
+TIER3_ROUTES: tuple[RouteConfig, ...] = tuple(
+    RouteConfig(
+        send, paid, country, currency, 3, (DeliveryMethod.BANK_DEPOSIT,),
+        amounts=(500, 2000), refresh_every_s=20 * 60 * 60,
+    )
+    for (send, paid), receivers in _TIER3.items()
+    for country, currency in receivers
+)
+ALL_ROUTES: tuple[RouteConfig, ...] = TIER1_ROUTES + TIER2_ROUTES + TIER3_ROUTES
 ROUTES_BY_ID = {r.id: r for r in ALL_ROUTES}
 
 # --- Conduct (PRD 9.12) --------------------------------------------------------------

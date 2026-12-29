@@ -127,6 +127,12 @@ export const vi: Copy = {
     PK: 'Pakistan', BD: 'Bangladesh', KR: 'Hàn Quốc', UA: 'Ukraina', CO: 'Colombia', EC: 'Ecuador', PE: 'Peru',
     NI: 'Nicaragua', JM: 'Jamaica', HT: 'Haiti', BR: 'Brazil', GH: 'Ghana', NP: 'Nepal', LK: 'Sri Lanka',
     EG: 'Ai Cập', UG: 'Uganda', SO: 'Somalia', ER: 'Eritrea', CU: 'Cuba', AF: 'Afghanistan', VE: 'Venezuela',
+    DE: 'Đức', ES: 'Tây Ban Nha', IT: 'Italy', FR: 'Pháp', SG: 'Singapore', NZ: 'New Zealand', HK: 'Hồng Kông',
+    PT: 'Bồ Đào Nha', IE: 'Ireland', NL: 'Hà Lan', GR: 'Hy Lạp', PL: 'Ba Lan', RO: 'Romania', CZ: 'Séc',
+    HU: 'Hungary', RS: 'Serbia', AL: 'Albania', CH: 'Thụy Sĩ', SE: 'Thụy Điển', NO: 'Na Uy', DK: 'Đan Mạch',
+    TR: 'Thổ Nhĩ Kỳ', GE: 'Georgia', IL: 'Israel', JP: 'Nhật Bản', MY: 'Malaysia', TH: 'Thái Lan', FJ: 'Fiji',
+    MA: 'Ma-rốc', TN: 'Tunisia', ZA: 'Nam Phi', TZ: 'Tanzania', RW: 'Rwanda', ZM: 'Zambia', CR: 'Costa Rica',
+    AR: 'Argentina', CL: 'Chile', UY: 'Uruguay', PY: 'Paraguay', BO: 'Bolivia',
   },
 
   countriesShort: { AE: 'UAE', DO: 'CH Dominica', SA: 'Ả Rập Xê Út' },
@@ -139,6 +145,14 @@ export const vi: Copy = {
     KES: 'Shilling Kenya', NGN: 'Naira Nigeria', GHS: 'Cedi Ghana', ETB: 'Birr Ethiopia', EGP: 'Bảng Ai Cập',
     PKR: 'Rupee Pakistan', BDT: 'Taka Bangladesh', NPR: 'Rupee Nepal', LKR: 'Rupee Sri Lanka', IDR: 'Rupiah Indonesia',
     KRW: 'Won Hàn Quốc',
+    UAH: 'Hryvnia Ukraina', UGX: 'Shilling Uganda', SGD: 'Đô la Singapore', NZD: 'Đô la New Zealand', HKD: 'Đô la Hồng Kông',
+    PLN: 'Zloty Ba Lan', RON: 'Leu Romania', CZK: 'Koruna Cộng hòa Séc', HUF: 'Forint Hungary',
+    RSD: 'Dinar Serbia', ALL: 'Lek Albania', CHF: 'Franc Thụy sĩ', SEK: 'Krona Thụy Điển', NOK: 'Krone Na Uy',
+    DKK: 'Krone Đan Mạch', TRY: 'Lia Thổ Nhĩ Kỳ', GEL: 'Lari Georgia', ILS: 'Sheqel Israel mới',
+    JPY: 'Yên Nhật', MYR: 'Ringgit Malaysia', THB: 'Bạt Thái Lan', FJD: 'Đô la Fiji', MAD: 'Dirham Ma-rốc',
+    TND: 'Dinar Tunisia', ZAR: 'Rand Nam Phi', TZS: 'Shilling Tanzania', RWF: 'Franc Rwanda',
+    ZMW: 'Kwacha Zambia', CRC: 'Colón Costa Rica', ARS: 'Peso Argentina', CLP: 'Peso Chile',
+    UYU: 'Peso Uruguay', PYG: 'Guarani Paraguay', BOB: 'Boliviano Bolivia',
   },
 
   time: {

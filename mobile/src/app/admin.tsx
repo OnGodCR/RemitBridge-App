@@ -202,7 +202,7 @@ function AddPriceScreen() {
 
         <Section title="Route">
           <Segmented
-            options={ROUTES.map((r) => ({ value: r.id, label: r.receiveCurrency }))}
+            options={ROUTES.map((r) => ({ value: r.id, label: `${r.id.toUpperCase()} ${r.receiveCurrency}` }))}
             value={route.id}
             onChange={setRouteId}
           />
@@ -210,7 +210,7 @@ function AddPriceScreen() {
 
         <Section title="Amount sent">
           <Segmented
-            options={AMOUNTS.map((a) => ({ value: String(a), label: `$${a.toLocaleString('en-US')}` }))}
+            options={AMOUNTS.map((a) => ({ value: String(a), label: money(a, route.sendCurrency).replace('.00', '') }))}
             value={String(amount)}
             onChange={(v) => setAmount(Number(v))}
           />
@@ -394,7 +394,7 @@ function RecentRow({ entry, name, first }: { entry: SavedEntry; name: string; fi
       ]}>
       <View style={styles.recentTop}>
         <AppText variant="label" style={styles.rowText}>
-          {name} · {route?.receiveCurrency ?? entry.route_id} · {money(entry.send_amount, 'USD')}
+          {name} · {route?.receiveCurrency ?? entry.route_id} · {money(entry.send_amount, route?.sendCurrency ?? 'USD')}
         </AppText>
         <AppText variant="small" muted>
           {checkedAgo(entry.observed_at).replace('Checked', 'Entered')}

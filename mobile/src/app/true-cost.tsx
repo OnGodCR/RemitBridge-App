@@ -18,7 +18,7 @@ import { money, pct } from '@/lib/format';
 import { isoDay, today, useMidRate } from '@/lib/fx';
 import { openCompare } from '@/lib/open-compare';
 import { fundingWord } from '@/lib/receipt-format';
-import { ROUTES } from '@/lib/routes';
+import { routeForCurrencies } from '@/lib/routes';
 import { saveCheck } from '@/lib/saved';
 import { track } from '@/lib/track';
 
@@ -64,7 +64,7 @@ export default function TrueCostScreen() {
   const fx = useMidRate(from, to, date ?? undefined);
 
   const S = Number(sent);
-  const compareRoute = ROUTES.find((r) => r.sendCurrency === from && r.receiveCurrency === to);
+  const compareRoute = routeForCurrencies(from, to);
   const F = Number(fee) || 0;
   const Q = Number(rate);
   const R = Number(pickup) || 0;

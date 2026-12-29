@@ -19,12 +19,17 @@ const REST = `${url}/rest/v1`;
 // A newer sb_secret_ key goes only in the apikey header; a legacy key is also a bearer token (D137).
 const H = { apikey: key, ...(key.startsWith('sb_') ? {} : { Authorization: `Bearer ${key}` }), 'Content-Type': 'application/json' };
 
-const COUNTRY = {
-  'us-in': { en: 'India', es: 'India', hi: 'भारत', tl: 'India', vi: 'Ấn Độ' },
-  'us-mx': { en: 'Mexico', es: 'México', hi: 'मेक्सिको', tl: 'Mexico', vi: 'Mexico' },
-  'us-ph': { en: 'the Philippines', es: 'Filipinas', hi: 'फ़िलीपींस', tl: 'Pilipinas', vi: 'Philippines' },
-  'us-vn': { en: 'Vietnam', es: 'Vietnam', hi: 'वियतनाम', tl: 'Vietnam', vi: 'Việt Nam' },
-};
+/** "the Philippines", in the alert's language. English wants "the" before a few names. */
+const THE = new Set(['US', 'GB', 'AE', 'PH', 'DO', 'NL']);
+function country(routeId, lang) {
+  const code = String(routeId).split('-')[1]?.toUpperCase() ?? '';
+  const name = new Intl.DisplayNames([lang === 'tl' ? 'fil' : lang], { type: 'region' }).of(code);
+  return lang === 'en' && THE.has(code) ? `the ${name}` : name;
+}
+
+/** What each sending country pays in (mobile/src/lib/countries.ts, SENDING). */
+const SEND_CURRENCY = { us: 'USD', ca: 'CAD', gb: 'GBP', au: 'AUD', de: 'EUR', es: 'EUR', it: 'EUR', fr: 'EUR', sg: 'SGD', nz: 'NZD', hk: 'HKD' };
+const sendCurrency = (routeId) => SEND_CURRENCY[String(routeId).split('-')[0]] ?? 'USD';
 
 const TEXT = {
   en: { title: (c) => `Rate alert: ${c}`, body: (p, r, s, t) => `${p} now gives ${r} for ${s}, above your ${t} target.` },
@@ -59,12 +64,12 @@ if (whatsapp.length) {
   else {
     const alerts = whatsapp.map((a) => {
       const lang = a.language === 'hi' ? 'hi' : 'en';
-      const country = COUNTRY[a.route_id]?.[lang] ?? a.receive_currency;
+      const to = country(a.route_id, lang);
       return {
         id: a.id,
         user_id: a.user_id,
         language: lang,
-        params: [a.provider_name, money(a.best_received, a.receive_currency), money(a.send_amount, 'USD'), country, money(a.target_received, a.receive_currency)],
+        params: [a.provider_name, money(a.best_received, a.receive_currency), money(a.send_amount, sendCurrency(a.route_id)), to, money(a.target_received, a.receive_currency)],
       };
     });
     const r = await fetch(`${url}/functions/v1/whatsapp?alerts=send`, {
@@ -83,11 +88,11 @@ if (whatsapp.length) {
 
 const messages = push.map((a) => {
   const lang = TEXT[a.language] ? a.language : 'en';
-  const country = COUNTRY[a.route_id]?.[lang] ?? a.receive_currency;
+  const to = country(a.route_id, lang);
   return {
     to: a.push_token,
-    title: TEXT[lang].title(country),
-    body: TEXT[lang].body(a.provider_name, money(a.best_received, a.receive_currency), money(a.send_amount, 'USD'), money(a.target_received, a.receive_currency)),
+    title: TEXT[lang].title(to),
+    body: TEXT[lang].body(a.provider_name, money(a.best_received, a.receive_currency), money(a.send_amount, sendCurrency(a.route_id)), money(a.target_received, a.receive_currency)),
     sound: 'default',
     // The app opens Compare on this route, amount and method when the alert is tapped.
     data: { route: a.route_id, amount: Number(a.send_amount), method: a.delivery_method },

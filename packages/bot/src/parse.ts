@@ -105,12 +105,12 @@ const PLACES: Place[] = [
   ...RECEIVING.map((c) => ({ code: c.code, names: [c.name, c.short ?? '', ...(ALIASES[c.code] ?? [])], sending: false })),
 ].map((p) => ({ ...p, names: p.names.filter(Boolean).map(normalize) }))
 
-/** Currency code to country. USD is the sending currency; El Salvador and Ecuador use it too. */
+/** Currency code to country. */
 const CURRENCY_TO_COUNTRY = new Map<string, { code: string; sending: boolean }>([
-  ...SENDING.map((c) => [c.currency.toLowerCase(), { code: c.code, sending: true }] as const),
-  ...RECEIVING.filter((c) => c.currency !== 'USD').map(
-    (c) => [c.currency.toLowerCase(), { code: c.code, sending: false }] as const,
-  ),
+  // Later entries win, so these run backwards: a currency several countries use means the
+  // first of them, and a sending country's currency always means sending from it.
+  ...[...RECEIVING].reverse().map((c) => [c.currency.toLowerCase(), { code: c.code, sending: false }] as const),
+  ...[...SENDING].reverse().map((c) => [c.currency.toLowerCase(), { code: c.code, sending: true }] as const),
 ])
 
 const METHODS: [string[], DeliveryMethod][] = [
@@ -195,10 +195,11 @@ export function findPlaces(s: string): { from?: string; to?: string } {
   hits.sort((a, b) => a.at - b.at)
   const from = hits.find((h) => h.marker === 'from') ?? hits.find((h) => h.sending && h.marker !== 'to')
   // Money goes to a receiving country: "rate for usa to india" is to India, not the US.
+  // Some countries are in both lists (the UK), so the one sent from is ruled out by code.
   const to =
-    hits.find((h) => h.marker === 'to' && h !== from && !h.sending) ??
-    hits.find((h) => !h.sending && h !== from) ??
-    hits.find((h) => h.marker === 'to' && h !== from)
+    hits.find((h) => h.marker === 'to' && h.code !== from?.code && !h.sending) ??
+    hits.find((h) => !h.sending && h.code !== from?.code) ??
+    hits.find((h) => h.marker === 'to' && h.code !== from?.code)
   return { from: from?.code, to: to?.code }
 }
 

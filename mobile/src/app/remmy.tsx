@@ -26,6 +26,7 @@ import { countryIn, useCopy, useLanguage } from '@/i18n';
 import type { Copy } from '@/i18n/en';
 import { announce } from '@/lib/announce';
 import { money } from '@/lib/format';
+import { ROUTES } from '@/lib/routes';
 import { prefs } from '@/lib/prefs';
 import { actionWasExecuted, boldParts, markActionExecuted, newChat, reportRemmy, retryLast, runAction, sendToRemmy, useRemmy, type RemmyMessage } from '@/lib/remmy';
 import type { RemmyAction, RemmyScreen } from '@/lib/remmy-actions';
@@ -336,7 +337,7 @@ function ActionCard({ messageId, index, action, autoRun, copy }: { messageId: nu
   const country = 'routeId' in action ? countryIn(copy, action.routeId.split('-')[1]?.toUpperCase() ?? '') : '';
   const title =
     action.type === 'compare' || action.type === 'save'
-      ? `${money(action.amount, 'USD').replace('.00', '')} → ${country}`
+      ? `${money(action.amount, ROUTES.find((r) => r.id === action.routeId)?.sendCurrency ?? 'USD').replace('.00', '')} → ${country}`
       : action.type === 'lesson'
         ? copy.learn.modules[action.module].title
         : screenTitle(copy, action.screen);

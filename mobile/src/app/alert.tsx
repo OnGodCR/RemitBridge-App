@@ -13,7 +13,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { countryIn, useCopy, useLanguage } from '@/i18n';
 import { money } from '@/lib/format';
 import { createAlert, startingTarget, targetStep, type CreateResult } from '@/lib/rate-alerts';
-import type { DeliveryMethod } from '@/lib/routes';
+import { ROUTES, type DeliveryMethod } from '@/lib/routes';
 import { track } from '@/lib/track';
 
 /**
@@ -42,6 +42,7 @@ export default function AlertScreen() {
   const [target, setTarget] = useState(() => startingTarget(best));
   const [state, setState] = useState<'idle' | 'busy' | CreateResult>('idle');
   const country = countryIn(copy, (p.route ?? '').split('-')[1] ?? '');
+  const sendCurrency = ROUTES.find((r) => r.id === p.route)?.sendCurrency ?? 'USD';
   const turnOn = async () => {
     setState('busy');
     const result = await createAlert({
@@ -80,7 +81,7 @@ export default function AlertScreen() {
   return (
     <ScrollView style={{ backgroundColor: t.background }} contentContainerStyle={[styles.content, { paddingHorizontal: gutter }]} contentInsetAdjustmentBehavior="automatic">
       <StatusBar style="auto" />
-      <AppText style={[styles.intro, { color: t.text }]}>{a.intro(money(amount, 'USD').replace('.00', ''), country)}</AppText>
+      <AppText style={[styles.intro, { color: t.text }]}>{a.intro(money(amount, sendCurrency).replace('.00', ''), country)}</AppText>
 
       <View style={styles.stepper}>
         <Step icon="minus" label={a.less} onPress={() => setTarget((x) => Math.max(step, x - step))} />

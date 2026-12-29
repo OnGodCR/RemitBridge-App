@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { DisplayTitle, Eyebrow } from '@/components/brand';
@@ -6,11 +7,13 @@ import { Flag } from '@/components/flag';
 import { Arrow } from '@/components/list-row';
 import { Rise } from '@/components/motion-views';
 import { Step } from '@/components/onboarding';
+import { CountrySelect } from '@/components/select-field';
 import { AppText } from '@/components/ui';
 import { Fonts, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { countryIn, currencyIn, useCopy } from '@/i18n';
-import { availableRoutes, useAvailability } from '@/lib/availability';
+import { availableRoutes, routesFrom, useAvailability } from '@/lib/availability';
+import { SENDING } from '@/lib/countries';
 import { prefs } from '@/lib/prefs';
 import { track } from '@/lib/track';
 
@@ -28,7 +31,11 @@ export default function PickRoute() {
   const copy = useCopy();
   const o = copy.onboarding.route;
   // Only routes with prices right now (D190).
-  const routes = availableRoutes(useAvailability());
+  const all = availableRoutes(useAvailability());
+  const senders = SENDING.filter((c) => routesFrom(all, c.code).length > 0);
+  const [picked, setFrom] = useState('US');
+  const from = senders.some((c) => c.code === picked) ? picked : (senders[0]?.code ?? picked);
+  const routes = routesFrom(all, from);
 
   const pick = (routeId: string) => {
     prefs.setHomeRoute(routeId);
@@ -45,6 +52,20 @@ export default function PickRoute() {
           {o.intro}
         </AppText>
       </Rise>
+
+      {senders.length > 1 ? (
+        <Rise step={1}>
+          <CountrySelect
+            label={copy.common.from}
+            title={copy.compare.sendFrom}
+            value={from}
+            options={senders}
+            covered={() => true}
+            onChange={setFrom}
+            tone="plain"
+          />
+        </Rise>
+      ) : null}
 
       <Rise step={1} style={[styles.index, { borderTopColor: t.border }]}>
         {routes.map((route) => {

@@ -4,7 +4,7 @@
  * (packages/bot) formats its replies with this same file, so the numbers match the app's.
  */
 
-const WHOLE_UNIT_CURRENCIES = new Set(['VND', 'INR', 'PHP', 'JPY', 'KRW']);
+const WHOLE_UNIT_CURRENCIES = new Set(['VND', 'INR', 'PHP', 'JPY', 'KRW', 'IDR', 'CLP', 'XOF', 'UGX', 'TZS']);
 
 export function money(amount: number, currency: string): string {
   const whole = WHOLE_UNIT_CURRENCIES.has(currency) && Math.abs(amount) >= 100;
@@ -23,6 +23,16 @@ export function money(amount: number, currency: string): string {
  * since that's what people there write.
  */
 const CODE_NOT_SYMBOL = new Set(['MXN']);
+
+/**
+ * What to put before an amount being typed: "$", "£", "CA$". Null for a currency English
+ * writes by its code ("AED", "SGD"), since the code is already shown beside the amount.
+ */
+export function currencySymbol(currency: string): string | null {
+  if (CODE_NOT_SYMBOL.has(currency)) return null;
+  const symbol = money(0, currency).replace(/[\d.,\s]/g, '');
+  return symbol === currency ? null : symbol;
+}
 
 /** For screen readers: "41,620 Indian rupees" rather than "₹41,620" (PRD 14.10). */
 export function moneySpoken(amount: number, currency: string): string {

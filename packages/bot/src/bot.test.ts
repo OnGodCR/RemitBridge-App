@@ -103,10 +103,29 @@ describe('plan', () => {
   })
 
   it('treats a sending country we don’t cover as not covered', () => {
-    expect(plan(parse('from canada to india 300'), s()).action).toEqual({
+    expect(plan(parse('from saudi arabia to india 300'), s()).action).toEqual({
       type: 'say',
-      say: { key: 'notCovered', from: 'CA', to: 'IN' },
+      say: { key: 'notCovered', from: 'SA', to: 'IN' },
     })
+  })
+
+  it('compares from other sending countries, by name or by currency', () => {
+    for (const text of ['from canada to india 300', '300 cad to india', '300 CAD INR']) {
+      expect(plan(parse(text), s()).action).toMatchObject({ type: 'compare', amount: 300, route: { id: 'ca-in' } })
+    }
+    expect(plan(parse('500 gbp to india'), s()).action).toMatchObject({ type: 'compare', route: { id: 'gb-in' } })
+  })
+
+  it('reads a country that both sends and receives by its place in the message', () => {
+    expect(plan(parse('500 to uk'), s()).action).toMatchObject({ type: 'compare', route: { id: 'us-gb' } })
+    expect(plan(parse('500 usd to canada'), s()).action).toMatchObject({ type: 'compare', route: { id: 'us-ca' } })
+  })
+
+  it('shows the amount in the money of the country it is sent from', () => {
+    const route = ROUTES.find((r) => r.id === 'gb-in')!
+    const text = formatCompare('en', { route, amount: 500, checked: 500, method: 'bank_deposit', rows: [], now: new Date() })
+    expect(text).toContain('£500')
+    expect(text).not.toContain('$')
   })
 
   it('says which methods a route has when asked for one it doesn’t', () => {

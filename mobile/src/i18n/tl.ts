@@ -128,6 +128,12 @@ export const tl: Copy = {
     PK: 'Pakistan', BD: 'Bangladesh', KR: 'South Korea', UA: 'Ukraine', CO: 'Colombia', EC: 'Ecuador', PE: 'Peru',
     NI: 'Nicaragua', JM: 'Jamaica', HT: 'Haiti', BR: 'Brazil', GH: 'Ghana', NP: 'Nepal', LK: 'Sri Lanka',
     EG: 'Egypt', UG: 'Uganda', SO: 'Somalia', ER: 'Eritrea', CU: 'Cuba', AF: 'Afghanistan', VE: 'Venezuela',
+    DE: 'Germany', ES: 'Spain', IT: 'Italy', FR: 'France', SG: 'Singapore', NZ: 'New Zealand', HK: 'Hong Kong',
+    PT: 'Portugal', IE: 'Ireland', NL: 'Netherlands', GR: 'Greece', PL: 'Poland', RO: 'Romania', CZ: 'Czechia',
+    HU: 'Hungary', RS: 'Serbia', AL: 'Albania', CH: 'Switzerland', SE: 'Sweden', NO: 'Norway', DK: 'Denmark',
+    TR: 'Türkiye', GE: 'Georgia', IL: 'Israel', JP: 'Japan', MY: 'Malaysia', TH: 'Thailand', FJ: 'Fiji',
+    MA: 'Morocco', TN: 'Tunisia', ZA: 'South Africa', TZ: 'Tanzania', RW: 'Rwanda', ZM: 'Zambia',
+    CR: 'Costa Rica', AR: 'Argentina', CL: 'Chile', UY: 'Uruguay', PY: 'Paraguay', BO: 'Bolivia',
   },
 
   countriesShort: { US: 'Amerika', GB: 'UK', AE: 'UAE', DO: 'Dominican Rep.' },
@@ -140,6 +146,15 @@ export const tl: Copy = {
     HTG: 'Haitian gourde', NIO: 'Nicaraguan córdoba', KES: 'Kenyan shilling', NGN: 'Nigerian naira', GHS: 'Ghanaian cedi',
     ETB: 'Ethiopian birr', EGP: 'Egyptian pound', PKR: 'Pakistani rupee', BDT: 'Bangladeshi taka', NPR: 'Nepalese rupee',
     LKR: 'Sri Lankan rupee', IDR: 'Indonesian rupiah', KRW: 'South Korean won',
+    UAH: 'Ukrainian hryvnia', UGX: 'Ugandan Shilling', SGD: 'Dolyar ng Singapore', NZD: 'Dolyar ng New Zealand',
+    HKD: 'Dolyar ng Hong Kong', PLN: 'Zloty ng Poland', RON: 'Leu ng Romania', CZK: 'Koruna ng Czech Republic',
+    HUF: 'Forint ng Hungary', RSD: 'Dinar ng Serbia', ALL: 'Lek ng Albania', CHF: 'Swiss Franc',
+    SEK: 'Swedish Krona', NOK: 'Norwegian Krone', DKK: 'Danish Krone', TRY: 'Turkish Lira',
+    GEL: 'Georgian Lari', ILS: 'New Shekel ng Israel', JPY: 'Japanese Yen', MYR: 'Malaysian Ringgit',
+    THB: 'Thai Baht', FJD: 'Dolyar ng Fiji', MAD: 'Moroccan Dirham', TND: 'Tunisian Dinar',
+    ZAR: 'Rand ng Timog Africa', TZS: 'Tanzanian Shilling', RWF: 'Rwandan Franc', ZMW: 'Zambian Kwacha',
+    CRC: 'Colón ng Costa Rica', ARS: 'Piso ng Argentina', CLP: 'Piso ng Chile', UYU: 'Piso ng Uruguay',
+    PYG: 'Paraguayan Guarani', BOB: 'Boliviano ng Bolivia',
   },
 
   time: {
