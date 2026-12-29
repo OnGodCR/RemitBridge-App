@@ -462,7 +462,7 @@ with your name and the date.
 | whatsappTab.tries[5].does | Replies in Hindi | जवाब हिंदी में | | NEW 2026-10-09
 | alerts.link | Tell me when it’s better | बेहतर होने पर बताएँ | |
 | alerts.intro | Alert me when {amount} to {country} gets at least | तब बताएँ जब {country} को {amount} पर कम से कम इतना मिले | |
-| alerts.today | Today’s best: {amount} from {provider} | आज सबसे अच्छा: {provider} से {amount} | |
+| alerts.latest | Best in our latest check: {amount} from {provider} | हमारी सबसे नई जाँच में सबसे अच्छा: {provider} से {amount} | | CHANGED 2026-12-29: was "today's best", please read again |
 | alerts.often | One alert when it hits, then at most once a day. | पहुँचने पर एक अलर्ट, फिर दिन में ज़्यादा से ज़्यादा एक। | | CHANGED 2026-10-11: shorter, please read again
 | alerts.less | Lower target | लक्ष्य कम करें | |
 | alerts.more | Higher target | लक्ष्य बढ़ाएँ | |

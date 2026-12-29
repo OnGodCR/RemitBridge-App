@@ -4,6 +4,7 @@ import { Platform } from 'react-native';
 
 import type { FundingMethod } from '@remitbridge/formula';
 
+import type { LatestQuote } from '@/lib/quotes';
 import type { DeliveryMethod } from '@/lib/routes';
 import { supabase } from '@/lib/supabase';
 
@@ -101,12 +102,32 @@ export async function deleteAlert(id: number): Promise<boolean> {
   return !error;
 }
 
+/**
+ * The best price an alert can start from, or null when no alert could fire (D316). It has to
+ * be one that due_rate_alerts() will count again: checked by the engine itself, at exactly
+ * this amount. Compare lists more than that: hand-checked prices of any age, and providers
+ * worked out from another amount, whose amount_received isn't even for this one. A target
+ * set just above one of those may never be reached.
+ */
+export function alertStart(quotes: LatestQuote[], amount: number, funding: FundingMethod): LatestQuote | null {
+  return quotes
+    .filter(
+      (q) =>
+        q.payment_method === funding &&
+        Number(q.send_amount) === amount &&
+        q.source !== 'manual' &&
+        !q.is_promotional &&
+        !q.is_older,
+    )
+    .reduce<LatestQuote | null>((top, q) => (!top || Number(q.amount_received) > Number(top.amount_received) ? q : top), null);
+}
+
 /** A sensible step for the target: ₹100 near ₹47,000, MXN 10 near MXN 8,500. */
 export function targetStep(best: number): number {
   return Math.max(1, 10 ** (Math.floor(Math.log10(Math.max(best, 1))) - 2));
 }
 
-/** Where a new alert starts: a little above today's best, on a round step. */
+/** Where a new alert starts: a little above the best price now, on a round step. */
 export function startingTarget(best: number): number {
   const step = targetStep(best);
   return Math.ceil((best * 1.005) / step) * step;

@@ -235,6 +235,22 @@ values ('alert-check', 'wise', 'us-in', 'USD', 'INR', 500, 'bank_deposit', 'bank
 set role service_role;
 select pg_temp.ok((select count(*) = 1 and min(best_received) = 47495 and min(provider_name) = 'Wise' from public.due_rate_alerts()),
   'alerts: due once the best standing price meets the target');
+-- What the app may start an alert from (alertStart in mobile/src/lib/rate-alerts.ts, D316) has to match this.
+begin;
+reset role;
+insert into public.quotes (dedupe_key, provider_id, route_id, send_currency, receive_currency, send_amount, delivery_method,
+  payment_method, fee, offered_rate, mid_market_rate, mid_market_source, amount_received, computed_amount_received,
+  markup_pct, total_cost, total_cost_pct, source, strategy, captured_at, validation_status)
+select k, pid, 'us-in', 'USD', 'INR', amt, 'bank_deposit', 'bank_account', 0, got / amt, 96, 'check', got, got,
+  0, 0, 0, src, 'check', at, 'published'
+from (values ('d316-hand-old', 'ria', 500, 48900, 'manual', now() - interval '20 days'),
+  ('d316-other-amount', 'xe', 2000, 191000, 'api', now()),
+  ('d316-estimate', 'xoom', 500, 47600, 'Wise estimate', now())) v (k, pid, amt, got, src, at);
+set role service_role;
+select pg_temp.ok((select min(best_received) = 47600 and min(provider_name) = 'Xoom' from public.due_rate_alerts()),
+  'alerts: Wise''s estimate counts; an old hand price and another amount''s don''t');
+rollback;
+set role service_role;
 update public.rate_alerts set last_notified_at = now();
 select pg_temp.ok((select count(*) = 0 from public.due_rate_alerts()), 'alerts: not again within a day of being sent');
 reset role;

@@ -3219,3 +3219,15 @@ start with all USA routes and add other commonly remitted from countries as well
 - **`available_routes`,** a view with one row per route and method, replaces reading every price: the API stops at 1,000 rows.
 - **The code can arrive before the migration:** the engine leaves out routes the database doesn't know, and says so.
 Live test on 12 of the new routes that day: every one had prices, from 3 providers (Canada to Jamaica) to 14 (the UK to Poland).
+
+**D316. Rate alerts start only from a price they can fire on** (Rahul, 2026-12-29: "do everything that doesnt require claude
+in chrome", from the list of bugs found that day). Compare lists more than an alert counts: hand prices of any age (D201) and,
+since D314, providers worked out from another amount. The alert screen took the best of those, so a target could sit above
+anything `due_rate_alerts()` would ever see. For $500 it could even start from a provider's $2,000 figure. Defaults picked by Claude:
+- **An alert starts from a price the engine checked itself, at exactly that amount, in the last 48 hours** (`alertStart` in
+  `mobile/src/lib/rate-alerts.ts`). The sender still wants one under 24 hours old, and the next check brings it.
+- **No such price, no alert:** "Tell me when it's better" is hidden, for example on cash pickup, which only has hand prices.
+- **The screen says "Best in our latest check"**, not "Today's best", because Compare may list a higher hand price above it.
+- **Not done:** letting old hand prices or estimates set off an alert. "Now gives" would not be true.
+- **Notifications use the app's own country names, currencies and money format** (`.github/scripts/rate-alert-text.mjs`), so a
+  new route needs nothing there. Before D315 only four countries had a name and the rest showed a currency code.

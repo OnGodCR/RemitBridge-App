@@ -723,7 +723,7 @@ export const tl: Copy = {
   alerts: {
     link: 'Sabihan ako kapag mas maganda',
     intro: (amount: string, country: string) => `Sabihan ako kapag ang ${amount} papuntang ${country} ay makakatanggap ng hindi bababa sa`,
-    today: (amount: string, provider: string) => `Pinakamaganda ngayon: ${amount} mula sa ${provider}`,
+    latest: (amount: string, provider: string) => `Pinakamaganda sa huling pagsusuri namin: ${amount} mula sa ${provider}`,
     often: 'Isang alerto pag naabot, pagkatapos isa lang kada araw.',
     less: 'Ibaba ang target',
     more: 'Itaas ang target',

@@ -721,7 +721,7 @@ export const vi: Copy = {
   alerts: {
     link: 'Báo tôi khi tốt hơn',
     intro: (amount: string, country: string) => `Báo tôi khi gửi ${amount} đến ${country} nhận được ít nhất`,
-    today: (amount: string, provider: string) => `Tốt nhất hôm nay: ${amount} từ ${provider}`,
+    latest: (amount: string, provider: string) => `Tốt nhất trong lần kiểm tra mới nhất: ${amount} từ ${provider}`,
     often: 'Một thông báo khi đạt mức, sau đó tối đa mỗi ngày một lần.',
     less: 'Giảm mục tiêu',
     more: 'Tăng mục tiêu',

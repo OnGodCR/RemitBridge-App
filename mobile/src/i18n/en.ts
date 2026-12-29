@@ -695,7 +695,7 @@ export const en = {
   alerts: {
     link: 'Tell me when it’s better',
     intro: (amount: string, country: string) => `Alert me when ${amount} to ${country} gets at least`,
-    today: (amount: string, provider: string) => `Today’s best: ${amount} from ${provider}`,
+    latest: (amount: string, provider: string) => `Best in our latest check: ${amount} from ${provider}`,
     often: 'One alert when it hits, then at most once a day.',
     less: 'Lower target',
     more: 'Higher target',
