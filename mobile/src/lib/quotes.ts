@@ -1,6 +1,5 @@
 import { computeTransferCost, remittanceTax, type FundingMethod } from '@remitbridge/formula';
 
-import { isoDay } from '@/lib/fx';
 import { type DeliveryMethod } from '@/lib/routes';
 import { supabase } from '@/lib/supabase';
 
@@ -183,7 +182,7 @@ function fromCache(key: string): QuotesResult | null {
  * Ranked by amount received, never by fee (PRD 5.1). Promotional first-transfer rates are
  * ranked apart from standing rates (PRD 9.7 check 6), so a one-time offer can't sit on
  * top of the list as if it were the ongoing price. Eligible hand-checked prices share
- * the standard ranking regardless of age; their collection times appear in quote details.
+ * the standard ranking regardless of age.
  */
 export function rank(quotes: LatestQuote[]): { standing: LatestQuote[]; promotional: LatestQuote[]; older: LatestQuote[] } {
   const byReceived = (a: LatestQuote, b: LatestQuote) => b.amount_received - a.amount_received;
@@ -234,45 +233,14 @@ function numeric(q: LatestQuote): LatestQuote {
   };
 }
 
-export interface HistoryPoint {
-  date: string;
-  amountReceived: number;
-  offeredRate: number;
-  fee: number;
-}
-
 /**
- * The provider's recent published prices for the same route, amount and method, one point
- * per day (the last check that day), for the detail screen's "recent prices" (PRD 14.7).
- * Promotional prices are left out, so a one-time offer doesn't read as the usual price.
+ * The provider's own website, from the same `providers` row its name comes from, so a new
+ * provider gets its link without an app update. A plain address, never an affiliate link.
+ * Null when it didn't load or isn't a secure web address.
  */
-export async function fetchQuoteHistory(q: LatestQuote, days = 30): Promise<HistoryPoint[] | 'error'> {
-  if (!supabase) return 'error';
-  const since = new Date(Date.now() - days * 86_400_000).toISOString();
-  const { data, error } = await supabase
-    .from('quotes')
-    .select('captured_at, amount_received, offered_rate, fee')
-    .eq('provider_id', q.provider_id)
-    .eq('route_id', q.route_id)
-    .eq('delivery_method', q.delivery_method)
-    .eq('payment_method', q.payment_method)
-    .eq('send_amount', q.send_amount)
-    .eq('is_promotional', false)
-    .eq('validation_status', 'published')
-    .gte('captured_at', since)
-    .order('captured_at', { ascending: true })
-    .limit(500);
-  if (error) return 'error';
-  const byDay = new Map<string, HistoryPoint>();
-  for (const r of data ?? []) {
-    // The phone's own day, like the rest of the app: a check at 9pm Pacific is that day's.
-    const date = isoDay(new Date(r.captured_at));
-    byDay.set(date, {
-      date,
-      amountReceived: Number(r.amount_received),
-      offeredRate: Number(r.offered_rate),
-      fee: Number(r.fee),
-    });
-  }
-  return [...byDay.values()];
+export async function fetchProviderWebsite(providerId: string): Promise<string | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.from('providers').select('website').eq('id', providerId).maybeSingle();
+  const website = error ? null : (data?.website as string | undefined);
+  return website?.startsWith('https://') ? website : null;
 }

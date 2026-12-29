@@ -4,31 +4,29 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Eyebrow } from '@/components/brand';
 import { DoesNotTellYou } from '@/components/does-not-tell-you';
-import { LineChart } from '@/components/line-chart';
-import { ListFact, ListGroup, ListRow } from '@/components/list-row';
-import { CostBreakdownBar, FreshnessBadge } from '@/components/quote-card';
-import { AppText, TextLink } from '@/components/ui';
+import { Icon, type SFSymbol } from '@/components/icon';
+import { GrowBar } from '@/components/motion-views';
+import { CostBreakdownBar } from '@/components/quote-card';
+import { Lit } from '@/components/surface';
+import { AppText, Button, TextLink, useLargeText } from '@/components/ui';
 import { FIGURES } from '@/constants/figures';
-import { Fonts, Spacing } from '@/constants/theme';
+import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useGutter } from '@/hooks/use-gutter';
+import { useIconSize } from '@/hooks/use-icon-size';
 import { useTheme } from '@/hooks/use-theme';
 import { countryIn, useCopy } from '@/i18n';
 import { money, moneySpoken, pct } from '@/lib/format';
-import { writeToUs } from '@/lib/links';
-import { atAmount, fetchQuote, fetchQuoteHistory, type HistoryPoint, type LatestQuote } from '@/lib/quotes';
+import { openPage, writeToUs } from '@/lib/links';
+import { atAmount, fetchProviderWebsite, fetchQuote, type LatestQuote } from '@/lib/quotes';
 import { DELIVERY_LABELS, ROUTES } from '@/lib/routes';
 import { noteResult } from '@/lib/rate-app';
 import { track } from '@/lib/track';
 
-
-
 /**
- * Quote detail (PRD 14.7 screen 3): one provider's price in full. The breakdown bar, every
- * figure that goes into the total (each from the one formula, via the engine or atAmount),
- * delivery and payment, promotions, the source and check time, and the provider's recent
- * prices for the same route. Links to Fair rate (PRD 5.7) and to report a wrong price.
+ * One provider's price (PRD 14.7 screen 3, cut down in D313): what arrives, a button to the
+ * provider's own website, where the money goes as a bar, the cost against the UN's goal, and
+ * four short facts. No check time, source or estimate label here, at Rahul's request.
  */
 export default function QuoteDetail() {
   const t = useTheme();
@@ -36,7 +34,7 @@ export default function QuoteDetail() {
   const copy = useCopy();
   const { id, amount, funding } = useLocalSearchParams<{ id: string; amount?: string; funding?: string }>();
   const [raw, setRaw] = useState<{ id: string; value: LatestQuote | 'missing' | 'error' } | null>(null);
-  const [history, setHistory] = useState<{ id: string; value: HistoryPoint[] | 'error' } | null>(null);
+  const [website, setWebsite] = useState<{ id: string; value: string | null } | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -46,7 +44,7 @@ export default function QuoteDetail() {
       if (typeof value === 'object') {
         track('quote_opened', { provider: value.provider_id, route: value.route_id });
         noteResult();
-        fetchQuoteHistory(value).then((h) => live && setHistory({ id, value: h }));
+        fetchProviderWebsite(value.provider_id).then((url) => live && setWebsite({ id, value: url }));
       }
     });
     return () => {
@@ -88,9 +86,9 @@ export default function QuoteDetail() {
 
   const q = quote;
   const route = ROUTES.find((r) => r.id === q.route_id);
-  // Signed, so the rows add up to the total. A live rate can beat the daily reference rate.
-  const markupCost = q.total_cost - q.fee - q.pickup_charge / q.mid_market_rate;
-  const points = history?.id === id && history.value !== 'error' ? history.value : null;
+  // A live rate can beat the daily reference rate, and then the total can go below zero.
+  const beatsMid = q.total_cost - q.fee - q.pickup_charge / q.mid_market_rate < 0;
+  const site = website?.id === id ? website.value : undefined;
 
   const report = () => {
     track('price_reported', { provider: q.provider_id, route: q.route_id });
@@ -112,131 +110,115 @@ export default function QuoteDetail() {
       <Stack.Screen options={{ title: q.provider_name }} />
       <StatusBar style="auto" />
 
-      <View style={styles.head}>
-        <Eyebrow>
+      <View style={[styles.hero, { backgroundColor: t.hero, boxShadow: t.shadowLift }]}>
+        <View pointerEvents="none" style={styles.lit}>
+          <Lit />
+        </View>
+        <AppText style={[styles.lede, { color: t.heroMuted }]}>
           {copy.quoteDetail.heading(
             money(q.send_amount, q.send_currency).replace('.00', ''),
             countryIn(copy, q.route_id.split('-')[1] ?? q.receive_currency),
-            copy.delivery[q.delivery_method],
           )}
-        </Eyebrow>
+        </AppText>
         <View
           accessible
           accessibilityLabel={copy.quote.spokenArrive(moneySpoken(q.amount_received, q.receive_currency), q.total_cost_pct.toFixed(1))}>
-          <AppText style={[styles.figure, { color: t.moneyReceived }]}>
-            {money(q.amount_received, q.receive_currency)}
-          </AppText>
-          <AppText style={[styles.lede, { color: t.textSecondary }]}>
+          <AppText style={[styles.figure, { color: t.heroText }]}>{money(q.amount_received, q.receive_currency)}</AppText>
+          <AppText style={[styles.lede, { color: t.heroMuted }]}>
             {copy.quoteDetail.totalLine(money(q.total_cost, q.send_currency), pct(q.total_cost_pct))}
           </AppText>
-        </View>
-        <CostBreakdownBar quote={q} />
-        <View>
-          <FreshnessBadge quote={q} />
-          {q.basedOn !== null ? (
-            <AppText variant="small" muted>
-              {copy.quoteDetail.estimatedFull(money(q.basedOn, q.send_currency).replace('.00', ''))}
-            </AppText>
-          ) : null}
         </View>
       </View>
 
       {q.is_promotional ? (
         <View style={[styles.callout, { backgroundColor: t.accent }]}>
-          <AppText style={[styles.calloutText, { color: t.text }]}>
-            {copy.quoteDetail.promo}
-          </AppText>
+          <AppText style={[styles.calloutText, { color: t.text }]}>{copy.quoteDetail.promo}</AppText>
         </View>
       ) : null}
 
-      <ListGroup title={copy.quoteDetail.whereMoneyGoes}>
-        <ListFact label={copy.quoteDetail.upfrontFee} value={money(q.fee, q.send_currency)} />
-        <ListFact
-          label={copy.quoteDetail.markup}
-          note={`${copy.quoteDetail.rateNote(
-            rate(q.offered_rate),
-            rate(q.mid_market_rate),
-            copy.trueCost.perOne(q.receive_currency, q.send_currency),
-          )}${markupCost < 0 ? `. ${copy.quoteDetail.betterThanMid}` : ''}`}
-          value={`${money(markupCost, q.send_currency)} (${pct(q.markup_pct, 2)})`}
+      {/* Undefined while it loads, so the button keeps its place; null hides it. */}
+      {site !== null ? (
+        <Button
+          label={copy.quoteDetail.visitSite(q.provider_name)}
+          trailingIcon="arrow.up.right"
+          loading={site === undefined}
+          onPress={() => site && openPage(site)}
         />
-        {q.pickup_charge > 0 ? (
-          <ListFact
-            label={copy.quoteDetail.pickupCharge}
-            note={copy.quoteDetail.pickupNote}
-            value={money(q.pickup_charge / q.mid_market_rate, q.send_currency)}
-          />
-        ) : null}
-        <ListFact
-          strong
-          label={copy.quoteDetail.totalCost}
-          // The yardstick the website uses everywhere: the UN's 3% goal (SDG 10.c).
-          note={
-            q.total_cost_pct <= FIGURES.targetPct
-              ? copy.quoteDetail.withinTarget(FIGURES.targetPct)
-              : copy.quoteDetail.overTarget(FIGURES.targetPct)
-          }
-          value={`${money(q.total_cost, q.send_currency)} (${pct(q.total_cost_pct, 2)})`}
+      ) : null}
+
+      <View style={styles.section}>
+        <AppText variant="heading" accessibilityRole="header">
+          {copy.quoteDetail.whereMoneyGoes}
+        </AppText>
+        <CostBreakdownBar quote={q} />
+        {beatsMid ? <AppText muted>{copy.quoteDetail.betterThanMid}</AppText> : null}
+        <CostMeter pct={q.total_cost_pct} />
+      </View>
+
+      <View style={styles.tiles}>
+        {q.delivery_time ? <Tile icon="clock" label={copy.quoteDetail.arrivesIn} value={q.delivery_time} /> : null}
+        <Tile
+          icon="arrow.left.arrow.right"
+          label={copy.quoteDetail.rate}
+          value={`1 ${q.send_currency} = ${rate(q.offered_rate)} ${q.receive_currency}`}
         />
-      </ListGroup>
-      <TextLink
-        label={copy.quoteDetail.whatsMarkup}
-        onPress={() => router.push({ pathname: '/glossary', params: { term: 'exchange-rate-markup' } })}
-      />
+        <Tile icon="building.columns" label={copy.quoteDetail.howArrives} value={copy.delivery[q.delivery_method]} />
+        <Tile icon="creditcard" label={copy.quoteDetail.howPay} value={copy.payment[q.payment_method] ?? q.payment_method} />
+      </View>
 
-      <ListGroup title={copy.quoteDetail.delivery}>
-        <ListFact label={copy.quoteDetail.arrivesIn} value={q.delivery_time ?? copy.quoteDetail.notStated} />
-        <ListFact label={copy.quoteDetail.howArrives} value={copy.delivery[q.delivery_method]} />
-        <ListFact label={copy.quoteDetail.howPay} value={copy.payment[q.payment_method] ?? q.payment_method} />
-        <ListFact label={copy.quoteDetail.midFrom} value={q.mid_market_source} />
-      </ListGroup>
-
-      <ListGroup title={copy.quoteDetail.recent}>
-        {points === null && history?.id !== id ? <ActivityIndicator style={styles.loading} /> : null}
-        {points && points.length >= 2 ? (
-          <View style={styles.chart}>
-            <LineChart
-              height={120}
-              points={points.map((p) => ({ date: p.date, value: p.amountReceived }))}
-              unit={copy.quoteDetail.arrivingFrom(
-                q.receive_currency,
-                money(q.basedOn ?? q.send_amount, q.send_currency).replace('.00', ''),
-              )}
-              format={(n) => money(n, q.receive_currency)}
-            />
-          </View>
-        ) : null}
-        {points && points.length < 2 ? (
-          <AppText style={[styles.note, { color: t.textSecondary }]}>
-            {copy.quoteDetail.oneCheck(q.provider_name)}
-          </AppText>
-        ) : null}
-        {history?.id === id && history.value === 'error' ? (
-          <AppText style={[styles.note, { color: t.textSecondary }]}>{copy.quoteDetail.recentFailed}</AppText>
-        ) : null}
-      </ListGroup>
-
-      <ListGroup cards>
-        <ListRow
-          title={copy.quoteDetail.isFair}
-          subtitle={copy.quoteDetail.isFairSub}
-          onPress={() =>
-            router.push({
-              pathname: '/fair-rate',
-              params: {
-                amount: String(q.send_amount),
-                from: q.send_currency,
-                to: q.receive_currency,
-                markup: String(Math.max(0, Math.round(q.markup_pct * 10) / 10)),
-              },
-            })
-          }
+      <View>
+        <TextLink
+          label={copy.quoteDetail.whatsMarkup}
+          onPress={() => router.push({ pathname: '/glossary', params: { term: 'exchange-rate-markup' } })}
         />
-        <ListRow title={copy.quoteDetail.looksWrong} subtitle={copy.quoteDetail.looksWrongSub} onPress={report} />
-      </ListGroup>
+        <TextLink label={copy.quoteDetail.looksWrong} onPress={report} />
+      </View>
 
       <DoesNotTellYou items={copy.quoteDetail.limits} />
     </ScrollView>
+  );
+}
+
+/** The far end of the meter, in percent. Anything dearer fills it. */
+const METER_MAX = 10;
+
+/** The total cost on a 0 to 10% scale, with a line at the UN's 3% goal (SDG 10.c), the yardstick used everywhere. */
+function CostMeter({ pct: cost }: { pct: number }) {
+  const t = useTheme();
+  const copy = useCopy();
+  const fill = Math.min(1, Math.max(0, cost / METER_MAX));
+  const within = cost <= FIGURES.targetPct;
+  return (
+    <View style={styles.meter} accessible>
+      <View>
+        <View style={[styles.track, { backgroundColor: t.bar }]}>
+          <GrowBar fraction={fill} style={[styles.fillBar, { backgroundColor: t.moneyMarkup }]} />
+        </View>
+        <View style={[styles.goal, { left: `${(FIGURES.targetPct / METER_MAX) * 100}%`, backgroundColor: t.text }]} />
+      </View>
+      <AppText muted>
+        {(within ? copy.quoteDetail.withinTarget : copy.quoteDetail.overTarget)(FIGURES.targetPct)}
+      </AppText>
+    </View>
+  );
+}
+
+/** One fact as a small card: a symbol, what it is, and the answer. */
+function Tile({ icon, label, value }: { icon: SFSymbol; label: string; value: string }) {
+  const t = useTheme();
+  const size = useIconSize(20);
+  const large = useLargeText();
+  return (
+    <View
+      accessible
+      accessibilityLabel={`${label}: ${value}`}
+      style={[styles.tile, large && styles.tileWide, { backgroundColor: t.card, borderColor: t.border, boxShadow: t.shadowSoft }]}>
+      <Icon pointerEvents="none" name={icon} size={size} weight="medium" tintColor={t.primary} fallback={null} />
+      <AppText variant="small" muted>
+        {label}
+      </AppText>
+      <AppText style={styles.tileValue}>{value}</AppText>
+    </View>
   );
 }
 
@@ -245,12 +227,27 @@ const rate = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: n
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   loading: { marginVertical: Spacing.four },
-  content: { padding: Spacing.three, gap: Spacing.five, paddingBottom: Spacing.six },
-  head: { gap: Spacing.three },
-  figure: { fontFamily: Fonts.bold, fontSize: 40, lineHeight: 46, letterSpacing: -0.8, fontVariant: ['tabular-nums'] },
+  content: { padding: Spacing.three, gap: Spacing.four, paddingBottom: Spacing.six },
+  hero: { borderRadius: Radius.lg, padding: Spacing.four, gap: Spacing.two },
+  lit: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: Radius.lg, overflow: 'hidden' },
+  figure: { fontFamily: Fonts.semibold, fontSize: 38, lineHeight: 46, letterSpacing: -1.2, fontVariant: ['tabular-nums'] },
   lede: { fontSize: 16, lineHeight: 23 },
-  callout: { borderRadius: 16, padding: Spacing.three },
+  callout: { borderRadius: Radius.lg, padding: Spacing.three },
   calloutText: { fontFamily: Fonts.semibold, fontSize: 16, lineHeight: 23 },
-  chart: { paddingTop: Spacing.three },
-  note: { paddingVertical: Spacing.three, fontSize: 15, lineHeight: 21 },
+  section: { gap: Spacing.three },
+  meter: { gap: Spacing.two, marginTop: Spacing.two },
+  track: { height: 10, borderRadius: Radius.pill, overflow: 'hidden' },
+  fillBar: { height: 10, borderRadius: Radius.pill },
+  goal: { position: 'absolute', top: -4, width: 2, height: 18 },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
+  tile: {
+    flexGrow: 1,
+    flexBasis: '45%',
+    borderRadius: Radius.lg,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: Spacing.three,
+    gap: Spacing.one,
+  },
+  tileWide: { flexBasis: '100%' },
+  tileValue: { fontFamily: Fonts.semibold, fontSize: 16, lineHeight: 22 },
 });

@@ -598,7 +598,7 @@ constants/theme.ts, never a hex value.
   *corridor* in docs and research.
 - Plain words and short sentences. No hype: never "Best deal!". The top standard result
   is "RemitBridge choice" (D179), ranked only by amount received.
-- Every figure names its source and when it was checked. Every tool gets a
+- Every figure names its source and when it was checked, except on a provider's price screen (D313). Every tool gets a
   "What this does not tell you" section.
 
 ## Stack
