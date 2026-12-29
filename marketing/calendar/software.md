@@ -151,20 +151,14 @@ Each day has two more ideas than it needs, so the last ones are spares.
 # Scripts: the viral ones to copy
 
 ## Your family gets less than you sent
-Your family is getting less money than you sent them, because every company charges you in a different way. And I'm making an app to fix that.
+I'm building an app to solve a problem that every single immigrant has faced. When you make an international remittance, your family back home is getting less money than you send them, because every single company charges you in a different way. May that be through the fee structure, or through the additional exchange rate markup that they apply.
 
-So you pick a country, you type how much you're sending, and it shows you which company gets the most money there.
+I'm building the app to fix that. All you have to do is pick a country, type in how much money you're sending, and it shows you which company gets the most money back home to your country.
 
-So today I'm fixing the first thing that goes wrong, which is getting into the app. You know when an app sends you a code? Somebody typed their email wrong, gmail dot con, with an N. And then they sat there waiting for a code that was never coming.
-
-So now the app catches it, and it goes, did you mean gmail dot com?
-
-So why does that matter? Because if you can't get in, nothing else I made matters.
-
-So tell me what to add next. And follow me, because I'm actually gonna do it.
+Comment REMIT down below and I'll send you the app. Tell me what else to add to the app, and follow along for the journey.
 Copy: https://www.tiktok.com/@omarontape/video/7534519391006854431 | omarontape | 6.3 million views | He says what's wrong with your friend group, says he's making an app to fix it, builds one small piece of it that day, explains why it matters, and asks what to add. 29 seconds.
 Opens: a problem
-Facts: the app asks about misspelled emails since December 27, 2026 (D289).
+Facts: his own words, December 28, 2026. The misspelled email part is free to use in another video (D289).
 
 ## He's still waiting for the code
 (No talking. Sit there looking tired and put this on the screen, one line at a time.)

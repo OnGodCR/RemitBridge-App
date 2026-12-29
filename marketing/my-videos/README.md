@@ -16,6 +16,7 @@ uv run --no-project --python 3.12 --with numpy --with pillow python -B cut.py da
 - **Full quality.** His phone's picture goes through once: no denoising, no zoom past 1.14, and a high bitrate.
 - Clips go in `work/<name>/clips/`, with word times from `../dilemmas/words.py` next to them, and stock footage in `work/broll/` with `credits.json`. `work/` never goes to GitHub.
 - **His own b-roll** is in Drive under RemitBridge, 04 Videos, B-roll, with copies in `work/broll-own/`. Each name starts with its number on the "B-roll to film" list, so look there before any stock footage. In clip 2 the last second or two swings away to the window, and in clip 6 he turns to face the camera at the end.
+- **The app on screen:** `appfilm.mjs` films the real app in dark mode, with live prices and nobody's name, picking a country and typing an amount. Darken the bottom third before using it, so the caption can be read.
 - Stock footage: no logos, no dollar bills, and nobody's face you could recognize.
 - The phone's front camera films a mirror, so every shot is flipped back. Paper with writing on it reads backwards otherwise.
 - `hide` blurs a spot in a take, for the family photo behind him.
