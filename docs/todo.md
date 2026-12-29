@@ -52,8 +52,9 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 ## Version 1.3.0
 
-- [ ] Claude: new builds for iPhone and Android (D319).
-- [ ] Claude: send 1.3.0 to Apple and to Google Play.
+- [x] Claude: new builds, 21 for iPhone and 18 for Android, 2026-12-29 (D319).
+- [x] **1.3.0 (21) sent to Apple**, 2026-12-29. It goes live by itself once approved.
+- [ ] **You: drag the Android file into Google Play** (due 2026-12-29). The release draft is filled in. Then Claude sends it for review.
 - [ ] **You: try 1.3.0 on a phone** once it's out: compare from Canada or the UK, tap a price, and open the provider's website.
 - [ ] Hindi: the new store text (`mobile/store.config.json`, What's New and two lines of the description) for Angad's mother.
 - [ ] Claude, once 1.3.0 is live: the site's FAQ still says 26 countries from the US.

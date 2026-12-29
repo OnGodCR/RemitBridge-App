@@ -23,9 +23,11 @@ Thirteen pages and an index at app.remitbridgelabs.org/blog: four comparisons (R
 
 app.remitbridgelabs.org now has a title that says what the app does, a `/how-it-works` page, structured data, an `llms.txt`, a sitemap that lists every page by itself, and a daily note to Bing (`.github/workflows/indexnow.yml`, by hand with "all" after a change to every page). All of it is made by `site/search.mjs`; its opening comment says what a new page needs. Tests: `node --test site/search.test.mjs`. Left, for a person: ask Search Console and Bing Webmaster Tools to read `https://app.remitbridgelabs.org/sitemap.xml`.
 
-## 2026-12-29: version 1.3.0 is ready to build (D319)
+## 2026-12-29: version 1.3.0 is with Apple, Google Play waits for its file (D319)
 
-1.2.1 is live on the App Store and 1.2.0 (17) on Google Play (both seen in the consoles, 2026-12-29). `main` is set to 1.3.0, with the new store text in `mobile/store.config.json` and `docs/store/listing.md`. All tests pass (333 app, 228 packages). Not built or sent yet, and not tried on a phone. The 1.3.0 draft in App Store Connect has its text and review notes saved in all four languages; it only needs the build. The builds wait on an Expo sign-in in Chrome.
+**Apple:** 1.3.0 (21) was sent for review 2026-12-29, 4:43 am Pacific, and goes live by itself once approved. **Google Play:** 18 (1.3.0) is built, and the release draft (name and notes) and the new description are saved. Left: Rahul drags the .aab in, because Claude's browser tools stop at 10 MB, then it goes for review.
+Both builds are from commit 871fa3b. All tests pass (333 app, 228 packages), but nobody has tried it on a phone. Before this, 1.2.1 (20) was live on the App Store and 1.2.0 (17) on Google Play.
+**Builds no longer need a Mac:** Expo is connected to this repo (base directory `/mobile`). On expo.dev, Builds, Build from GitHub: give the commit, choose the platform and the `production` profile, and tick "Automatically submit" for iPhone only, which uploads it to App Store Connect. Apple then took about 30 minutes to process it.
 
 ## 2026-12-29: Apple ads on the dashboard (D317)
 
