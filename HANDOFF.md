@@ -29,7 +29,7 @@ On branch `claude/project-thread-m7s9y1`, not merged yet. The engine half works 
 
 ## 2026-12-29: amounts typed with a decimal comma (D43)
 
-Merged as PR 11. "250,50" was read as 25050 in Compare, the calculators, Add a price and receipt corrections, on any phone set to a region with a decimal comma. All of them now read numbers through `mobile/src/lib/typed-number.ts`. It needs the next app build, and a try on a phone with its region set to Germany. The WhatsApp bot and Remmy read them too (`plainNumbers` in `packages/bot/src/parse.ts`), typed receipt answers included, once `whatsapp` and `remmy` are redeployed.
+Merged as PR 11. "250,50" was read as 25050 in Compare, the calculators, Add a price and receipt corrections, on any phone set to a region with a decimal comma. All of them now read numbers through `mobile/src/lib/typed-number.ts`. It needs the next app build, and a try on a phone with its region set to Germany. The WhatsApp bot and Remmy read them too (`plainNumbers` in `packages/bot/src/parse.ts`), typed receipt answers included, live since both were redeployed on 2026-12-29. Checked on the live Remmy; no real WhatsApp message sent yet.
 
 ## Marketing, night of 2026-12-27
 
