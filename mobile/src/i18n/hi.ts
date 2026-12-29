@@ -134,7 +134,7 @@ export const hi: Copy = {
     DK: 'डेनमार्क', TR: 'तुर्किये', GE: 'जॉर्जिया', IL: 'इज़राइल', JP: 'जापान', MY: 'मलेशिया', TH: 'थाईलैंड',
     FJ: 'फ़िजी', MA: 'मोरक्को', TN: 'ट्यूनीशिया', ZA: 'दक्षिण अफ़्रीका', TZ: 'तंज़ानिया', RW: 'रवांडा',
     ZM: 'ज़ाम्बिया', CR: 'कोस्टारिका', AR: 'अर्जेंटीना', CL: 'चिली', UY: 'उरूग्वे', PY: 'पराग्वे',
-    BO: 'बोलीविया',
+    BO: 'बोलीविया', ID: 'इंडोनेशिया',
   },
 
   countriesShort: { AE: 'यूएई', DO: 'डोमिनिकन गण.' },
@@ -698,7 +698,7 @@ export const hi: Copy = {
   alerts: {
     link: 'बेहतर होने पर बताएँ',
     intro: (amount: string, country: string) => `तब बताएँ जब ${country} को ${amount} पर कम से कम इतना मिले`,
-    today: (amount: string, provider: string) => `आज सबसे अच्छा: ${provider} से ${amount}`,
+    latest: (amount: string, provider: string) => `हमारी सबसे नई जाँच में सबसे अच्छा: ${provider} से ${amount}`,
     often: 'पहुँचने पर एक अलर्ट, फिर दिन में ज़्यादा से ज़्यादा एक।',
     less: 'लक्ष्य कम करें',
     more: 'लक्ष्य बढ़ाएँ',

@@ -17,9 +17,9 @@ import { ROUTES, type DeliveryMethod } from '@/lib/routes';
 import { track } from '@/lib/track';
 
 /**
- * Turning on a rate alert (DECISIONS.md D113), opened from Compare with today's best price
- * for the route, the checked amount, the method and how it's paid. The target starts a
- * little above today's best; − and + move it in round steps.
+ * Turning on a rate alert (DECISIONS.md D113), opened from Compare with the best price
+ * from our latest check of the route, the checked amount, the method and how it's paid. The
+ * target starts a little above it; − and + move it in round steps.
  */
 export default function AlertScreen() {
   const p = useLocalSearchParams<{
@@ -96,7 +96,7 @@ export default function AlertScreen() {
       </View>
 
       <AppText muted style={styles.center}>
-        {a.today(money(best, p.currency), p.provider ?? '')}
+        {a.latest(money(best, p.currency), p.provider ?? '')}
       </AppText>
       <AppText variant="small" muted style={styles.center}>
         {a.often}

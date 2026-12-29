@@ -25,7 +25,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github/scripts
+          # The scripts, and the app's own country names, currencies and money format (D316).
+          sparse-checkout: |
+            .github/scripts
+            mobile/src/i18n
+            mobile/src/lib
       - uses: actions/setup-node@v4
         with:
           node-version: 22
