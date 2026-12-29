@@ -127,6 +127,12 @@ export const es: Copy = {
     PK: 'Pakistán', BD: 'Bangladés', KR: 'Corea del Sur', UA: 'Ucrania', CO: 'Colombia', EC: 'Ecuador', PE: 'Perú',
     NI: 'Nicaragua', JM: 'Jamaica', HT: 'Haití', BR: 'Brasil', GH: 'Ghana', NP: 'Nepal', LK: 'Sri Lanka',
     EG: 'Egipto', UG: 'Uganda', SO: 'Somalia', ER: 'Eritrea', CU: 'Cuba', AF: 'Afganistán', VE: 'Venezuela',
+    DE: 'Alemania', ES: 'España', IT: 'Italia', FR: 'Francia', SG: 'Singapur', NZ: 'Nueva Zelanda',
+    HK: 'Hong Kong', PT: 'Portugal', IE: 'Irlanda', NL: 'Países Bajos', GR: 'Grecia', PL: 'Polonia',
+    RO: 'Rumanía', CZ: 'Chequia', HU: 'Hungría', RS: 'Serbia', AL: 'Albania', CH: 'Suiza', SE: 'Suecia',
+    NO: 'Noruega', DK: 'Dinamarca', TR: 'Turquía', GE: 'Georgia', IL: 'Israel', JP: 'Japón', MY: 'Malasia',
+    TH: 'Tailandia', FJ: 'Fiyi', MA: 'Marruecos', TN: 'Túnez', ZA: 'Sudáfrica', TZ: 'Tanzania', RW: 'Ruanda',
+    ZM: 'Zambia', CR: 'Costa Rica', AR: 'Argentina', CL: 'Chile', UY: 'Uruguay', PY: 'Paraguay', BO: 'Bolivia',
   },
 
   countriesShort: { US: 'EE. UU.', GB: 'R. Unido', AE: 'EAU', DO: 'Rep. Dominicana', SA: 'A. Saudita' },
@@ -140,6 +146,14 @@ export const es: Copy = {
     KES: 'Chelín keniano', NGN: 'Naira nigeriana', GHS: 'Cedi ghanés', ETB: 'Birr etíope', EGP: 'Libra egipcia',
     PKR: 'Rupia pakistaní', BDT: 'Taka bangladesí', NPR: 'Rupia nepalí', LKR: 'Rupia de Sri Lanka',
     IDR: 'Rupia indonesia', KRW: 'Won surcoreano',
+    UAH: 'Grivna ucraniana', UGX: 'Chelín ugandés', SGD: 'Dólar singapurense', NZD: 'Dólar neozelandés', HKD: 'Dólar hongkonés',
+    PLN: 'Esloti polaco', RON: 'Leu rumano', CZK: 'Corona checa', HUF: 'Forinto húngaro', RSD: 'Dinar serbio',
+    ALL: 'Lek albanés', CHF: 'Franco suizo', SEK: 'Corona sueca', NOK: 'Corona noruega', DKK: 'Corona danesa',
+    TRY: 'Lira turca', GEL: 'Lari georgiano', ILS: 'Nuevo séquel israelí', JPY: 'Yen japonés',
+    MYR: 'Ringit malasio', THB: 'Bat tailandés', FJD: 'Dólar fiyiano', MAD: 'Dírham marroquí',
+    TND: 'Dinar tunecino', ZAR: 'Rand sudafricano', TZS: 'Chelín tanzano', RWF: 'Franco ruandés',
+    ZMW: 'Kuacha zambiano', CRC: 'Colón costarricense', ARS: 'Peso argentino', CLP: 'Peso chileno',
+    UYU: 'Peso uruguayo', PYG: 'Guaraní paraguayo', BOB: 'Boliviano',
   },
 
   time: {

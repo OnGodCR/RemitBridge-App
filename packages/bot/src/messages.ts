@@ -123,10 +123,11 @@ export function formatCompare(
 ): string {
   const to = countryIn(lang, p.route.id.split('-')[1].toUpperCase())
   const { standing, promotions } = rankFor(p.rows, p.amount)
+  const sent = (n: number) => money(n, p.route.sendCurrency).replace(/\.00$/, '')
   const head =
     lang === 'hi'
-      ? `${usd(p.amount)} ${to} भेजने पर (${methodIn(lang, p.method)})`
-      : `Sending ${usd(p.amount)} to ${to} (${methodIn(lang, p.method)})`
+      ? `${sent(p.amount)} ${to} भेजने पर (${methodIn(lang, p.method)})`
+      : `Sending ${sent(p.amount)} to ${to} (${methodIn(lang, p.method)})`
 
   if (standing.length === 0) {
     return lang === 'hi'
@@ -147,8 +148,8 @@ export function formatCompare(
   if (top.some((q) => q.basedOn !== null)) {
     out.push(
       lang === 'hi'
-        ? `हमारी ${usd(p.checked)} की जाँच से अनुमान, वही फ़ीस और रेट।`
-        : `Estimated from our ${usd(p.checked)} check, same fee and rate.`,
+        ? `हमारी ${sent(p.checked)} की जाँच से अनुमान, वही फ़ीस और रेट।`
+        : `Estimated from our ${sent(p.checked)} check, same fee and rate.`,
     )
   }
   out.push('', ...lines, '')
@@ -193,11 +194,13 @@ export function formatWhy(lang: Language, p: { route: Route | null; top: QuoteRo
   const per = (rate: number) => money(rate, q.receive_currency).replace(/\.00$/, '')
   const mid = per(Number(q.mid_market_rate))
   const theirs = per(Number(q.offered_rate))
-  const kept = money(Math.max(0, cost.markupCost), 'USD')
+  const kept = money(Math.max(0, cost.markupCost), p.route.sendCurrency)
+  const one = money(1, p.route.sendCurrency).replace(/\.00$/, '')
+  const example = money(500, p.route.sendCurrency).replace(/\.00$/, '')
   if (lang === 'hi') {
-    return `$500 ${to} भेजने पर बाकी पैसा कहाँ जाता है:\n\nफ़ीस वह लागत है जो आपको दिखती है। दूसरी लागत एक्सचेंज रेट में छिपी होती है। मिड-मार्केट रेट पर $1 = ${mid} है, वही रेट जिस पर बैंक आपस में लेन-देन करते हैं। ${q.provider_name} ${theirs} देता है, यानी $500 में से लगभग ${kept} उसके पास रह जाते हैं, फ़ीस के अलावा।\n\n${closing}`
+    return `${example} ${to} भेजने पर बाकी पैसा कहाँ जाता है:\n\nफ़ीस वह लागत है जो आपको दिखती है। दूसरी लागत एक्सचेंज रेट में छिपी होती है। मिड-मार्केट रेट पर ${one} = ${mid} है, वही रेट जिस पर बैंक आपस में लेन-देन करते हैं। ${q.provider_name} ${theirs} देता है, यानी ${example} में से लगभग ${kept} उसके पास रह जाते हैं, फ़ीस के अलावा।\n\n${closing}`
   }
-  return `Where the rest goes, on $500 to ${to}:\n\nThe fee is the cost you can see. The other is hidden in the exchange rate. At the mid-market rate, the one banks use with each other, $1 is worth ${mid}. ${q.provider_name} gives ${theirs}, so about ${kept} of your $500 stays with them, on top of any fee.\n\n${closing}`
+  return `Where the rest goes, on ${example} to ${to}:\n\nThe fee is the cost you can see. The other is hidden in the exchange rate. At the mid-market rate, the one banks use with each other, ${one} is worth ${mid}. ${q.provider_name} gives ${theirs}, so about ${kept} of your ${example} stays with them, on top of any fee.\n\n${closing}`
 }
 
 export function formatRequested(lang: Language, to: string): string {

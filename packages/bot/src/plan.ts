@@ -117,7 +117,7 @@ export function plan(cmd: Command, state: State): { action: Action; state: Parti
       const kept = state.lastRoute === route.id && state.lastMethod && route.deliveryMethods.includes(state.lastMethod)
       const method = cmd.method ?? (kept ? state.lastMethod! : route.deliveryMethods[0])
       return {
-        action: { type: 'compare', route, amount: cmd.amount, checked: checkedAmountFor(cmd.amount), method, ...(cmd.save ? { save: true } : {}) },
+        action: { type: 'compare', route, amount: cmd.amount, checked: checkedAmountFor(cmd.amount, route), method, ...(cmd.save ? { save: true } : {}) },
         state: { lastRoute: route.id, lastMethod: method, pendingRequest: null },
       }
     }

@@ -47,11 +47,18 @@ export function fromRows(rows: { route_id: string; delivery_method: string }[]):
 
 async function load(): Promise<void> {
   if (!supabase) return;
-  const { data, error } = await supabase
-    .from('compare_quotes')
-    .select('route_id, delivery_method')
-    .eq('payment_method', 'bank_account')
-    .limit(10000);
+  // One row per route and method. Reading compare_quotes itself stops at the API's 1,000-row
+  // limit, which would drop countries once there are more prices than that.
+  const read = await supabase.from('available_routes').select('route_id, delivery_method');
+  let { data, error } = read;
+  // Until the available_routes migration is applied, PostgREST doesn't know the view.
+  if (read.error?.code === 'PGRST205') {
+    ({ data, error } = await supabase
+      .from('compare_quotes')
+      .select('route_id, delivery_method')
+      .eq('payment_method', 'bank_account')
+      .limit(10000));
+  }
   // A failed or empty read keeps what we had: an empty map would hide every country.
   if (error || !data?.length) return;
   current = fromRows(data);
@@ -84,6 +91,11 @@ export function useAvailability(): Availability {
 /** Routes with at least one price, in the app's own order. */
 export function availableRoutes(a: Availability): Route[] {
   return ROUTES.filter((r) => a[r.id]?.length);
+}
+
+/** The routes from one sending country, by its code. */
+export function routesFrom(routes: Route[], from: string): Route[] {
+  return routes.filter((r) => r.id.startsWith(`${from.toLowerCase()}-`));
 }
 
 /** How money can arrive on a route with prices; bank deposit when unknown. */

@@ -10,6 +10,11 @@ resume. Update it at the end of every working session.
 
 ChatGPT edits and Claude Duet posts, because Claude Code used 98% of its week (it resets January 2, 1 am Pacific). Their instructions: `docs/handoffs/chatgpt-editing.md` and `docs/handoffs/claude-duet-posting.md`. Trial reels 4 to 6 are planned there, with their first lines and captions, but not made or approved.
 
+## 2026-12-29: 109 more routes (D315)
+
+On branch `claude/project-thread-n1nn0y`, not merged yet. After the merge, in this order: run `20261229010000_available_routes.sql` and `20261229020000_more_routes.sql` in the Supabase SQL editor, set Max rows to 10000 (Project Settings, Data API), then redeploy `remmy`, `whatsapp`, `scan-receipt` and `notify-route-launch`. Prices for the new routes arrive over the next Scrape run or two. People see them with the next app build, because the route list is in the app. Until the first SQL runs, everything works as before. To add another route: `engine/scripts/probe_wise_routes.py`, then `config.py`, `routes.ts`, `countries.ts` and a migration; `engine/tests/test_routes.py` checks that they agree.
+Checked in a web render with real prices from the live test, not on a phone. The store listing and site still say "from the US": change them when the build ships.
+
 ## 2026-12-29: more providers at every amount (D314)
 
 On branch `claude/project-thread-m7s9y1`, not merged yet. The engine half works with the app already on phones, from the first Scrape run after the merge. Then: run `supabase/migrations/20261229000000_wise_before_hand_prices.sql`, redeploy `whatsapp` and `remmy`, and put the app half in the next build. Not seen on a phone yet.
