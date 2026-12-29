@@ -52,7 +52,7 @@ Say you send $300 home every month. The app shows a $3.99 fee, so that feels lik
 RemitBridge shows you that gap.
 
 COMPARE TRANSFERS
-Providers are ranked by how much actually arrives. The one at the top is marked RemitBridge choice. No company can pay to be there, because none of them pay us anything. Tap any price to see the fee and the exchange-rate markup split apart, and where the price came from. Prices are for paying from a bank account.
+Providers are ranked by how much actually arrives. The one at the top is marked RemitBridge choice. No company can pay to be there, because none of them pay us anything. Tap any price to see the fee and the exchange-rate markup split apart, with a link to the provider's own website. Prices are for paying from a bank account.
 
 CHECK A RECEIPT
 Already sent money? Take a photo of the receipt. Your name, address and account numbers are covered on your phone before anything leaves it. Then you'll see what that transfer really cost, whether the 1% federal remittance tax was charged right, and what you could have kept with another provider.
@@ -64,12 +64,22 @@ LEARN AND PLAN
 Short lessons and games cover rates, fees, markups and scams. There are tools to check a rate, look over a message asking for money, and add up a year of remittances. You can also set an alert for when a provider's price reaches your target.
 
 WHERE IT WORKS
-RemitBridge covers sending from the US to more than 20 countries, including India, Mexico, the Philippines, Vietnam, Pakistan, Nepal, Bangladesh, Guatemala, Colombia, Ghana, Nigeria and Kenya.
+RemitBridge covers sending from the US to more than 50 countries, including India, Mexico, the Philippines, Vietnam, Pakistan, Nepal, Bangladesh, Guatemala, Colombia, Ghana, Nigeria and Kenya. You can also compare sending from Canada, the UK, Australia, Germany, Singapore and a few other places.
 
 WHAT IT WILL NEVER DO
 It never sends or holds your money, and there's no send button. There are no affiliate links. We don't make anything when you pick a provider.
 
 RemitBridge is made by RemitBridge Labs, a nonprofit corporation. Prices change, so check the final amount with the provider before you send.
+```
+
+**What's New** (1.3.0; all four languages are in `mobile/store.config.json`):
+
+```
+You can now compare sending from the US to more than 50 countries, and from Canada, the UK, Australia, Germany, Singapore and a few other places too.
+
+Tap a price and the screen is much simpler. You see what arrives, where the money goes, and a button to the provider's own website.
+
+There are more providers at every amount. Rate alerts now start only from prices we check ourselves, and amounts typed with a comma, like 250,50, work.
 ```
 
 **What's New** (1.2.1, iPhone only):
@@ -136,9 +146,9 @@ intended audience is adults sending money. These are separate from the content r
 ### Notes for App Review
 
 ```
-RemitBridge is a free information tool. It compares the cost of sending money from the US to family abroad and never moves money: there is no send button, no payments and no affiliate links.
+RemitBridge is a free information tool. It compares the cost of sending money to family abroad, from the US and ten other countries, and never moves money: there is no send button, no payments and no affiliate links.
 
-No account is needed: open the app, go to Compare, and prices load for the US to more than 20 countries, including India, Mexico, the Philippines and Vietnam. Signing in (email code, Sign in with Apple, or Google) is optional and enables saved comparisons, manually entered transfers and rate alerts. Scans do not require an account.
+No account is needed: open the app, go to Compare, and prices load for the US to more than 50 countries, including India, Mexico, the Philippines and Vietnam. Signing in (email code, Sign in with Apple, or Google) is optional and enables saved comparisons, manually entered transfers and rate alerts. Scans do not require an account.
 
 Scan (the second tab, after Compare) reads a photo of a money-transfer receipt. To test it without a receipt of your own, open this sample on another screen and photograph it, or save it to Photos and use "Choose a photo": https://app.remitbridgelabs.org/review/sample-receipt.jpg (every name and number on it is made up). Personal details are covered on the phone before anything is sent. When our own rules can't read a figure, the covered text (and sometimes the covered photo) goes to Groq's AI model with zero data retention; the app asks permission before the first receipt is sent.
 

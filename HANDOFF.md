@@ -6,6 +6,10 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-29 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-29: version 1.3.0 is ready to build (D319)
+
+1.2.1 is live on the App Store and 1.2.0 (17) on Google Play (both seen in the consoles, 2026-12-29). `main` is set to 1.3.0, with the new store text in `mobile/store.config.json` and `docs/store/listing.md`. All tests pass (333 app, 228 packages). Not built or sent yet, and not tried on a phone.
+
 ## 2026-12-29: Apple ads on the dashboard (D317)
 
 Rahul skipped connecting Apple Ads to the dashboard, because it needs a second Apple Account. Claude reads the ads by hand each day while they run (January 4 to 14). The reading code stays, unused and untried with a real key: Analytics, App, Connections has the steps if anyone wants it later.

@@ -50,6 +50,14 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Check RemitTok comments** in the app: Account, Admin, Comments. Two reports hide a comment until you decide.
 - [ ] **Reply to comments**: a few minutes whenever a video goes up.
 
+## Version 1.3.0
+
+- [ ] Claude: new builds for iPhone and Android (D319).
+- [ ] Claude: send 1.3.0 to Apple and to Google Play.
+- [ ] **You: try 1.3.0 on a phone** once it's out: compare from Canada or the UK, tap a price, and open the provider's website.
+- [ ] Hindi: the new store text (`mobile/store.config.json`, What's New and two lines of the description) for Angad's mother.
+- [ ] Claude, once 1.3.0 is live: the site's FAQ still says 26 countries from the US.
+
 ## Version 1.2.0
 
 - [x] **The new sign-in email is live in Supabase** (D289), 2026-12-27, and a real code arrived in our inbox.

@@ -3256,3 +3256,9 @@ routes, one public read of `compare_quotes` hit the 3 seconds a signed-out reade
 174,000 blocks, and prices are never deleted, so it would keep growing. `20261229030000_faster_price_reads.sql` adds indexes only: on a
 local copy the size of the live table it returned the same rows from 5,900 blocks instead of 184,000, and in 21 ms instead of 146.
 - **Not done:** deleting old prices (every number must trace back), or a longer time limit, which would hide the problem.
+
+**D319. The next store version is 1.3.0, for iPhone and Android together** (Rahul, 2026-12-29: "for app update, yeah, you can go ahead and do that", said about building overnight and sending it to both stores). It carries D313 to D316 and the decimal comma. Defaults picked by Claude:
+- **1.3.0 rather than 1.2.2**, because it adds routes and a new screen, not only fixes.
+- **The store text says "more than 50 countries" from the US.** The app has 71, but it shows a country only once it has a price (D190), and 17 of the new routes were still waiting for their first check.
+- **The pictures stay**: they show Compare, which looks the same.
+- **Nobody has tried this version on a phone yet.** It has only been seen in web renders and tests.
