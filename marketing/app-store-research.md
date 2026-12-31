@@ -84,3 +84,14 @@ The App Store order comes from Apple's public search tool, so a phone may show a
    2. First goal: show up at all for those two.
    3. Next goal: the top 10 for one of them.
    4. I can't promise a spot, since neither store shares its exact formula.
+
+9. Checked again, December 31, 2026
+
+*Same tools, after the new name and words went live. Full tables and the next drafts: https://claude.ai/artifact/A3qzcNnz8Ew9F1UFgFWdwL*
+
+   1. App Store: number 13 for "compare money transfer", 10 for "compare remittance", 1 for "compare transfers", 31 for "transfer fees", 83 for "remittance rates", 155 for "remittance comparison". On December 23 we weren't in any search but our own name and "remit".
+   2. Google Play: number 2 for "compare transfers", but that search is mostly airport rides and file transfer apps. Not in the first 30 for "compare money transfer", "remittance comparison" or "compare remittance rates".
+   3. The top three for "remittance rates" on the App Store have 13, 1 and 19 ratings. They're there because their names hold the words.
+   4. Proposed, waiting for a yes, and in neither store: name "RemitBridge: Remittance Rates", subtitle "Compare money transfer fees", and new keywords.
+   5. How to repeat it: Apple's search tool (itunes.apple.com/search) for the App Store, a few seconds apart, because it starts refusing after about 13 quick searches. For Google Play, open the search page in a browser; its robots.txt asks scripts to stay out.
+
