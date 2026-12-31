@@ -50,6 +50,8 @@ export default {
     ['Is cash pickup more expensive than a bank deposit?', 'Barely, in the survey: $8.60 for every $200, against $8.26 to a bank account. How you pay on the US side made a much bigger difference.'],
     ['Does Mexico have its own price comparison?', 'Yes. Profeco, the consumer agency, publishes one in Spanish called <a href="https://qqed.profeco.gob.mx/">Quién es Quién en el Envío de Dinero</a>. It’s worth a look alongside ours.'],
   ],
+  appsPost: 'apps-to-check-us-to-mexico-rates',
+  appsPostSays: 'five apps and sites that show the rate',
   post: { slug: 'what-it-costs-in-a-year', title: 'what sending money home costs in a year' },
   sources: [
     ['BBVA Research: money sent to Mexico in 2025', 'https://www.bbvaresearch.com/wp-content/uploads/2026/02/Mexico_Remesas_Cierre_2025.pdf'],

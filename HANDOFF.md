@@ -110,7 +110,7 @@ app.remitbridgelabs.org now has a title that says what the app does, a `/how-it-
 
 **Checked again 2026-12-31:** a blog title too long for Google drops "| RemitBridge" (`searchTitle` in `marketing/blog/make.mjs`), and the newer posts are linked from more of the older ones. When a new post goes up, put it in `related` of two older ones.
 
-**The question people ask assistants (D337):** `apps-to-check-us-to-india-rates` in the blog compares five apps, and `withApp` in `site/countries/template.mjs` answers it on every country page. Facts about the other apps were read on December 31, 2026; check them again before changing the date. Always link the App Store as `remitbridge-compare-transfers/id6828251107`.
+**The question people ask assistants (D337):** `apps-to-check-us-to-india-rates`, `-mexico-rates` and `-the-philippines-rates` in the blog each compare five, and `withApp` in `site/countries/template.mjs` answers it on every country page. Facts about the other apps were read on December 31, 2026; check them again before changing the date. Always link the App Store as `remitbridge-compare-transfers/id6828251107`.
 
 **The name (D334):** other projects are called RemitBridge, remitbridge.org among them. The site's vercel.app address redirects to the real one; never link to it.
 

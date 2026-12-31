@@ -670,13 +670,137 @@ def apps_to_check_us_to_india_rates():
     camera((0, -13.1, 3.0), (0, 0, 2.4), 45, (0, .3, 2.6))
 
 
+def apps_to_check_us_to_mexico_rates():
+    # A round of loteria, Mexico's picture bingo, played with what you need to compare a transfer.
+    # The pictures are our own, not the ones on the cards people know.
+    studio('#c8375a', key=1250, warm='#ffe6cc', fill='#ffd0d6')
+    names = (('1', 'EL TELÉFONO', '#8fd0c6'), ('2', 'LA BALANZA', '#f6c95f'), ('3', 'EL PESO', '#7fb2e0'), ('4', 'LA CAMPANA', '#f2a17f'), ('5', 'EL MUNDO', '#b7d48a'))
+    W, H = 2.12, 3.5
+    spots = ((-4.7, .15, .2), (-2.36, .55, .1), (0, .7, 0), (2.36, .55, -.1), (4.7, .15, -.2))
+    slots = []
+    for (no, name, sky), (x, y, r) in zip(names, spots):
+        g = empty((x, y, .06), (-.2, 0, r))
+        outline(rounded(W, H, .14, 12), .07, paint('paper', .3), (0, 0, H / 2), bevel=.018, parent=g)
+        outline(rounded(W - .19, H - .19, .08, 10), .02, mat('#1d2f3a', .6, bump=0), (0, -.048, H / 2), bevel=.001, parent=g)
+        outline(rounded(W - .235, H - .235, .07, 10), .02, paint('paper', .3), (0, -.055, H / 2), bevel=.001, parent=g)
+        outline(rounded(W - .42, H - .98, .06, 10), .014, mat(sky, .7, bump=.05), (0, -.068, H / 2 + .16), bevel=.002, parent=g)
+        ink = mat('#1d2f3a', .6, bump=0, vary=0)
+        text(no, .27, ink, (-W / 2 + .38, -.08, H - .47), depth=.004, bevel=0, parent=g)
+        text(name, .245, ink, (0, -.068, .4), depth=.004, bevel=0, parent=g)
+        slots.append(g)
+    a, b, c, d, e = slots
+    phone(art('compare-mx.png'), (0, -.24, 1.92), (0, 0, .12), .6).parent = a
+    # The scales: a post, a beam, and two level pans, because nobody has won yet.
+    brass = mat('gold', .25, 1, .05, 40, .1)
+    cyl(.32, .08, brass, (0, -.4, 1.0), bevel=.03, parent=b); cyl(.035, 1.55, brass, (0, -.4, 1.8), bevel=0, parent=b)
+    ball(.085, brass, (0, -.4, 2.62), parent=b); tube([(-.62, -.4, 2.42), (0, -.4, 2.52), (.62, -.4, 2.42)], .032, brass, parent=b)
+    for x in (-.62, .62):
+        for k in (-1, 0, 1):
+            tube([(x, -.4, 2.42), (x + k * .27, -.4 - (.2 if k == 0 else 0), 1.62)], .008, brass, smooth=False, parent=b)
+        cyl(.2, .07, brass, (x, -.4, 1.58), r2=.32, bevel=.02, parent=b)
+        stack(3, (x, -.4, 1.62), 3, .55, parent=b)
+    coin((0, -.3, 1.98), (PI / 2, 0, .14), 2.15, parent=c)
+    # The bell, for a rate alert.
+    prof = [(.0, 1.12), (.16, 1.1), (.3, .98), (.36, .7), (.42, .36), (.58, .12), (.62, .0)]
+    n, vs, fs = 64, [], []
+    for r, z in prof:
+        vs += [(math.cos(i / n * TAU) * r, math.sin(i / n * TAU) * r, z) for i in range(n)]
+    for j in range(len(prof) - 1):
+        fs += [(j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n) for i in range(n)]
+    me = bpy.data.meshes.new('bell'); me.from_pydata(vs, [], fs)
+    for q in me.polygons:
+        q.use_smooth = True
+    bell = link(bpy.data.objects.new('bell', me), brass, (0, -.5, 1.42), (.05, .2, 0), 1.08, d)
+    bell.modifiers.new('s', 'SOLIDIFY').thickness = .05
+    sub = bell.modifiers.new('u', 'SUBSURF'); sub.levels = sub.render_levels = 2
+    ball(.13, brass, (-.02, -.52, 1.36), parent=d); ball(.09, brass, (.25, -.5, 2.68), parent=d)
+    globe((0, -.5, 1.98), .68, (-.05, 0, math.radians(188)), '#2f86b8', '#6cc487').parent = e
+    # Beans mark the squares, and the coins are what's at stake.
+    q = random.Random(4)
+    bean = [mat(k, .3, bump=.05, vary=.2, coat=.7) for k in ('#6b2d1f', '#8a4a2a', '#3d2320', '#e9d3ae')]
+    for i in range(46):
+        x, y = q.uniform(-5.2, 5.2), q.uniform(-2.35, -1.25)
+        ball(.115, bean[i % 4], (x, y, .085), (1.5, .95, .75), (0, 0, q.uniform(0, 6)), seg=24)
+    stack(5, (-3.4, -1.55, 0), 1, 1.1); stack(3, (-2.75, -1.75, 0), 2, 1.1); stack(6, (3.3, -1.5, 0), 5, 1.1); spill(6, (.1, -1.8, 0), .45, 6, 1.05)
+    camera((0, -12.6, 4.2), (0, 0, 1.62), 45, (0, -.2, 1.8), 6)
+
+
+def apps_to_check_us_to_the_philippines_rates():
+    # A balikbayan box, half packed: what families send home besides money.
+    studio('#2f9fc4', key=1250, warm='#fff0d6', fill='#d2f0fb')
+    kraft, inner = mat('#c79a63', .92, bump=.35, scale=26, vary=.1), mat('#b0834f', .95, bump=.3, scale=26, vary=.1)
+    W, D, H, T = 5.0, 2.9, 2.25, .07
+    g = empty((0, .7, 0), (0, 0, .1))
+    box((W, D, T), inner, (0, 0, T / 2), r=.01, parent=g)
+    for y in (-D / 2, D / 2):
+        box((W, T, H), kraft, (0, y, H / 2), r=.015, parent=g)
+    for x in (-W / 2, W / 2):
+        box((T, D, H), kraft, (x, 0, H / 2), r=.015, parent=g)
+    for x, r in ((-W / 2, -.62), (W / 2, .62)):
+        f = empty((x, 0, H), (0, r, 0), parent=g)
+        box((1.15, D, T), kraft, (math.copysign(.575, x), 0, 0), r=.015, parent=f)
+    f = empty((0, D / 2, H), (-.3, 0, 0), parent=g); box((W, T, 1.1), inner, (0, 0, .55), r=.015, parent=f)
+    # The label. Everything but the route is still a question.
+    ink = mat('#17303a', .7, bump=0, vary=0)
+    lab = empty((-1.0, -D / 2 - .05, 1.2), parent=g)
+    outline(rounded(2.55, 1.5, .06, 8), .02, mat('white', .7, bump=.05), (0, 0, 0), bevel=.004, parent=lab)
+    box((2.55, .04, .36), mat('#d84a3a', .6, bump=0), (0, -.004, .55), r=.004, parent=lab)
+    text('US TO PHILIPPINES', .225, mat('white', .5, bump=0, vary=0), (0, -.027, .545), depth=.003, bevel=0, parent=lab)
+    for i, t in enumerate(('Rate', 'Fee', 'Arrives')):
+        z = .2 - i * .32
+        text(t, .24, ink, (-1.08, -.014, z), depth=.003, bevel=0, align='LEFT', parent=lab)
+        text('?', .27, mat('#d84a3a', .5, bump=0, vary=0), (.98, -.014, z), depth=.003, bevel=0, parent=lab)
+        box((1.0, .004, .014), mat('#9db2b8', .6, bump=0), (.32, -.013, z - .05), r=0, parent=lab)
+    # Two strips of tape and a sticker that says which way is up.
+    box((.34, .012, 1.0), mat('#e9c98f', .25, bump=.03, coat=.6), (1.0, -D / 2 - .042, .5), r=.004, parent=g)
+    for x in (1.62, 2.0):
+        outline([(-.05, -.3), (.05, -.3), (.05, .08), (.15, .08), (0, .3), (-.15, .08), (-.05, .08)], .01, ink, (x, -D / 2 - .045, 1.0), bevel=.001, parent=g)
+    # What's inside, standing up out of the box.
+    box((W - .2, D - .2, 1.7), inner, (0, 0, .9), r=.02, parent=g)
+    tin = mat('#d9dee0', .25, .9, .03)
+    for x, y, c, z in ((-1.95, -.75, '#d8433a', 2.4), (-1.3, -1.0, '#2e7d5a', 2.25), (-1.95, .15, '#e8b13a', 2.75)):
+        cyl(.33, .85, mat(c, .4, bump=.02, coat=.5), (x, y, z), bevel=.01, parent=g); cyl(.34, .05, tin, (x, y, z + .43), bevel=.015, parent=g); cyl(.335, .2, mat('paper', .5, bump=0), (x, y, z + .02), bevel=0, parent=g)
+    # A folded towel or three, a teddy bear, and a jar of coffee.
+    for i, c in enumerate(('#f08c7a', '#f7d77a', '#7cc7b2')):
+        box((1.35, 1.0, .26), mat(c, .98, bump=1.1, scale=70, vary=.14, sheen=.6), (1.7, -.7, 1.95 + i * .25), (0, 0, .05 * (i - 1)), r=.12, seg=8, parent=g)
+    fur = mat('#a86f42', 1, bump=1.3, scale=55, vary=.2, sheen=.8)
+    t = empty((1.65, .35, 2.75), (0, 0, -.2), 1.15, g)
+    ball(.55, fur, (0, 0, .1), (1, .9, 1), parent=t); ball(.44, fur, (0, -.05, .82), parent=t)
+    for x in (-.32, .32):
+        ball(.15, fur, (x, 0, 1.18), (1, .6, 1), parent=t); ball(.05, mat('#1a1512', .15, bump=0, coat=1), (x * .5, -.45, .9), seg=20, parent=t)
+        ball(.2, fur, (x * 1.65, -.2, .25), (.8, .8, 1.3), (0, x * 2, 0), parent=t)
+    ball(.19, mat('#d9b48a', 1, bump=1, scale=55), (0, -.4, .74), (1, .7, .8), parent=t); ball(.06, mat('#1a1512', .2, bump=0, coat=1), (0, -.55, .82), (1.2, .7, .8), seg=20, parent=t)
+    jar = empty((-1.05, .4, 2.75), parent=g)
+    cyl(.42, 1.0, mat('#4a2a1a', .35, bump=.4, scale=60, coat=1), (0, 0, 0), bevel=.08, parent=jar); cyl(.36, .2, mat('#d8433a', .4, bump=.02, coat=.4), (0, 0, .6), bevel=.03, parent=jar)
+    # The phone rides in the middle, and the money waits by the box.
+    p = phone(art('compare-ph.png'), (.2, -.6, 3.15), (-.1, 0, -.04), .98); p.parent = g
+    stack(8, (-3.9, -1.2, 0), 2, 1.15); stack(4, (-3.25, -1.65, 0), 3, 1.15); spill(8, (-2.2, -2.0, 0), .4, 4, 1.05); stack(6, (3.6, -1.35, 0), 6, 1.15); spill(5, (2.6, -1.95, 0), .35, 8, 1.05)
+    # A parol, the star lantern, at the side.
+    star = empty((4.55, .9, 3.6), (0, .0, -.25), 1.0)
+    cs = ('#e4483d', '#f4c23c', '#37a871', '#e86aa0', '#3f8fd6')
+    pts = [(math.cos(PI / 2 + i * PI / 5) * (1.15 if i % 2 == 0 else .48), math.sin(PI / 2 + i * PI / 5) * (1.15 if i % 2 == 0 else .48)) for i in range(10)]
+    for i in range(5):
+        k = 2 * i
+        outline([(0, 0), pts[k - 1], pts[k], pts[k + 1]], .16, mat(cs[i], .4, bump=.05, vary=.05, glow=.35, coat=.4), (0, 0, 0), bevel=.03, parent=star)
+    for i in range(10):
+        u, v = pts[i], pts[(i + 1) % 10]
+        tube([(u[0], -.1, u[1]), (v[0], -.1, v[1])], .03, gold(), smooth=False, parent=star)
+    tube([(math.cos(i / 48 * TAU) * 1.2, 0, math.sin(i / 48 * TAU) * 1.2) for i in range(49)], .035, gold(), parent=star)
+    for x in (-.55, .55):
+        for j in range(9):
+            tube([(x + (j - 4) * .025, 0, -1.05), (x + (j - 4) * .05, .02 * (j % 3), -1.8)], .012, mat(cs[j % 5], .8, bump=0), smooth=False, parent=star)
+    tube([(0, 0, 1.15), (0, 0, 5)], .012, mat('iron', .5), smooth=False, parent=star)
+    camera((0, -13.4, 4.3), (0, 0, 2.2), 47, (0, -.6, 2.6), 6)
+
+
 SCENES = {k.replace('_', '-'): v for k, v in dict(
     remitbridge_vs_monito=remitbridge_vs_monito, remitly_vs_western_union_mexico=remitly_vs_western_union_mexico, wise_vs_remitly=wise_vs_remitly,
     moneygram_vs_western_union=moneygram_vs_western_union, xoom_vs_remitly=xoom_vs_remitly, wise_vs_western_union=wise_vs_western_union,
     ria_vs_western_union=ria_vs_western_union, monito_alternatives=monito_alternatives, check_before_you_send=check_before_you_send,
     scan_your_receipt=scan_your_receipt, compare_on_whatsapp=compare_on_whatsapp, meet_remmy=meet_remmy, nobody_pays_us=nobody_pays_us,
     what_it_costs_in_a_year=what_it_costs_in_a_year, scam_check=scam_check, learn_with_games=learn_with_games, in_your_language=in_your_language, remittok=remittok,
-    apps_to_check_us_to_india_rates=apps_to_check_us_to_india_rates).items()}
+    apps_to_check_us_to_india_rates=apps_to_check_us_to_india_rates,
+    apps_to_check_us_to_mexico_rates=apps_to_check_us_to_mexico_rates, apps_to_check_us_to_the_philippines_rates=apps_to_check_us_to_the_philippines_rates).items()}
 
 if __name__ == '__main__':
     main(SCENES, __file__)
