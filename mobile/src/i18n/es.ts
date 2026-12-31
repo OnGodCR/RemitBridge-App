@@ -429,6 +429,8 @@ export const es: Copy = {
     privacySub: 'Qué guardamos, y qué nunca hacemos',
     support: 'Ayuda',
     supportSub: 'Preguntas, y cómo contactarnos',
+    rate: 'Califica RemitBridge',
+    rateSub: 'Buena o mala, tu opinión ayuda',
     terms: 'Términos de uso',
     termsSub: 'Las reglas para usar RemitBridge',
     licenses: 'Licencias de código abierto',

@@ -385,6 +385,8 @@ export const en = {
     privacySub: 'What we keep, and what we never do',
     support: 'Support',
     supportSub: 'Questions, and how to reach us',
+    rate: 'Rate RemitBridge',
+    rateSub: 'Good or bad, your review helps',
     terms: 'Terms of use',
     termsSub: 'The rules for using RemitBridge',
     licenses: 'Open-source licenses',

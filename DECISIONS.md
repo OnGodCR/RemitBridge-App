@@ -3391,3 +3391,10 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **What counts:** $500, bank account to bank account, at least three companies on a route, and amounts within 0.1% of each other count as a tie. The 21 euro countries count once, with Germany's prices.
 - **Every company except Wise is labelled an estimate,** next to a line that says to check the final amount with the company. It never says or suggests that we tested them ourselves.
 - **Left out:** OFX (its terms), hand-checked prices (their companies' terms), prices better than the mid-market rate, and Uganda, whose rate sources disagreed that day.
+
+**D339. Ask for a rating a little sooner, and let people rate from Account** (2026-12-31, Claude's defaults after Rahul asked what's
+next for App Store Optimization; changes D213). The phone's rating sheet now needs two results on two different days, not three, because with few
+users three was rarely reached. It asks only after a result since the app was started: before, it could appear as the app opened, which
+Apple's guide says to avoid. Account has a "Rate RemitBridge" row that opens our store page, not the sheet, because both stores say a button must
+not open the sheet. Checked against both stores' rules: nobody is asked how they feel first, everyone sees the same row and the same
+sheet, and nothing is offered for a rating. Still once per version and once in 120 days, and using the row counts as being asked.

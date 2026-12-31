@@ -430,6 +430,8 @@ export const tl: Copy = {
     privacySub: 'Ano ang itinatago namin, at ano ang hindi namin kailanman ginagawa',
     support: 'Tulong',
     supportSub: 'Mga tanong, at paano kami makontak',
+    rate: 'I-rate ang RemitBridge',
+    rateSub: 'Maganda man o hindi, nakakatulong ang review mo',
     terms: 'Mga tuntunin ng paggamit',
     termsSub: 'Ang mga patakaran sa paggamit ng RemitBridge',
     licenses: 'Mga open-source na lisensya',

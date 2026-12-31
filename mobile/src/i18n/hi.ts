@@ -430,6 +430,8 @@ export const hi: Copy = {
     privacySub: 'हम क्या रखते हैं, और क्या कभी नहीं करते',
     support: 'मदद',
     supportSub: 'सवाल, और हमसे संपर्क कैसे करें',
+    rate: 'RemitBridge को रेट करें',
+    rateSub: 'अच्छा हो या बुरा, आपका रिव्यू मदद करता है',
     terms: 'इस्तेमाल की शर्तें',
     termsSub: 'RemitBridge इस्तेमाल करने के नियम',
     licenses: 'ओपन-सोर्स लाइसेंस',

@@ -1403,3 +1403,5 @@ The name RemitTok stays in English.
 | time.aboutHours | about {n} hours | करीब {n} घंटे | | NEW 2026-12-31; review pending |
 | time.aboutDays | about {n} days | करीब {n} दिन | | NEW 2026-12-31; review pending |
 | time.businessDays | {a} to {b} business days | {a} से {b} कामकाजी दिन | | NEW 2026-12-31; review pending |
+| account.rate | Rate RemitBridge | RemitBridge को रेट करें | | NEW 2026-12-31; review pending |
+| account.rateSub | Good or bad, your review helps | अच्छा हो या बुरा, आपका रिव्यू मदद करता है | | NEW 2026-12-31; review pending |

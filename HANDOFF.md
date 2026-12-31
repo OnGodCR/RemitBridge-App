@@ -20,6 +20,10 @@ India, the Philippines and Mexico, in `site/countries/`, at app.remitbridgelabs.
 - **Left:** press Request indexing for each address in Search Console once Google's daily limit resets.
 Prices would go in `pricesSection()` in `template.mjs`, which lists the rules. To add a country, see the top of `index.mjs`.
 
+## 2026-12-31: the rating box, and a "Rate RemitBridge" row (D339)
+
+On `main` after 1.4.0 was built, so it needs the next app build. The phone's rating sheet now waits for two results on two days, and never shows as the app opens (`mobile/src/lib/rate-app.ts`). Account has a row that opens our page in the App Store or Google Play. Tested in code only. Left: tap the row on both phones, and a fluent reader for its two lines. The new store name and keywords are separate, and wait for Rahul's yes (`marketing/app-store-research.md`, section 9).
+
 ## 2026-12-31: provider links open the page for the route (D332)
 
 On `main` after 1.4.0 was built, so it needs the next app build. The button behind a price card opens, say, Remitly's US to India page (`mobile/src/lib/provider-pages.ts`). Left: tap a few on a phone (Wise, Remitly, Xoom, Western Union, MoneyGram), since no address was opened from the app. The company page still opens the homepage, because it isn't about one route.

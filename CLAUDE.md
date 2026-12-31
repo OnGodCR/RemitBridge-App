@@ -358,6 +358,9 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **Store search ranking (2026-12-31):** 13th for "compare money transfer" on the App Store, not in Google Play's first 30. New name, subtitle and keywords
       are drafted (`marketing/app-store-research.md`, section 9). Left: Angad's yes, then the version after 1.4.0, then the same searches two weeks later.
 
+- [ ] **Rating box and "Rate RemitBridge" (D339, 2026-12-31):** built and tested. Left: the version after 1.4.0, a tap on both phones, and his mother's Hindi for
+      `account.rate` and `account.rateSub`.
+
 - [ ] **Search and AI answers (D320, 2026-12-29):** the app's site now says what the app is to search engines and AI
       assistants (`site/search.mjs`), and both sites tell Bing about new pages daily. Google read both sitemaps
       without errors on 2026-12-31. remitbridge.org (not ours) is first for "remitbridge", the lab second; Google knows of no

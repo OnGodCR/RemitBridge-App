@@ -428,6 +428,8 @@ export const vi: Copy = {
     privacySub: 'Chúng tôi giữ gì, và không bao giờ làm gì',
     support: 'Hỗ trợ',
     supportSub: 'Câu hỏi, và cách liên hệ với chúng tôi',
+    rate: 'Đánh giá RemitBridge',
+    rateSub: 'Khen hay chê, đánh giá của bạn đều có ích',
     terms: 'Điều khoản sử dụng',
     termsSub: 'Các quy định khi dùng RemitBridge',
     licenses: 'Giấy phép mã nguồn mở',
