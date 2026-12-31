@@ -141,9 +141,8 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [ ] Claude: cut the first recordings, with captions and the outro (due 2026-12-30)
 - [x] Claude: scripts for the long videos to March 15, 2026-12-25 (D255)
 - [ ] Claude: the last long script, "What three months of this taught me", from what really happened (due 2027-03-18)
-- [x] Claude: "I saved the money you sent" and "Don't tell your father", 2026-12-31 (D331)
-- [ ] Claude: put those two on the dashboard for his yes (needs the Mac)
-- [ ] Claude: draw "Did it arrive?" and "When are you coming home?"; their voices are recorded (due 2027-01-24)
+- [x] Claude: "I saved the money you sent", "Don't tell your father", "Did it arrive?" and "When are you coming home?", 2026-12-31 (D331)
+- [ ] Claude: put those four on the dashboard for his yes (needs the Mac)
 - [ ] Claude: February and March's AI videos and carousels (due 2027-01-24)
 
 ## Wise's estimates of other providers (D211, 2026-12-23)

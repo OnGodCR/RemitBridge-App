@@ -6,13 +6,13 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
-## 2026-12-31: two AI videos made to be watched, not to teach (D331)
+## 2026-12-31: four AI videos made to be watched, not to teach (D331)
 
-- **"I saved the money you sent" (`2027-01-31-1`) and "Don't tell your father" (`2027-02-07-1`)** are drawn: `marketing/dilemmas/story38.js` and `story45.js`. Their captions and YouTube titles are in the plan. The finished files are in the project's shared files, not on the dashboard yet: putting them there needs `dashboard.py made` and `live` from the Mac. Not posted or scheduled.
+- **"I saved the money you sent" (`2027-01-31-1`), "Don't tell your father" (`2027-02-07-1`), "Did it arrive?" (`2027-02-14-1`) and "When are you coming home?" (`2027-02-21-1`)** are drawn: `story38.js`, `story45.js`, `story52.js` and `story59.js` in `marketing/dilemmas`. Their captions and YouTube titles are in the plan. The finished files are in the project's shared files, not on the dashboard yet: putting them there needs `dashboard.py made` and `live` from the Mac. Not posted or scheduled.
 - **Every AI video through February 25 already has its voice** (recorded December 27 and 28, timings in `cues.js`). From January 28 on they only need drawing. They can now be drawn in the cloud, without the Mac: see `marketing/dilemmas/README.md`.
-- **Next to draw, because they're the same kind:** story 52, "Did it arrive?" (February 14), and 59, "When are you coming home?" (February 21).
+- **That's every "Things parents say" video with a recorded voice.** The next ones of that kind start with "You look thin" (February 28) and need Rahul's yes and a recording.
 - **Six new scripts** wait for Rahul's yes in a Claude Doc (linked in the project thread "Make more engaging AI videos"). None is recorded or in the calendar.
-- **Suggested, not done:** move the two videos up to January 12 and 19 and give January 31 and February 7 to the word explainers planned there.
+- **Suggested, not done:** move the first two videos up to January 12 and 19 and give January 31 and February 7 to the word explainers planned there.
 
 ## 2026-12-31: version 1.4.0 is built, and waits for a yes (D330)
 
