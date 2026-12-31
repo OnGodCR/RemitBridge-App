@@ -181,6 +181,10 @@ export const hi: Copy = {
     minutesAgo: (n) => `${n} मिनट पहले`,
     hoursAgo: (n) => `${n} घंटे पहले`,
     daysAgo: (n) => `${n} दिन पहले`,
+    underAnHour: 'एक घंटे से कम',
+    aboutHours: (n) => `करीब ${n} ${n === 1 ? 'घंटा' : 'घंटे'}`,
+    aboutDays: (n) => `करीब ${n} दिन`,
+    businessDays: (a, b) => `${a} से ${b} कामकाजी दिन`,
   },
 
   language: {
