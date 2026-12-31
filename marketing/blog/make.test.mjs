@@ -1,5 +1,6 @@
 // node --test marketing/blog/make.test.mjs
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import test from 'node:test';
 
 import { ahead, checkHolds, fill, loadPrices, pages } from './make.mjs';
@@ -32,4 +33,12 @@ test('a claim that stopped being true stops the build', () => {
 test('figures come from the prices', () => {
   assert.equal(fill('{{got us-in 500 a}}, {{fee us-in 500 c}}, {{gapusd us-in 500 a c}}, {{asked}}', p), '₹45,000, $0, $10.00, December 29, 2026');
   assert.throws(() => fill('{{got us-in 500 nobody}}', p), /no price/);
+});
+
+test('every picture and video a post shows is on the site', () => {
+  for (const [name, html] of pages()) {
+    for (const [, path] of html.matchAll(/(?:src|poster)="(\/(?:screens|videos)\/[^"]+)"/g)) {
+      assert.ok(existsSync(new URL(`../../site${path}`, import.meta.url)), `${name}: ${path} is missing`);
+    }
+  }
 });

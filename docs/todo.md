@@ -339,6 +339,7 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [x] **Tablet screenshots for Play**: new ones made and sent with the listing, 2026-12-23 (D217, D218).
 - [x] **Tax-help flyer** (2026-12-23): `marketing/flyer/RemitBridge-flyer-uwkc.pdf`, plus a general one.
 
+- [ ] **The blog's Monito page (D321)**: once 1.3.0 is live on Google Play, change its Countries row, which says Android has fewer.
 - [ ] **The blog's price pages (D321)**: written and waiting, with no prices public until Wise says yes.
 - [ ] **Provider permissions**: if still silent by 2026-10-25, find a named partnerships contact at each (log in `docs/outreach/permission-request.md`).
 - [ ] **Run the ChatGPT research task**: `docs/outreach/chatgpt-research-task.md` (providers per route, APIs, terms, official contacts, Xoom's new contact); bring the results to Claude to check and log.
