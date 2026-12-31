@@ -16,7 +16,7 @@ import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useGutter } from '@/hooks/use-gutter';
 import { useIconSize } from '@/hooks/use-icon-size';
 import { useTheme } from '@/hooks/use-theme';
-import { countryIn, useCopy } from '@/i18n';
+import { countryIn, deliveryTimeIn, useCopy } from '@/i18n';
 import { money, moneySpoken, pct } from '@/lib/format';
 import { openPage, writeToUs } from '@/lib/links';
 import { atAmount, fetchProviderWebsite, fetchQuote, type LatestQuote } from '@/lib/quotes';
@@ -159,7 +159,7 @@ export default function QuoteDetail() {
       </View>
 
       <View style={styles.tiles}>
-        {q.delivery_time ? <Tile icon="clock" label={copy.quoteDetail.arrivesIn} value={sentenceCase(q.delivery_time)} /> : null}
+        {q.delivery_time ? <Tile icon="clock" label={copy.quoteDetail.arrivesIn} value={sentenceCase(deliveryTimeIn(copy, q.delivery_time))} /> : null}
         <Tile
           icon="arrow.left.arrow.right"
           label={copy.quoteDetail.rate}

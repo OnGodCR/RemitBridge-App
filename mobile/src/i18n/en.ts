@@ -135,6 +135,11 @@ export const en = {
     minutesAgo: (n: number) => `${n}m ago`,
     hoursAgo: (n: number) => `${n}h ago`,
     daysAgo: (n: number) => `${n}d ago`,
+    // How long a transfer takes, as the engine or a hand check wrote it (deliveryTimeIn).
+    underAnHour: 'under an hour',
+    aboutHours: (n: number) => `about ${n} ${n === 1 ? 'hour' : 'hours'}`,
+    aboutDays: (n: number) => `about ${n} ${n === 1 ? 'day' : 'days'}`,
+    businessDays: (a: number, b: number) => `${a} to ${b} business days`,
   },
 
   language: {

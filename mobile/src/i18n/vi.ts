@@ -179,6 +179,10 @@ export const vi: Copy = {
     minutesAgo: (n) => `${n} phút trước`,
     hoursAgo: (n) => `${n} giờ trước`,
     daysAgo: (n) => `${n} ngày trước`,
+    underAnHour: 'chưa đến một giờ',
+    aboutHours: (n) => `khoảng ${n} giờ`,
+    aboutDays: (n) => `khoảng ${n} ngày`,
+    businessDays: (a, b) => `${a} đến ${b} ngày làm việc`,
   },
 
   language: {
