@@ -6,6 +6,15 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-31: posts checked on every account, and his videos moved two days (D329)
+
+Checked on each platform at about 5 am Pacific. **No finished post was missed**: everything due through December 30 is up on Instagram, Facebook, YouTube and TikTok, and the links are in `posts.json`. The dashboard only looked late because nobody had recorded them. Trial 3 went up December 28 at 6:30 pm; it also went to the Facebook Page, and its Instagram link still has to be found.
+- **Held:** the TikTok copies of the four videos with his face (`2026-12-27-2`, `2026-12-27-4`, `2026-12-28-2`, `2026-12-28-4`). The account gets 0 views, so they wait for Account check, and he posts them from his phone anyway (D309).
+- **YouTube stops after January 2.** `2027-01-03-1` on still has to be uploaded and scheduled. Claude's Chrome tools can't attach a video, so somebody drags the files in from Drive (04 Videos, AI videos).
+- TikTok is scheduled through January 8 (seen in TikTok Studio). Instagram and Facebook should be through January 6; not seen, because Meta Business Suite is signed out in Claude's built-in browser.
+- **RemitTok is behind:** run `feed.py` on the Mac, where the video files are, for `2026-12-29-1` and `2026-12-30-1`.
+- **He films next:** 11 scripts for December 31, on the dashboard under Scripts. The first two go up that day: "Why families often send small amounts frequently" at 4 pm and "You can make an app without writing code" at 7 pm.
+
 ## 2026-12-31: 2,156 more routes (D327)
 
 Everything Wise's API prices: 42 countries to send from, 119 to send to. Turned on in Supabase 2026-12-31, after Angad's yes on a card: `20261231010000_every_wise_route.sql` run and recorded, `whatsapp` redeployed as one bundled file, and a Scrape run started. `remmy` and `scan-receipt` wait for the next app build, because they'd name routes that 1.3.0 doesn't have. It takes about three runs to fill, and people see the routes with the next app build.

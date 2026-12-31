@@ -2,7 +2,7 @@
 
 Based on the [customer research report](customer-research.md) and D231. Angad reads the Google Doc copy (Drive file 1w7-JtuMDNouj4iHNKyvLfUevwetFPaSbkFo-dUffVnE).
 
-Runs December 25, 2026 to March 24, 2027 (D241, D253). Every post, its script and its numbers are in the [dashboard](dashboard/README.md). The same list to read is the [posting calendar](posting-calendar.md).
+Runs December 25, 2026 to March 26, 2027 (D241, D253, D329). Every post, its script and its numbers are in the [dashboard](dashboard/README.md). The same list to read is the [posting calendar](posting-calendar.md).
 
 Four posts a day on TikTok, Instagram, YouTube and Facebook. That is 360 posts.
 

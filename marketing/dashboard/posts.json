@@ -258,10 +258,24 @@
   "title": "Did you eat?"
  },
  "2026-12-29-1": {
-  "made": "2026-12-26T00:36:34-08:00"
+  "made": "2026-12-26T00:36:34-08:00",
+  "links": {
+   "instagram": "https://www.instagram.com/reel/DhidSDlF6jM/",
+   "facebook": "https://www.facebook.com/reel/2311528466080981",
+   "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7724176007971867918",
+   "youtube": "https://www.youtube.com/shorts/yQDkcmgYHzY"
+  },
+  "title": "Remittance"
  },
  "2026-12-30-1": {
-  "made": "2026-12-26T00:38:38-08:00"
+  "made": "2026-12-26T00:38:38-08:00",
+  "links": {
+   "instagram": "https://www.instagram.com/reel/DhlCEyaM4I9/",
+   "facebook": "https://www.facebook.com/reel/2347207702635913",
+   "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7724176322133544205",
+   "youtube": "https://www.youtube.com/shorts/_pJ9ppCcL24"
+  },
+  "title": "$0 fee or $3.99 fee?"
  },
  "2026-12-31-1": {
   "made": "2026-12-26T00:39:33-08:00"
@@ -308,11 +322,23 @@
  },
  "2026-12-29-3": {
   "made": "2026-12-26T01:15:37-08:00",
-  "count": 9
+  "count": 9,
+  "links": {
+   "instagram": "https://www.instagram.com/p/Dhi4rVBNXNi/",
+   "facebook": "https://www.facebook.com/permalink.php?story_fbid=pfbid02jTpVpPudMa1jAX6saFQjox7djbM87f1SQyZ2q338io9yQhw8RXPRUcHouBrM5wBNl&id=61597634147468",
+   "tiktok": "https://www.tiktok.com/@remitbridgelabs/photo/7724177466385894670"
+  },
+  "title": "Why families often send small amounts frequently"
  },
  "2026-12-30-3": {
   "made": "2026-12-26T01:15:38-08:00",
-  "count": 10
+  "count": 10,
+  "links": {
+   "instagram": "https://www.instagram.com/p/DhldeNthtWM/",
+   "facebook": "https://www.facebook.com/permalink.php?story_fbid=pfbid02GytW45KGmMJX12nfY3iPFDwoqbRnGZY6G1XdCNa5ENiyX4HWFbosZaXVz1HWYXNKl&id=61597634147468",
+   "tiktok": "https://www.tiktok.com/@remitbridgelabs/photo/7724177760599543054"
+  },
+  "title": "Remittances as household insurance"
  },
  "2026-12-31-3": {
   "made": "2026-12-26T01:15:38-08:00",
@@ -775,7 +801,24 @@
   "about": "An older video of his with a new first line, shown on Instagram only to people who don't follow us.",
   "face": true
  },
+ "trial-3": {
+  "date": "2026-12-28",
+  "title": "Trial: Did you eat?",
+  "links": {
+   "facebook": "https://www.facebook.com/reel/1040353515197240"
+  },
+  "caption": "How many times did your mom ask you today? The app is free, just look up RemitBridge. #desifamily #brownparents #familyabroad",
+  "slot": "trial",
+  "series": "Trial reel",
+  "about": "\"Did you eat?\" shown again, on Instagram to people who don't follow us. It also went to the Facebook Page. Its Instagram link isn't recorded yet."
+ },
  "2026-12-28-4": {
-  "made": "2026-12-28T16:56:05-08:00"
+  "made": "2026-12-28T16:56:05-08:00",
+  "links": {
+   "youtube": "https://www.youtube.com/shorts/AqMhD55PNV8",
+   "instagram": "https://www.instagram.com/reel/DhhAfTvBBnl/",
+   "facebook": "https://www.facebook.com/reel/2612733775803615"
+  },
+  "title": "Your family gets less than you sent"
  }
 }

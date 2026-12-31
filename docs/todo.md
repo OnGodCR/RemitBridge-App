@@ -13,12 +13,12 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
 - [ ] **Watch one paper video to the end**, with the sound on: the last 8 seconds are the new RemitBridge outro, and Claude can't hear it.
 - [x] **Film 3 short videos**: day one, day two and "Is it free? What's the catch?", 2026-12-26.
-- [ ] **Film 11 short videos** (due 2026-12-26).
-- [ ] **Film 16 short videos** (due 2026-12-27): the rest of the blog posts.
-- [ ] **Film 11 short videos** (due 2026-12-28).
-- [ ] **Film 16 short videos** (due 2026-12-29).
-- [ ] **Film 16 short videos** (due 2026-12-30).
-- [ ] **Film 19 short videos** (due 2026-12-31).
+- [ ] **Film 11 short videos** (due 2026-12-31): the dates below moved on December 31 (D329). The first two go up that day, at 4 pm and 7 pm.
+- [ ] **Film 16 short videos** (due 2027-01-01): the rest of the blog posts.
+- [ ] **Film 11 short videos** (due 2027-01-02).
+- [ ] **Film 16 short videos** (due 2027-01-03).
+- [ ] **Film 16 short videos** (due 2027-01-04).
+- [ ] **Film 19 short videos** (due 2027-01-05).
 - [x] **Allow Claude to record the screen** (2026-12-28): 12 of the 13 app recordings are made and in Drive.
 - [ ] **Check that RemitBridge should see your photos** (due 2026-12-29): it says Full Access on your iPhone now (Settings, Privacy & Security, Photos), and Claude may have set that by accident on December 28. The receipt scan recording, clip 42, waits for your yes.
 - [x] **Film the first software video, "Your family gets less than you sent"** (2026-12-28): about a minute, for 7 pm. It copies a video with 6.3 million views, and the link and script are on the dashboard.
@@ -116,6 +116,10 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [x] Claude: the REMIT reply tested from angad.buildz on Instagram; the DM came in about 10 seconds, 2026-12-25
 - [x] Claude: a new outro in RemitBridge colors on all eight AI videos, 2026-12-25
 - [x] Claude: rewrite January's openings to the hook guide, 2026-12-25 (D251)
+- [x] Claude: every video he is in moved two days later, and the live links recorded, 2026-12-31 (D329)
+- [ ] Claude: upload and schedule YouTube from January 3 (due 2027-01-02): it stops after January 2
+- [ ] Claude: add the December 29 and 30 AI videos to RemitTok with `feed.py`, on the Mac
+- [ ] Claude: TikTok copies of the four videos with his face from December 27 and 28, once Account check is clear; he posts them from his phone (D309)
 - [ ] Claude: captions for February and March (due 2027-01-24)
 - [ ] Claude: thumbnails, once Angad says go
 - [x] Claude: the plan starts December 25, with a calendar, posting times and timing insights, 2026-12-25 (D252, D253)

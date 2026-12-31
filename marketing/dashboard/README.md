@@ -1,6 +1,6 @@
 # The posts dashboard
 
-Every post from December 25, 2026 to March 24, 2027, plus what is already up: its picture, caption, script, links and numbers.
+Every post from December 25, 2026 to March 26, 2027, plus what is already up: its picture, caption, script, links and numbers.
 
 **Open it:** https://remitbridge-posts.vercel.app, on any computer or phone. It is private: Vercel asks Angad to sign in with his own Vercel
 account first. `open.command` opens the same address.
