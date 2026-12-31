@@ -62,6 +62,13 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] Claude, once 1.3.0 is on Google Play: take the Android line out of the site's FAQ, How it works, and two blog posts.
 - [ ] The terms still say "from the United States" only. For the legal review.
 
+## The version after 1.3.0 (D326, 2026-12-31)
+
+- [ ] **Run the alert SQL**: `supabase/migrations/20261231000000_alert_kinds.sql` turns on the three new alerts. Claude can run it after a yes.
+- [ ] **Try the new screens on a phone**: Tools, then Companies, Check bank details and Currency converter.
+- [ ] Hindi: 75 new rows at the end of `docs/translation-review/hi.md` for Angad's mother.
+- [ ] Claude, once that version is live: deploy `remmy`, so it can open the new screens.
+
 ## Getting featured in the stores (2026-12-29)
 
 The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU

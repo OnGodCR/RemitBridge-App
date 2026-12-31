@@ -342,6 +342,9 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       would wipe the reviewer's column. Add new strings as rows by hand instead. The glossary is drafted in
       Hindi (D125); still English in Spanish, Tagalog and Vietnamese.
 
+- [ ] **Features Monito had and we didn't (D326, 2026-12-31):** converter, company pages, "I use this company", bank details check, three new
+      alerts. On main, tested. Left: the alert SQL, the next app build, then `remmy`, a look on both phones, 75 Hindi rows. Steps in `HANDOFF.md`.
+
 - [ ] **Search and AI answers (D320, 2026-12-29):** the app's site now says what the app is to search engines and AI
       assistants (`site/search.mjs`), and both sites tell Bing about new pages daily. Google read both sitemaps
       without errors on 2026-12-31. Left: a SourceForge listing, and a look on 2027-01-12 at whether we show up yet.

@@ -6,6 +6,18 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-31: the features Monito had and we didn't (D326)
+
+On `main`, for the version after 1.3.0. Seen in web renders with made-up prices (light, dark, Hindi on a narrow phone), not on a phone.
+- **New screens:** `converter`, `companies`, `company/[id]`, `bank-details`, all in Tools. "I use this company" is in `mobile/src/lib/my-companies.ts`, on the phone only.
+- **Company standings** (`mobile/src/lib/companies.ts`) are worked out on the phone from `compare_quotes` at 500, bank account to bank account. No new table.
+- **New alerts:** the SQL is written and passes the local database checks, but **isn't live**. Until it runs, the app hides the three new kinds and target alerts work as before. The sender works with both databases.
+To turn it all on:
+1. Run `supabase/migrations/20261231000000_alert_kinds.sql`, record it in the migration history, then run `supabase/tests/rls_smoke.sh`.
+2. Ship the next app build.
+3. Then deploy `remmy`, so it can open the new screens. Not before: older apps don't have them.
+Left: a look on both phones, and 75 new Hindi rows (at the end of `docs/translation-review/hi.md`).
+
 ## 2026-12-31: a draft of the Product Hunt video (D325)
 
 `marketing/launch-video/` makes a 20-second video for the launch page. The MP4 is in the project's shared files, `product-hunt/video/`. Left: Rahul's or Angad's yes, then a link to put on Product Hunt (its page takes videos by link).

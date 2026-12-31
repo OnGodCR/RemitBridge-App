@@ -3300,3 +3300,14 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **Fonts:** EB Garamond for titles and Geist for text, both under the SIL Open Font License and served from our own site, like the others.
 
 **D325. A 20-second Product Hunt video, as a draft** (2026-12-31, picked by Claude while Rahul was away: "Continue working on whatever you can"). From the to-do list made out of the reels. It opens on a made-up receipt instead of a real company's price, because Wise's permission doesn't cover pages outside the app yet, and it uses the market rate from Frankfurter so anyone can check it. The look is the store pictures' (D217). Not posted anywhere. Source and steps: `marketing/launch-video/README.md`.
+
+**D326. The app has what Monito's has, except what we can't check or can't get** (Rahul, 2026-12-31: "Goal is to make the app better than monito so look for every single feature that they have that we don't. We need to add everything"). Read from Monito's site, its app page and its App Store listing that day. Defaults picked by Claude:
+- **Built:** a currency converter, company pages, "I use this company", a bank details check, three more kinds of alert, arrival times on price cards, a week view in rate history, and a button that switches two currencies.
+- **No score out of ten.** Monito rates each company. Ours says how often a company pays the most and how far behind the top price it is, at $500 by bank account, from the prices Compare already shows. A score would be a number we can't verify.
+- **Licenses are looked up, not claimed.** Each company page links to the official register of the country the money is sent from, and never says a company is licensed.
+- **"I use this company" stays on the phone.** It changes one line in Compare and never the order.
+- **Bank numbers never leave the phone** and aren't saved. The app says "No typo found", never that an account is right or whose it is.
+- **A different company has to pay at least 0.25% more** before that alert goes out, so two near-equal companies don't send one every day. A company whose check was missed keeps its place for two days.
+- **No filter by speed.** Wise's API gave a delivery time only for Wise itself on the nine routes tried, so a filter would hide everybody else.
+- **No switch button in Compare.** No route has prices in both directions yet.
+- **Left out because they need a partner, money, a legal decision or people:** card, cash and wallet prices, more companies than Wise covers, exclusive promo codes, user reviews, eSIMs, airtime, bank and card comparisons, more languages, a web version. The full list is in the project's comparison document.
