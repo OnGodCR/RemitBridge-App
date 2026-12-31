@@ -92,6 +92,8 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [ ] **Sign in to Bing Webmaster Tools** (optional): Bing already gets the pages of both sites every day. Its AI Performance page shows which of our pages Copilot quotes.
 - [ ] **Add the app to SourceForge**: free, at sourceforge.net/software/vendors/new. Its money transfer lists come up when someone looks for an app like ours.
 - [x] **Ask Google to add the missing pages** (2026-12-31): 10 asked for, the most Google takes in a day. The app's home page, How it works and 12 of the 18 posts were already on Google.
+- [x] **Other sites called RemitBridge** (D334, 2026-12-31): on Google, "remitbridge" gives remitbridge.org first and the lab second; "remitbridge app" gives our Google Play page first; "remit bridge" gives the lab first. Search Console counts no links to us from other sites.
+- [ ] **Ask Google to read both home pages again** (Claude, January 1): the day's 10 requests were used up.
 - [ ] **Check again on January 12** (Claude): whether searches for remittance comparison apps show us yet, and whether Google has added the 10 pages. If the lab's `/remittok` and its sharding and sidechains posts are still missing, ask for those three.
 
 ## Version 1.2.0
