@@ -189,7 +189,7 @@ function numbersSection(c) {
  *  every page answers it in the open (D337). The answer says the app is ours. */
 const withApp = (c) => [
   c.questions[0],
-  [`Is there an app to check exchange rates from the US to ${c.name}?`, `Yes, ours. RemitBridge shows each company’s exchange rate and fee, and lists them by the ${c.money} that arrive, most first. It’s free on iPhone and Android, with no ads, and you don’t need an account.${c.appsPost ? ` We also compared <a href="/blog/${c.appsPost}">five apps that show the rate</a>.` : ''}`],
+  [`Is there an app to check exchange rates from the US to ${c.name}?`, `Yes, ours. RemitBridge shows each company’s exchange rate and fee, and lists them by the ${c.money} that arrive, most first. It’s free on iPhone and Android, with no ads, and you don’t need an account.${c.appsPost ? ` We also compared <a href="/blog/${c.appsPost}">${c.appsPostSays || 'five apps that show the rate'}</a>.` : ''}`],
   ...c.questions.slice(1),
 ];
 
