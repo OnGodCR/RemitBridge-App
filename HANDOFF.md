@@ -47,7 +47,7 @@ Tested on a throwaway database with the real functions and pages in a browser; n
 
 Eighteen pages and an index at app.remitbridgelabs.org/blog (five added 2026-12-31): eight comparisons (RemitBridge vs Monito, Monito alternatives, and six between companies) and ten about the app. Two posts play a RemitTok video from `site/videos/`, so if `feed.py` ever drops `2026-12-25-1` or `2026-12-26-1`, change those posts. When 1.3.0 is live on Google Play, change the Countries row on the Monito page. The priced Wise vs Remitly replaces the public one if Wise says yes. Write or change a post in `marketing/blog/posts/`, run `node marketing/blog/make.mjs`, and never edit `site/blog/` by hand (CI checks). No company's price is on any of them until Wise says yes. The pages with prices wait in the project's shared files, under `blog-preview/`: `node marketing/blog/make.mjs held <that folder>` builds them.
 
-**New look and a byline (D324, 2026-12-31):** every post says Angad Kochar and has a drawn picture. A new post needs a line in `marketing/blog/covers.mjs`; run that first (it draws only what's missing), then `make.mjs`, which stops if a picture isn't there.
+**New look and a byline (D324, 2026-12-31):** every post says Angad Kochar and has a drawn picture. A new post needs a line in `marketing/blog/covers.mjs`; run that first (it draws only what's missing), then `make.mjs`, which stops if a picture isn't there. The search box and the moving contents list are `site/blog.js`.
 
 ## 2026-12-29: search and AI answers for the app's site (D320)
 

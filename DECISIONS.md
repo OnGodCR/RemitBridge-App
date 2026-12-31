@@ -3295,9 +3295,9 @@ local copy the size of the live table it returned the same rows from 5,900 block
 **D324. The blog names its writer and has its own look** (Rahul, 2026-12-31: "Add my name to the blog posts and make them more likely cluely's website in ui")
 
 - **Name:** every post says Angad Kochar, the name the lab's site already uses, on the page and in what search engines read. A round "AK" stands where a photo could go.
-- **Look, taken from Cluely's blog:** a painted sky behind the title, one large post first, the rest as rows with the name and date, serif titles over small grey text, thin lines, and a picture on every post. Ours keeps the app's green, our logo and our words. Only `/blog` changed; the rest of the site looks as before.
+- **Look, taken from Cluely's blog:** a faded glass tile of our logo over the title, one large dark post first, a search box with filters, then a timeline of posts with a tile, the name and the date. Posts sit on a misty tint with a wide picture, a dark "get the app" card and a contents list beside the text. Ours keeps the app's green, our logo and our words. Only `/blog` changed; the rest of the site looks as before. A first version, made before we could open Cluely's site, had serif titles and a painted sky; it was live for under an hour.
 - **Pictures are drawn, not bought:** `marketing/blog/covers.mjs` draws a landscape with the bridge from our logo and puts our own screens or plain words in front. Company names are plain text, never logos. Shared links show the post's own picture.
-- **Fonts:** EB Garamond for titles and Geist for text, both under the SIL Open Font License and served from our own site, like the others.
+- **Font:** Geist, under the SIL Open Font License and served from our own site, like the others.
 
 **D325. A 20-second Product Hunt video, as a draft** (2026-12-31, picked by Claude while Rahul was away: "Continue working on whatever you can"). From the to-do list made out of the reels. It opens on a made-up receipt instead of a real company's price, because Wise's permission doesn't cover pages outside the app yet, and it uses the market rate from Frankfurter so anyone can check it. The look is the store pictures' (D217). Not posted anywhere. Source and steps: `marketing/launch-video/README.md`.
 

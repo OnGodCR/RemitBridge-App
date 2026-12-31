@@ -7,7 +7,7 @@
 //   node marketing/blog/covers.mjs SLUG ...   draws these
 //
 // Writes site/covers/: SLUG.webp (1600x900), SLUG-small.webp (640x360, for cards), SLUG.jpg
-// (1200x630, for shared links) and hero.webp. Needs Playwright, and Python with Pillow.
+// (1200x630, for shared links). Needs Playwright, and Python with Pillow.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -137,18 +137,17 @@ export const COVERS = {
 };
 
 const page = (seed, light, front, w, h) => `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:G;src:url(${file('fonts/EBGaramond.woff2', 'font/woff2')});font-weight:400 800}
 @font-face{font-family:S;src:url(${file('fonts/Geist.woff2', 'font/woff2')});font-weight:100 900}
 *{box-sizing:border-box;margin:0}body{width:${w}px;height:${h}px;overflow:hidden;position:relative;font-family:S,sans-serif;color:#10191a}
 svg{position:absolute;inset:0}.front{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
-.versus{display:flex;align-items:center;gap:30px;font:500 104px/1 G;letter-spacing:-.02em}
+.versus{display:flex;align-items:center;gap:30px;font:600 92px/1 S;letter-spacing:-.05em}
 .versus span,.small,.card,.words span{background:rgba(255,255,255,.96);border:1.5px solid #fff;box-shadow:0 30px 70px -20px rgba(5,30,40,.5)}
-.versus span{padding:34px 54px 42px;border-radius:36px;white-space:nowrap}.versus i{color:#fff;font-size:76px;text-shadow:0 2px 18px rgba(5,30,40,.55)}
+.versus span{padding:36px 52px 42px;border-radius:36px;white-space:nowrap}.versus i{color:#fff;font-size:64px;font-style:normal;text-shadow:0 2px 18px rgba(5,30,40,.55)}
 .small{font:500 44px/1 S;padding:20px 34px;border-radius:99px;letter-spacing:-.02em}
-.card{border-radius:44px;padding:48px 64px;min-width:560px}.card p{font-size:36px;color:#4d5a5c;letter-spacing:-.01em}.card b{display:block;font:500 150px/1 G;letter-spacing:-.03em;margin-top:8px}.card .q{color:#14705a}.card hr{border:0;border-top:2px solid rgba(16,25,26,.12);margin:28px 0}
+.card{border-radius:44px;padding:48px 64px;min-width:560px}.card p{font-size:36px;color:#4d5a5c;letter-spacing:-.01em}.card b{display:block;font:600 136px/1 S;letter-spacing:-.05em;margin-top:8px}.card .q{color:#14705a}.card hr{border:0;border-top:2px solid rgba(16,25,26,.12);margin:28px 0}
 .phone{position:absolute;top:120px;width:480px;height:1100px;border:13px solid #10191a;border-radius:74px;overflow:hidden;background:#fff;box-shadow:0 50px 100px -20px rgba(5,30,40,.6)}.phone img{width:100%;display:block}
 .chat{width:900px;display:flex;flex-direction:column;gap:24px;font-size:52px;line-height:1.25;letter-spacing:-.02em}.chat p{background:rgba(255,255,255,.94);border-radius:44px 44px 44px 12px;padding:32px 44px;align-self:flex-start;max-width:760px;box-shadow:0 30px 70px -20px rgba(5,30,40,.5)}.chat .me{align-self:flex-end;background:#14705a;color:#fff;border-radius:44px 44px 12px 44px}
-.words{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;width:1200px;font:500 84px/1.1 G}.words span{border-radius:36px;padding:24px 48px 32px}
+.words{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;width:1200px;font:600 74px/1.1 S;letter-spacing:-.04em}.words span{border-radius:36px;padding:24px 48px 32px}
 .remmy{width:560px;filter:drop-shadow(0 40px 50px rgba(3,20,25,.55))}
 </style>${landscape(seed, light, w, h)}<div class="front">${front}</div>`;
 
@@ -156,15 +155,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const posts = readdirSync(join(HERE, 'posts')).map((f) => f.replace(/\.html$/, ''));
   for (const slug of posts) if (!COVERS[slug]) throw new Error(`${slug} has no picture: add it to COVERS`);
   const asked = process.argv.slice(2);
-  const names = asked[0] === 'all' ? ['hero', ...posts] : asked.length ? asked : ['hero', ...posts].filter((s) => !existsSync(join(OUT, `${s}.webp`)));
+  const names = asked[0] === 'all' ? [...posts] : asked.length ? asked : posts.filter((s) => !existsSync(join(OUT, `${s}.webp`)));
   const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? 'playwright');
   mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
   await Promise.all(Array.from({ length: 3 }, async () => {
     const tab = await browser.newPage();
     for (let slug; (slug = names.shift()); ) {
-      const [w, h] = slug === 'hero' ? [2400, 1100] : [1600, 900];
-      const [light, front] = slug === 'hero' ? ['day', ''] : COVERS[slug];
+      const [w, h] = [1600, 900];
+      const [light, front] = COVERS[slug];
       const png = join(tmpdir(), `cover-${slug}.png`);
       await tab.setViewportSize({ width: w, height: h });
       await tab.setContent(page(slug, light, front, w, h));
@@ -176,9 +175,8 @@ from PIL import Image
 png, out, slug = sys.argv[1:]
 im = Image.open(png).convert('RGB')
 im.save(f'{out}/{slug}.webp', quality=80, method=6)
-if slug != 'hero':
-    im.resize((640, 360), Image.LANCZOS).save(f'{out}/{slug}-small.webp', quality=80, method=6)
-    im.resize((1200, 675), Image.LANCZOS).crop((0, 22, 1200, 652)).save(f'{out}/{slug}.jpg', quality=82, optimize=True)
+im.resize((640, 360), Image.LANCZOS).save(f'{out}/{slug}-small.webp', quality=80, method=6)
+im.resize((1200, 675), Image.LANCZOS).crop((0, 22, 1200, 652)).save(f'{out}/{slug}.jpg', quality=82, optimize=True)
 `, png, OUT, slug]);
       rmSync(png);
       console.log(slug);

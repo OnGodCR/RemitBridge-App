@@ -135,10 +135,10 @@ ${published ? `<meta name="author" content="${AUTHOR}">\n<meta property="article
 <!--HEAD-->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="preload" href="/fonts/EBGaramond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog.css">
+<script src="/blog.js" defer></script>
 </head>
 <body class="blog${published ? '' : ' front'}">
 <header><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>RemitBridge</a><nav><a href="/about">About</a><a href="/lab">Full lab</a><a href="/blog">Blog</a><a href="/support">Support</a><a class="cta" href="/#get">Get the app</a></nav></div></header>
@@ -150,14 +150,21 @@ ${main}
 
 const BADGES = `<div class="badges"><a class="appstore" href="https://apps.apple.com/us/app/remitbridge/id6828251107"><img src="/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a><a class="play" href="https://play.google.com/store/apps/details?id=org.remitbridgelabs.app"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a></div>`;
 
-const TAG = { compare: 'Comparison', app: 'The app' };
+const TAG = { compare: 'Comparisons', app: 'The app' };
 const shortDate = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const month = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const picture = (x, { small = false, eager = false } = {}) => `<img src="/covers/${x.cover}${small ? '-small' : ''}.webp" alt="" width="${small ? 640 : 1600}" height="${small ? 360 : 900}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
-const initials = AUTHOR.split(' ').map((w) => w[0]).join('');
-const byline = (x) => `<p class="byline"><span class="face" aria-hidden="true">${initials}</span><b>${AUTHOR}</b><span${x.modified > x.published ? ' class="old"' : ''}>${longDate(x.published)}</span>${x.modified > x.published ? `<span>Updated ${longDate(x.modified)}</span>` : ''}<span>${x.minutes} min read</span></p>`;
-const card = (x) => `<li><a href="/blog/${x.slug}">${picture(x, { small: true })}<b>${x.h1}</b><span>${x.description}</span></a></li>`;
-const row = (x) => `<li><a href="/blog/${x.slug}">${picture(x, { small: true })}<b>${x.h1}</b><span>${AUTHOR}</span><time datetime="${x.published}">${shortDate(x.published)}</time></a></li>`;
-const getApp = (line) => `<section class="get"><h2>Check it before you send</h2><p>${line}</p>${BADGES}</section>`;
+const writer = `<span class="who"><span class="face" aria-hidden="true">${AUTHOR.split(' ').map((w) => w[0]).join('')}</span>${AUTHOR}</span>`;
+const byline = (x) => `<p class="byline">${writer}<span>${x.modified > x.published ? `Updated ${shortDate(x.modified)}, ${x.modified.slice(0, 4)}` : longDate(x.published)}</span><span>${x.minutes} min read</span></p>`;
+const card = (x) => `<li><a href="/blog/${x.slug}">${picture(x, { small: true })}<div><small>${longDate(x.published)} · ${x.minutes} min read</small><b>${x.h1}</b><p>${x.description}</p><span class="tag">${TAG[x.kind]}</span></div></a></li>`;
+const icon = (paths) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const ICON = {
+  compare: icon('<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>'),
+  app: icon('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>'),
+};
+const row = (x) => `<li data-kind="${x.kind}"><a href="/blog/${x.slug}"><span class="tile ${x.kind}">${ICON[x.kind]}</span><span class="what"><b>${x.h1}</b><span>${writer}<time datetime="${x.published}">${shortDate(x.published)}</time></span></span></a></li>`;
+const MARK = '<svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>';
+const getApp = (line) => `<section class="get"><span class="mark">${MARK}</span><h2>Check it before you send</h2><p>${line}</p>${BADGES}</section>`;
 
 /** Every h2 gets an id, and the list beside the text is made from them. */
 function contents(body) {
@@ -167,7 +174,7 @@ function contents(body) {
     list.push(`<li><a href="#${id}">${text}</a></li>`);
     return `<h2 id="${id}">${text}</h2>`;
   });
-  return { html, list: `<aside class="toc" aria-label="On this page"><p>On this page</p><ol>${list.join('')}</ol></aside>` };
+  return { html, list: `<nav class="toc" aria-label="On this page"><p>On this page</p><ol>${list.join('')}</ol></nav>` };
 }
 
 const day = (iso) => iso.slice(0, 10);
@@ -203,36 +210,37 @@ export function pages(held) {
   for (const x of posts) {
     const { html, list } = contents(x.body);
     out.set(`${x.slug}.html`, shell({ ...x, main: `<main class="post">
-<div class="top">
-<p class="tag"><a href="/blog">Blog</a><span>${TAG[x.kind]}</span></p>
+<p class="tags"><a class="tag" href="/blog">${TAG[x.kind]}</a></p>
 <h1>${x.h1}</h1>
-<p class="dek">${x.description}</p>
 ${byline(x)}
-</div>
+<p class="dek">${x.description}</p>
 <div class="cover">${picture(x, { eager: true })}</div>
 <div class="read">
-${list}
 <article class="sheet">
 ${html}
 </article>
+<aside><div class="try"><p>See what arrives before you send</p><a href="/#get">Get the free app</a></div>${list}</aside>
 </div>
-${getApp(`${x.holds ? 'The prices above are from one day. ' : ''}Type your amount in the app and see what would arrive. It’s free, there are no ads, and you don’t need an account to compare.`)}
-<section class="more"><h2>Read next</h2><ul>${x.related.map(find).map(card).join('')}</ul></section>
+<section class="more"><p>Other posts</p><h2>Read next</h2><ul>${x.related.map(find).map(card).join('')}</ul></section>
+${getApp(`${x.holds ? 'The prices above are from one day. ' : ''}Type your amount and see how much would get there. It’s free, with no ads, and you don’t need an account.`)}
 </main>` }));
   }
-  const order = (kind) => posts.filter((x) => x.kind === kind).sort((a, b) => a.order - b.order);
   const first = find('check-before-you-send');
+  // Newest first; posts from the same day keep the order in their headers, comparisons before the app.
+  const rest = posts.filter((x) => x !== first).sort((a, b) => b.published.localeCompare(a.published) || b.kind.localeCompare(a.kind) || a.order - b.order);
+  const months = [...Map.groupBy(rest, (x) => month(x.published))];
   out.set('index.html', shell({
     title: 'Blog: money transfer apps compared',
     description: 'Honest comparisons of money transfer apps, and how to use RemitBridge to see what arrives before you send.',
     modified: posts.map((x) => x.modified).sort().at(-1),
-    main: `<div class="sky"><img src="/covers/hero.webp" alt="" width="2400" height="1100" fetchpriority="high"><div><h1>Blog</h1><p>How to get more of your money home.</p></div></div>
-<main class="list">
-<a class="lead" href="/blog/${first.slug}">${picture(first, { eager: true })}<div><p class="tag"><span>Start here</span><span>${first.minutes} min read</span></p><h2>${first.h1}</h2><p>${first.description}</p><p class="go">Read the post</p></div></a>
-<section><h2>Compared</h2><p>No company here pays us.</p><ul>${order('compare').map(row).join('')}</ul></section>
-<section><h2>The app</h2><p>What it does, and what it doesn’t.</p><ul>${order('app').filter((x) => x !== first).map(row).join('')}</ul></section>
-<p class="lab">Looking for the research? That’s on <a href="https://www.remitbridgelabs.org/blog">the lab’s own blog</a>.</p>
-${getApp('Pick a country, type an amount, and see how much each company would get there. It’s free, with no ads and no account needed.')}
+    main: `<main class="list">
+<div class="open"><span class="mark ghost">${MARK}</span><h1>Blog</h1><p>Money transfer apps compared, and how to get more of your money home.</p></div>
+<a class="lead" href="/blog/${first.slug}">${picture(first, { eager: true })}<div><p><span class="tag">Start here</span><small>${longDate(first.published)}</small><small>${first.minutes} min read</small></p><h2>${first.h1}</h2><span class="go">Read the post</span></div></a>
+<div class="find" hidden><input type="search" placeholder="Search posts" aria-label="Search posts"><div role="group" aria-label="Show"><button type="button" data-kind="" aria-pressed="true">All</button>${Object.entries(TAG).map(([kind, name]) => `<button type="button" data-kind="${kind}" aria-pressed="false">${ICON[kind]}${name}</button>`).join('')}</div></div>
+${months.map(([name, list]) => `<section><h2>${name}</h2><ul>${list.map(row).join('')}</ul></section>`).join('\n')}
+<p class="none" role="status" hidden>No posts match that.</p>
+<p class="lab">No company here pays us. Looking for our research? It’s on <a href="https://www.remitbridgelabs.org/blog">the lab’s own blog</a>.</p>
+${getApp('Pick a country, type an amount, and see how much each company would get there. It’s free, with no ads, and you don’t need an account.')}
 </main>` }));
   return out;
 }
