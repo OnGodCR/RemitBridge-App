@@ -3341,7 +3341,7 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **On Google Play, 1.4.0 (19) takes the place of 1.3.0 (18)**, which never got its file. Rahul drags in one file instead of two, and nobody on Android misses anything: 1.4.0 holds all of 1.3.0.
 - **Neither store gets it for review without Rahul's yes.** The iPhone build is in App Store Connect only so he can try it in TestFlight.
 - **The three new alerts stay hidden** until their SQL runs (D326). The build works either way, so it doesn't wait for that.
-- **"More than 100 countries" and "more than 30"** in the store text are rounded well below what's set up (118 and 42), because a route shows only once it has a checked price.
+- **"More than 100 countries" and "more than 30"** in the store text are rounded well below what's set up (118 and 42), because a route shows only once it has a checked price. Counted in the live database at 14:06 UTC that day: 118 countries from the US, 42 to send from, and 2,283 of 2,291 routes with a price.
 - **Store pictures in Spanish, Vietnamese and Hindi**, drawn from the app in each language. Before this those pages showed English pictures.
 
 **D331. New AI videos are made to be watched first, not to teach** (Rahul, 2026-12-31: "make them more engaging than educational. Analyze the ones that went viral and base the posts scripts off that"). What the first six showed on December 31: "Did you eat?" had 1,071 views on YouTube and 475 on Instagram, "Dad says stop sending" 152 and 364, and the word and fee explainers 2 to 42 on YouTube. Six videos is a small sample. Defaults picked by Claude:

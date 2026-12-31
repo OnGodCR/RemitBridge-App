@@ -19,6 +19,7 @@ resume. Update it at the end of every working session.
 **Nothing was submitted.** Both builds are from commit a51e894: **iPhone 1.4.0 (22)** is uploaded to App Store Connect, for TestFlight. **Android 1.4.0 (19)** is on expo.dev, build e0251957, and Expo keeps the file about a month. All 949 tests, the type check and lint pass. No native package changed since 1.3.0. Seen in web renders with that day's real prices, in five languages, not on a phone.
 - **Fixed on the way:** arrival times ("about 3 hours") stayed in English in the other four languages.
 - **Ready:** store text in four languages (`mobile/store.config.json`, and `docs/store/listing.md` for Google Play and App Review), and store pictures in four languages (`marketing/store-pictures/pictures`).
+- **The country counts in the text are true:** 2,283 of the 2,291 routes had a price in the live database at 14:06 UTC, so 118 countries from the US and 42 to send from. Eight routes still have none.
 - **Google Play:** put 19 in the open draft instead of 18, and change the draft's name and notes to 1.4.0.
 Order once Rahul says yes: (1) the alert SQL, its own yes; (2) App Store: sign in to App Store Connect, add version 1.4.0, choose build 22, paste the text and pictures, submit; (3) Google Play: drag 19 in, new notes, description and pictures, submit; (4) when it's live, deploy `remmy` and `scan-receipt`; (5) when it's on Google Play too, take the Android line out of the site and the two blog posts, and give both the new country counts.
 
