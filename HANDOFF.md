@@ -6,6 +6,14 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-31: version 1.4.0 is built, and waits for a yes (D330)
+
+**Nothing was submitted.** Both builds are from commit a51e894: **iPhone 1.4.0 (22)** is uploaded to App Store Connect, for TestFlight. **Android 1.4.0 (19)** is on expo.dev, build e0251957, and Expo keeps the file about a month. All 949 tests, the type check and lint pass. No native package changed since 1.3.0. Seen in web renders with that day's real prices, in five languages, not on a phone.
+- **Fixed on the way:** arrival times ("about 3 hours") stayed in English in the other four languages.
+- **Ready:** store text in four languages (`mobile/store.config.json`, and `docs/store/listing.md` for Google Play and App Review), and store pictures in four languages (`marketing/store-pictures/pictures`).
+- **Google Play:** put 19 in the open draft instead of 18, and change the draft's name and notes to 1.4.0.
+Order once Rahul says yes: (1) the alert SQL, its own yes; (2) App Store: sign in to App Store Connect, add version 1.4.0, choose build 22, paste the text and pictures, submit; (3) Google Play: drag 19 in, new notes, description and pictures, submit; (4) when it's live, deploy `remmy` and `scan-receipt`; (5) when it's on Google Play too, take the Android line out of the site and the two blog posts, and give both the new country counts.
+
 ## 2026-12-31: posts checked on every account, and his videos moved two days (D329)
 
 Checked on each platform at about 5 am Pacific. **No finished post was missed**: everything due through December 30 is up on Instagram, Facebook, YouTube and TikTok, and the links are in `posts.json`. The dashboard only looked late because nobody had recorded them. Trial 3 went up December 28 at 6:30 pm; it also went to the Facebook Page, and its Instagram link still has to be found.

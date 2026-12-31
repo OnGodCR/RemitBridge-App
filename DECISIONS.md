@@ -3334,3 +3334,12 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **Filming starts again December 31**, one session a day through January 5, the same sessions as before.
 - **December 29 and 30 have two posts**, and a blog post's carousel now goes up two days before the video about it.
 - The rule is `push_back` in `marketing/calendar/plan.py`. The moved posts took their new days as ids, captions and YouTube titles included. None had an edit or an approval on the dashboard, so nothing of his was left behind.
+
+**D330. The next version is 1.4.0, built but not sent** (Rahul, 2026-12-31: "Find more needs and take action on them overnight... If something absolutely needs my approval, get everything ready but don't push it yet"). It has what was on `main` after 1.3.0: every route Wise prices (D327), the converter, company pages, "I use this company" and the bank details check (D326), and the alert and spinner fixes (D323). Defaults picked by Claude:
+
+- **1.4.0, not 1.3.1**, because it adds screens and countries.
+- **On Google Play, 1.4.0 (19) takes the place of 1.3.0 (18)**, which never got its file. Rahul drags in one file instead of two, and nobody on Android misses anything: 1.4.0 holds all of 1.3.0.
+- **Neither store gets it for review without Rahul's yes.** The iPhone build is in App Store Connect only so he can try it in TestFlight.
+- **The three new alerts stay hidden** until their SQL runs (D326). The build works either way, so it doesn't wait for that.
+- **"More than 100 countries" and "more than 30"** in the store text are rounded well below what's set up (118 and 42), because a route shows only once it has a checked price.
+- **Store pictures in Spanish, Vietnamese and Hindi**, drawn from the app in each language. Before this those pages showed English pictures.
