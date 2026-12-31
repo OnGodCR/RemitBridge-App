@@ -3287,3 +3287,7 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **Limits:** 5 sign-ups an hour from one network address, 3 emails a day to one person, 40 a day in all, because Resend's free plan sends 100 a day and sign-in codes share it. The same plan means an issue to more than about 100 people needs a paid one.
 - **Our own list, not Resend's Audiences**, so addresses stay in one database and the app's rules for deleting them hold.
 - **The form goes live only after its SQL and functions do.** Until then it waits on the branch `claude/project-thread-s8yeiu`.
+
+**D323. Compare stays on the route it was opened on** (Rahul, 2026-12-31: "Continue working on whatever you can"; the bug came from the code review of December 29). Compare offers only routes with prices (D190), from a list the phone keeps from its last launch. An alert goes out when a route's prices come back, so that list could still miss the route, and the tap then opened another country's prices without saying so. Defaults picked by Claude:
+- **The route Compare is opened on is always offered**, from a rate alert, a saved comparison or anywhere else. If it really has no prices, the screen says so instead of showing another country.
+- **Everything else still follows D190**: the pickers add no other route without prices.

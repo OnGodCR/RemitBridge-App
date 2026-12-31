@@ -1,9 +1,8 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
-  AppState,
   Keyboard,
   RefreshControl,
   ScrollView,
@@ -22,6 +21,7 @@ import { CountrySelect } from '@/components/select-field';
 import { AppText, Button, Segmented, TextLink, useLargeText } from '@/components/ui';
 import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useGutter } from '@/hooks/use-gutter';
+import { useQuotes } from '@/hooks/use-quotes';
 import { useTheme } from '@/hooks/use-theme';
 import { useTypedNumber } from '@/hooks/use-typed-number';
 import { announce } from '@/lib/announce';
@@ -32,9 +32,9 @@ import { agoIn, useCopy, useLanguage } from '@/i18n';
 import { currencySymbol, money } from '@/lib/format';
 import { prefs } from '@/lib/prefs';
 import { fundingWord } from '@/lib/receipt-format';
-import { atAmount, fetchQuotes, type QuotesResult, type ShownQuote } from '@/lib/quotes';
+import { atAmount, type QuotesResult, type ShownQuote } from '@/lib/quotes';
 import { alertStart } from '@/lib/rate-alerts';
-import { checkedAmountFor, ROUTES, routeFor, type DeliveryMethod, type Route } from '@/lib/routes';
+import { checkedAmountFor, ROUTES, routeFor, type DeliveryMethod } from '@/lib/routes';
 import { askForRating } from '@/lib/rate-app';
 import { track } from '@/lib/track';
 import { readTyped } from '@/lib/typed-number';
@@ -63,8 +63,11 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
   // Only countries and ways of receiving that have prices right now (D190): nothing to pick
   // that would come back empty.
   const availability = useAvailability();
+  // The one exception is the route Compare was opened on (a rate alert, a saved comparison):
+  // the list can be from the last launch and miss a route whose prices just came back, and
+  // showing another country's prices instead would be wrong (D323).
   const live = availableRoutes(availability);
-  const shown = live.length ? live : ROUTES;
+  const shown = live.length ? ROUTES.filter((r) => live.includes(r) || r.id === initial.routeId) : ROUTES;
   const start =
     shown.find((r) => r.id === initial.routeId) ?? shown.find((r) => r.id === prefs.homeRoute()) ?? shown[0];
   const [from, setFrom] = useState(() => start.id.split('-')[0].toUpperCase());
@@ -200,66 +203,6 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
       <StatusBarShield />
     </View>
   );
-}
-
-const REFETCH_AFTER_MS = 2 * 60 * 1000;
-
-/**
- * The prices for a route, amount and method. Fetched for the checked amount at or below
- * what was typed, so typing only refetches when it crosses into another checked amount.
- * Nothing is fetched for a route we don't cover. Prices are checked every few hours, so
- * coming back to the tab or the app refetches quietly when the last load is over
- * REFETCH_AFTER_MS old; otherwise a screen left open would keep showing old prices.
- */
-function useQuotes(route: Route | undefined, checked: number, method: DeliveryMethod) {
-  const [loaded, setLoaded] = useState<{ key: string; result: QuotesResult } | null>(null);
-  const [refreshing, setRefreshing] = useState(false);
-  const key = route ? `${route.id}|${checked}|${method}` : null;
-  const loadedAt = useRef(0);
-
-  useEffect(() => {
-    if (!route) return;
-    let live = true;
-    fetchQuotes(route.id, checked, method).then((r) => {
-      if (!live) return;
-      setLoaded({ key: `${route.id}|${checked}|${method}`, result: r });
-      loadedAt.current = Date.now();
-      // Metrics (D31): the choice and how many prices came back, never the amount typed.
-      track('comparison_run', {
-        route: route.id,
-        checked_amount: checked,
-        method,
-        quotes: r.kind === 'ok' ? r.standing.length : 0,
-      });
-    });
-    return () => {
-      live = false;
-    };
-  }, [route, checked, method]);
-
-  const refresh = async () => {
-    if (!route || !key) return;
-    setRefreshing(true);
-    setLoaded({ key, result: await fetchQuotes(route.id, checked, method) });
-    loadedAt.current = Date.now();
-    setRefreshing(false);
-  };
-
-  const refetchIfOld = useCallback(() => {
-    if (!route || !loadedAt.current || Date.now() - loadedAt.current < REFETCH_AFTER_MS) return;
-    loadedAt.current = Date.now();
-    fetchQuotes(route.id, checked, method).then((r) =>
-      setLoaded({ key: `${route.id}|${checked}|${method}`, result: r }),
-    );
-  }, [route, checked, method]);
-
-  useFocusEffect(refetchIfOld);
-  useEffect(() => {
-    const sub = AppState.addEventListener('change', (s) => s === 'active' && refetchIfOld());
-    return () => sub.remove();
-  }, [refetchIfOld]);
-
-  return { result: key && loaded?.key === key ? loaded.result : null, refresh, refreshing };
 }
 
 function Results({

@@ -3,8 +3,15 @@
 This file shows where the project stands right now. Read it first when you
 resume. Update it at the end of every working session.
 
-**Last updated:** 2026-12-29 (see the sections just below; the older status after them is kept for history)
+**Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
+
+## 2026-12-31: a stuck Compare spinner and alerts that opened the wrong country (D323)
+
+On `main`, for the version after 1.3.0; nothing to run on the server.
+- **Stuck spinner:** a refresh that ended after someone changed the country replaced the new prices, and Compare kept loading. Late answers are now dropped (`mobile/src/hooks/use-quotes.ts`, moved out of the Compare screen so it can be tested).
+- **Alert taps:** the review thought a tap with the app closed lost its route. It doesn't: with the real root layout and tabs, the router holds the tap until the app is ready, on iPhone and Android code. The real fault was the kept list of routes (D323).
+Left: tap a real alert on a phone with the app closed.
 
 ## 2026-12-29: newsletter sign-ups on the website (D322), built, not live
 
