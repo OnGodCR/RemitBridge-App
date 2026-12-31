@@ -129,6 +129,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-01-29-4: Ask your AI how somebody could abuse your app, before somebody does. #buildwithai #appsecurity #coding
 2027-01-30-3: The World Bank says sending $200 home costs 6.36% on average, and that’s $12.72. #remittances #sendingmoney #immigrantfamily
 2027-01-30-4: Would you delete something that made you $50,000 a day? #flappybird #gamedev #tech
+2027-01-31-1: Go check your mom's drawer, because I bet it's all still in there. #immigrantparents #brownparents #familyabroad
 2027-01-31-3: Do you use your bank or an app when you send money home? #sendingmoney #banking #immigrantfamily
 2027-01-31-4: What laptop are you using, because mine has 8 gigs of memory? #coding #buildwithai #studentdeveloper
 2027-02-01-3: You can check if your app’s exchange rate is fair in like a minute. #exchangerate #sendingmoney #moneytips
@@ -142,6 +143,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-02-05-3: Tết is on Saturday, so check if your family can get the money before you send it. #tet #vietnam #vietnameseamerican
 2027-02-05-4: I'm not a lawyer, but don't get stuck at the end because of two pages. #appdev #coding #startup
 2027-02-06-3: The World Bank says sending $200 cost 4.85% on a phone and 7.16% at a counter in early 2025. #remittances #sendingmoney #moneytips
+2027-02-07-1: What did your mom tell you not to tell your dad? #immigrantparents #brownparents #desifamily
 2027-02-07-3: Do you pay with your debit card or your bank account when you send money home? #sendingmoney #debitcard #moneytips
 2027-02-07-4: Save this for when your app needs to send its first email. #coding #appdev #freetools
 2027-02-08-3: Get these 5 things ready before you send money home for the first time. #sendingmoney #immigrantfamily #moneytips
