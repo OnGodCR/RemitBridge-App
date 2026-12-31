@@ -7,7 +7,7 @@ import { AppText, Card } from '@/components/ui';
 import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useIconSize } from '@/hooks/use-icon-size';
 import { useTheme } from '@/hooks/use-theme';
-import { useCopy } from '@/i18n';
+import { deliveryTimeIn, useCopy } from '@/i18n';
 import { money, moneySpoken } from '@/lib/format';
 import type { LatestQuote, ShownQuote } from '@/lib/quotes';
 import { GrowIn } from '@/components/motion-views';
@@ -39,7 +39,7 @@ export function QuoteCard({
   const q = quote;
   const estimate = q.basedOn !== null ? copy.quote.estimatedFrom(money(q.basedOn, q.send_currency).replace('.00', '')) : null;
   // How long it takes, when the company's price comes with it.
-  const speed = q.delivery_time ? `${copy.quoteDetail.arrivesIn}: ${q.delivery_time}` : null;
+  const speed = q.delivery_time ? `${copy.quoteDetail.arrivesIn}: ${deliveryTimeIn(copy, q.delivery_time)}` : null;
   const small = useIconSize(13);
   const spoken = `${moneySpoken(q.amount_received, q.receive_currency)} ${copy.quote.arrives}, ${moneySpoken(q.total_cost, q.send_currency)} ${copy.quote.cost}${speed ? `. ${speed}` : ''}${estimate ? `. ${estimate}` : ''}${mine ? `. ${copy.companies.youUse}` : ''}`;
   const ink = featured ? t.heroText : t.text;

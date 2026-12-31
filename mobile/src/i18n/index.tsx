@@ -101,6 +101,20 @@ export function agoIn(copy: Copy, iso: string, now: Date = new Date()): string {
   return copy.time.daysAgo(Math.round(hours / 24));
 }
 
+/**
+ * How long a transfer takes. The prices carry it as English words: "about 3 hours" and "under an
+ * hour" from Wise (engine/…/adapters/wise.py), "0 to 4 Business days" from hand checks. Those
+ * are said in the person's language; anything else is shown as the company wrote it.
+ */
+export function deliveryTimeIn(copy: Copy, words: string): string {
+  if (/^under an hour$/i.test(words)) return copy.time.underAnHour;
+  const about = /^about (\d+) (hour|day)s?$/i.exec(words);
+  if (about) return (about[2].toLowerCase() === 'hour' ? copy.time.aboutHours : copy.time.aboutDays)(Number(about[1]));
+  const range = /^(\d+)(?: to |-)(\d+) business days$/i.exec(words);
+  if (range) return copy.time.businessDays(Number(range[1]), Number(range[2]));
+  return words;
+}
+
 /** "Sep 29, 2026" in the current language, for a YYYY-MM-DD day, without time-zone drift. */
 export function dayIn(language: Language, day: string): string {
   const [y, m, d] = day.split('-').map(Number);

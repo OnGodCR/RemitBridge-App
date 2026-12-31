@@ -45,7 +45,7 @@
   .shelf .big .pic { border-radius: 26px; }
   .shelf .big b { font-size: 26px; letter-spacing: -0.035em; line-height: 1.18; }
 }
-.lab-note { margin: 88px 0 40px; text-align: center; color: var(--muted); }
+.lab-note { margin: 88px auto 40px; text-align: center; color: var(--muted); }
 
 /* A post. */
 .blog-top.post h1 { max-width: 19ch; font-size: clamp(36px, 5.2vw, 62px); line-height: 1.05; }

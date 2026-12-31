@@ -180,6 +180,10 @@ export const es: Copy = {
     minutesAgo: (n) => `hace ${n} min`,
     hoursAgo: (n) => `hace ${n} h`,
     daysAgo: (n) => `hace ${n} ${n === 1 ? 'día' : 'días'}`,
+    underAnHour: 'menos de una hora',
+    aboutHours: (n) => (n === 1 ? 'alrededor de 1 hora' : `unas ${n} horas`),
+    aboutDays: (n) => (n === 1 ? 'alrededor de 1 día' : `unos ${n} días`),
+    businessDays: (a, b) => `de ${a} a ${b} días hábiles`,
   },
 
   language: {

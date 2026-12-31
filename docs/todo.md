@@ -55,19 +55,23 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 - [x] Claude: new builds, 21 for iPhone and 18 for Android, 2026-12-29 (D319).
 - [x] **1.3.0 (21) sent to Apple**, 2026-12-29. Live on the App Store by 2026-12-30.
-- [ ] **You: drag the Android file into Google Play** (due 2026-12-29). The release draft is filled in. Then Claude sends it for review.
+- [ ] **You: drag the Android file into Google Play**. Use 1.4.0 (19) instead of 1.3.0 (18): it holds everything 1.3.0 had (D330).
 - [ ] **You: try 1.3.0 on an iPhone**, now that it's out: compare from Canada or the UK, tap a price, and open the provider's website.
 - [ ] Hindi: the new store text (`mobile/store.config.json`, What's New and two lines of the description) for Angad's mother.
 - [x] Claude: the site says iPhone compares more than 50 countries, 2026-12-31.
 - [ ] Claude, once 1.3.0 is on Google Play: take the Android line out of the site's FAQ, How it works, and two blog posts.
 - [ ] The terms still say "from the United States" only. For the legal review.
 
-## The version after 1.3.0 (D326, 2026-12-31)
+## Version 1.4.0 (D326, D327, D330, 2026-12-31)
 
+- [x] Claude: builds 22 for iPhone and 19 for Android, tests, store text and pictures in four languages, 2026-12-31.
+- [x] Rahul said yes to sending 1.4.0 to both stores, and signed in to App Store Connect, 2026-12-31.
+- [ ] **You: drop the new pictures into both stores**, after the Android file. Then Claude sends both for review.
+- [ ] Hindi: What's New, the new lines of the description and the picture captions (`marketing/store-pictures/scenes.mjs`) for Angad's mother.
 - [ ] **Run the alert SQL**: `supabase/migrations/20261231000000_alert_kinds.sql` turns on the three new alerts. Claude can run it after a yes.
 - [ ] **Try the new screens on a phone**: Tools, then Companies, Check bank details and Currency converter.
 - [ ] Hindi: 75 new rows at the end of `docs/translation-review/hi.md` for Angad's mother.
-- [ ] Claude, once that version is live: deploy `remmy`, so it can open the new screens.
+- [ ] Claude, once that version is live: deploy `remmy` and `scan-receipt`, so they know the new screens and routes.
 
 ## Getting featured in the stores (2026-12-29)
 
@@ -80,7 +84,7 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [ ] **You: delete the December 25 Google Play review from Angad's own account**, because Google's rules don't allow reviewing your own app.
 - [ ] The Eid, Holi and Easter videos go up in RemitTok in March: Apple's text promises them.
 
-## Country pages for Google (D330, 2026-12-31)
+## Country pages for Google (D333, 2026-12-31)
 
 - [x] India, the Philippines and Mexico built, with sources, as a private preview (2026-12-31).
 - [ ] Rahul: say yes to publishing them, and whether they should ever show companies' prices.
@@ -143,6 +147,8 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [ ] Claude: cut the first recordings, with captions and the outro (due 2026-12-30)
 - [x] Claude: scripts for the long videos to March 15, 2026-12-25 (D255)
 - [ ] Claude: the last long script, "What three months of this taught me", from what really happened (due 2027-03-18)
+- [x] Claude: "I saved the money you sent", "Don't tell your father", "Did it arrive?" and "When are you coming home?", 2026-12-31 (D331)
+- [ ] Claude: put those four on the dashboard for his yes (needs the Mac)
 - [ ] Claude: February and March's AI videos and carousels (due 2027-01-24)
 
 ## Wise's estimates of other providers (D211, 2026-12-23)
@@ -150,7 +156,7 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [x] **Migration and first live run**, done by Claude at Angad's request, 2026-12-23: 344 estimated prices on 20 routes, smoke test 83/83.
 - [ ] **Say the app covers more than the US** in the store listing and on the site, when the build with the new routes ships (D315). Now 42 countries to send from and 119 to send to (D327).
 - [ ] **The next app build** brings the 2,156 new routes to people (D327).
-- [ ] **Look at the database size around January 31** (Claude): 177 MB of the free 500 MB on 2026-12-31, mostly the list of archived answers.
+- [ ] **Look at the database size around January 15** (Claude): 188 MB of the free 500 MB on 2026-12-31, up 11 MB in one day.
 - [ ] **Instarem is blocking our price checks** (HTTP 403 since 2026-12-04), so it has no prices in Compare. Left as is (Angad, 2026-12-23): the engine stays paused and tries one request per cooldown.
 - [ ] **If Wise starts refusing requests** (D212): a token from a Wise account. Nothing to do until then.
 

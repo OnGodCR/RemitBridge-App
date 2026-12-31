@@ -16,9 +16,10 @@ import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useGutter } from '@/hooks/use-gutter';
 import { useIconSize } from '@/hooks/use-icon-size';
 import { useTheme } from '@/hooks/use-theme';
-import { countryIn, useCopy } from '@/i18n';
+import { countryIn, deliveryTimeIn, useCopy } from '@/i18n';
 import { money, moneySpoken, pct } from '@/lib/format';
 import { openPage, writeToUs } from '@/lib/links';
+import { providerPage } from '@/lib/provider-pages';
 import { atAmount, fetchProviderWebsite, fetchQuote, type LatestQuote } from '@/lib/quotes';
 import { DELIVERY_LABELS, routeById } from '@/lib/routes';
 import { noteResult } from '@/lib/rate-app';
@@ -45,7 +46,10 @@ export default function QuoteDetail() {
       if (typeof value === 'object') {
         track('quote_opened', { provider: value.provider_id, route: value.route_id });
         noteResult();
-        fetchProviderWebsite(value.provider_id).then((url) => live && setWebsite({ id, value: url }));
+        // The provider's page for this route. Its website only where we know of no such page.
+        const page = providerPage(value.provider_id, value.route_id);
+        if (page) setWebsite({ id, value: page });
+        else fetchProviderWebsite(value.provider_id).then((url) => live && setWebsite({ id, value: url }));
       }
     });
     return () => {
@@ -159,7 +163,7 @@ export default function QuoteDetail() {
       </View>
 
       <View style={styles.tiles}>
-        {q.delivery_time ? <Tile icon="clock" label={copy.quoteDetail.arrivesIn} value={sentenceCase(q.delivery_time)} /> : null}
+        {q.delivery_time ? <Tile icon="clock" label={copy.quoteDetail.arrivesIn} value={sentenceCase(deliveryTimeIn(copy, q.delivery_time))} /> : null}
         <Tile
           icon="arrow.left.arrow.right"
           label={copy.quoteDetail.rate}

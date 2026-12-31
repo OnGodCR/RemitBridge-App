@@ -6,7 +6,7 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
-## 2026-12-31: country pages, built and held (D330)
+## 2026-12-31: country pages, built and held (D333)
 
 India, the Philippines and Mexico, in `site/countries/`. **Not live:** `LIVE` in `index.mjs` is false. Look with `node site/build.mjs preview`, then open `site/dist/send-money-to-india.html` from any local web server. Checked at widths from 320 to 1920, without script, and on a slowed-down phone; not on a real phone.
 To publish, after Rahul's yes:
@@ -15,19 +15,40 @@ To publish, after Rahul's yes:
 3. In Search Console, inspect each address and press Request indexing.
 Prices would go in `pricesSection()` in `template.mjs`, which lists the rules. To add a country, see the top of `index.mjs`.
 
+## 2026-12-31: provider links open the page for the route (D332)
+
+On `main` after 1.4.0 was built, so it needs the next app build. The button behind a price card opens, say, Remitly's US to India page (`mobile/src/lib/provider-pages.ts`). Left: tap a few on a phone (Wise, Remitly, Xoom, Western Union, MoneyGram), since no address was opened from the app. The company page still opens the homepage, because it isn't about one route.
+
+## 2026-12-31: four AI videos made to be watched, not to teach (D331)
+
+- **"I saved the money you sent" (`2027-01-31-1`), "Don't tell your father" (`2027-02-07-1`), "Did it arrive?" (`2027-02-14-1`) and "When are you coming home?" (`2027-02-21-1`)** are drawn: `story38.js`, `story45.js`, `story52.js` and `story59.js` in `marketing/dilemmas`. Their captions and YouTube titles are in the plan. The finished files are in the project's shared files, not on the dashboard yet: putting them there needs `dashboard.py made` and `live` from the Mac. Not posted or scheduled.
+- **Every AI video through February 25 already has its voice** (recorded December 27 and 28, timings in `cues.js`). From January 28 on they only need drawing. They can now be drawn in the cloud, without the Mac: see `marketing/dilemmas/README.md`.
+- **That's every "Things parents say" video with a recorded voice.** The next ones of that kind start with "You look thin" (February 28) and need Rahul's yes and a recording.
+- **Six new scripts** wait for Rahul's yes in a Claude Doc (linked in the project thread "Make more engaging AI videos"). None is recorded or in the calendar.
+- **Suggested, not done:** move the first two videos up to January 12 and 19 and give January 31 and February 7 to the word explainers planned there.
+
+## 2026-12-31: version 1.4.0 is being sent to both stores (D330)
+
+**Rahul said yes to sending it to both stores, 2026-12-31, 1:15 pm Pacific.** Filled in the same afternoon: App Store 1.4.0 (build 22, text in four languages, review notes) and Google Play (draft named 19 (1.4.0), description, and new Spanish es-419, Vietnamese and Hindi pages). Left: Rahul drops in the Android file and the pictures (App Store Connect's Asset Library takes them all at once), then both get sent. Both builds are from commit a51e894: **iPhone 1.4.0 (22)** is uploaded to App Store Connect, for TestFlight. **Android 1.4.0 (19)** is on expo.dev, build e0251957, and Expo keeps the file about a month. All 949 tests, the type check and lint pass. No native package changed since 1.3.0. Seen in web renders with that day's real prices, in five languages, not on a phone.
+- **Fixed on the way:** arrival times ("about 3 hours") stayed in English in the other four languages.
+- **Ready:** store text in four languages (`mobile/store.config.json`, and `docs/store/listing.md` for Google Play and App Review), and store pictures in four languages (`marketing/store-pictures/pictures`).
+- **The country counts in the text are true:** 2,283 of the 2,291 routes had a price in the live database at 14:06 UTC, so 118 countries from the US and 42 to send from. Eight routes still have none.
+- **Google Play:** put 19 in the open draft instead of 18, and change the draft's name and notes to 1.4.0.
+Order once Rahul says yes: (1) the alert SQL, its own yes; (2) App Store: sign in to App Store Connect, add version 1.4.0, choose build 22, paste the text and pictures, submit; (3) Google Play: drag 19 in, new notes, description and pictures, submit; (4) when it's live, deploy `remmy` and `scan-receipt`; (5) when it's on Google Play too, take the Android line out of the site and the two blog posts, and give both the new country counts.
+
 ## 2026-12-31: posts checked on every account, and his videos moved two days (D329)
 
-Checked on each platform at about 5 am Pacific. **No finished post was missed**: everything due through December 30 is up on Instagram, Facebook, YouTube and TikTok, and the links are in `posts.json`. The dashboard only looked late because nobody had recorded them. Trial 3 went up December 28 at 6:30 pm; it also went to the Facebook Page, and its Instagram link still has to be found.
+Checked on each platform at about 5 am Pacific. **No finished post was missed**: everything due through December 31 at noon is up on Instagram, Facebook, YouTube and TikTok, and the links are in `posts.json`. The dashboard only looked late because nobody had recorded them. Trial 3 went up December 28 at 6:30 pm; it also went to the Facebook Page, and its Instagram link still has to be found.
 - **Held:** the TikTok copies of the four videos with his face (`2026-12-27-2`, `2026-12-27-4`, `2026-12-28-2`, `2026-12-28-4`). The account gets 0 views, so they wait for Account check, and he posts them from his phone anyway (D309).
 - **YouTube stops after January 2.** `2027-01-03-1` on still has to be uploaded and scheduled. Claude's Chrome tools can't attach a video, so somebody drags the files in from Drive (04 Videos, AI videos).
 - TikTok is scheduled through January 8 (seen in TikTok Studio). Instagram and Facebook should be through January 6; not seen, because Meta Business Suite is signed out in Claude's built-in browser.
-- **RemitTok is behind:** run `feed.py` on the Mac, where the video files are, for `2026-12-29-1` and `2026-12-30-1`.
+- **RemitTok is behind:** run `feed.py` on the Mac, where the video files are, for `2026-12-29-1`, `2026-12-30-1` and `2026-12-31-1`.
 - **He films next:** 11 scripts for December 31, on the dashboard under Scripts. The first two go up that day: "Why families often send small amounts frequently" at 4 pm and "You can make an app without writing code" at 7 pm.
 
 ## 2026-12-31: 2,156 more routes (D327)
 
-Everything Wise's API prices: 42 countries to send from, 119 to send to. Turned on in Supabase 2026-12-31, after Angad's yes on a card: `20261231010000_every_wise_route.sql` run and recorded, `whatsapp` redeployed as one bundled file, and a Scrape run started. `remmy` and `scan-receipt` wait for the next app build, because they'd name routes that 1.3.0 doesn't have. It takes about three runs to fill, and people see the routes with the next app build.
-The lists are in three places that a test keeps alike: `config.py`, `mobile/src/lib/routes.ts` and the migration. A price run now takes up to an hour (limit 130 minutes). The database was 177 MB of the free 500 MB that day; 121 MB of it is the list of archived answers, which grows with every run, so look at the size again in a month. After a few runs, take routes that never got a price out of all three, so Wise isn't asked for nothing.
+Everything Wise's API prices: 42 countries to send from, 119 to send to. Turned on in Supabase 2026-12-31, after Angad's yes on a card: `20261231010000_every_wise_route.sql` run and recorded, `whatsapp` redeployed as one bundled file, and a Scrape run started. `remmy` and `scan-receipt` wait for the next app build, because they'd name routes that 1.3.0 doesn't have. After two runs 2,283 of the 2,291 routes had a price (118 countries from the US; 1,381 routes have one company). The other eight are to Nigeria and Ghana, held because the daily rate sources disagree. People see the routes with the next app build.
+The lists are in three places that a test keeps alike: `config.py`, `mobile/src/lib/routes.ts` and the migration. A price run now takes up to an hour (limit 130 minutes). The database was 177 MB of the free 500 MB that day; 121 MB of it is the list of archived answers, which grows with every run. After the two runs it was 188 MB, so look again in mid-January; keeping tier 4 prices for fewer than 16 days is the easy fix.
 
 ## 2026-12-31: the features Monito had and we didn't (D326)
 
@@ -85,7 +106,7 @@ Rahul skipped connecting Apple Ads to the dashboard, because it needs a second A
 
 ## 2026-12-29: the provider screen redrawn, with website links (D313)
 
-Merged as PR 7, not in a store build yet. Tapping a price card opens a shorter screen: what arrives, a button to the provider's website, a cost bar, a cost meter and four facts. No check time, source or estimate line. Checked in a web render with made-up prices only. Left: a look on both phones, a new store build, and three Hindi rows for Angad's mother.
+Merged as PR 7, and in 1.4.0. Tapping a price card opens a shorter screen: what arrives, a button to the provider's website, a cost bar, a cost meter and four facts. No check time, source or estimate line. Checked in a web render with made-up prices only. Left: a look on both phones and three Hindi rows for Angad's mother.
 
 ## 2026-12-29: Product Hunt draft, and the site's share picture
 

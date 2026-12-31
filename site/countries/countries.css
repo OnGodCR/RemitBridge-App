@@ -1,4 +1,4 @@
-/* The country pages (D330). The landing page's look, and only what it doesn't have. */
+/* The country pages (D333). The landing page's look, and only what it doesn't have. */
 .landing.country .hero.app h1 { max-width: 14ch; font-size: clamp(42px, 4.7vw, 62px); }
 .country .promise { margin: 22px 0 0; color: var(--muted); font-size: 15px; }
 .place { display: block; position: relative; overflow: hidden; aspect-ratio: 1160 / 1400; border-radius: 32px; background: #dcebe5; box-shadow: 0 50px 90px -40px rgba(6, 38, 31, 0.6); }

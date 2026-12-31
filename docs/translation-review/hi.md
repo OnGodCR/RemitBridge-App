@@ -1399,3 +1399,7 @@ The name RemitTok stays in English.
 | currencies.VUV | Vanuatu Vatu | वनुआतू वातू | | NEW 2026-12-31; standard name; review pending |
 | currencies.WST | Samoan Tala | समोआई ताला | | NEW 2026-12-31; standard name; review pending |
 | compare.onlyOne | Only {company} has a checked price here, so there’s nothing to compare it with yet. | यहाँ सिर्फ़ {company} की कीमत जाँची गई है, इसलिए अभी तुलना नहीं हो सकती। | | NEW 2026-12-31; review pending |
+| time.underAnHour | under an hour | एक घंटे से कम | | NEW 2026-12-31; how long a transfer takes; review pending |
+| time.aboutHours | about {n} hours | करीब {n} घंटे | | NEW 2026-12-31; review pending |
+| time.aboutDays | about {n} days | करीब {n} दिन | | NEW 2026-12-31; review pending |
+| time.businessDays | {a} to {b} business days | {a} से {b} कामकाजी दिन | | NEW 2026-12-31; review pending |

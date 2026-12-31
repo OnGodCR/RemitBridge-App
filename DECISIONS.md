@@ -3327,7 +3327,7 @@ local copy the size of the live table it returned the same rows from 5,900 block
 **D328. The blog looks like the rest of the site, with a different 3D cover on every post** (Rahul, 2026-12-31: "The blog looks awful still; doesn't fit the green background of the rest of the site, moves the header for no reason and each one just has the same image. Make everything look extremely premium"). Replaces the look in D324; the byline stays.
 
 - **Page:** the header, the green light behind it, the type and the footer come from `styles.css`, and `blog.css` may not touch them. The header measures the same on `/`, `/about` and `/blog`, on a computer and a phone. The front page has one big post, then two shelves of large covers; a post has the site's contents list and the home page's own ending. Gone with the old look: Geist, the search box, the filters and `blog.js`. Eighteen posts fit on one page without a search.
-- **Covers:** 18 scenes modeled in code and rendered in Blender, in the style of the house in the trailer, each with its own subject, layout and light. Before this, every post had the same bridge with small changes. Company names are plain letters, never logos; no company's price; and neither side of a comparison looks like the winner.
+- **Covers:** 18 scenes modeled in code and rendered in Blender, in the style of the house in the trailer, each with its own subject, layout, light and main color (a night street, a sea bed, a meadow, a cinema, six doors, the globe). Before this, every post had the same bridge with small changes. Company names are plain letters, never logos; no company's price; and neither side of a comparison looks like the winner.
 
 **D329. Every video Rahul is in moves two days later** (Rahul, 2026-12-31: "update the dashboard accordingly too, pushing back all IRL ideas 2 days"). He hadn't filmed anything since December 28. All 86 talking videos and 86 software videos that weren't up yet move, in the same order, so the last ones go up March 25 and 26. AI videos and carousels keep their days, because they're already made and scheduled. Defaults picked by Claude:
 - **Four stay on their day** because their words name it: Tết (February 5), Eid (March 5), Holi (March 19) and Easter (March 23). The videos around them move three days instead of two.
@@ -3335,7 +3335,30 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **December 29 and 30 have two posts**, and a blog post's carousel now goes up two days before the video about it.
 - The rule is `push_back` in `marketing/calendar/plan.py`. The moved posts took their new days as ids, captions and YouTube titles included. None had an edit or an approval on the dashboard, so nothing of his was left behind.
 
-**D330. A page for each country people send to, built and held** (Rahul, 2026-12-29: "Build country pages on the RemitBridge website so people can find us on Google"). India, the Philippines and Mexico, from one template in `site/countries/`. Nothing is public until Rahul says yes. Defaults picked by Claude:
+**D330. The next version is 1.4.0, built but not sent** (Rahul, 2026-12-31: "Find more needs and take action on them overnight... If something absolutely needs my approval, get everything ready but don't push it yet"). It has what was on `main` after 1.3.0: every route Wise prices (D327), the converter, company pages, "I use this company" and the bank details check (D326), and the alert and spinner fixes (D323). Defaults picked by Claude:
+
+- **1.4.0, not 1.3.1**, because it adds screens and countries.
+- **On Google Play, 1.4.0 (19) takes the place of 1.3.0 (18)**, which never got its file. Rahul drags in one file instead of two, and nobody on Android misses anything: 1.4.0 holds all of 1.3.0.
+- **Neither store gets it for review without Rahul's yes.** He gave it the same day, on a card: "Send to both stores".
+- **Google Play gets Spanish (Latin America), Vietnamese and Hindi pages**, with the App Store's text. Before this it had English only.
+- **The three new alerts stay hidden** until their SQL runs (D326). The build works either way, so it doesn't wait for that.
+- **"More than 100 countries" and "more than 30"** in the store text are rounded well below what's set up (118 and 42), because a route shows only once it has a checked price. Counted in the live database at 14:06 UTC that day: 118 countries from the US, 42 to send from, and 2,283 of 2,291 routes with a price.
+- **Store pictures in Spanish, Vietnamese and Hindi**, drawn from the app in each language. Before this those pages showed English pictures.
+
+**D331. New AI videos are made to be watched first, not to teach** (Rahul, 2026-12-31: "make them more engaging than educational. Analyze the ones that went viral and base the posts scripts off that"). What the first six showed on December 31: "Did you eat?" had 1,071 views on YouTube and 475 on Instagram, "Dad says stop sending" 152 and 364, and the word and fee explainers 2 to 42 on YouTube. Six videos is a small sample. Defaults picked by Claude:
+- **What the best one does:** opens on a line a parent really says, says who it's for, gets sillier with every line, ends on a feeling, and has no money lesson. New scripts follow that. The app shows up only in the ending.
+- **Drawn first:** the "Things parents say" videos whose voices already exist (stories 38, 45, 52 and 59), before the explainers dated ahead of them.
+- **The explainers aren't dropped.** Which ones give up their dates is Rahul's call.
+- **Drawing in the cloud** is allowed at 12 light samples instead of 32, which is quicker. The one difference seen is that the soft shadow of something in the air looks a little stepped.
+
+**D332. The provider button opens the provider's page for the route, not its homepage** (Rahul, 2026-12-31: "it shouldnt just be the company website it should be specific for that particular route"). Defaults picked by Claude:
+- **Three steps:** the provider's page for this route (Remitly's US to India page), then its page for sending abroad, then the website in the `providers` table, so a button always goes somewhere real.
+- **The addresses are in the app** (`mobile/src/lib/provider-pages.ts`), so no SQL is needed. The catch: fixing one takes an app build.
+- **Found by web search and in the providers' own country lists, not by opening every page.** Each provider's address pattern was seen for real, and so were the countries listed for it, but not every pair of sending and receiving country. MoneyGram's countries go by its claim of a page for each of 200 and more. No affiliate or tracking codes.
+- **Banks get one page**, their page for sending abroad, because they have none per country.
+- **1.4.0 keeps the homepages.** It asks the database for one address per provider and never says which route, so no database change can fix it there.
+
+**D333. A page for each country people send to, built and held** (Rahul, 2026-12-29: "Build country pages on the RemitBridge website so people can find us on Google"). India, the Philippines and Mexico, from one template in `site/countries/`. Nothing is public until Rahul says yes. Defaults picked by Claude:
 - **Held by a switch, not a branch.** `LIVE` in `site/countries/index.mjs` is false, so a normal build writes no country page, picture or sitemap line. `node site/build.mjs preview` builds them to look at.
 - **No company's price on them.** The brief asked for what $200, $500 and $1,000 deliver with each company. Every current price comes from Wise's API, and Wise's yes covers the app only (D321). The template keeps one place for prices, `pricesSection()`, which sends people to the app for now.
 - **What makes them worth a visit without prices:** what $200 cost in the World Bank's survey, split into the fee and the part hidden in the exchange rate; what the family needs for each way of receiving; and a box that compares two quotes a person types in, with the shared formula. Every fact has a source on the page.

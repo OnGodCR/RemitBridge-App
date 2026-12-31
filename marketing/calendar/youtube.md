@@ -100,12 +100,16 @@ there should be no period, nothing. It should be very crisp"). The hashtags came
 2027-01-28-4: What happens in the second after you press search #howitworks #coding
 2027-01-29-4: Put a limit on your AI before you launch #buildwithai #coding
 2027-01-30-4: He deleted a game that made $50,000 a day #flappybird #gamedev
+2027-01-31-1: Your mom saved every dollar you sent her #immigrantparents #brownparents
 2027-01-31-4: You don't need a crazy laptop to make an app #coding #buildwithai
 2027-02-01-4: I let my mom edit my app #appdev #desifamily
 2027-02-02-4: Why every app has the same buttons at the bottom #uxdesign #appdev
 2027-02-03-4: My own videos shut down my website #webdev #coding
 2027-02-04-4: Where your photo goes when an app reads it #privacy #tech
 2027-02-05-4: The two pages every app needs #appdev #startup
+2027-02-07-1: Your mom and dad have the same secret #immigrantparents #brownparents
 2027-02-07-4: How to send real emails from your app for free #coding #appdev
 2027-02-08-4: Adding a feature to my app in one hour with AI #buildwithai #appdev
 2027-02-09-4: Why the red dot makes you open the app #uxdesign #tech
+2027-02-14-1: Your mom never says the money got there #immigrantparents #brownparents
+2027-02-21-1: What she means by when are you coming home #immigrantparents #brownparents

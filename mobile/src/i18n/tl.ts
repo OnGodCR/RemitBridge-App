@@ -181,6 +181,10 @@ export const tl: Copy = {
     minutesAgo: (n) => `${n} minuto ang nakalipas`,
     hoursAgo: (n) => `${n} oras ang nakalipas`,
     daysAgo: (n) => `${n} araw ang nakalipas`,
+    underAnHour: 'wala pang isang oras',
+    aboutHours: (n) => `mga ${n} oras`,
+    aboutDays: (n) => `mga ${n} araw`,
+    businessDays: (a, b) => `${a} hanggang ${b} business days`,
   },
 
   language: {
