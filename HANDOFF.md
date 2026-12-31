@@ -6,6 +6,10 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-31: provider links open the page for the route (D332)
+
+On `main` after 1.4.0 was built, so it needs the next app build. The button behind a price card opens, say, Remitly's US to India page (`mobile/src/lib/provider-pages.ts`). Left: tap a few on a phone (Wise, Remitly, Xoom, Western Union, MoneyGram), since no address was opened from the app. The company page still opens the homepage, because it isn't about one route.
+
 ## 2026-12-31: four AI videos made to be watched, not to teach (D331)
 
 - **"I saved the money you sent" (`2027-01-31-1`), "Don't tell your father" (`2027-02-07-1`), "Did it arrive?" (`2027-02-14-1`) and "When are you coming home?" (`2027-02-21-1`)** are drawn: `story38.js`, `story45.js`, `story52.js` and `story59.js` in `marketing/dilemmas`. Their captions and YouTube titles are in the plan. The finished files are in the project's shared files, not on the dashboard yet: putting them there needs `dashboard.py made` and `live` from the Mac. Not posted or scheduled.
@@ -93,7 +97,7 @@ Rahul skipped connecting Apple Ads to the dashboard, because it needs a second A
 
 ## 2026-12-29: the provider screen redrawn, with website links (D313)
 
-Merged as PR 7, not in a store build yet. Tapping a price card opens a shorter screen: what arrives, a button to the provider's website, a cost bar, a cost meter and four facts. No check time, source or estimate line. Checked in a web render with made-up prices only. Left: a look on both phones, a new store build, and three Hindi rows for Angad's mother.
+Merged as PR 7, and in 1.4.0. Tapping a price card opens a shorter screen: what arrives, a button to the provider's website, a cost bar, a cost meter and four facts. No check time, source or estimate line. Checked in a web render with made-up prices only. Left: a look on both phones and three Hindi rows for Angad's mother.
 
 ## 2026-12-29: Product Hunt draft, and the site's share picture
 

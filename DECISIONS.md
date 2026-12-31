@@ -3349,3 +3349,10 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **Drawn first:** the "Things parents say" videos whose voices already exist (stories 38, 45, 52 and 59), before the explainers dated ahead of them.
 - **The explainers aren't dropped.** Which ones give up their dates is Rahul's call.
 - **Drawing in the cloud** is allowed at 12 light samples instead of 32, which is quicker. The one difference seen is that the soft shadow of something in the air looks a little stepped.
+
+**D332. The provider button opens the provider's page for the route, not its homepage** (Rahul, 2026-12-31: "it shouldnt just be the company website it should be specific for that particular route"). Defaults picked by Claude:
+- **Three steps:** the provider's page for this route (Remitly's US to India page), then its page for sending abroad, then the website in the `providers` table, so a button always goes somewhere real.
+- **The addresses are in the app** (`mobile/src/lib/provider-pages.ts`), so no SQL is needed. The catch: fixing one takes an app build.
+- **Found by web search and in the providers' own country lists, not by opening every page.** Each provider's address pattern was seen for real, and so were the countries listed for it, but not every pair of sending and receiving country. MoneyGram's countries go by its claim of a page for each of 200 and more. No affiliate or tracking codes.
+- **Banks get one page**, their page for sending abroad, because they have none per country.
+- **1.4.0 keeps the homepages.** It asks the database for one address per provider and never says which route, so no database change can fix it there.

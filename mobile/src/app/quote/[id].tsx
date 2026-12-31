@@ -19,6 +19,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { countryIn, deliveryTimeIn, useCopy } from '@/i18n';
 import { money, moneySpoken, pct } from '@/lib/format';
 import { openPage, writeToUs } from '@/lib/links';
+import { providerPage } from '@/lib/provider-pages';
 import { atAmount, fetchProviderWebsite, fetchQuote, type LatestQuote } from '@/lib/quotes';
 import { DELIVERY_LABELS, routeById } from '@/lib/routes';
 import { noteResult } from '@/lib/rate-app';
@@ -45,7 +46,10 @@ export default function QuoteDetail() {
       if (typeof value === 'object') {
         track('quote_opened', { provider: value.provider_id, route: value.route_id });
         noteResult();
-        fetchProviderWebsite(value.provider_id).then((url) => live && setWebsite({ id, value: url }));
+        // The provider's page for this route. Its website only where we know of no such page.
+        const page = providerPage(value.provider_id, value.route_id);
+        if (page) setWebsite({ id, value: page });
+        else fetchProviderWebsite(value.provider_id).then((url) => live && setWebsite({ id, value: url }));
       }
     });
     return () => {
