@@ -10,14 +10,30 @@ resume. Update it at the end of every working session.
 
 On `main` after 1.4.0 was built, so it needs the next app build. The button behind a price card opens, say, Remitly's US to India page (`mobile/src/lib/provider-pages.ts`). Left: tap a few on a phone (Wise, Remitly, Xoom, Western Union, MoneyGram), since no address was opened from the app. The company page still opens the homepage, because it isn't about one route.
 
+## 2026-12-31: the four new AI videos are scheduled on YouTube (D335)
+
+Rahul approved all four in the chat. All go up at 8 am Pacific, and each time was checked in YouTube Studio:
+
+| Post | Video | YouTube |
+|---|---|---|
+| `2027-01-12-1` | I saved the money you sent | https://www.youtube.com/shorts/UiXnVnUSIXg |
+| `2027-01-19-1` | Don't tell your father | https://www.youtube.com/shorts/85WTtqPAo1M |
+| `2027-02-14-1` | Did it arrive? | https://www.youtube.com/shorts/h4rsZjoquWA |
+| `2027-02-21-1` | When are you coming home? | https://www.youtube.com/shorts/Tc1YZtWw88w |
+
+- **Left: TikTok, Instagram and Facebook.** They need the files on the Mac. The full files are in the project's shared files, `ai-videos/`; they're too big for the Drive connector. Meta Business Suite also needs Rahul to sign in to Facebook in Claude's built-in browser.
+- **Before the next `dashboard.py live` on the Mac, rename two old files,** or it puts the wrong pictures back: in `marketing/dashboard/data/media` and `data/thumbs`, `2027-01-12-1` becomes `2027-01-31-1` (Exchange-rate markup) and `2027-01-19-1` becomes `2027-02-07-1` (Amount received). Do the same to those ids in `data/drive.json`. Then add the four new videos, with the pictures from `marketing/dashboard/new/`.
+- **`marketing/dashboard/new/`** holds pictures of posts finished in the cloud, so the live page can copy them into its store. Delete them once the Mac has them.
+- **The branch `claude/project-thread-gbt33y` is empty and can be deleted.** It carried the videos to YouTube, encrypted.
+
 ## 2026-12-31: four AI videos made to be watched, not to teach (D331)
 
-- **"I saved the money you sent" (`2027-01-31-1`), "Don't tell your father" (`2027-02-07-1`), "Did it arrive?" (`2027-02-14-1`) and "When are you coming home?" (`2027-02-21-1`)** are drawn: `story38.js`, `story45.js`, `story52.js` and `story59.js` in `marketing/dilemmas`. Their captions and YouTube titles are in the plan. The finished files are in the project's shared files, not on the dashboard yet: putting them there needs `dashboard.py made` and `live` from the Mac. Not posted or scheduled.
-- **Rahul called the pictures perfect on 2026-12-31** and asked for louder, steadier music. That's done (D333): only the sound changed, and the new files took the place of the old ones under the same names. Left: a yes on the dashboard.
+- **"I saved the money you sent" (`2027-01-31-1`), "Don't tell your father" (`2027-02-07-1`), "Did it arrive?" (`2027-02-14-1`) and "When are you coming home?" (`2027-02-21-1`)** are drawn: `story38.js`, `story45.js`, `story52.js` and `story59.js` in `marketing/dilemmas`. Their captions and YouTube titles are in the plan. The finished files are in the project's shared files, not on the dashboard yet: putting them there needs `dashboard.py made` and `live` from the Mac. Scheduled on YouTube since (D335).
+- **Rahul called the pictures perfect on 2026-12-31** and asked for louder, steadier music. That's done (D333): only the sound changed, and the new files took the place of the old ones under the same names. He approved them the same day (D335).
 - **Every AI video through February 25 already has its voice** (recorded December 27 and 28, timings in `cues.js`). From January 28 on they only need drawing. They can now be drawn in the cloud, without the Mac: see `marketing/dilemmas/README.md`.
 - **That's every "Things parents say" video with a recorded voice.** The next ones of that kind start with "You look thin" (February 28) and need Rahul's yes and a recording.
 - **Six new scripts** wait for Rahul's yes in a Claude Doc (linked in the project thread "Make more engaging AI videos"). None is recorded or in the calendar.
-- **Suggested, not done:** move the first two videos up to January 12 and 19 and give January 31 and February 7 to the word explainers planned there.
+- **Done (D335):** the first two moved up to January 12 and 19, and the word explainers planned there took January 31 and February 7, so the ids above are the old ones.
 
 ## 2026-12-31: version 1.4.0 is being sent to both stores (D330)
 

@@ -3365,3 +3365,7 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - The home page says RemitBridge in its first sentence, and a new question says other projects use the name and which two websites are ours. That also helps someone who meets a fake one. It names no other site.
 - The lab's site links to the app as "RemitBridge app" on every page, and its structured data says the lab is also called RemitBridge.
 - Buying a RemitBridge domain is Rahul's call. Google says the words in an address earn no ranking bonus, and moving the site costs a few weeks of settling.
+
+**D335. The four new "Things parents say" videos are approved, and two go up sooner** (Rahul, 2026-12-31: "videos are good, go ahead and schedule on all platforms you can and take care of business there"). Their yes came in the chat, so it counts without the button on the dashboard. Defaults picked by Claude:
+- **"I saved the money you sent" goes up January 12 and "Don't tell your father" January 19,** because "Did you eat?" is the best AI video so far and the word videos do far worse. They trade days with "Exchange-rate markup" (now January 31) and "Amount received" (now February 7), which need a new OK, since a changed date asks again. "Did it arrive?" (February 14) and "When are you coming home?" (February 21) keep their days. The trade is `TRADED` in `marketing/calendar/plan.py`.
+- **TikTok's upload page blocks files brought in from another site, and Claude leaves that block alone.** YouTube Studio allows it, so YouTube could be done from the cloud.

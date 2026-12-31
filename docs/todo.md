@@ -123,7 +123,9 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [x] Claude: a new outro in RemitBridge colors on all eight AI videos, 2026-12-25
 - [x] Claude: rewrite January's openings to the hook guide, 2026-12-25 (D251)
 - [x] Claude: every video he is in moved two days later, and the live links recorded, 2026-12-31 (D329)
-- [ ] Claude: upload and schedule YouTube from January 3 (due 2027-01-02): it stops after January 2
+- [x] Claude: the four new "Things parents say" videos scheduled on YouTube, 2026-12-31 (D335)
+- [ ] Claude: the same four on TikTok, Instagram and Facebook, once it can reach the Mac
+- [ ] Claude: upload and schedule YouTube from January 3 (due 2027-01-02): besides those four, it stops after January 2
 - [ ] Claude: add the December 29 and 30 AI videos to RemitTok with `feed.py`, on the Mac
 - [ ] Claude: TikTok copies of the four videos with his face from December 27 and 28, once Account check is clear; he posts them from his phone (D309)
 - [ ] Claude: captions for February and March (due 2027-01-24)
