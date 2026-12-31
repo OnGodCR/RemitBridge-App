@@ -103,6 +103,7 @@ export function structuredData(html, path, legalEntity) {
       '@type': 'Organization',
       ...lab,
       name: 'RemitBridge Labs',
+      alternateName: 'RemitBridge',
       url: `${LAB}/`,
       logo: `${ORIGIN}/apple-touch-icon.png`,
       email: 'hello@remitbridgelabs.org',
@@ -113,7 +114,7 @@ export function structuredData(html, path, legalEntity) {
         'https://www.instagram.com/remitbridgelabs/',
       ],
     },
-    { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, name: 'RemitBridge', url: `${ORIGIN}/`, inLanguage: 'en', publisher: lab, about: app },
+    { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, name: 'RemitBridge', alternateName: ['RemitBridge app', 'RemitBridge: Compare Transfers'], url: `${ORIGIN}/`, inLanguage: 'en', publisher: lab, about: app },
     {
       '@type': 'MobileApplication',
       ...app,

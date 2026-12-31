@@ -5,6 +5,17 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "remitbridge-app-site.vercel.app"
+        }
+      ],
+      "destination": "https://app.remitbridgelabs.org/:path*",
+      "permanent": true
+    },
+    {
       "source": "/get",
       "has": [
         {

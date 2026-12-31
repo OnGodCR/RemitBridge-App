@@ -1,5 +1,6 @@
 // node --test site/search.test.mjs
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { pagesIn } from '../.github/scripts/indexnow.mjs';
@@ -44,4 +45,12 @@ test('blog posts are marked as posts, and no page claims a rating', () => {
 test('text in a page cannot close the script tag early', () => {
   const html = page('', '<div class="qa"><details><summary>q</summary><p>&lt;/script&gt;</p></details></div></section>');
   assert.equal(structuredData(html, '/', 'x').match(/<\/script>/g).length, 1);
+});
+
+test("the site's vercel.app address sends people and search engines to the real one", () => {
+  const { redirects } = JSON.parse(readFileSync(new URL('./vercel.json', import.meta.url), 'utf8'));
+  const [first] = redirects;
+  assert.equal(first.has[0].value, 'remitbridge-app-site.vercel.app');
+  assert.equal(first.destination, 'https://app.remitbridgelabs.org/:path*');
+  assert.equal(first.permanent, true);
 });
