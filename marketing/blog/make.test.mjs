@@ -37,8 +37,18 @@ test('figures come from the prices', () => {
 
 test('every picture and video a post shows is on the site', () => {
   for (const [name, html] of pages()) {
-    for (const [, path] of html.matchAll(/(?:src|poster)="(\/(?:screens|videos)\/[^"]+)"/g)) {
+    for (const [, path] of html.matchAll(/(?:src|poster)="(\/(?:screens|videos|covers)\/[^"]+)"/g)) {
       assert.ok(existsSync(new URL(`../../site${path}`, import.meta.url)), `${name}: ${path} is missing`);
     }
+  }
+});
+
+test('every post names its writer and shares its own picture', () => {
+  for (const [name, html] of pages()) {
+    if (name === 'index.html') continue;
+    assert.match(html, /<meta name="author" content="Angad Kochar">/, name);
+    assert.match(html, /<p class="byline">.*<b>Angad Kochar<\/b>/, name);
+    const [, share] = html.match(/name="share-image" content="([^"]+)"/);
+    assert.ok(existsSync(new URL(`../../site${share}`, import.meta.url)), `${name}: ${share} is missing`);
   }
 });

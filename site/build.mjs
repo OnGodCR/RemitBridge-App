@@ -143,24 +143,27 @@ export function shareTags(html, pagePath) {
   const description = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || '';
   const url = ORIGIN + (pagePath === '/' ? '/' : pagePath);
   const canonical = isListed(html);
+  // A page can bring its own 1200x630 picture: <meta name="share-image" content="/covers/x.jpg">.
+  const own = (html.match(/<meta name="share-image" content="([^"]*)">/) || [])[1];
+  const image = `${ORIGIN}${own ?? '/og-image.png?v=2'}`;
   return [
     canonical && `<link rel="canonical" href="${url}">`,
     // Without this Google may show a small picture and decides itself how much text it can quote.
     canonical && '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
-    '<meta property="og:type" content="website">',
+    `<meta property="og:type" content="${html.includes('article:published_time') ? 'article' : 'website'}">`,
     '<meta property="og:site_name" content="RemitBridge">',
     `<meta property="og:title" content="${title}">`,
     description && `<meta property="og:description" content="${description}">`,
     canonical && `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${ORIGIN}/og-image.png?v=2">`,
+    `<meta property="og:image" content="${image}">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
-    '<meta property="og:image:alt" content="RemitBridge: see what your family really receives.">',
+    `<meta property="og:image:alt" content="${own ? title : 'RemitBridge: see what your family really receives.'}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${title}">`,
     description && `<meta name="twitter:description" content="${description}">`,
-    `<meta name="twitter:image" content="${ORIGIN}/og-image.png?v=2">`,
+    `<meta name="twitter:image" content="${image}">`,
   ].filter(Boolean).join('\n');
 }
 
