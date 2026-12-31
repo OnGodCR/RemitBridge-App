@@ -3334,3 +3334,11 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **Filming starts again December 31**, one session a day through January 5, the same sessions as before.
 - **December 29 and 30 have two posts**, and a blog post's carousel now goes up two days before the video about it.
 - The rule is `push_back` in `marketing/calendar/plan.py`. The moved posts took their new days as ids, captions and YouTube titles included. None had an edit or an approval on the dashboard, so nothing of his was left behind.
+
+**D330. A page for each country people send to, built and held** (Rahul, 2026-12-29: "Build country pages on the RemitBridge website so people can find us on Google"). India, the Philippines and Mexico, from one template in `site/countries/`. Nothing is public until Rahul says yes. Defaults picked by Claude:
+- **Held by a switch, not a branch.** `LIVE` in `site/countries/index.mjs` is false, so a normal build writes no country page, picture or sitemap line. `node site/build.mjs preview` builds them to look at.
+- **No company's price on them.** The brief asked for what $200, $500 and $1,000 deliver with each company. Every current price comes from Wise's API, and Wise's yes covers the app only (D321). The template keeps one place for prices, `pricesSection()`, which sends people to the app for now.
+- **What makes them worth a visit without prices:** what $200 cost in the World Bank's survey, split into the fee and the part hidden in the exchange rate; what the family needs for each way of receiving; and a box that compares two quotes a person types in, with the shared formula. Every fact has a source on the page.
+- **Pictures:** a 3D scene of a home in each country, made like the blog's covers (D328). The app's screen in it is real down to the form; the price rows under it are blank.
+- **Store button taps** are counted as `store_tapped` in our events table, with a new random id each time. The privacy policy has to say so before the pages go live, and a test holds that.
+- **Left out:** Directo a México, which Banco de México's site says has closed.

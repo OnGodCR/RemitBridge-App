@@ -135,6 +135,8 @@ the site redeploys itself on push, the app with its next build, the functions wi
 ```bash
 node site/build.mjs          # writes site/dist/, as Vercel does
 node site/build.mjs check    # checks the config and every page, writes nothing
+node site/build.mjs preview  # site/dist/ with the country pages, which are held for now (site/countries, D330)
+node --test site/countries/countries.test.mjs
 node --test site/search.test.mjs   # what search engines and AI assistants read (site/search.mjs)
 node marketing/blog/make.mjs       # writes site/blog/ from marketing/blog/posts/ (D321); pictures: marketing/blog/covers/README.md
 ```

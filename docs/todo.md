@@ -80,6 +80,12 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [ ] **You: delete the December 25 Google Play review from Angad's own account**, because Google's rules don't allow reviewing your own app.
 - [ ] The Eid, Holi and Easter videos go up in RemitTok in March: Apple's text promises them.
 
+## Country pages for Google (D330, 2026-12-31)
+
+- [x] India, the Philippines and Mexico built, with sources, as a private preview (2026-12-31).
+- [ ] Rahul: say yes to publishing them, and whether they should ever show companies' prices.
+- [ ] Claude, after that yes: the privacy sentence, the switch in `site/countries/index.mjs`, and indexing in Search Console.
+
 ## Showing up in search and AI answers (D320, 2026-12-29)
 
 - [x] **Give Google the app site's page list** (2026-12-31): Search Console read both sitemaps the same day, 22 pages on the app's site and 49 on the lab's, no errors.
