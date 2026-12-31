@@ -6,6 +6,12 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-31: the first monthly price report (D338)
+
+app.remitbridgelabs.org/price-reports lists them, and the footer links to it. The pages are `site/price-reports/`, their charts are styled in `site/price-report.css`, and the cover is in `site/covers/`. The report's numbers are computed by a script from saved prices, so change the script and not the page; both are in the Claude project's files, under `price-reports/december-2026`, with the cover's Blender scene.
+- **January's report** can compare a full month for every company. Prices on the less used routes are deleted after 16 days, so save them during the month.
+- **To check:** Wise's rate for Pakistan was 276.425 on every day of December in our data, which looks stuck. The report leaves Pakistan out of the part about the month.
+
 ## 2026-12-31: country pages, live (D336)
 
 India, the Philippines and Mexico, in `site/countries/`, at app.remitbridgelabs.org/send-money-to-india, /send-money-to-the-philippines and /send-money-to-mexico. The footer links and the sitemap follow `PAGES` by themselves. `LIVE` in `index.mjs` takes them all off again. Checked at widths from 320 to 1920, without script, and on a slowed-down phone; not on a real phone.

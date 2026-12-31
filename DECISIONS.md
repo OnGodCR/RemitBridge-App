@@ -3385,3 +3385,9 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **Every App Store link uses Apple's own address for the page** (`remitbridge-compare-transfers`). Ours used a shorter one that Apple doesn't list as the page's address.
 - **The same page for Mexico and the Philippines, the same day.** Each has facts of its own: Mexico's has the government's own calculator (Profeco), the Philippines' says that we have no GCash or Maya prices. Both warn about two old apps that come up first in the App Store and that reviewers say stopped updating.
 - Nothing is hidden for AI tools, and there are no made-up reviews. No company's price is shown.
+
+**D338. A monthly price report on the app's site, with prices** (Rahul, 2026-12-31: "we can go ahead and publish the monthly price report on our website", with Wise's prices included, and "Publish it" after seeing the private preview). The first one is `/price-reports/december-2026`. It is the first public page with companies' prices; the blog and the country pages keep their rule (D321, D336). Defaults picked by Claude:
+- **One night's prices, not a monthly average.** Only Wise was priced all month. The others start on December 23, so the report compares companies on December 31 and shows only Wise across the month.
+- **What counts:** $500, bank account to bank account, at least three companies on a route, and amounts within 0.1% of each other count as a tie. The 21 euro countries count once, with Germany's prices.
+- **Every company except Wise is labelled an estimate,** next to a line that says to check the final amount with the company. It never says or suggests that we tested them ourselves.
+- **Left out:** OFX (its terms), hand-checked prices (their companies' terms), prices better than the mid-market rate, and Uganda, whose rate sources disagreed that day.

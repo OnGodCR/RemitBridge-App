@@ -87,6 +87,11 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [ ] **You: delete the December 25 Google Play review from Angad's own account**, because Google's rules don't allow reviewing your own app.
 - [ ] The Eid, Holi and Easter videos go up in RemitTok in March: Apple's text promises them.
 
+## Monthly price reports (D338, 2026-12-31)
+
+- [ ] Claude, mid-January: save the month's prices before the less used routes' are deleted (16 days), then write January's report.
+- [ ] Claude: find out why Wise's rate for Pakistan never moved in December (276.425 every day).
+
 ## Country pages for Google (D336, 2026-12-31)
 
 - [x] India, the Philippines and Mexico built, with sources, redesigned, and live after Rahul's yes (2026-12-31).
