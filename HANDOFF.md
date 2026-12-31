@@ -6,6 +6,10 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-31: a draft of the Product Hunt video (D325)
+
+`marketing/launch-video/` makes a 20-second video for the launch page. The MP4 is in the project's shared files, `product-hunt/video/`. Left: Rahul's or Angad's yes, then a link to put on Product Hunt (its page takes videos by link).
+
 ## 2026-12-31: a stuck Compare spinner and alerts that opened the wrong country (D323)
 
 On `main`, for the version after 1.3.0; nothing to run on the server.
