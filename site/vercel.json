@@ -5,6 +5,17 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "remitbridge-app-site.vercel.app"
+        }
+      ],
+      "destination": "https://app.remitbridgelabs.org/:path*",
+      "permanent": true
+    },
+    {
       "source": "/get",
       "has": [
         {
@@ -13,7 +24,7 @@
           "value": ".*(iPhone|iPad|iPod).*"
         }
       ],
-      "destination": "https://apps.apple.com/us/app/remitbridge/id6828251107",
+      "destination": "https://apps.apple.com/us/app/remitbridge-compare-transfers/id6828251107",
       "permanent": false
     },
     {

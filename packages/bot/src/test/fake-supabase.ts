@@ -6,7 +6,7 @@ type Row = Record<string, unknown>
 
 export const tables: Record<string, Row[]> = {}
 export const clients: string[] = []
-/** Database functions the test scripts: name → what it returns. */
+/** Database functions the test scripts: name → what it returns, or throws as its error. */
 export const rpcs: Record<string, (args: Row) => unknown> = {}
 export const rpcCalls: { name: string; args: Row }[] = []
 /** Who auth.getUser() says the caller is (the newsletter test). */
@@ -27,7 +27,11 @@ export function createClient(_url: string, key: string) {
     from: (table: string) => query(table),
     rpc: async (name: string, args: Row = {}) => {
       rpcCalls.push({ name, args })
-      return { data: rpcs[name] ? rpcs[name](args) : null, error: null }
+      try {
+        return { data: rpcs[name] ? rpcs[name](args) : null, error: null }
+      } catch (error) {
+        return { data: null, error }
+      }
     },
     auth: { getUser: async () => ({ data: { user: caller.user }, error: null }) },
   }

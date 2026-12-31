@@ -43,11 +43,11 @@ log = logging.getLogger(__name__)
 MidRates = dict[tuple[str, str], MidMarketRate | FxUnavailable]
 
 
-async def mid_rates_for(pairs: set[tuple[str, str]]) -> MidRates:
+async def mid_rates_for(pairs: set[tuple[str, str]], *, ask_wise: bool = True) -> MidRates:
     """The cross-checked daily rates, looked up once per send currency."""
     out: MidRates = {}
     for base in sorted({b for b, _ in pairs}):
-        found = await fetch_mid_market(base, sorted(q for b, q in pairs if b == base))
+        found = await fetch_mid_market(base, sorted(q for b, q in pairs if b == base), ask_wise=ask_wise)
         out.update({(base, q): m for q, m in found.items()})
     return out
 
@@ -132,7 +132,8 @@ async def run_adapter(
         work = [(meta.provider_id, req, None) for req in adapter.requests()]
     own_rates = mid_rates is None
     if mid_rates is None:
-        mid_rates = await mid_rates_for({(req.send_currency, req.receive_currency) for _, req, _ in work})
+        mid_rates = await mid_rates_for({(req.send_currency, req.receive_currency) for _, req, _ in work},
+                                        ask_wise=type(adapter).live_mid is Adapter.live_mid)
         await store.save_mid_market([m for m in mid_rates.values() if isinstance(m, MidMarketRate)])
 
     quotes: list[Quote] = []
@@ -226,11 +227,9 @@ async def run_adapter(
 
     # --- Publish gate over the whole batch (tier consistency needs the full grid).
     since = now - timedelta(seconds=C.ANOMALY_LOOKBACK_S)
-    history = [
-        await store.recent_total_cost_pct(q.provider_id, q.route_id, q.send_amount,
-                                          q.delivery_method, since)
-        for q in quotes
-    ]
+    recent = {p: await store.recent_total_costs(p, since) for p in {q.provider_id for q in quotes}}
+    history = [recent[q.provider_id].get((q.route_id, float(q.send_amount), str(q.delivery_method)), [])
+               for q in quotes]
     run_gate(quotes, promo_texts, history)
     for i in drifted:
         # A silent change is the most dangerous kind of break (PRD 9.6): hold even if
@@ -300,7 +299,8 @@ async def _fetch_and_parse(
             raw = await adapter.fetch_quote(http, strategy, req)
             raw.strategy = strategy
             label = f"{req.route_id}_{req.send_amount:g}_{req.delivery_method}"
-            raw.archive_path = await archive.save(run_id, adapter.meta.adapter_id, label, raw)
+            if raw.archive_path is None:  # set already when several routes share one answer
+                raw.archive_path = await archive.save(run_id, adapter.meta.adapter_id, label, raw)
             return raw, adapter.parse(raw, req)
         except AdapterError as e:
             if e.error_class == ErrorClass.BLOCKED:

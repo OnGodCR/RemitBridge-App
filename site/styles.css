@@ -49,7 +49,7 @@ header nav a.cta { white-space: nowrap; }
   /* Phones keep About and Full lab; everything else is in the footer. */
   header .wrap { gap: 8px; }
   header nav { gap: 11px; font-size: 13px; white-space: nowrap; }
-  header nav a[href="/support"] { display: none; }
+  header nav a[href="/blog"], header nav a[href="/support"] { display: none; }
   header nav a.cta { padding: 7px 14px; font-size: 13px; }
 }
 /* Narrower still, About stays: it leads to the lab. */

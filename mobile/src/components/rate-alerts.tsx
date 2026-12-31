@@ -14,7 +14,7 @@ import { announce } from '@/lib/announce';
 import { money } from '@/lib/format';
 import { openCompare } from '@/lib/open-compare';
 import { deleteAlert, fetchAlerts, type RateAlert } from '@/lib/rate-alerts';
-import { ROUTES } from '@/lib/routes';
+import { routeById } from '@/lib/routes';
 
 /**
  * The rate alerts turned on from Compare (D113), on the Saved screen: each opens Compare on
@@ -57,13 +57,13 @@ export function RateAlerts() {
   return (
     <ListGroup title={a.yours}>
       {alerts.map((x) => {
-        const route = ROUTES.find((r) => r.id === x.route_id);
+        const route = routeById(x.route_id);
         const code = x.route_id.split('-')[1] ?? '';
-        const name = a.row(
-          money(x.send_amount, route?.sendCurrency ?? 'USD').replace('.00', ''),
-          countryIn(copy, code),
-          money(x.target_received, route?.receiveCurrency ?? 'USD'),
-        );
+        const amount = money(x.send_amount, route?.sendCurrency ?? 'USD').replace('.00', '');
+        const name =
+          x.kind && x.kind !== 'target'
+            ? `${copy.saved.amountTo(amount, countryIn(copy, code))}: ${a.kinds[x.kind]}`
+            : a.row(amount, countryIn(copy, code), money(x.target_received, route?.receiveCurrency ?? 'USD'));
         return (
           <ListItem key={x.id} style={styles.row}>
             <Pressable

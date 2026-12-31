@@ -42,6 +42,20 @@ test('a route from outside the US uses the money it pays in', () => {
   assert.match(push({ route_id: 'gb-in', receive_currency: 'INR', best_received: 60500, target_received: 60000 }).body, /₹60,500 for £500/);
 });
 
+test('the other kinds of alert say what happened, in every language, with no target', () => {
+  assert.equal(push({ kind: 'two_week_best' }).body, 'Best in two weeks: Wise gives NGN 700,000 for $500.');
+  assert.equal(push({ kind: 'new_leader' }).body, 'Wise now pays the most: NGN 700,000 for $500.');
+  assert.equal(push({ kind: 'fortnightly' }).body, 'Best price today: NGN 700,000 for $500, with Wise.');
+  assert.match(push({ kind: 'target' }).body, /above your NGN 699,000 target/);
+  for (const kind of ['two_week_best', 'new_leader', 'fortnightly']) {
+    for (const language of ['en', 'es', 'hi', 'tl', 'vi']) {
+      const { body } = push({ kind, language });
+      assert.ok(body.includes('Wise') && body.includes('NGN 700,000') && body.includes('$500'), body);
+      assert.ok(!body.includes('699,000'), body);
+    }
+  }
+});
+
 test('an unknown language falls back to English, and WhatsApp has English and Hindi', () => {
   assert.equal(push({ language: 'fr' }).title, 'Rate alert: Nigeria');
   assert.deepEqual(spaced(whatsappText(alert({ language: 'es' }))), { language: 'en', params: ['Wise', 'NGN 700,000', '$500', 'Nigeria', 'NGN 699,000'] });

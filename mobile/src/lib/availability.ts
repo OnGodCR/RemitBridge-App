@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { ALL_DELIVERY_METHODS, ROUTES, type DeliveryMethod, type Route } from '@/lib/routes';
+import { ALL_DELIVERY_METHODS, FIRST_ROUTES, ROUTES, type DeliveryMethod, type Route } from '@/lib/routes';
 import { supabase } from '@/lib/supabase';
 
 /**
@@ -16,8 +16,8 @@ export type Availability = Record<string, DeliveryMethod[]>;
 const KEY = 'rb.availability';
 const REFRESH_AFTER_MS = 10 * 60 * 1000;
 
-/** Before anything has loaded on a first launch: every route, by bank deposit. */
-const FALLBACK: Availability = Object.fromEntries(ROUTES.map((r) => [r.id, ['bank_deposit' as DeliveryMethod]]));
+/** Before anything has loaded on a first launch: the main routes, by bank deposit. */
+const FALLBACK: Availability = Object.fromEntries(FIRST_ROUTES.map((r) => [r.id, ['bank_deposit' as DeliveryMethod]]));
 
 function stored(): Availability | null {
   try {

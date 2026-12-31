@@ -1,10 +1,10 @@
 /**
- * The newsletter (D169): supabase/functions/send-newsletter and newsletter-unsubscribe run as
+ * The newsletter (D169, D322): send-newsletter, newsletter-unsubscribe and newsletter-signup run as
  * they are, under the same stubs as webhook.test.ts (and, like it, left out of tsc, which
  * can't see Deno). The email itself is checked in newsletter-email.test.ts.
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { caller, reset, rpcs, tables } from './test/fake-supabase.ts'
+import { caller, reset, rpcCalls, rpcs, tables } from './test/fake-supabase.ts'
 
 // The postal address lives in site.config.json; empty unless a test sets it.
 const site = vi.hoisted(() => ({ address: '' }))
@@ -35,6 +35,7 @@ beforeAll(async () => {
   })
   await import('../../../supabase/functions/send-newsletter/index.ts')
   await import('../../../supabase/functions/newsletter-unsubscribe/index.ts')
+  await import('../../../supabase/functions/newsletter-signup/index.ts')
 })
 afterAll(() => vi.unstubAllGlobals())
 
@@ -150,5 +151,62 @@ describe('newsletter-unsubscribe', () => {
     expect(res.status).toBe(303)
     expect(res.headers.get('Location')).toBe(`https://app.remitbridgelabs.org/unsubscribe?t=${TOKEN(1)}`)
     expect(tables.newsletter_subscribers).toHaveLength(1)
+  })
+})
+
+describe('newsletter-signup', () => {
+  const signup = (body: unknown, method = 'POST') =>
+    handlers[2](new Request('https://x/functions/v1/newsletter-signup', {
+      method,
+      headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': '198.51.100.7' },
+      body: method === 'POST' ? JSON.stringify(body) : undefined,
+    }))
+
+  it('emails the confirmation link only to the address that asked', async () => {
+    rpcs.newsletter_request = () => TOKEN(5)
+    const res = await signup({ email: ' Ana@Example.org ' })
+    expect(await res.json()).toEqual({ ok: true })
+    expect(rpcCalls).toEqual([{ name: 'newsletter_request', args: { p_email: 'ana@example.org', p_ip: '198.51.100.7' } }])
+    expect(mail).toHaveLength(1)
+    expect(mail[0].path).toBe('/emails')
+    expect(mail[0].payload.to).toEqual(['ana@example.org'])
+    expect(mail[0].payload.text).toContain(`https://app.remitbridgelabs.org/newsletter-confirm?c=${TOKEN(5)}`)
+  })
+
+  it('answers the same when the address is already on the list, and sends nothing', async () => {
+    rpcs.newsletter_request = () => null
+    const res = await signup({ email: 'ana@example.org' })
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ ok: true })
+    expect(mail).toEqual([])
+  })
+
+  it('refuses what is not one email address, before the database', async () => {
+    for (const email of ['', 'ana', 'ana@example', 'a@b.co, c@d.co', 'a b@example.org', '<a@example.org>', 'a@example.org\nBcc: x@y.co', `${'a'.repeat(250)}@example.org`, 5, null]) {
+      expect((await signup({ email })).status, String(email)).toBe(400)
+    }
+    expect((await signup(null)).status).toBe(400)
+    expect((await signup({}, 'GET')).status).toBe(405)
+    expect(rpcCalls).toEqual([])
+    expect(mail).toEqual([])
+  })
+
+  it('says so when the limit is reached, the database fails, or Resend refuses', async () => {
+    rpcs.newsletter_request = () => { throw { code: '54000' } }
+    expect((await signup({ email: 'ana@example.org' })).status).toBe(429)
+    rpcs.newsletter_request = () => { throw { code: 'XX000' } }
+    expect((await signup({ email: 'ana@example.org' })).status).toBe(500)
+    expect(mail).toEqual([])
+    rpcs.newsletter_request = () => TOKEN(5)
+    resendStatus = 429
+    expect((await signup({ email: 'ana@example.org' })).status).toBe(502)
+  })
+
+  it('confirms with the token from the link', async () => {
+    rpcs.newsletter_confirm = (a) => a.p_token === TOKEN(5)
+    expect(await (await signup({ confirm: TOKEN(5) })).json()).toEqual({ confirmed: true })
+    expect((await signup({ confirm: TOKEN(6) })).status).toBe(410)
+    expect((await signup({ confirm: 'nope' })).status).toBe(400)
+    expect(mail).toEqual([])
   })
 })

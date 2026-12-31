@@ -71,7 +71,7 @@ import {
   type State,
 } from '../../../packages/bot/src/index.ts';
 import { deserializeValue, FIELD_NAMES, type ConfirmResponse, type FieldName, type ScanResponse } from '../../../packages/receipt/src/index.ts';
-import { ROUTES, type Route } from '../../../mobile/src/lib/routes.ts';
+import { routeById, usualAmount, type Route } from '../../../mobile/src/lib/routes.ts';
 
 const GRAPH = `https://graph.facebook.com/${Deno.env.get('WHATSAPP_GRAPH_VERSION') ?? 'v23.0'}`;
 /** Messages per number per hour. One reply says so; after that, silence until the hour is up. */
@@ -249,7 +249,7 @@ async function handle(m: Incoming) {
     const model = await modelChain(db, { bucket: 'wa_ai', key: hash, perKey: MODEL_CALLS_PER_NUMBER, label: 'whatsapp', model: Deno.env.get('WHATSAPP_AI_ANSWER_MODEL') || DEFAULT_ANSWER_MODEL });
     if (model) {
       const touched: { route?: Route; method?: string } = {};
-      const lastCountry = state.lastRoute ? (ROUTES.find((r) => r.id === state.lastRoute)?.country ?? null) : null;
+      const lastCountry = state.lastRoute ? (routeById(state.lastRoute)?.country ?? null) : null;
       const hooks = { track: (name: string, props: Record<string, string | number>) => track(db, hash, name, props), installId: installId(hash), source: 'whatsapp' as const, touched };
       const result = await tryModel(() => runAgent(model.client, dataTools(db, hooks), text, { language: state.language, lastCountry }), 'whatsapp');
       if (result) {
@@ -326,9 +326,9 @@ async function act(
       return formatUnlinked(lang, !!userId);
     }
     case 'why': {
-      // The $500 example on the last route (the bot keeps no amounts).
+      // The usual example ($500, say) on the last route (the bot keeps no amounts).
       const method = action.method ?? action.route?.deliveryMethods[0] ?? null;
-      const rows = action.route && method ? await quotes(action.route.id, 500, method) : [];
+      const rows = action.route && method ? await quotes(action.route.id, usualAmount(action.route.sendCurrency), method) : [];
       const top = rows.filter((q) => !q.is_promotional).sort((a, b) => b.amount_received - a.amount_received)[0] ?? null;
       return formatWhy(lang, { route: action.route, top });
     }

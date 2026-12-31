@@ -26,7 +26,7 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { DEFAULT_ANSWER_MODEL, parse, rankFor, runAgent, type ToolSpec } from '../../../packages/bot/src/index.ts';
 import { REMMY_MODES, REMMY_MODULES, REMMY_SCREENS, matchIntent, validAction, type RemmyAction, type RemmyReply } from '../../../mobile/src/lib/remmy-actions.ts';
-import { checkedAmountFor, ROUTES, routeFor, type Route } from '../../../mobile/src/lib/routes.ts';
+import { checkedAmountFor, maxAmount, routeById, ROUTES, routeFor, usualAmount, type Route } from '../../../mobile/src/lib/routes.ts';
 import { countryOf, dataTools, modelChain, quotes, senderOf, tryModel } from '../_shared/agent.ts';
 import { money } from '../../../mobile/src/lib/format.ts';
 import { secretKey } from '../_shared/keys.ts';
@@ -40,9 +40,13 @@ const REQUESTS_PER_ADDRESS = 1000;
 const REPORTS_PER_INSTALL = 5;
 const REPORTS_PER_ADDRESS = 20;
 const DAY = 86_400;
-const MAX_AMOUNT = 10_000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ROUTE_IDS = ROUTES.map((r) => r.id);
+
+/** The amount asked about, up to $10,000 or about as much in another currency. */
+function amountFor(route: Route, asked: unknown): number {
+  return typeof asked === 'number' && asked > 0 ? Math.min(asked, maxAmount(route.sendCurrency) / 5) : usualAmount(route.sendCurrency);
+}
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -190,12 +194,12 @@ function actionTools(actions: RemmyAction[], prices?: ToolSpec): ToolSpec[] {
     {
       name: 'open_compare',
       about: "Opens Compare in the app on a route, an amount and a way of receiving, and returns today's prices for it (the same as get_prices). Use it for every price or cost question, instead of get_prices.",
-      args: { country: 'receiving country, name or 2-letter code', from: 'sending country, default US', amount: 'in the sending currency, default 500', method: 'optional: bank_deposit, cash_pickup, mobile_wallet, upi, debit_card, home_delivery', now: 'true only if they asked to go there' },
+      args: { country: 'receiving country, name or 2-letter code', from: 'sending country, default US', amount: 'in the sending currency; leave out if they gave none', method: 'optional: bank_deposit, cash_pickup, mobile_wallet, upi, debit_card, home_delivery', now: 'true only if they asked to go there' },
       run: async (args) => {
         const { c, route } = routeOf(args.country, args.from);
         if (!c) return { error: 'Which country? Ask the person.' };
         if (!route) return { country: c.name, covered: false, note: 'Not covered yet. Offer request_route.' };
-        const amount = typeof args.amount === 'number' && args.amount > 0 ? Math.min(args.amount, MAX_AMOUNT) : 500;
+        const amount = amountFor(route, args.amount);
         const method = route.deliveryMethods.find((d) => d === args.method) ?? route.deliveryMethods[0];
         const done = add({ type: 'compare', routeId: route.id, amount, method, now: args.now === true });
         if (!done) return { error: 'could not open' };
@@ -231,7 +235,7 @@ function actionTools(actions: RemmyAction[], prices?: ToolSpec): ToolSpec[] {
       run: async (args) => {
         const { c, route } = routeOf(args.country, args.from);
         if (!route) return { error: c ? 'Not covered yet.' : 'Which country? Ask the person.' };
-        const amount = typeof args.amount === 'number' && args.amount > 0 ? Math.min(args.amount, MAX_AMOUNT) : 500;
+        const amount = amountFor(route, args.amount);
         const method = route.deliveryMethods.find((d) => d === args.method) ?? route.deliveryMethods[0];
         const done = add({ type: 'save', routeId: route.id, amount, method });
         return done ? { shown: 'A Save button is ready; they tap it to keep it (needs an account).' } : { error: 'could not save' };
@@ -258,6 +262,9 @@ const SCREEN_ABOUT = [
   'true_cost: work out the real cost of a transfer you made',
   'yearly_cost: what fees add up to in a year',
   'rate_history: how the exchange rate moved',
+  'converter: turn an amount into another currency at the mid-market rate',
+  'companies: how often each company pays the most, and where to check its license',
+  'bank_details: check an IBAN, CLABE, IFSC, SWIFT code or routing number for typos',
   'observatory: the market overview',
   'remitbench: the cost benchmark',
   'blog: articles',
@@ -275,7 +282,7 @@ async function withPrices(actions: RemmyAction[]): Promise<RemmyAction[]> {
   return Promise.all(
     actions.map(async (a) => {
       if (a.type !== 'compare') return a;
-      const rows = await quotes(a.routeId, checkedAmountFor(a.amount, ROUTES.find((r) => r.id === a.routeId)), a.method).catch(() => []);
+      const rows = await quotes(a.routeId, checkedAmountFor(a.amount, routeById(a.routeId)), a.method).catch(() => []);
       const top = rankFor(rows, a.amount).standing.slice(0, 3);
       if (!top.length) return a;
       return {
@@ -309,7 +316,7 @@ export function fallbackActions(message: string): RemmyAction[] {
   const route = routeFor(c.from ?? 'US', c.to);
   if (!route) return [];
   const action = validAction(
-    { type: 'compare', routeId: route.id, amount: Math.min(c.amount ?? 500, MAX_AMOUNT), method: c.method && route.deliveryMethods.includes(c.method) ? c.method : route.deliveryMethods[0] },
+    { type: 'compare', routeId: route.id, amount: amountFor(route, c.amount), method: c.method && route.deliveryMethods.includes(c.method) ? c.method : route.deliveryMethods[0] },
     ROUTE_IDS,
   );
   return action ? [action] : [];

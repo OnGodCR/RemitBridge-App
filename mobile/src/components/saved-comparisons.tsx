@@ -14,7 +14,7 @@ import { deleteComparison, fetchComparisons, type SavedComparison } from '@/lib/
 import { announce } from '@/lib/announce';
 import { money } from '@/lib/format';
 import { openCompare } from '@/lib/open-compare';
-import { ROUTES } from '@/lib/routes';
+import { routeById } from '@/lib/routes';
 
 /**
  * Comparisons saved from Compare, newest first, on the Saved screen (D66, D108). A tap reopens
@@ -70,7 +70,7 @@ export function SavedComparisons() {
   return (
     <ListGroup title={sv.comparisons}>
       {saved.map((c) => {
-        const route = ROUTES.find((r) => r.id === c.route_id);
+        const route = routeById(c.route_id);
         const name = sv.amountTo(
           money(c.send_amount, route?.sendCurrency ?? 'USD').replace('.00', ''),
           countryIn(copy, c.route_id.split('-')[1] ?? ''),

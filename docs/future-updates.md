@@ -28,7 +28,7 @@ list in `mobile/src/lib/routes.ts` too, so Remmy and the WhatsApp bot offer it.
       or a better rate source. It appears as soon as a price publishes.
 - [ ] **El Salvador and Ecuador** (both use US dollars, so there's no exchange rate to
       compare; a different kind of comparison, fees only).
-- [ ] **Senegal, Ivory Coast, Jordan and Botswana** (D315): Wise has no price of its own, or the rate can't be checked.
+- [ ] **Senegal, Ivory Coast, Jordan, Botswana, Taiwan, Bosnia, Moldova and North Macedonia** (D315, D327): Wise has no price of its own, or the rate can't be checked.
 - [ ] **Somalia, Eritrea, Cuba, Afghanistan, Venezuela** (PRD 6.4, special handling: sanctions,
       informal channels). People can already ask for these on the route board.
 

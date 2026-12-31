@@ -255,6 +255,63 @@ update public.rate_alerts set last_notified_at = now();
 select pg_temp.ok((select count(*) = 0 from public.due_rate_alerts()), 'alerts: not again within a day of being sent');
 reset role;
 
+-- The other kinds of alert (20261231000000_alert_kinds.sql, D326).
+begin;
+delete from public.rate_alerts;
+create function pg_temp.price(k text, pid text, got numeric, at timestamptz, promo boolean default false) returns void language sql as $f$
+  insert into public.quotes (dedupe_key, provider_id, route_id, send_currency, receive_currency, send_amount, delivery_method,
+    payment_method, fee, offered_rate, mid_market_rate, mid_market_source, amount_received, computed_amount_received,
+    markup_pct, total_cost, total_cost_pct, source, strategy, captured_at, validation_status, is_promotional)
+  values (k, pid, 'us-vn', 'USD', 'VND', 500, 'bank_deposit', 'bank_account', 0, got / 500, 26000, 'check', got, got,
+    0, 0, 0, 'api', 'check', at, 'published', promo);
+$f$;
+-- Thirteen days of history, Wise at 12,900,000 to 12,912,000, and today's price from Wise and Xoom.
+select pg_temp.price('d326-h' || d, 'wise', 12900000 + 1000 * d, now() - make_interval(days => d) - interval '1 hour') from generate_series(1, 12) d;
+select pg_temp.price('d326-wise', 'wise', 12910000, now() - interval '2 hours');
+select pg_temp.price('d326-xoom', 'xoom', 12905000, now() - interval '2 hours');
+select pg_temp.price('d326-promo', 'remitly', 13500000, now() - interval '2 hours', true);
+set role authenticated;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000b2');
+insert into public.rate_alerts (user_id, route_id, send_amount, delivery_method, target_received, push_token, kind, leader_id)
+select '00000000-0000-4000-8000-0000000000b2', 'us-vn', 500, 'bank_deposit', 12910000, 'ExponentPushToken[abcdefghijklmnop]', k, 'xoom'
+  from unnest(array['two_week_best', 'new_leader', 'fortnightly']) k;
+select pg_temp.ok((select leader_id = 'wise' from public.rate_alerts where kind = 'new_leader')
+  and (select bool_and(leader_id is null) from public.rate_alerts where kind <> 'new_leader'),
+  'alert kinds: the leader comes from the prices, whatever the client says');
+update public.rate_alerts set leader_id = 'xoom';
+select pg_temp.ok((select leader_id = 'wise' from public.rate_alerts where kind = 'new_leader'), 'alert kinds: a person can''t change the leader');
+select pg_temp.expect($$insert into public.rate_alerts (user_id, route_id, send_amount, delivery_method, target_received, push_token, kind)
+  values ('00000000-0000-4000-8000-0000000000b2', 'us-vn', 500, 'bank_deposit', 1, 'ExponentPushToken[abcdefghijklmnop]', 'hourly')$$,
+  '23514', 'alert kinds: only the four there are');
+select pg_temp.expect($$select * from private.best_price('us-vn', 500, 'bank_deposit', 'bank_account')$$, '42501', 'alert kinds: the price helper isn''t public');
+reset role;
+select pg_temp.as_user(null);
+select pg_temp.ok((select count(*) = 0 from public.due_rate_alerts()),
+  'alert kinds: quiet when nothing changed (12,912,000 was higher, Wise still leads, two weeks not up)');
+-- Xoom edges ahead by less than 0.25%: the best in two weeks, but not a new leader.
+select pg_temp.price('d326-xoom2', 'xoom', 12920000, now() - interval '1 hour');
+select pg_temp.ok((select array_agg(kind) = array['two_week_best'] and min(provider_name) = 'Xoom' from public.due_rate_alerts()),
+  'alert kinds: best in two weeks, and a near tie isn''t a new leader');
+select pg_temp.price('d326-xoom3', 'xoom', 12960000, now());
+select pg_temp.ok((select array_agg(kind order by kind) = array['new_leader', 'two_week_best'] and min(provider_id) = 'xoom' from public.due_rate_alerts()),
+  'alert kinds: a different company paying clearly more');
+-- As the sender does.
+set role service_role;
+update public.rate_alerts set leader_id = 'xoom' where kind = 'new_leader';
+update public.rate_alerts set last_notified_at = now() - interval '2 days';
+select pg_temp.ok((select count(*) = 0 from public.due_rate_alerts()), 'alert kinds: told once, and best in two weeks at most weekly');
+reset role;
+update public.rate_alerts set last_notified_at = now() - interval '14 days';
+select pg_temp.ok((select array_agg(kind order by kind) = array['fortnightly', 'two_week_best'] from public.due_rate_alerts()),
+  'alert kinds: today''s best price every two weeks');
+-- The leader's price goes stale: a gap in the checks, not news. Gone 48 hours: news.
+delete from public.quotes where dedupe_key in ('d326-xoom', 'd326-xoom2', 'd326-xoom3');
+select pg_temp.price('d326-xoom4', 'xoom', 12960000, now() - interval '30 hours');
+select pg_temp.ok((select not 'new_leader' = any(array_agg(kind)) from public.due_rate_alerts()), 'alert kinds: a leader with a missed check keeps its place');
+delete from public.quotes where dedupe_key = 'd326-xoom4';
+select pg_temp.ok((select 'new_leader' = any(array_agg(kind)) from public.due_rate_alerts()), 'alert kinds: a leader with no prices for two days gives it up');
+rollback;
+
 -- Wise's estimate stands in for a hand price at the same amount, however recent, and only there (D314).
 insert into public.quotes (dedupe_key, provider_id, route_id, send_currency, receive_currency, send_amount, delivery_method,
   payment_method, fee, offered_rate, mid_market_rate, mid_market_source, amount_received, computed_amount_received,
@@ -686,6 +743,57 @@ reset role;
 delete from auth.users where id = '00000000-0000-4000-8000-0000000000c3';
 select pg_temp.ok((select count(*) = 0 from public.newsletter_subscribers), 'deleting the account deletes the opt-in');
 
+-- Signing up on the website (D322): nobody is on the list until they confirm.
+set role anon;
+select pg_temp.as_user(null);
+select pg_temp.expect($$select public.newsletter_request('web@example.org', '198.51.100.40')$$, '42501', 'anon: can''t call the sign-up itself');
+select pg_temp.expect($$select public.newsletter_confirm(gen_random_uuid())$$, '42501', 'anon: can''t confirm around the function');
+select pg_temp.expect($$select * from public.newsletter_signups$$, '42501', 'anon: waiting addresses are closed');
+reset role;
+create temp table news (k text primary key, t uuid);
+grant all on news to service_role, authenticated;
+set role service_role;
+insert into news values ('web', public.newsletter_request(' Web@Example.org ', '198.51.100.40'));
+select pg_temp.ok((select count(*) = 0 from public.newsletter_recipients()), 'website: an unconfirmed address is never sent an issue');
+select pg_temp.ok(public.newsletter_request('web@example.org', '198.51.100.40') = (select t from news where k = 'web'), 'website: asking again keeps the first link working');
+select pg_temp.ok(not public.newsletter_confirm(gen_random_uuid()), 'website: an unknown link confirms nothing');
+select pg_temp.ok(public.newsletter_confirm((select t from news where k = 'web')), 'website: the link confirms');
+select pg_temp.ok(not public.newsletter_confirm((select t from news where k = 'web')), 'website: a link works once');
+select pg_temp.ok((select count(*) = 1 and bool_and(email = 'web@example.org') from public.newsletter_recipients()), 'website: a confirmed address gets the next issue');
+select pg_temp.ok(public.newsletter_request('web@example.org', '198.51.100.40') is null, 'website: somebody already on the list isn''t emailed again');
+insert into news values ('late', public.newsletter_request('late@example.org', '198.51.100.41'));
+reset role;
+insert into news select 'web-off', unsubscribe_token from public.newsletter_subscribers where email = 'web@example.org';
+update public.newsletter_signups set requested_at = now() - interval '8 days';
+select pg_temp.ok(not public.newsletter_confirm((select t from news where k = 'late')), 'website: a link stops working after 7 days');
+select public.forget_newsletter_signups();
+select pg_temp.ok((select count(*) = 0 from public.newsletter_signups), 'website: unconfirmed addresses are deleted');
+-- The same person makes an account later.
+insert into auth.users (id, email) values ('00000000-0000-4000-8000-0000000000c4', 'web@example.org'), ('00000000-0000-4000-8000-0000000000c5', 'has-account@example.org');
+set role authenticated;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000c5');
+select pg_temp.ok(not public.newsletter_status(), 'website: somebody else''s address isn''t theirs');
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000c4');
+select pg_temp.ok(public.newsletter_status(), 'website: the app''s switch shows a website sign-up');
+select public.newsletter_subscribe('es');
+reset role;
+select pg_temp.ok((select count(*) = 1 and bool_and(unsubscribe_token = (select t from news where k = 'web-off') and language = 'es' and email = 'web@example.org')
+  from public.newsletter_recipients()), 'website: one person, one issue, and old unsubscribe links still work');
+set role authenticated;
+select public.newsletter_unsubscribe();
+reset role;
+select pg_temp.ok((select count(*) = 0 from public.newsletter_subscribers), 'website: the app''s switch turns it off');
+-- Confirming with an address that has an account uses the account, so deleting it ends both.
+select pg_temp.ok(public.newsletter_confirm(public.newsletter_request('has-account@example.org', '198.51.100.42')), 'website: an account''s address confirms too');
+delete from auth.users where id in ('00000000-0000-4000-8000-0000000000c4', '00000000-0000-4000-8000-0000000000c5');
+select pg_temp.ok((select count(*) = 0 from public.newsletter_subscribers), 'website: and goes with the account');
+select count(*) from (select public.newsletter_request('many' || i || '@example.org', '198.51.100.43') from generate_series(1, 5) i) x;
+select pg_temp.expect($$select public.newsletter_request('many6@example.org', '198.51.100.43')$$, '54000', 'website: five an hour from one address');
+select pg_temp.ok((select count(*) = 3 from (select public.newsletter_request('again@example.org', '198.51.100.' || (50 + i)) t from generate_series(1, 5) i) x where t is not null), 'website: three confirmation emails a day to one person');
+select count(*) from (select public.newsletter_request('d' || i || '@example.org', '203.0.113.' || i) from generate_series(1, 28) i) x;
+select pg_temp.expect($$select public.newsletter_request('d99@example.org', '203.0.113.99')$$, '54000', 'website: forty confirmation emails a day in all');
+delete from public.newsletter_signups;
+
 -- Ceilings on what the public key can write (D197).
 set role anon;
 select pg_temp.expect($$insert into public.events (install_id, name, props)
@@ -797,5 +905,32 @@ select pg_temp.expect($$select * from public.remittok_comment('clip-1', 'Test na
 reset role;
 delete from auth.users where id = '00000000-0000-4000-8000-0000000000a1';
 select pg_temp.ok((select count(*) = 0 from public.remittok_comments), 'remittok: deleting the account deletes its comments');
+
+-- ---------------------------------------------------------------------------------------
+-- Tier 4 (20261231010000_every_wise_route.sql)
+-- ---------------------------------------------------------------------------------------
+select pg_temp.ok((select count(*) = 2156 from public.routes where tier = 4), 'tier 4: every route in config.py');
+insert into public.quotes (provider_id, route_id, send_currency, receive_currency, send_amount, delivery_method, payment_method,
+    fee, offered_rate, mid_market_rate, mid_market_source, pickup_charge, amount_received, computed_amount_received, markup_pct,
+    total_cost, total_cost_pct, source, strategy, validation_status, captured_at, dedupe_key)
+  select 'wise', r, 'AED', 'INR', 2000, 'bank_deposit', 'bank_account', 10, 23, 23, 'Wise', 0, 45770, 45770, 0, 10, 0.5, 'api', 'json_endpoint',
+    'published', now() - age, r || age
+  from (values ('ae-in'), ('us-ca')) v(r), (values (interval '1 hour'), (interval '17 days')) a(age);
+select pg_temp.as_user(null);
+set role anon;
+select pg_temp.ok((select count(*) = 0 from public.routes where tier = 4) and (select count(*) > 100 from public.routes), 'tier 4: the board''s list stays short');
+select pg_temp.ok(exists (select 1 from public.available_routes where route_id = 'ae-in'), 'tier 4: a route with a price is offered');
+select pg_temp.ok(not exists (select route_id, delivery_method from public.available_routes except select route_id, delivery_method from public.compare_quotes where payment_method = 'bank_account')
+  and not exists (select route_id, delivery_method from public.compare_quotes where payment_method = 'bank_account' except select route_id, delivery_method from public.available_routes),
+  'available routes: exactly what Compare has');
+select pg_temp.ok((select bool_and(r.tier is null) from (select route_id from public.compare_quotes limit 100000 offset (select count(*) - 1 from public.compare_quotes)) q left join public.routes r on r.id = q.route_id)
+  and (select r.tier is not null from (select route_id from public.compare_quotes limit 1) q left join public.routes r on r.id = q.route_id),
+  'tier 4: listed after the main routes, for Android 1.2.0');
+select pg_temp.expect($$select public.prune_quiet_routes()$$, '42501', 'tier 4: nobody but the engine removes prices');
+reset role;
+set role service_role;
+select pg_temp.ok(public.prune_quiet_routes() = 1, 'tier 4: only its old prices go');
+reset role;
+select pg_temp.ok((select count(*) = 2 from public.quotes where route_id = 'us-ca' and dedupe_key like 'us-ca%'), 'tier 4: other routes keep theirs');
 
 \echo 'all local checks passed'

@@ -4,7 +4,7 @@
  * (packages/bot) formats its replies with this same file, so the numbers match the app's.
  */
 
-const WHOLE_UNIT_CURRENCIES = new Set(['VND', 'INR', 'PHP', 'JPY', 'KRW', 'IDR', 'CLP', 'XOF', 'UGX', 'TZS']);
+const WHOLE_UNIT_CURRENCIES = new Set(['VND', 'INR', 'PHP', 'JPY', 'KRW', 'IDR', 'CLP', 'XOF', 'UGX', 'TZS', 'HUF', 'KHR', 'LAK', 'MNT', 'GNF', 'ISK', 'VUV', 'MWK']);
 
 export function money(amount: number, currency: string): string {
   const whole = WHOLE_UNIT_CURRENCIES.has(currency) && Math.abs(amount) >= 100;

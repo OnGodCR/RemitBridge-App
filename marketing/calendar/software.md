@@ -25,7 +25,7 @@ So a video starts with the problem or the number, and his app is the example. It
 4. They go up from RemitBridge, so commenting REMIT works on Instagram and Facebook, and the caption asks for it. The script doesn't have to.
 5. Show the real thing on screen: the bug, the setting, the phone. Real footage, sound effects, no drawn animation. Never show a key, an email address or somebody's data.
 
-Each day has two more ideas than it needs, so the last ones are spares.
+Each day has two more ideas than it needs, so the last ones are spares. The day names below are the order they were planned in: since D329 each one goes up two days later, so "Monday" ideas go up on Wednesdays.
 
 # Monday: What broke
 

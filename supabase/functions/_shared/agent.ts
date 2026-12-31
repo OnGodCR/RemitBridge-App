@@ -7,7 +7,6 @@ import {
   cloudflareClient,
   findPlaces,
   groqChatClient,
-  MAX_AMOUNT,
   normalize,
   rankFor,
   retrieve,
@@ -18,7 +17,7 @@ import {
 import { RECEIVING, SENDING } from '../../../mobile/src/lib/countries.ts';
 import { pickQuotes } from '../../../mobile/src/lib/pick-quotes.ts';
 import { money } from '../../../mobile/src/lib/format.ts';
-import { checkedAmountFor, DELIVERY_LABELS, ROUTES, routeFor, type Route } from '../../../mobile/src/lib/routes.ts';
+import { checkedAmountFor, DELIVERY_LABELS, maxAmount, ROUTES, routeFor, usualAmount, type Route } from '../../../mobile/src/lib/routes.ts';
 import { computeTransferCost } from '../../../packages/formula/src/index.ts';
 import { publishableKey } from './keys.ts';
 
@@ -135,7 +134,7 @@ export function dataTools(db: SupabaseClient, hooks: ToolHooks): ToolSpec[] {
     {
       name: 'get_prices',
       about: "Checked prices from the US or another sending country, most received first: each provider's fee, rate, cost hidden in the rate, total cost; plus the mid-market rate. For any cost, rate, fee or provider question.",
-      args: { country: 'receiving country, name or 2-letter code', from: 'sending country, default US', amount: 'in the sending currency, default 500', method: `optional, ${Object.keys(DELIVERY_LABELS).join('/')}` },
+      args: { country: 'receiving country, name or 2-letter code', from: 'sending country, default US', amount: 'in the sending currency; leave out if they gave none', method: `optional, ${Object.keys(DELIVERY_LABELS).join('/')}` },
       run: async (args) => {
         const country = countryOf(args.country);
         if (!country) return { error: 'Which country? Ask the person.' };
@@ -144,7 +143,7 @@ export function dataTools(db: SupabaseClient, hooks: ToolHooks): ToolSpec[] {
         const route = routeFor(sender.code, country.code);
         if (!route) return { country: country.name, from: sender.name, covered: false, note: 'Not covered yet. Offer request_route.' };
         const paid = (n: number) => money(n, route.sendCurrency);
-        const amount = typeof args.amount === 'number' && args.amount > 0 ? Math.min(args.amount, MAX_AMOUNT) : 500;
+        const amount = typeof args.amount === 'number' && args.amount > 0 ? Math.min(args.amount, maxAmount(route.sendCurrency)) : usualAmount(route.sendCurrency);
         const method = route.deliveryMethods.find((d) => d === args.method) ?? route.deliveryMethods[0];
         touched.route = route;
         touched.method = method;
@@ -165,6 +164,7 @@ export function dataTools(db: SupabaseClient, hooks: ToolHooks): ToolSpec[] {
             const c = computeTransferCost({ sent: amount, fee: q.fee, quotedRate: q.offered_rate, midRate: q.mid_market_rate, pickupCharge: q.pickup_charge });
             return `${q.provider_name}: receives ${money(q.amount_received, cur)}; fee ${paid(q.fee)}; rate ${q.offered_rate.toLocaleString('en-US', { maximumFractionDigits: 4 })} ${cur} per ${route.sendCurrency}; hidden in rate ${paid(Math.max(0, c.markupCost))}; total ${paid(c.totalCost)} (${q.total_cost_pct.toFixed(1)}%)${q.delivery_time ? `; ${q.delivery_time}` : ''}`;
           }),
+          ...(standing.length === 1 ? { note: `${standing[0].provider_name} is the only company with a checked price here. Say so, and don't call it the best or cheapest.` } : {}),
           ...(promotions ? { first_transfer_offers_not_shown: promotions } : {}),
           all: 'https://app.remitbridgelabs.org',
         };

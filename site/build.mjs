@@ -6,6 +6,8 @@
 //
 //   node build.mjs        writes dist/
 //   node build.mjs check  only checks the config and the pages, writes nothing
+//   node build.mjs preview  dist/ with the country pages even if countries/index.mjs has
+//                           LIVE false, which takes them off the site (D336)
 //
 // In a page:
 //   <!--HEAD-->                  Meta's domain verification tag, when the value is set, the
@@ -23,6 +25,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { LIVE, PAGES, countryPages, pathOf } from './countries/index.mjs';
 import { APP_LEGAL, appLegalText, checkAppLegal } from './legal-for-app.mjs';
 import { ORIGIN, isListed, llmsTxt, robotsTxt, sitemapXml, structuredData } from './search.mjs';
 
@@ -30,7 +33,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
 /** Kept out of the published site, with every other dotfile except .well-known (Apple's
  *  apple-app-site-association for universal links, D48). */
-const SKIP = new Set(['_png', 'site.config.json', 'vercel.json', 'dist', 'node_modules', '.vercel']);
+const SKIP = new Set(['countries', '_png', 'site.config.json', 'vercel.json', 'dist', 'node_modules', '.vercel']);
 
 export function loadConfig(text = readFileSync(join(root, 'site.config.json'), 'utf8')) {
   const c = JSON.parse(text);
@@ -60,6 +63,9 @@ export function copyrightLine(c) {
   return `© 2026 ${legalEntity(c)}`;
 }
 
+/** The country pages are in this build: they're live, or it's a preview. */
+let withCountries = LIVE;
+
 /** Vercel Web Analytics on every page (D274). Vercel serves the script itself, at this path. */
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 
@@ -72,10 +78,11 @@ export function render(html, c, pagePath = '/') {
   const head = [verify, shareTags(html, pagePath), ANALYTICS].filter(Boolean).join('\n');
   const footer = [
     '<footer><div class="wrap">',
-    '<nav><a href="/">Home</a><a href="/how-it-works">How it works</a><a href="/about">About</a><a href="/lab">Full lab</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/licenses">Licenses</a><a href="/support">Contact</a><a href="https://www.remitbridgelabs.org">remitbridgelabs.org</a></nav>',
+    '<nav><a href="/">Home</a><a href="/how-it-works">How it works</a><a href="/about">About</a><a href="/lab">Full lab</a><a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/licenses">Licenses</a><a href="/support">Contact</a><a href="https://www.remitbridgelabs.org">remitbridgelabs.org</a></nav>',
+    withCountries && `<nav aria-label="Countries">${PAGES.map((c) => `<a href="${pathOf(c)}">Send money to ${c.name}</a>`).join('')}</nav>`,
     `<p class="legal">${escape(copyrightLine(c))}<br><a href="mailto:${email}">${email}</a>${address ? `<br>${escape(address)}` : ''}</p>`,
     '</div></footer>',
-  ].join('\n');
+  ].filter(Boolean).join('\n');
   const tokens = {
     LEGAL_NAME: escape(c.LEGAL_NAME),
     LEGAL_ENTITY: escape(legalEntity(c)),
@@ -143,24 +150,27 @@ export function shareTags(html, pagePath) {
   const description = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || '';
   const url = ORIGIN + (pagePath === '/' ? '/' : pagePath);
   const canonical = isListed(html);
+  // A page can bring its own 1200x630 picture: <meta name="share-image" content="/covers/x.jpg">.
+  const own = (html.match(/<meta name="share-image" content="([^"]*)">/) || [])[1];
+  const image = `${ORIGIN}${own ?? '/og-image.png?v=2'}`;
   return [
     canonical && `<link rel="canonical" href="${url}">`,
     // Without this Google may show a small picture and decides itself how much text it can quote.
     canonical && '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
-    '<meta property="og:type" content="website">',
+    `<meta property="og:type" content="${html.includes('article:published_time') ? 'article' : 'website'}">`,
     '<meta property="og:site_name" content="RemitBridge">',
     `<meta property="og:title" content="${title}">`,
     description && `<meta property="og:description" content="${description}">`,
     canonical && `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${ORIGIN}/og-image.png?v=2">`,
+    `<meta property="og:image" content="${image}">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
-    '<meta property="og:image:alt" content="RemitBridge: see what your family really receives.">',
+    `<meta property="og:image:alt" content="${own ? title : 'RemitBridge: see what your family really receives.'}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${title}">`,
     description && `<meta name="twitter:description" content="${description}">`,
-    `<meta name="twitter:image" content="${ORIGIN}/og-image.png?v=2">`,
+    `<meta name="twitter:image" content="${image}">`,
   ].filter(Boolean).join('\n');
 }
 
@@ -172,21 +182,39 @@ function files(dir) {
   });
 }
 
-function build({ write }) {
+/** The country pages with their own styles, script and pictures, or nothing while they're held. */
+function countries() {
+  if (!withCountries) return { pages: [], assets: [] };
+  const dir = join(root, 'countries');
+  const pictures = readdirSync(join(dir, 'pictures')).map((name) => [join(dir, 'pictures', name), join('covers', name)]);
+  return {
+    pages: countryPages().map(({ path, html }) => ({ file: `${path.slice(1)}.html`, html })),
+    assets: [...['countries.css', 'countries.js'].map((name) => [join(dir, name), name]), ...pictures],
+  };
+}
+
+function build({ write, preview = false }) {
   const config = loadConfig();
   if (write) {
     rmSync(out, { recursive: true, force: true });
     mkdirSync(out, { recursive: true });
   }
   const built = [];
-  for (const path of files(root)) {
-    const target = join(out, relative(root, path));
-    if (path.endsWith('.html')) {
-      const html = readFileSync(path, 'utf8');
+  withCountries = LIVE || preview;
+  const extra = countries();
+  const sources = [
+    ...files(root).map((path) => ({ path, file: relative(root, path) })),
+    ...extra.pages,
+    ...extra.assets.map(([path, file]) => ({ path, file })),
+  ];
+  for (const { path, file, html: made } of sources) {
+    const target = join(out, file);
+    if (file.endsWith('.html')) {
+      const html = made ?? readFileSync(path, 'utf8');
       if (!html.includes('<!--HEAD-->') || !html.includes('<!--FOOTER-->')) {
-        throw new Error(`${relative(root, path)}: needs <!--HEAD--> and <!--FOOTER-->`);
+        throw new Error(`${file}: needs <!--HEAD--> and <!--FOOTER-->`);
       }
-      const pagePath = pathFor(relative(root, path));
+      const pagePath = pathFor(file);
       let page = docLayout(render(html, config, pagePath));
       if (isListed(page)) {
         page = page.replace('</head>', () => `${structuredData(page, pagePath, legalEntity(config))}\n</head>`);
@@ -221,7 +249,7 @@ function checkSearchText(pages) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  build({ write: process.argv[2] !== 'check' });
+  build({ write: process.argv[2] !== 'check', preview: process.argv[2] === 'preview' });
   // The app carries the terms and privacy policy as text (D188): keep it the same words.
   // Skipped where only site/ is checked out (Vercel's project root), which has no app.
   if (existsSync(dirname(APP_LEGAL))) {

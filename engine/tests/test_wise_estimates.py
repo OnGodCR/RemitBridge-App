@@ -10,7 +10,7 @@ from remitbridge_engine.adapters.wise import API, WiseAdapter
 from remitbridge_engine.adapters.wise_estimates import estimate_adapters
 from remitbridge_engine.archive import LocalArchive
 from remitbridge_engine.http import PoliteClient
-from remitbridge_engine.models import DeliveryMethod, QuoteRequest
+from remitbridge_engine.models import DeliveryMethod, QuoteRequest, RawResponse
 from remitbridge_engine.store import LocalStore
 
 from .conftest import mid
@@ -31,7 +31,7 @@ def wise_with(*others):
     wise = WiseAdapter()
     body = {"sourceCurrency": "USD", "targetCurrency": "INR", "amount": 500.0, "amountType": "SEND",
             "providers": [provider("wise", 9.18, 95.95, source=None, target=None, is_mid=True), *others]}
-    wise.answers[REQ] = (json.dumps(body).encode(), API)
+    wise.answers[REQ] = RawResponse(json.dumps(body).encode(), "application/json", API, archive_path="local:wise")
     return wise
 
 
@@ -59,6 +59,10 @@ def test_a_bank_read_last_week_still_counts_and_one_read_before_that_does_not():
     assert adapter(wise_with(provider("chase", 5, 92.9, hours=11 * 24)), "chase").requests() == []
 
 
+async def test_a_rate_equal_to_mid_market_but_for_rounding_is_kept():
+    assert (await read(adapter(wise_with(provider("western-union", 0, 95.9501)), "western-union"))).offered_rate == 95.9501
+
+
 async def test_two_prices_for_one_country_are_not_guessed_between():
     p = provider("xoom", 1, 95.0)
     p["quotes"] *= 2
@@ -75,7 +79,7 @@ def test_old_foreign_or_missing_prices_are_not_asked_for(p):
 
 
 def use_daily_rate(monkeypatch, rate):
-    async def rates(base, quotes):
+    async def rates(base, quotes, **_):
         return {q: mid(q, rate) for q in quotes}
     monkeypatch.setattr(runner, "fetch_mid_market", rates)
 
@@ -146,3 +150,19 @@ async def test_nothing_is_saved_until_the_migration_has_run(tmp_path, no_sleep):
     wise = wise_with(provider("western-union", 0, 95.3))
     assert await cli._run_estimates(wise, store, None, PoliteClient(sleep=no_sleep)) == []
     assert store.data["quotes"] == {}
+
+
+async def test_an_estimate_points_at_wises_archived_answer():
+    a = adapter(wise_with(provider("ofx", 0.99, 95.6)), "ofx")
+    raw = await a.fetch_quote(None, a.strategies[0], a.requests()[0])
+    assert raw.archive_path == "local:wise"
+
+
+def test_a_new_euro_country_needs_the_provider_to_name_it():
+    """OFX taking euros doesn't mean it takes them from Malta (D327)."""
+    wise = WiseAdapter()
+    for route, currency in (("de-ph", "EUR"), ("mt-ph", "EUR")):
+        body = {"sourceCurrency": currency, "providers": [provider("ofx", 0, 60, source=None, target=None)]}
+        wise.answers[QuoteRequest(route, currency, "PHP", 500.0, DeliveryMethod.BANK_DEPOSIT)] = RawResponse(
+            json.dumps(body).encode(), "application/json", API)
+    assert [r.route_id for r in adapter(wise, "ofx").requests()] == ["de-ph"]

@@ -1244,3 +1244,162 @@ The name RemitTok stays in English.
 | quoteDetail.heading | {amount} to {country} | {country} के लिए {amount} | | CHANGED 2026-12-29: the way of receiving is left out; review pending |
 | quoteDetail.rate | Exchange rate | एक्सचेंज रेट | | NEW 2026-12-29; review pending |
 | quoteDetail.visitSite | Open {provider}’s website | {provider} की वेबसाइट खोलें | | NEW 2026-12-29; review pending |
+| common.swap | Switch direction | दिशा बदलें | | NEW 2026-12-31; review pending |
+| titles.converter | Currency converter | मुद्रा कन्वर्टर | | NEW 2026-12-31; review pending |
+| titles.companies | Companies | कंपनियाँ | | NEW 2026-12-31; review pending |
+| titles.bankDetails | Check bank details | बैंक की जानकारी जाँचें | | NEW 2026-12-31; review pending |
+| tools.converterSub | Any two currencies | कोई भी दो मुद्राएँ | | NEW 2026-12-31; review pending |
+| tools.companiesSub | Who pays the most, and how often | कौन सबसे ज़्यादा देता है, और कितनी बार | | NEW 2026-12-31; review pending |
+| tools.bankDetailsSub | Catch a typo before you pay | पैसे देने से पहले गलती पकड़ें | | NEW 2026-12-31; review pending |
+| alerts.tellMe | Tell me when | मुझे कब बताएँ | | NEW 2026-12-31; review pending |
+| alerts.kinds.target | It reaches my amount | मेरी रकम मिलने लगे | | NEW 2026-12-31; review pending |
+| alerts.kinds.two_week_best | It’s the best in two weeks | दो हफ़्तों में सबसे अच्छा हो | | NEW 2026-12-31; review pending |
+| alerts.kinds.new_leader | A different company pays the most | कोई दूसरी कंपनी सबसे ज़्यादा दे | | NEW 2026-12-31; review pending |
+| alerts.kinds.fortnightly | Every two weeks, with the best price | हर दो हफ़्ते, सबसे अच्छी कीमत के साथ | | NEW 2026-12-31; review pending |
+| alerts.howOften.two_week_best | At most once a week. | हफ़्ते में ज़्यादा से ज़्यादा एक बार। | | NEW 2026-12-31; review pending |
+| alerts.howOften.new_leader | At most once a day, and only for a clear change. | दिन में ज़्यादा से ज़्यादा एक बार, और सिर्फ़ साफ़ बदलाव पर। | | NEW 2026-12-31; review pending |
+| alerts.howOften.fortnightly | One message every two weeks. | हर दो हफ़्ते में एक संदेश। | | NEW 2026-12-31; review pending |
+| converter.intro | What money is worth at the mid-market rate. | मिड-मार्केट रेट पर पैसे की कीमत। | | NEW 2026-12-31; review pending |
+| converter.amount | Amount | रकम | | NEW 2026-12-31; review pending |
+| converter.isWorth | {amount} is worth | {amount} की कीमत | | NEW 2026-12-31; review pending |
+| converter.offline | You’re offline. This is the rate from {day}. | आप ऑफ़लाइन हैं। यह {day} का रेट है। | | NEW 2026-12-31; review pending |
+| converter.lessThanThis | Companies give less than this. | कंपनियाँ इससे कम देती हैं। | | NEW 2026-12-31; review pending |
+| converter.compare | See what companies really give | देखें कंपनियाँ असल में कितना देती हैं | | NEW 2026-12-31; review pending |
+| converter.history | See this rate over time | समय के साथ यह रेट देखें | | NEW 2026-12-31; review pending |
+| converter.table | Quick table | झटपट तालिका | | NEW 2026-12-31; review pending |
+| companies.intro | Ranked only by price. Nobody pays to be here. | सिर्फ़ कीमत के हिसाब से क्रम। यहाँ होने के लिए कोई पैसे नहीं देता। | | NEW 2026-12-31; review pending |
+| companies.paysMost | Pays the most to {n} of {total} countries | {total} में से {n} देशों में सबसे ज़्यादा देती है | | NEW 2026-12-31; review pending |
+| companies.level | Level with the top price | सबसे अच्छी कीमत के बराबर | | NEW 2026-12-31; review pending |
+| companies.behind | {pct} less than the top price, on average | औसतन सबसे अच्छी कीमत से {pct} कम | | NEW 2026-12-31; review pending |
+| companies.source | From our {amount} prices of the last two days. Most are Wise’s estimates of other companies. | पिछले दो दिनों की हमारी {amount} की कीमतों से। ज़्यादातर दूसरी कंपनियों के बारे में Wise के अनुमान हैं। | | NEW 2026-12-31; review pending |
+| companies.limits[0] | How fast or how helpful a company is. We only measure price. | कोई कंपनी कितनी तेज़ या मददगार है। हम सिर्फ़ कीमत मापते हैं। | | NEW 2026-12-31; review pending |
+| companies.limits[1] | The order for other amounts, or for paying by card or picking up cash. | दूसरी रकम पर, कार्ड से भुगतान पर या नकद लेने पर क्रम क्या होगा। | | NEW 2026-12-31; review pending |
+| companies.limits[2] | Every company there is. Some let nobody check their prices. | सभी कंपनियाँ। कुछ किसी को अपनी कीमतें जाँचने नहीं देतीं। | | NEW 2026-12-31; review pending |
+| companies.use | I use this company | मैं इस कंपनी से भेजता/भेजती हूँ | | NEW 2026-12-31; review pending |
+| companies.using | You use this company | आप इस कंपनी से भेजते हैं | | NEW 2026-12-31; review pending |
+| companies.marked | Marked. Compare will show how it stands. | निशान लगा दिया। तुलना में दिखेगा कि यह कहाँ है। | | NEW 2026-12-31; review pending |
+| companies.unmarked | No longer marked. | निशान हटा दिया। | | NEW 2026-12-31; review pending |
+| companies.youUse | You use this | आप इससे भेजते हैं | | NEW 2026-12-31; review pending |
+| companies.more | More about {name} | {name} के बारे में और | | NEW 2026-12-31; review pending |
+| companies.yoursLess | {provider} gives {diff} less than {top}. | {provider}, {top} से {diff} कम देती है। | | NEW 2026-12-31; review pending |
+| companies.yoursTop | {provider}, which you use, pays the most here. | {provider}, जिससे आप भेजते हैं, यहाँ सबसे ज़्यादा देती है। | | NEW 2026-12-31; review pending |
+| companies.sendingFrom | Sending from {country} | {country} से भेजने पर | | NEW 2026-12-31; review pending |
+| companies.byCountry | Country by country | हर देश में | | NEW 2026-12-31; review pending |
+| companies.place | {n} of {of} | {of} में से {n} | | NEW 2026-12-31; review pending |
+| companies.licensed | Is it licensed? | क्या इसके पास लाइसेंस है? | | NEW 2026-12-31; review pending |
+| companies.licensedBody | Look the company up in the official register before your first transfer. | पहली बार भेजने से पहले कंपनी को सरकारी रजिस्टर में देखें। | | NEW 2026-12-31; review pending |
+| companies.register | Search {name} | {name} पर खोजें | | NEW 2026-12-31; review pending |
+| companies.trouble | If something goes wrong | अगर कुछ गड़बड़ हो जाए | | NEW 2026-12-31; review pending |
+| companies.cancel | From the US, you can usually cancel for free within 30 minutes of paying, if the money hasn’t been picked up or deposited. | अमेरिका से भेजने पर, भुगतान के 30 मिनट के अंदर आप आम तौर पर मुफ़्त में रद्द कर सकते हैं, अगर पैसा लिया या जमा नहीं हुआ है। | | NEW 2026-12-31; review pending |
+| companies.cancelLink | How to cancel a transfer | ट्रांसफ़र कैसे रद्द करें | | NEW 2026-12-31; review pending |
+| companies.complain | Complain to the CFPB | CFPB में शिकायत करें | | NEW 2026-12-31; review pending |
+| bankDetails.intro | One wrong digit can send money to a stranger. | एक गलत अंक से पैसा किसी अजनबी के पास जा सकता है। | | NEW 2026-12-31; review pending |
+| bankDetails.which | What are you checking? | आप क्या जाँच रहे हैं? | | NEW 2026-12-31; review pending |
+| bankDetails.number | Type or paste it | टाइप या पेस्ट करें | | NEW 2026-12-31; review pending |
+| bankDetails.kinds.iban | IBAN (Europe, the Gulf, Pakistan and more) | IBAN (यूरोप, खाड़ी देश, पाकिस्तान और अन्य) | | NEW 2026-12-31; review pending |
+| bankDetails.kinds.clabe | CLABE (Mexico) | CLABE (मेक्सिको) | | NEW 2026-12-31; review pending |
+| bankDetails.kinds.ifsc | IFSC (India) | IFSC (भारत) | | NEW 2026-12-31; review pending |
+| bankDetails.kinds.swift | SWIFT or BIC code | SWIFT या BIC कोड | | NEW 2026-12-31; review pending |
+| bankDetails.kinds.routing | US routing number | अमेरिकी रूटिंग नंबर | | NEW 2026-12-31; review pending |
+| bankDetails.short_names.iban | IBAN | IBAN | | NEW 2026-12-31; review pending |
+| bankDetails.short_names.clabe | CLABE | CLABE | | NEW 2026-12-31; review pending |
+| bankDetails.short_names.ifsc | IFSC | IFSC | | NEW 2026-12-31; review pending |
+| bankDetails.short_names.swift | SWIFT | SWIFT | | NEW 2026-12-31; review pending |
+| bankDetails.short_names.routing | Routing number | रूटिंग नंबर | | NEW 2026-12-31; review pending |
+| bankDetails.ok | No typo found. Now check it’s the right person’s. | कोई गलती नहीं मिली। अब देखें कि यह सही व्यक्ति का है। | | NEW 2026-12-31; review pending |
+| bankDetails.formatOk | The format is right. This code has no check digit, so read it back once. | फ़ॉर्मैट सही है। इस कोड में जाँच अंक नहीं होता, इसलिए एक बार फिर पढ़ लें। | | NEW 2026-12-31; review pending |
+| bankDetails.typo | There’s a typo. Check each digit. | इसमें गलती है। हर अंक जाँचें। | | NEW 2026-12-31; review pending |
+| bankDetails.format.iban | An IBAN starts with two country letters and two digits. India, Mexico and the US don’t use them. | IBAN देश के दो अक्षरों और दो अंकों से शुरू होता है। भारत, मेक्सिको और अमेरिका में IBAN नहीं होता। | | NEW 2026-12-31; review pending |
+| bankDetails.format.clabe | A CLABE is only digits, 18 of them. | CLABE में सिर्फ़ अंक होते हैं, कुल 18। | | NEW 2026-12-31; review pending |
+| bankDetails.format.ifsc | An IFSC is four letters, a zero, then six more. | IFSC में चार अक्षर, एक शून्य, फिर छह और होते हैं। | | NEW 2026-12-31; review pending |
+| bankDetails.format.swift | A SWIFT code starts with six letters. | SWIFT कोड छह अक्षरों से शुरू होता है। | | NEW 2026-12-31; review pending |
+| bankDetails.format.routing | A routing number is only digits, 9 of them. | रूटिंग नंबर में सिर्फ़ अंक होते हैं, कुल 9। | | NEW 2026-12-31; review pending |
+| bankDetails.short | {n} more to go | {n} और बाकी | | NEW 2026-12-31; review pending |
+| bankDetails.long | Too long by {n} | {n} ज़्यादा हैं | | NEW 2026-12-31; review pending |
+| bankDetails.privacy | Checked on your phone. Nothing is saved or sent. | जाँच आपके फ़ोन पर होती है। कुछ भी सेव या भेजा नहीं जाता। | | NEW 2026-12-31; review pending |
+| bankDetails.limits[0] | Whose account it is. Ask the person, by phone if you can. | खाता किसका है। उस व्यक्ति से पूछें, हो सके तो फ़ोन पर। | | NEW 2026-12-31; review pending |
+| bankDetails.limits[1] | Whether the account is open. | खाता चालू है या नहीं। | | NEW 2026-12-31; review pending |
+| countries.AM | Armenia | आर्मेनिया | | NEW 2026-12-31; standard name; review pending |
+| countries.AO | Angola | अंगोला | | NEW 2026-12-31; standard name; review pending |
+| countries.AZ | Azerbaijan | अज़रबैजान | | NEW 2026-12-31; standard name; review pending |
+| countries.BB | Barbados | बारबाडोस | | NEW 2026-12-31; standard name; review pending |
+| countries.BH | Bahrain | बहरीन | | NEW 2026-12-31; standard name; review pending |
+| countries.BN | Brunei | ब्रूनेई | | NEW 2026-12-31; standard name; review pending |
+| countries.BS | Bahamas | बहामास | | NEW 2026-12-31; standard name; review pending |
+| countries.CV | Cape Verde | केप वर्ड | | NEW 2026-12-31; standard name; review pending |
+| countries.DZ | Algeria | अल्जीरिया | | NEW 2026-12-31; standard name; review pending |
+| countries.GM | Gambia | गाम्बिया | | NEW 2026-12-31; standard name; review pending |
+| countries.GN | Guinea | गिनी | | NEW 2026-12-31; standard name; review pending |
+| countries.GY | Guyana | गुयाना | | NEW 2026-12-31; standard name; review pending |
+| countries.IS | Iceland | आइसलैंड | | NEW 2026-12-31; standard name; review pending |
+| countries.KG | Kyrgyzstan | किर्गिज़स्तान | | NEW 2026-12-31; standard name; review pending |
+| countries.KH | Cambodia | कंबोडिया | | NEW 2026-12-31; standard name; review pending |
+| countries.KW | Kuwait | कुवैत | | NEW 2026-12-31; standard name; review pending |
+| countries.LA | Laos | लाओस | | NEW 2026-12-31; standard name; review pending |
+| countries.MN | Mongolia | मंगोलिया | | NEW 2026-12-31; standard name; review pending |
+| countries.MU | Mauritius | मॉरीशस | | NEW 2026-12-31; standard name; review pending |
+| countries.MV | Maldives | मालदीव | | NEW 2026-12-31; standard name; review pending |
+| countries.MW | Malawi | मलावी | | NEW 2026-12-31; standard name; review pending |
+| countries.MZ | Mozambique | मोज़ांबिक | | NEW 2026-12-31; standard name; review pending |
+| countries.NA | Namibia | नामीबिया | | NEW 2026-12-31; standard name; review pending |
+| countries.OM | Oman | ओमान | | NEW 2026-12-31; standard name; review pending |
+| countries.PG | Papua New Guinea | पापुआ न्यू गिनी | | NEW 2026-12-31; standard name; review pending |
+| countries.QA | Qatar | क़तर | | NEW 2026-12-31; standard name; review pending |
+| countries.SB | Solomon Islands | सोलोमन द्वीपसमूह | | NEW 2026-12-31; standard name; review pending |
+| countries.SC | Seychelles | सेशेल्स | | NEW 2026-12-31; standard name; review pending |
+| countries.SR | Suriname | सूरीनाम | | NEW 2026-12-31; standard name; review pending |
+| countries.TO | Tonga | टोंगा | | NEW 2026-12-31; standard name; review pending |
+| countries.TT | Trinidad and Tobago | त्रिनिदाद और टोबैगो | | NEW 2026-12-31; standard name; review pending |
+| countries.VU | Vanuatu | वनुआतू | | NEW 2026-12-31; standard name; review pending |
+| countries.WS | Samoa | समोआ | | NEW 2026-12-31; standard name; review pending |
+| countries.AT | Austria | ऑस्ट्रिया | | NEW 2026-12-31; standard name; review pending |
+| countries.BE | Belgium | बेल्जियम | | NEW 2026-12-31; standard name; review pending |
+| countries.BG | Bulgaria | बुल्गारिया | | NEW 2026-12-31; standard name; review pending |
+| countries.CY | Cyprus | साइप्रस | | NEW 2026-12-31; standard name; review pending |
+| countries.EE | Estonia | एस्टोनिया | | NEW 2026-12-31; standard name; review pending |
+| countries.FI | Finland | फ़िनलैंड | | NEW 2026-12-31; standard name; review pending |
+| countries.HR | Croatia | क्रोएशिया | | NEW 2026-12-31; standard name; review pending |
+| countries.LT | Lithuania | लिथुआनिया | | NEW 2026-12-31; standard name; review pending |
+| countries.LU | Luxembourg | लग्ज़मबर्ग | | NEW 2026-12-31; standard name; review pending |
+| countries.LV | Latvia | लातविया | | NEW 2026-12-31; standard name; review pending |
+| countries.MT | Malta | माल्टा | | NEW 2026-12-31; standard name; review pending |
+| countries.SI | Slovenia | स्लोवेनिया | | NEW 2026-12-31; standard name; review pending |
+| countries.SK | Slovakia | स्लोवाकिया | | NEW 2026-12-31; standard name; review pending |
+| currencies.AMD | Armenian Dram | आर्मेनियाई द्राम | | NEW 2026-12-31; standard name; review pending |
+| currencies.AOA | Angolan Kwanza | अंगोला क्वांज़ा | | NEW 2026-12-31; standard name; review pending |
+| currencies.AZN | Azerbaijani Manat | अज़रबैजानी मैनेट | | NEW 2026-12-31; standard name; review pending |
+| currencies.BBD | Barbadian Dollar | बार्बेडियन डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.BHD | Bahraini Dinar | बहरीनी दिनार | | NEW 2026-12-31; standard name; review pending |
+| currencies.BND | Brunei Dollar | ब्रूनेई डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.BSD | Bahamian Dollar | बहामाई डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.CVE | Cape Verdean Escudo | केप वर्ड एस्कूडो | | NEW 2026-12-31; standard name; review pending |
+| currencies.DZD | Algerian Dinar | अल्जीरियाई दिनार | | NEW 2026-12-31; standard name; review pending |
+| currencies.GMD | Gambian Dalasi | गैंबियन डलासी | | NEW 2026-12-31; standard name; review pending |
+| currencies.GNF | Guinean Franc | गिनीयन फ़्रैंक | | NEW 2026-12-31; standard name; review pending |
+| currencies.GYD | Guyanaese Dollar | गयानीज़ डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.ISK | Icelandic Króna | आइसलैंडिक क्रोना | | NEW 2026-12-31; standard name; review pending |
+| currencies.KGS | Kyrgyz Som | किर्गिस्तानी सोम | | NEW 2026-12-31; standard name; review pending |
+| currencies.KHR | Cambodian Riel | कंबोडियाई रियाल | | NEW 2026-12-31; standard name; review pending |
+| currencies.KWD | Kuwaiti Dinar | कुवैती दिनार | | NEW 2026-12-31; standard name; review pending |
+| currencies.LAK | Laotian Kip | लाओशियन किप | | NEW 2026-12-31; standard name; review pending |
+| currencies.MNT | Mongolian Tugrik | मंगोलियाई टगरिक | | NEW 2026-12-31; standard name; review pending |
+| currencies.MUR | Mauritian Rupee | मॉरिशियन रुपया | | NEW 2026-12-31; standard name; review pending |
+| currencies.MVR | Maldivian Rufiyaa | मालदीवी रुफ़िया | | NEW 2026-12-31; standard name; review pending |
+| currencies.MWK | Malawian Kwacha | मालावियन क्वाचा | | NEW 2026-12-31; standard name; review pending |
+| currencies.MZN | Mozambican Metical | मोज़ाम्बिकन मेटिकल | | NEW 2026-12-31; standard name; review pending |
+| currencies.NAD | Namibian Dollar | नामीबियाई डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.OMR | Omani Rial | ओमानी रियाल | | NEW 2026-12-31; standard name; review pending |
+| currencies.PGK | Papua New Guinean Kina | पापुआ न्यू गिनीयन किना | | NEW 2026-12-31; standard name; review pending |
+| currencies.QAR | Qatari Riyal | क़तरी रियाल | | NEW 2026-12-31; standard name; review pending |
+| currencies.SBD | Solomon Islands Dollar | सोलोमन द्वीपसमूह डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.SCR | Seychellois Rupee | सेशेल्सियाई रुपया | | NEW 2026-12-31; standard name; review pending |
+| currencies.SRD | Surinamese Dollar | सूरीनामी डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.TOP | Tongan Pa’anga | टोंगन पांगा | | NEW 2026-12-31; standard name; review pending |
+| currencies.TTD | Trinidad and Tobago Dollar | त्रिनिदाद और टोबैगो डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.VUV | Vanuatu Vatu | वनुआतू वातू | | NEW 2026-12-31; standard name; review pending |
+| currencies.WST | Samoan Tala | समोआई ताला | | NEW 2026-12-31; standard name; review pending |
+| compare.onlyOne | Only {company} has a checked price here, so there’s nothing to compare it with yet. | यहाँ सिर्फ़ {company} की कीमत जाँची गई है, इसलिए अभी तुलना नहीं हो सकती। | | NEW 2026-12-31; review pending |
+| time.underAnHour | under an hour | एक घंटे से कम | | NEW 2026-12-31; how long a transfer takes; review pending |
+| time.aboutHours | about {n} hours | करीब {n} घंटे | | NEW 2026-12-31; review pending |
+| time.aboutDays | about {n} days | करीब {n} दिन | | NEW 2026-12-31; review pending |
+| time.businessDays | {a} to {b} business days | {a} से {b} कामकाजी दिन | | NEW 2026-12-31; review pending |

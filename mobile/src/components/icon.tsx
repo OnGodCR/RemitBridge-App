@@ -72,6 +72,8 @@ export const ANDROID_SYMBOLS: Partial<Record<SFSymbol, AndroidSymbol>> = {
   'wrench.and.screwdriver': 'build',
   xmark: 'close',
   'arrow.up': 'arrow_upward',
+  star: 'star',
+  'star.fill': 'star',
   'square.grid.2x2': 'grid_view',
   'flag.fill': 'flag',
 };

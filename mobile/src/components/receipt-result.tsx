@@ -16,7 +16,7 @@ import { money, pct } from '@/lib/format';
 import { openCompare } from '@/lib/open-compare';
 import { noteResult } from '@/lib/rate-app';
 import { formatValue, fundingWord } from '@/lib/receipt-format';
-import { ROUTES, type DeliveryMethod } from '@/lib/routes';
+import { routeById, type DeliveryMethod } from '@/lib/routes';
 
 /**
  * The scan result (Phase 3, item 2; Phase 6; D153). Two answers first, in a few words, for
@@ -56,7 +56,7 @@ export function ReceiptResult({
   const mid = confirmed.mid;
   const cost = mid ? receiptCost(v, mid.rate) : null;
   const tax = taxCheck(v, mid?.rate ?? null);
-  const route = ROUTES.find((r) => r.id === confirmed.route_id);
+  const route = routeById(confirmed.route_id);
   /** "1 USD = 17.3 MXN": money keeps US formatting in every language (D69). */
   const rate = (x: number) => `1 ${from} = ${x.toLocaleString('en-US', { maximumFractionDigits: 6 })} ${to}`;
   const num = (x: number) => x.toLocaleString('en-US', { maximumFractionDigits: 4 });

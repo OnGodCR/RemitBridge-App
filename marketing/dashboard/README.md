@@ -1,6 +1,6 @@
 # The posts dashboard
 
-Every post from December 25, 2026 to March 24, 2027, plus what is already up: its picture, caption, script, links and numbers.
+Every post from December 25, 2026 to March 26, 2027, plus what is already up: its picture, caption, script, links and numbers.
 
 **Open it:** https://remitbridge-posts.vercel.app, on any computer or phone. It is private: Vercel asks Angad to sign in with his own Vercel
 account first. `open.command` opens the same address.
@@ -46,6 +46,7 @@ Links to the old tabs still work.
   `slides.py <id>` does every slide), run
   `dashboard.py made <id>`, commit, push, then `live`. It then asks for his OK.
   `made` stops if anything is the wrong size: slides are 1080 by 1350, short videos 1080 by 1920 (D272).
+- **Made in the cloud, without the Mac:** put its picture in `new/<id>.jpg` and its time in `posts.json`, push, then copy the picture from `/new/<id>.jpg` into the store from the signed-in page.
 - **`dashboard.py live '<share link>'`** sends new videos, pictures and numbers up and brings his approvals, change requests and "I filmed it"
   down. The link comes from the Vercel connector (`get_access_to_vercel_url`), lasts about a day, and lets anyone holding it in: never show it or save it.
 - **Hearing from him:** nothing he does on the dashboard reaches Claude by itself. While a session is open, keep `dashboard.py watch '<share link>'`

@@ -1,5 +1,5 @@
 {
-  "version": "terms December 26, 2026; privacy December 26, 2026",
+  "version": "terms December 26, 2026; privacy December 31, 2026",
   "terms": {
     "title": "Terms of use",
     "updated": "Last updated December 26, 2026",
@@ -363,7 +363,7 @@
   },
   "privacy": {
     "title": "Privacy policy",
-    "updated": "Last updated December 26, 2026",
+    "updated": "Last updated December 31, 2026",
     "blocks": [
       {
         "kind": "paragraph",
@@ -465,7 +465,7 @@
         "kind": "paragraph",
         "spans": [
           {
-            "text": "This site sets no cookies and has no advertising trackers. It counts visits with Vercel Web Analytics, from Vercel, the company that hosts the site. For each visit it records the page, the site you came from, your country, and the kind of device, system and browser you use, so we know how many people visit and which pages they read. Partner links (pages at /p/ followed by a partner's name) also count the visit for that partner: they keep a random ID in your browser's storage and record the visit and the partner's name, so we know which partners send people to RemitBridge."
+            "text": "This site sets no cookies and has no advertising trackers. It counts visits with Vercel Web Analytics, from Vercel, the company that hosts the site. For each visit it records the page, the site you came from, your country, and the kind of device, system and browser you use, so we know how many people visit and which pages they read. Partner links (pages at /p/ followed by a partner's name) also count the visit for that partner: they keep a random ID in your browser's storage and record the visit and the partner's name, so we know which partners send people to RemitBridge. The country pages (such as /send-money-to-india) also count taps on the App Store and Google Play links. For each tap we record the page, which store button it was and the time, with a new random ID each time, so the count can't tell that two taps came from the same person."
           }
         ]
       },

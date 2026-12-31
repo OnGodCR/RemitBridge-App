@@ -6,6 +6,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 
 import { DoesNotTellYou } from '@/components/does-not-tell-you';
 import { Icon, type SFSymbol } from '@/components/icon';
+import { MyCompanyButton } from '@/components/my-company-button';
 import { GrowBar } from '@/components/motion-views';
 import { CostBreakdownBar } from '@/components/quote-card';
 import { Lit } from '@/components/surface';
@@ -15,11 +16,12 @@ import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useGutter } from '@/hooks/use-gutter';
 import { useIconSize } from '@/hooks/use-icon-size';
 import { useTheme } from '@/hooks/use-theme';
-import { countryIn, useCopy } from '@/i18n';
+import { countryIn, deliveryTimeIn, useCopy } from '@/i18n';
 import { money, moneySpoken, pct } from '@/lib/format';
 import { openPage, writeToUs } from '@/lib/links';
+import { providerPage } from '@/lib/provider-pages';
 import { atAmount, fetchProviderWebsite, fetchQuote, type LatestQuote } from '@/lib/quotes';
-import { DELIVERY_LABELS, ROUTES } from '@/lib/routes';
+import { DELIVERY_LABELS, routeById } from '@/lib/routes';
 import { noteResult } from '@/lib/rate-app';
 import { track } from '@/lib/track';
 
@@ -44,7 +46,10 @@ export default function QuoteDetail() {
       if (typeof value === 'object') {
         track('quote_opened', { provider: value.provider_id, route: value.route_id });
         noteResult();
-        fetchProviderWebsite(value.provider_id).then((url) => live && setWebsite({ id, value: url }));
+        // The provider's page for this route. Its website only where we know of no such page.
+        const page = providerPage(value.provider_id, value.route_id);
+        if (page) setWebsite({ id, value: page });
+        else fetchProviderWebsite(value.provider_id).then((url) => live && setWebsite({ id, value: url }));
       }
     });
     return () => {
@@ -85,7 +90,7 @@ export default function QuoteDetail() {
   }
 
   const q = quote;
-  const route = ROUTES.find((r) => r.id === q.route_id);
+  const route = routeById(q.route_id);
   // A live rate can beat the daily reference rate, and then the total can go below zero.
   const beatsMid = q.total_cost - q.fee - q.pickup_charge / q.mid_market_rate < 0;
   const site = website?.id === id ? website.value : undefined;
@@ -146,6 +151,8 @@ export default function QuoteDetail() {
         />
       ) : null}
 
+      <MyCompanyButton id={q.provider_id} />
+
       <View style={styles.section}>
         <AppText variant="heading" accessibilityRole="header">
           {copy.quoteDetail.whereMoneyGoes}
@@ -156,7 +163,7 @@ export default function QuoteDetail() {
       </View>
 
       <View style={styles.tiles}>
-        {q.delivery_time ? <Tile icon="clock" label={copy.quoteDetail.arrivesIn} value={sentenceCase(q.delivery_time)} /> : null}
+        {q.delivery_time ? <Tile icon="clock" label={copy.quoteDetail.arrivesIn} value={sentenceCase(deliveryTimeIn(copy, q.delivery_time))} /> : null}
         <Tile
           icon="arrow.left.arrow.right"
           label={copy.quoteDetail.rate}
@@ -167,6 +174,15 @@ export default function QuoteDetail() {
       </View>
 
       <View>
+        <TextLink
+          label={copy.companies.more(q.provider_name)}
+          onPress={() =>
+            router.push({
+              pathname: '/company/[id]',
+              params: { id: q.provider_id, from: q.route_id.split('-')[0].toUpperCase(), name: q.provider_name },
+            })
+          }
+        />
         <TextLink
           label={copy.quoteDetail.whatsMarkup}
           onPress={() => router.push({ pathname: '/glossary', params: { term: 'exchange-rate-markup' } })}

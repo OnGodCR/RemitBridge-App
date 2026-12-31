@@ -12,7 +12,7 @@ import { Spacing } from '@/constants/theme';
 import { countryIn, useCopy, useLanguage } from '@/i18n';
 import { pct } from '@/lib/format';
 import { fetchObservatory, type Observatory } from '@/lib/observatory';
-import { ROUTES } from '@/lib/routes';
+import { routeById } from '@/lib/routes';
 import { track } from '@/lib/track';
 
 /**
@@ -40,7 +40,7 @@ export default function ObservatoryScreen() {
 
   const providerName = (id: string) => TEMPLATES.find((t) => t.providerId === id)?.name ?? id;
   const routeName = (id: string) => {
-    const route = ROUTES.find((r) => r.id === id);
+    const route = routeById(id);
     const [from, to] = id.toUpperCase().split('-');
     return route ? `${countryIn(copy, from)} → ${countryIn(copy, to)}` : id;
   };

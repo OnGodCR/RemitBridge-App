@@ -13,6 +13,7 @@ import {
   type KeyboardTypeOptions,
 } from 'react-native';
 
+import { CountrySelect } from '@/components/select-field';
 import { AppText, Button, Card, Segmented } from '@/components/ui';
 import { Fonts, MinTapTarget, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -26,8 +27,10 @@ import {
   type Provider,
   type SavedEntry,
 } from '@/lib/admin';
+import { routesFrom } from '@/lib/availability';
+import { RECEIVING, SENDING } from '@/lib/countries';
 import { checkedAgo, money } from '@/lib/format';
-import { ALL_DELIVERY_METHODS, AMOUNTS, DELIVERY_LABELS, ROUTES, type DeliveryMethod } from '@/lib/routes';
+import { ALL_DELIVERY_METHODS, AMOUNTS, DELIVERY_LABELS, routeById, ROUTES, type DeliveryMethod, type Route } from '@/lib/routes';
 import { track } from '@/lib/track';
 import { EnglishOnly } from '@/i18n';
 
@@ -50,8 +53,14 @@ function AddPriceScreen() {
   const [providers, setProviders] = useState<Provider[]>([]);
   const [providerId, setProviderId] = useState<string | null>(null);
   const [routeId, setRouteId] = useState(ROUTES[0].id);
-  const route = ROUTES.find((r) => r.id === routeId) ?? ROUTES[0];
+  const route = routeById(routeId) ?? ROUTES[0];
   const [amount, setAmount] = useState<number>(500);
+  const amountsOf = (r: Route) => ((r.amounts?.[0] ?? 0) > 500 ? r.amounts! : AMOUNTS);
+  const amounts = amountsOf(route);
+  const pickRoute = (r: Route) => {
+    setRouteId(r.id);
+    if (!amountsOf(r).includes(amount as never)) setAmount(amountsOf(r).includes(500 as never) ? 500 : amountsOf(r)[0]);
+  };
   // Every method, not just the route's: a hand price is how a new way of receiving starts (D190).
   const [activeMethod, setMethod] = useState<DeliveryMethod>('bank_deposit');
   const [fee, setFee] = useState('');
@@ -196,16 +205,35 @@ function AddPriceScreen() {
         </Section>
 
         <Section title="Route">
-          <Segmented
-            options={ROUTES.map((r) => ({ value: r.id, label: `${r.id.toUpperCase()} ${r.receiveCurrency}` }))}
-            value={route.id}
-            onChange={setRouteId}
-          />
+          {/* Two pickers: there are over two thousand routes (D327). */}
+          <View style={styles.pair}>
+            <CountrySelect
+              label="From"
+              title="Sent from"
+              tone="plain"
+              value={route.id.split('-')[0].toUpperCase()}
+              options={SENDING.filter((c) => routesFrom(ROUTES, c.code).length > 0)}
+              covered={() => true}
+              onChange={(code) => {
+                const options = routesFrom(ROUTES, code);
+                pickRoute(options.find((r) => r.id.endsWith(route.id.slice(2))) ?? options[0]);
+              }}
+            />
+            <CountrySelect
+              label="To"
+              title="Sent to"
+              tone="plain"
+              value={route.id.split('-')[1].toUpperCase()}
+              options={RECEIVING.filter((c) => routeById(`${route.id.slice(0, 2)}-${c.code.toLowerCase()}`))}
+              covered={() => true}
+              onChange={(code) => pickRoute(routeById(`${route.id.slice(0, 2)}-${code.toLowerCase()}`)!)}
+            />
+          </View>
         </Section>
 
         <Section title="Amount sent">
           <Segmented
-            options={AMOUNTS.map((a) => ({ value: String(a), label: money(a, route.sendCurrency).replace('.00', '') }))}
+            options={amounts.map((a) => ({ value: String(a), label: money(a, route.sendCurrency).replace('.00', '') }))}
             value={String(amount)}
             onChange={(v) => setAmount(Number(v))}
           />
@@ -375,7 +403,7 @@ function Field({
 
 function RecentRow({ entry, name, first }: { entry: SavedEntry; name: string; first: boolean }) {
   const t = useTheme();
-  const route = ROUTES.find((r) => r.id === entry.route_id);
+  const route = routeById(entry.route_id);
   const tone =
     entry.status === 'published'
       ? t.primary
@@ -415,6 +443,7 @@ const styles = StyleSheet.create({
   content: { padding: Spacing.three, gap: Spacing.four, paddingBottom: Spacing.six },
   section: { gap: Spacing.two },
   list: { padding: 0, gap: 0 },
+  pair: { flexDirection: 'row', gap: Spacing.two },
   row: {
     minHeight: MinTapTarget + 4,
     flexDirection: 'row',

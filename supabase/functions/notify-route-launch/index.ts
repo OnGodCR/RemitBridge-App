@@ -10,6 +10,7 @@
 // Mail goes through Resend's API from the contact address (D208).
 // RESEND_API_KEY is a Supabase secret; until it's set this sends nothing and says so.
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { countryName } from '../../../mobile/src/lib/countries.ts';
 import { publishableKey, secretKey } from '../_shared/keys.ts';
 import { CONTACT_EMAIL, LEGAL_NAME, MAILING_ADDRESS } from '../_shared/site-config.ts';
 
@@ -162,7 +163,7 @@ const NAMES: Record<string, string> = {
 };
 
 function countryName(code: string): string {
-  return NAMES[code] ?? code;
+  return NAMES[code] ?? countryName(code);
 }
 
 function json(body: unknown, status: number) {

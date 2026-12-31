@@ -4,7 +4,7 @@
  * unchanged. The function does the I/O: verify, look up, send.
  */
 export { findPlaces, isQuestion, normalize, parse, type Command, type Language } from './parse.ts'
-export { MAX_AMOUNT, NEW_STATE, plan, type Action, type Say, type State } from './plan.ts'
+export { NEW_STATE, plan, type Action, type Say, type State } from './plan.ts'
 export {
   formatAnswer,
   formatCompare,

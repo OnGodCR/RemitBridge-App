@@ -27,8 +27,8 @@ for where things stand and what's next.
 ## Launch routes
 
 The launch routes all send from the US to: India (INR), Mexico (MXN), the
-Philippines (PHP), and Vietnam (VND). There are 135 now: 71 countries from the US,
-and 64 routes from ten other sending countries (D158, D315). They came in tiers (see
+Philippines (PHP), and Vietnam (VND). There are 2,291 now, from 42 countries to 119
+(D158, D315, D327). They came in tiers (see
 [`docs/PRD.md`](docs/PRD.md), section 6).
 
 ## Layout
@@ -51,7 +51,7 @@ packages/receipt/    The receipt pipeline: redaction, the rule-based parser (ext
 benchmark/           Receipt reading accuracy: real and synthetic receipts with ground truth, results.md
 supabase/            Migrations, row-level security, Edge Functions (delete-account, process-prices,
                      notify-route-launch, whatsapp, scan-receipt, send-newsletter,
-                     newsletter-unsubscribe)
+                     newsletter-unsubscribe, newsletter-signup)
 .github/workflows/   CI, scheduled scrapes, manual price checks, health checks, the WhatsApp photo worker
 marketing/           the intro film (intro-video), the vertical clips (cac-clips), the store pictures (store-pictures), the paper stories (dilemmas), the posting calendar (calendar), the posts dashboard (dashboard, with its own README), and the marketing plan and drafts
 site/                app.remitbridgelabs.org: privacy policy, terms, contact and support, partner links,
@@ -135,7 +135,10 @@ the site redeploys itself on push, the app with its next build, the functions wi
 ```bash
 node site/build.mjs          # writes site/dist/, as Vercel does
 node site/build.mjs check    # checks the config and every page, writes nothing
+node site/build.mjs preview  # site/dist/ with the country pages, even when LIVE is off (site/countries, D336)
+node --test site/countries/countries.test.mjs
 node --test site/search.test.mjs   # what search engines and AI assistants read (site/search.mjs)
+node marketing/blog/make.mjs       # writes site/blog/ from marketing/blog/posts/ (D321); pictures: marketing/blog/covers/README.md
 ```
 
 More detail is in [`engine/README.md`](engine/README.md) and [`mobile/README.md`](mobile/README.md).

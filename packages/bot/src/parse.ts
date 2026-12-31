@@ -119,6 +119,9 @@ const MONEY_WORDS: Record<string, string> = {
   dollar: 'US', dollars: 'US', bucks: 'US', usd: 'US', 'डॉलर': 'US',
 }
 
+/** Read as the sending country without "from": "500 uk to india", "canada india 200". */
+const SENDS_UNSAID = new Set(['US', 'CA', 'GB', 'AE', 'SA', 'AU', 'DE', 'ES', 'IT', 'FR', 'SG', 'NZ', 'HK'])
+
 type Place = { code: string; names: string[]; sending: boolean }
 
 const PLACES: Place[] = [
@@ -129,9 +132,10 @@ const PLACES: Place[] = [
 /** Currency code to country. */
 const CURRENCY_TO_COUNTRY = new Map<string, { code: string; sending: boolean }>([
   // Later entries win, so these run backwards: a currency several countries use means the
-  // first of them, and a sending country's currency always means sending from it.
+  // first of them, and the first sending countries' currencies mean sending from them. The
+  // rest ("MXN", "JPY") can be either, so findPlaces considers both.
   ...[...RECEIVING].reverse().map((c) => [c.currency.toLowerCase(), { code: c.code, sending: false }] as const),
-  ...[...SENDING].reverse().map((c) => [c.currency.toLowerCase(), { code: c.code, sending: true }] as const),
+  ...SENDING.filter((c) => SENDS_UNSAID.has(c.code)).reverse().map((c) => [c.currency.toLowerCase(), { code: c.code, sending: true }] as const),
 ])
 
 const METHODS: [string[], DeliveryMethod][] = [
@@ -211,15 +215,24 @@ export function findPlaces(s: string): { from?: string; to?: string } {
     const byCode = CURRENCY_TO_COUNTRY.get(token)
     const byWord = MONEY_WORDS[token]
     const hit = byCode ?? (byWord ? { code: byWord, sending: byWord === 'US' } : undefined)
-    if (hit) hits.push({ ...hit, at: padded.indexOf(` ${token} `) })
+    if (!hit) continue
+    const at = padded.indexOf(` ${token} `)
+    hits.push({ ...hit, at })
+    if (byCode && !hit.sending && SENDING.some((c) => c.code === hit.code)) hits.push({ code: hit.code, sending: true, at })
   }
   hits.sort((a, b) => a.at - b.at)
-  const from = hits.find((h) => h.marker === 'from') ?? hits.find((h) => h.sending && h.marker !== 'to')
+  // The countries added in D327 are mostly named as where money goes, so on their own they are;
+  // they count as the sender when the message marks another country as the destination.
+  const sends = (h: (typeof hits)[number]) =>
+    h.sending && h.marker !== 'to' && (SENDS_UNSAID.has(h.code) || hits.some((o) => o.marker === 'to' && o.code !== h.code))
+  const from = hits.find((h) => h.marker === 'from') ?? hits.find(sends)
   // Money goes to a receiving country: "rate for usa to india" is to India, not the US.
   // Some countries are in both lists (the UK), so the one sent from is ruled out by code.
+  // The US is only where it goes when the sending country is said.
+  const receives = (h: (typeof hits)[number]) => !h.sending && h.code !== from?.code && (h.code !== 'US' || !!from)
   const to =
-    hits.find((h) => h.marker === 'to' && h.code !== from?.code && !h.sending) ??
-    hits.find((h) => !h.sending && h.code !== from?.code) ??
+    hits.find((h) => h.marker === 'to' && receives(h)) ??
+    hits.find(receives) ??
     hits.find((h) => h.marker === 'to' && h.code !== from?.code)
   return { from: from?.code, to: to?.code }
 }

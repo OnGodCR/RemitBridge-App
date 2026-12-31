@@ -8,7 +8,7 @@ import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { money } from '@/lib/format';
 import { DEFINITIONS, fetchMetrics, toCsv, type MetricDef, type Metrics } from '@/lib/metrics';
-import { ROUTES } from '@/lib/routes';
+import { routeById } from '@/lib/routes';
 import { EnglishOnly } from '@/i18n';
 
 /**
@@ -29,6 +29,9 @@ const TOOL_LABELS: Record<string, string> = {
   true_cost: 'TrueCost',
   yearly_cost: 'Yearly cost',
   rate_history: 'Rate history',
+  converter: 'Currency converter',
+  companies: 'Companies',
+  bank_details: 'Check bank details',
 };
 
 function MetricsScreen() {
@@ -182,7 +185,7 @@ function Breakdown({
 }
 
 function routeLabel(id: string): string {
-  const r = ROUTES.find((x) => x.id === id);
+  const r = routeById(id);
   return r ? `US to ${r.country}` : id;
 }
 

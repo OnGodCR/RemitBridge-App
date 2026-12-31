@@ -1,5 +1,5 @@
 import { Icon } from '@/components/icon';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -215,10 +215,16 @@ export function CountrySelect({
   tone?: 'hero' | 'plain';
 }) {
   const copy = useCopy();
+  // By name in the reader's language: over a hundred countries is too many to scan in any
+  // other order (D327).
+  const sorted = useMemo(
+    () => [...options].sort((a, b) => countryIn(copy, a.code).localeCompare(countryIn(copy, b.code))),
+    [options, copy],
+  );
   return (
     <SelectField
       {...rest}
-      options={options.map((c) => {
+      options={sorted.map((c) => {
         const name = countryIn(copy, c.code);
         return {
           value: c.code,

@@ -1,19 +1,20 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Icon } from '@/components/icon';
 
 import type { FundingMethod } from '@remitbridge/formula';
 
+import { ChoiceList } from '@/components/choice-list';
 import { AppText, Button } from '@/components/ui';
 import { Fonts, MinTapTarget, Spacing } from '@/constants/theme';
 import { useGutter } from '@/hooks/use-gutter';
 import { useTheme } from '@/hooks/use-theme';
 import { countryIn, useCopy, useLanguage } from '@/i18n';
 import { money } from '@/lib/format';
-import { createAlert, startingTarget, targetStep, type CreateResult } from '@/lib/rate-alerts';
-import { ROUTES, type DeliveryMethod } from '@/lib/routes';
+import { ALERT_KINDS, alertKindsReady, createAlert, startingTarget, targetStep, type AlertKind, type CreateResult } from '@/lib/rate-alerts';
+import { routeById, type DeliveryMethod } from '@/lib/routes';
 import { track } from '@/lib/track';
 
 /**
@@ -40,9 +41,21 @@ export default function AlertScreen() {
   const amount = Number(p.amount);
   const step = targetStep(best);
   const [target, setTarget] = useState(() => startingTarget(best));
+  const [kind, setKind] = useState<AlertKind>('target');
+  const [kinds, setKinds] = useState(false);
+  useEffect(() => {
+    let live = true;
+    alertKindsReady().then(
+      (ready) => live && setKinds(ready),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
   const [state, setState] = useState<'idle' | 'busy' | CreateResult>('idle');
   const country = countryIn(copy, (p.route ?? '').split('-')[1] ?? '');
-  const sendCurrency = ROUTES.find((r) => r.id === p.route)?.sendCurrency ?? 'USD';
+  const sendCurrency = routeById(p.route)?.sendCurrency ?? 'USD';
   const turnOn = async () => {
     setState('busy');
     const result = await createAlert({
@@ -50,7 +63,8 @@ export default function AlertScreen() {
       amount,
       method: p.method,
       funding: p.funding ?? 'bank_account',
-      target,
+      target: kind === 'target' ? target : best,
+      kind,
       language: language.code,
       // Push only (D148): WhatsApp alerts would be messages we start, which Meta charges for.
       channel: 'push',
@@ -64,7 +78,7 @@ export default function AlertScreen() {
       return;
     }
     setState(result);
-    if (result === 'on') track('rate_alert_on', { route: p.route, method: p.method });
+    if (result === 'on') track('rate_alert_on', { route: p.route, method: p.method, kind });
   };
 
   const message =
@@ -81,25 +95,38 @@ export default function AlertScreen() {
   return (
     <ScrollView style={{ backgroundColor: t.background }} contentContainerStyle={[styles.content, { paddingHorizontal: gutter }]} contentInsetAdjustmentBehavior="automatic">
       <StatusBar style="auto" />
-      <AppText style={[styles.intro, { color: t.text }]}>{a.intro(money(amount, sendCurrency).replace('.00', ''), country)}</AppText>
+      <AppText style={[styles.intro, { color: t.text }]}>
+        {kind === 'target' && !kinds
+          ? a.intro(money(amount, sendCurrency).replace('.00', ''), country)
+          : copy.saved.amountTo(money(amount, sendCurrency).replace('.00', ''), country)}
+      </AppText>
 
-      <View style={styles.stepper}>
-        <Step icon="minus" label={a.less} onPress={() => setTarget((x) => Math.max(step, x - step))} />
-        <AppText
-          style={[styles.target, { color: t.primary }]}
-          accessibilityLiveRegion="polite"
-          adjustsFontSizeToFit
-          numberOfLines={1}>
-          {money(target, p.currency)}
-        </AppText>
-        <Step icon="plus" label={a.more} onPress={() => setTarget((x) => x + step)} />
-      </View>
+      {kinds && state !== 'on' ? (
+        <View style={styles.kinds}>
+          <AppText muted>{a.tellMe}</AppText>
+          <ChoiceList label={a.tellMe} options={ALERT_KINDS.map((k) => ({ value: k, label: a.kinds[k] }))} value={kind} onChange={setKind} />
+        </View>
+      ) : null}
+
+      {kind === 'target' ? (
+        <View style={styles.stepper}>
+          <Step icon="minus" label={a.less} onPress={() => setTarget((x) => Math.max(step, x - step))} />
+          <AppText
+            style={[styles.target, { color: t.primary }]}
+            accessibilityLiveRegion="polite"
+            adjustsFontSizeToFit
+            numberOfLines={1}>
+            {money(target, p.currency)}
+          </AppText>
+          <Step icon="plus" label={a.more} onPress={() => setTarget((x) => x + step)} />
+        </View>
+      ) : null}
 
       <AppText muted style={styles.center}>
         {a.latest(money(best, p.currency), p.provider ?? '')}
       </AppText>
       <AppText variant="small" muted style={styles.center}>
-        {a.often}
+        {kind === 'target' ? a.often : a.howOften[kind]}
       </AppText>
 
       {state === 'on' ? (
@@ -139,6 +166,7 @@ const styles = StyleSheet.create({
   step: { width: MinTapTarget + 12, height: MinTapTarget + 12, borderRadius: 28, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   target: { flexShrink: 1, fontFamily: Fonts.bold, fontSize: 40, lineHeight: 48, fontVariant: ['tabular-nums'] },
   center: { textAlign: 'center' },
+  kinds: { gap: Spacing.two },
   via: { gap: Spacing.two },
   done: { borderRadius: 16, padding: Spacing.three, gap: Spacing.three },
 });

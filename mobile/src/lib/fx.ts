@@ -84,6 +84,27 @@ export function formatDay(day: string): string {
   });
 }
 
+const keptKey = (base: string, quote: string) => `rb.rate.${base}.${quote}`;
+
+/** Keeps a rate on the phone, so the converter still works with no signal. */
+export function keepRate(base: string, quote: string, rate: MidRate) {
+  try {
+    localStorage.setItem(keptKey(base, quote), JSON.stringify(rate));
+  } catch {
+    // No room only means no offline copy.
+  }
+}
+
+/** The last rate kept for a pair. Whoever shows it has to show its day too. */
+export function keptRate(base: string, quote: string): MidRate | null {
+  try {
+    const r = JSON.parse(localStorage.getItem(keptKey(base, quote)) ?? 'null') as MidRate | null;
+    return r && r.rate > 0 && r.date ? r : null;
+  } catch {
+    return null;
+  }
+}
+
 export type MidRateState = { state: 'loading' } | { state: 'error' } | ({ state: 'ready' } & MidRate);
 
 /**

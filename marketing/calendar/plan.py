@@ -1,4 +1,4 @@
-"""The December 25 to March 24 calendar, in one place: four posts a day (D241). `python3 plan.py <website>/src/data/posts.js`
+"""The December 25 to March 26 calendar, in one place: four posts a day (D241). `python3 plan.py <website>/src/data/posts.js`
 writes ../posting-calendar.md to read, and ../dashboard/calendar.json for the dashboard. The website's file is only read. What Angad says is in scripts.md.
 A post's id is its day and its place in that day, and the dashboard keeps links and numbers by id, so never reorder a day that has passed."""
 import json, re, sys, time
@@ -203,9 +203,14 @@ All three. Easter and Holi get closer
 Holi, and all three
 Easter, and what worked, one more time""")
 
-# When Angad films, and what. A post belongs to the first session whose last day is on or after it. Long videos are filmed the Saturday before.
-SESSIONS = [(date(2026, 12, 26), date(2026, 12, 25)), (date(2027, 1, 5), date(2026, 12, 26)), (date(2027, 1, 21), date(2026, 12, 27)), (date(2027, 2, 1), date(2026, 12, 28)),
-            (date(2027, 2, 17), date(2026, 12, 29)), (date(2027, 3, 5), date(2026, 12, 30)), (date(2027, 3, 24), date(2026, 12, 31))]
+# Everything he's in that wasn't filmed by December 29 goes up two days later (Rahul, 2026-12-31: "pushing back all IRL ideas 2 days"). The AI videos and carousels stay.
+# To push again, raise BY, move AGAIN_ON and the filming days below, and move the same ids in captions.md and youtube.md.
+FROM, BY, AGAIN_ON = date(2026, 12, 29), timedelta(2), date(2026, 12, 31)
+PINNED = {'Vietnam: Tết is tomorrow', 'Eid is days away: send early', 'India: Holi is on Monday', 'Mexico: before Easter weekend'}  # the words only work on the day they're on
+
+# When Angad films, and what. A post belongs to the first session whose last day is on or after it.
+SESSIONS = [(date(2026, 12, 26), date(2026, 12, 25)), (date(2026, 12, 28), date(2026, 12, 26)), (date(2027, 1, 7), AGAIN_ON), (date(2027, 1, 23), date(2027, 1, 1)), (date(2027, 2, 3), date(2027, 1, 2)),
+            (date(2027, 2, 19), date(2027, 1, 3)), (date(2027, 3, 7), date(2027, 1, 4)), (date(2027, 3, 26), date(2027, 1, 5))]
 SERIES = {'What would you do?': 'A short A or B story about family and money, told by the AI voice, with a countdown.', 'Word of the week': 'One money word, explained with paper cut-outs.',
           'Guess': 'You get three seconds to guess, then the answer.', 'True or false': 'One thing people believe about sending money. True, or false?', 'Spot the scam': 'One scam, and the thing that gives it away.',
           'Things parents say': 'A line every kid of immigrants has heard, and what it really means.', 'Carousel: how to': 'One job, one step per slide.', 'Word card': 'One word on one card, with a plain meaning.',
@@ -216,17 +221,31 @@ SERIES = {'What would you do?': 'A short A or B story about family and money, to
 # When each one goes up, in Seattle. AI video, carousel, Angad, then misc (his order, D253). The first day started late.
 TIMES = {'ai': '08:00', 'carousel': '12:00', 'camera': '16:00', 'misc': '19:00'}
 FIRST = {'ai': '16:00', 'carousel': '18:00', 'camera': '19:30', 'misc': '21:00'}
+PLACE = {'ai': 1, 'camera': 2, 'carousel': 3, 'misc': 4}  # the number at the end of a post's id
+TRADED = {'I saved the money you sent': 'Exchange-rate markup', "Don't tell your father": 'Amount received'}  # these AI videos trade days, so two "Things parents say" go up sooner (D335)
 MOVED = {'2026-12-26-2': '19:00', '2026-12-26-4': '16:00'}  # day two at 7 pm (Angad, 2026-12-26), so the other one of him takes 4 pm
 
 def address(title):
     """The post's page on the website, named the same way as its src/lib/slug.js does it."""
     return 'https://www.remitbridgelabs.org/blog/' + re.sub(r'[^a-z0-9]+', '-', title.lower().replace("'", '').replace('’', '')).strip('-')
 
+def push_back(days):
+    """{day: rows} with his own videos moved. They keep their order and go around the pinned ones, so a few move three days. The last two land after the plan's end."""
+    out = {d: [r for r in rows if r['slot'] not in ('camera', 'misc') or d < FROM or r['title'] in PINNED] for d, rows in days}; end = days[-1][0] + BY
+    for slot in ('camera', 'misc'):
+        his = [r for d, rows in days if d >= FROM for r in rows if r['slot'] == slot and r['title'] not in PINNED]; free = []; d = FROM + BY
+        while d <= end:
+            if all(r['slot'] != slot for r in out.setdefault(d, [])): free.append(d)
+            d += timedelta(1)
+        assert len(free) == len(his), (slot, len(free), len(his))
+        for d, r in zip(free, his): out[d].append(r)
+    return [(d, sorted(out[d], key=lambda r: PLACE[r['slot']])) for d in sorted(out)]
+
 def build():
     n = {k: 0 for k in ('story', 'word', 'guess', 'tf', 'scam', 'parent')}; s = [0] * 7; days = []; ideas = iter(IDEAS); soft = {w: iter(x) for w, (_, x) in SOFTWARE.items()}; early = iter(EARLY); blog = iter(BLOG); week = -1
     def nx(k, src): n[k] += 1; return src[n[k] - 1]
     def film(d): return next(f for last, f in SESSIONS if d <= last).isoformat()
-    def camera(title, key, d, **more): return dict(title=title, script=SAY[key]['say'], facts=SAY[key]['facts'], film=film(d), **more)
+    def camera(title, key, d, **more): return dict(title=title, script=SAY[key]['say'], facts=SAY[key]['facts'], film=None, **more)
     d, end = date(2026, 12, 25), date(2027, 3, 24)
     while d <= end:
         w = d.weekday(); post = next(blog, None)
@@ -242,30 +261,45 @@ def build():
         if not days: rows.append(dict(slot='misc', series='Story film', title='The story of RemitBridge Labs', about='The paper film about how you started RemitBridge, and then the lab. Two and a half minutes.'))
         elif week < 0: t = next(early); rows.append(dict(slot='misc', series='You on camera', about='An extra one for the first weekend, before the software videos start.', **camera(t, t, d)))
         else:
-            x = next(soft[w]); said = BUILD.get(x['title']); rows.append(dict(slot='misc', series=SOFTWARE[w][0], title=x['title'], software=True, face=True, about=f'It opens with: "{x["hook"]}"', **(dict(script=said['say'], facts=said['facts'], **(dict(viral=said['viral']) if said['viral'] else {}), film=max(date(2026, 12, 28), d - timedelta(2)).isoformat()) if said else dict(facts=x['source']))))
-        days.append((d, [dict(id=f'{d}-{k + 1}', date=d.isoformat(), time=MOVED.get(f'{d}-{k + 1}') or (TIMES if days else FIRST)[r['slot']], **r, **({'caption': CAPTIONS.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in CAPTIONS else {}), **({'youtube': YOUTUBE.pop(f'{d}-{k + 1}')} if f'{d}-{k + 1}' in YOUTUBE else {})) for k, r in enumerate(rows)])); d += timedelta(1)
+            x = next(soft[w]); said = BUILD.get(x['title']); rows.append(dict(slot='misc', series=SOFTWARE[w][0], title=x['title'], software=True, face=True, about=f'It opens with: "{x["hook"]}"', **(dict(script=said['say'], facts=said['facts'], **(dict(viral=said['viral']) if said['viral'] else {}), film=None) if said else dict(facts=x['source']))))
+        days.append((d, rows)); d += timedelta(1)
+    assert len(days) == 90; turn = 0; turns = {}  # which way he asks for REMIT at the end, counted before anything moves, so a script he has read keeps its words
+    for _, rows in days:
+        for r in rows: turns[r['slot'], r['title']] = turn; turn += r['series'] == SOFTWARE[0][0] if 'software' in r else 'film' in r  # Mondays used to be a long video, which took a turn
+    ai = {r['title']: r for _, rows in days for r in rows if r['slot'] == 'ai'}
+    for one, two in TRADED.items(): a, b = dict(ai[one]), dict(ai[two]); [(r.clear(), r.update(new)) for r, new in ((ai[one], b), (ai[two], a))]
+    days, put = push_back(days), []
+    for d, rows in days:
+        for r in rows:
+            i = f"{d}-{PLACE[r['slot']]}"
+            if 'film' in r: r['film'] = max(d - timedelta(2), date(2026, 12, 28) if d < FROM else AGAIN_ON).isoformat() if 'software' in r else film(d)
+            r = dict(id=i, date=d.isoformat(), time=MOVED.get(i) or (TIMES if d > days[0][0] else FIRST)[r['slot']], **r)
+            for k, src in (('caption', CAPTIONS), ('youtube', YOUTUBE)):
+                if i in src: r[k] = src.pop(i)
+            put.append(r)
+    days = [(d, [r for r in put if r['date'] == d.isoformat()]) for d, _ in days]
     for _, rows in days:
         for r in rows:
             if r['slot'] == 'carousel' and r['title'] in AGAIN: r['blog'] = AGAIN[r['title']]  # so its cover slide gets drawn
     for k, src in dict(story=STORY, word=WORD, guess=GUESS, tf=TF, scam=SCAM, parent=PARENT).items(): assert n[k] == len(src), (k, n[k], len(src))
     for w in range(7): assert s[w] == len(STILL[w][1]), (w, s[w], len(STILL[w][1]))
-    assert len(days) == 90 and next(ideas, None) is None and next(blog, None) is None
+    assert next(ideas, None) is None and next(blog, None) is None
     assert not YOUTUBE, YOUTUBE
     assert not CAPTIONS, CAPTIONS  # a caption for a day that isn't there
-    posts = {i: (t, address(t)) for i, t, _ in BLOG}; turn = 0
+    posts = {i: (t, address(t)) for i, t, _ in BLOG}
     for _, rows in days:
         for r in rows:
             if 'software' in r:  # from RemitBridge like everything else (D309), so REMIT works. Their scripts keep the ending of the video they copy
                 r['reply'] = dict(gets='the app', page=KINDS['app'][1], dm=DM)
                 if 'caption' in r: r['caption'], r['elsewhere'] = caption(r['caption'], r['reply'])
-                turn += r['series'] == SOFTWARE[0][0]; continue  # Mondays used to be a long video, which took a turn, so his other scripts keep the endings they had
-            r['reply'] = reply(r, posts, turn); say = r['reply'].pop('say')
+                continue
+            r['reply'] = reply(r, posts, turns[r['slot'], r['title']]); say = r['reply'].pop('say')
             if 'caption' in r: r['caption'], r['elsewhere'] = caption(r['caption'], r['reply'])
-            if 'film' in r: r['script'] = ending(r.get('script', ''), say); turn += 1
+            if 'film' in r: r['script'] = ending(r.get('script', ''), say)
     return days
 
 SLOTS = {'ai': 'AI video', 'camera': 'You explain', 'carousel': 'Carousel', 'misc': 'Misc'}
-INTRO = ["December 25, 2026 to March 24, 2027. Four posts a day: an AI video, a video of Angad explaining something, a carousel, and one more.",
+INTRO = ["December 25, 2026 to March 26, 2027. Four posts a day: an AI video, a video of Angad explaining something, a carousel, and one more. December 29 and 30 have two, because the videos with Angad in them moved two days later.",
  "The dashboard shows the same posts with their scripts, links and numbers: `python3 marketing/dashboard/dashboard.py`.",
  "Dates can move. If something is doing well, or a comment deserves an answer, it takes that day's place."]
 if __name__ == '__main__':

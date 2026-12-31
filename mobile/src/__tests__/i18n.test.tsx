@@ -3,11 +3,14 @@
  * has every key, each text function gives text in every language, nothing is left empty,
  * and the house style holds (no em dashes, no "Best deal").
  */
+import { deliveryTimeIn } from '@/i18n';
 import { en } from '@/i18n/en';
 import { es } from '@/i18n/es';
 import { hi } from '@/i18n/hi';
 import { tl } from '@/i18n/tl';
 import { vi } from '@/i18n/vi';
+
+jest.mock('@/lib/prefs', () => ({ prefs: { language: () => null, setLanguage: () => undefined } }));
 
 const LANGS = { en, es, hi, tl, vi } as const;
 const GROUPS = ['scan', 'confirm', 'result', 'receiptFields', 'receiptPaths', 'funding'] as const;
@@ -56,4 +59,15 @@ it('uses the product’s words in English', () => {
   expect(en.receiptFields.amount_received).toBe('Amount received');
   expect(en.scan.covered(1)).toBe('One item covered');
   expect(en.scan.covered(3)).toBe('3 items covered');
+});
+
+it('says how long a transfer takes in the person’s language', () => {
+  expect(deliveryTimeIn(en, 'under an hour')).toBe('under an hour');
+  expect(deliveryTimeIn(en, 'about 1 hour')).toBe('about 1 hour');
+  expect(deliveryTimeIn(hi, 'about 3 hours')).toBe('करीब 3 घंटे');
+  expect(deliveryTimeIn(es, 'about 1 day')).toBe('alrededor de 1 día');
+  expect(deliveryTimeIn(vi, '0 to 4 Business days')).toBe('0 đến 4 ngày làm việc');
+  expect(deliveryTimeIn(tl, '0-8 business days')).toBe('0 hanggang 8 business days');
+  // Anything else stays as the company wrote it.
+  expect(deliveryTimeIn(es, 'Deposits in minutes at major banks')).toBe('Deposits in minutes at major banks');
 });

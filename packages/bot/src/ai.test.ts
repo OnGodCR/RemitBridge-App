@@ -88,7 +88,7 @@ describe('answering from our notes only', () => {
 
   it('refuses an answer with a number the notes don’t have, a link, or too many words', () => {
     const notes = retrieve('which countries do you cover')
-    expect(checkAnswer('We cover 26 countries, including India and Kenya.', notes)).toBe(true)
+    expect(checkAnswer('We cover more than 100 countries, including India and Kenya.', notes)).toBe(true)
     expect(checkAnswer('We cover 140 countries.', notes)).toBe(false)
     expect(checkAnswer('See https://example.com for more.', notes)).toBe(false)
     expect(checkAnswer('Our blog is at https://www.remitbridgelabs.org/blog.', notes)).toBe(true)

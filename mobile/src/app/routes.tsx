@@ -17,6 +17,7 @@ import { openCompare } from '@/lib/open-compare';
 import { countWaiting, fetchBoard, sendLaunchEmails, type BoardEntry, type RouteStatus } from '@/lib/requests';
 import { routeFor } from '@/lib/routes';
 import { track } from '@/lib/track';
+import { useAvailability } from '@/lib/availability';
 
 /**
  * The route board (PRD 6.7, 14.7 screen 5): every route we check or have been asked for,
@@ -40,7 +41,22 @@ export default function RouteBoard() {
   const gutter = useGutter();
   const copy = useCopy();
   const isAdmin = useIsAdmin();
-  const [board, setBoard] = useState<{ entries: BoardEntry[]; counted: boolean } | 'error' | null>(null);
+  const [loaded, setBoard] = useState<{ entries: BoardEntry[]; counted: boolean } | 'error' | null>(null);
+  // The board lists our main routes and whatever people asked for, not all two thousand (D327).
+  // A request for one of the rest that has prices is a route we check, so it says so.
+  const available = useAvailability();
+  const board = useMemo(
+    () =>
+      loaded && loaded !== 'error'
+        ? {
+            ...loaded,
+            entries: loaded.entries.map((e) =>
+              e.status === 'requested' && available[`${e.from}-${e.to}`.toLowerCase()] ? { ...e, status: 'live' as const } : e,
+            ),
+          }
+        : loaded,
+    [loaded, available],
+  );
   const [refreshing, setRefreshing] = useState(false);
   // Memoized so the admin section below only recounts when the board itself reloads.
   const live = useMemo(

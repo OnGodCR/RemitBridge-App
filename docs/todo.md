@@ -13,12 +13,12 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Record the voiceover for the RemitBridge story video**: the script is in `marketing/story-video/script.md`. Don't read it word for word, say each part the way you'd tell a friend.
 - [ ] **Watch one paper video to the end**, with the sound on: the last 8 seconds are the new RemitBridge outro, and Claude can't hear it.
 - [x] **Film 3 short videos**: day one, day two and "Is it free? What's the catch?", 2026-12-26.
-- [ ] **Film 11 short videos** (due 2026-12-26).
-- [ ] **Film 16 short videos** (due 2026-12-27): the rest of the blog posts.
-- [ ] **Film 11 short videos** (due 2026-12-28).
-- [ ] **Film 16 short videos** (due 2026-12-29).
-- [ ] **Film 16 short videos** (due 2026-12-30).
-- [ ] **Film 19 short videos** (due 2026-12-31).
+- [ ] **Film 11 short videos** (due 2026-12-31): the dates below moved on December 31 (D329). The first two go up that day, at 4 pm and 7 pm.
+- [ ] **Film 16 short videos** (due 2027-01-01): the rest of the blog posts.
+- [ ] **Film 11 short videos** (due 2027-01-02).
+- [ ] **Film 16 short videos** (due 2027-01-03).
+- [ ] **Film 16 short videos** (due 2027-01-04).
+- [ ] **Film 19 short videos** (due 2027-01-05).
 - [x] **Allow Claude to record the screen** (2026-12-28): 12 of the 13 app recordings are made and in Drive.
 - [ ] **Check that RemitBridge should see your photos** (due 2026-12-29): it says Full Access on your iPhone now (Settings, Privacy & Security, Photos), and Claude may have set that by accident on December 28. The receipt scan recording, clip 42, waits for your yes.
 - [x] **Film the first software video, "Your family gets less than you sent"** (2026-12-28): about a minute, for 7 pm. It copies a video with 6.3 million views, and the link and script are on the dashboard.
@@ -40,6 +40,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] **Say if the paper look is right for your videos**: yes, 2026-12-25 (D271).
 - [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.
 - [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza is done: it went through its web form 2026-12-28.
+- [ ] **Watch the 20-second Product Hunt video and say yes or what to change** (due 2027-01-11, D325): the draft is in the project's shared files, `product-hunt/video/`.
 - [ ] **Write the first comment for Product Hunt** (due 2027-01-11): in your own words, because Product Hunt bans AI-written ones. The page is saved as a draft at producthunt.com/posts/remitbridge/edit. Then say yes or no to launching Tuesday, January 12.
 - [ ] **Send the 10 pilot emails** (due 2027-01-04): read them first and skip any you don't want.
 - [x] **Say yes to sending version 1.1.0 to both stores**: yes, 2026-12-25 (D250).
@@ -52,11 +53,60 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 ## Version 1.3.0
 
-- [ ] Claude: new builds for iPhone and Android (D319).
-- [ ] Claude: send 1.3.0 to Apple and to Google Play.
-- [ ] **You: try 1.3.0 on a phone** once it's out: compare from Canada or the UK, tap a price, and open the provider's website.
+- [x] Claude: new builds, 21 for iPhone and 18 for Android, 2026-12-29 (D319).
+- [x] **1.3.0 (21) sent to Apple**, 2026-12-29. Live on the App Store by 2026-12-30.
+- [x] Rahul uploaded the Android file, 1.4.0 (19) instead of 1.3.0 (18), 2026-12-31 (D330).
+- [ ] **You: try 1.3.0 on an iPhone**, now that it's out: compare from Canada or the UK, tap a price, and open the provider's website.
 - [ ] Hindi: the new store text (`mobile/store.config.json`, What's New and two lines of the description) for Angad's mother.
-- [ ] Claude, once 1.3.0 is live: the site's FAQ still says 26 countries from the US.
+- [x] Claude: the site says iPhone compares more than 50 countries, 2026-12-31.
+- [ ] Claude, once 1.3.0 is on Google Play: take the Android line out of the site's FAQ, How it works, and two blog posts.
+- [ ] The terms still say "from the United States" only. For the legal review.
+
+## Version 1.4.0 (D326, D327, D330, 2026-12-31)
+
+- [x] Claude: builds 22 for iPhone and 19 for Android, tests, store text and pictures in four languages, 2026-12-31.
+- [x] Rahul said yes to sending 1.4.0 to both stores, and signed in to App Store Connect, 2026-12-31.
+- [x] iPhone 1.4.0 sent to Apple for review, 2026-12-31. It goes live by itself.
+- [x] Android 1.4.0 sent to Google for review, 2026-12-31. It goes live by itself.
+- [ ] Put the new store pictures in with the next version, in both stores. 1.4.0 kept the old ones.
+- [ ] Next version's store text: say "from the US to India, Mexico, the Philippines" in the description's first paragraph, so searches and AI assistants find it.
+- [ ] Hindi: What's New, the new lines of the description and the picture captions (`marketing/store-pictures/scenes.mjs`) for Angad's mother.
+- [ ] **Run the alert SQL**: `supabase/migrations/20261231000000_alert_kinds.sql` turns on the three new alerts. Claude can run it after a yes.
+- [ ] **Try the new screens on a phone**: Tools, then Companies, Check bank details and Currency converter.
+- [ ] Hindi: 75 new rows at the end of `docs/translation-review/hi.md` for Angad's mother.
+- [ ] Claude, once that version is live: deploy `remmy` and `scan-receipt`, so they know the new screens and routes.
+
+## Getting featured in the stores (2026-12-29)
+
+The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
+
+- [x] Claude: Apple's featuring nomination is saved as a draft in App Store Connect, for February 22 to March 28.
+- [ ] **You: read Apple's draft and press Submit Nomination**. 1.3.0, which the text describes, is live. (due 2027-01-15)
+- [x] Claude: checked Google Play's form, 2026-12-31. The app doesn't qualify, and its dates can't work any more (4 months from launch, 8 weeks' notice).
+- [ ] **You: ask people who use the Android app for an honest rating.** At 4.0 or higher, Google's Apps Innovation Corner form fits us. Nobody on the team may rate it.
+- [ ] **You: delete the December 25 Google Play review from Angad's own account**, because Google's rules don't allow reviewing your own app.
+- [ ] The Eid, Holi and Easter videos go up in RemitTok in March: Apple's text promises them.
+
+## Country pages for Google (D336, 2026-12-31)
+
+- [x] India, the Philippines and Mexico built, with sources, redesigned, and live after Rahul's yes (2026-12-31).
+- [ ] Claude: ask Google to index the three pages in Search Console, once its daily limit resets.
+- [ ] Rahul: decide whether they should ever show companies' prices.
+
+## Showing up in search and AI answers (D320, 2026-12-29)
+
+- [x] **Give Google the app site's page list** (2026-12-31): Search Console read both sitemaps the same day, 22 pages on the app's site and 49 on the lab's, no errors.
+- [ ] **Sign in to Bing Webmaster Tools** (optional): Bing already gets the pages of both sites every day. Its AI Performance page shows which of our pages Copilot quotes.
+- [ ] **Add the app to SourceForge**: free, at sourceforge.net/software/vendors/new. Its money transfer lists come up when someone looks for an app like ours. The free listing shows our address without a link, so it doesn't help our Google ranking. The text to paste is ready.
+- [x] **Answer "an app to check rates from the US to India" ourselves** (D337, 2026-12-31): a post comparing five apps, an answer on each country page and the home page, and Apple's own address in every App Store link.
+- [ ] **Get into the articles assistants quote**: Gerald's rate comparison guide and Desi Return's list of 12 apps already name apps like ours. Claude drafts, you send.
+- [ ] **More real App Store ratings**: 2 so far; Monito has 58. Never bought, traded or made up.
+- [ ] **Say "US to India exchange rates" in the App Store text**: Claude's answer linked App Store pages, and ours doesn't come up.
+- [ ] **Links from other sites**: Google counts none. They can only come from people, so the outreach emails (follow-ups from January 6) are the way.
+- [x] **Ask Google to add the missing pages** (2026-12-31): 10 asked for, the most Google takes in a day. The app's home page, How it works and 12 of the 18 posts were already on Google.
+- [x] **Other sites called RemitBridge** (D334, 2026-12-31): on Google, "remitbridge" gives remitbridge.org first and the lab second; "remitbridge app" gives our Google Play page first; "remit bridge" gives the lab first. Search Console counts no links to us from other sites.
+- [ ] **Ask Google to read both home pages again** (Claude, January 1): the day's 10 requests were used up.
+- [ ] **Check again on January 12** (Claude): whether searches for remittance comparison apps show us yet, and whether Google has added the 10 pages. If the lab's `/remittok` and its sharding and sidechains posts are still missing, ask for those three.
 
 ## Version 1.2.0
 
@@ -86,6 +136,12 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] Claude: the REMIT reply tested from angad.buildz on Instagram; the DM came in about 10 seconds, 2026-12-25
 - [x] Claude: a new outro in RemitBridge colors on all eight AI videos, 2026-12-25
 - [x] Claude: rewrite January's openings to the hook guide, 2026-12-25 (D251)
+- [x] Claude: every video he is in moved two days later, and the live links recorded, 2026-12-31 (D329)
+- [x] Claude: the four new "Things parents say" videos scheduled on YouTube, 2026-12-31 (D335)
+- [ ] Claude: the same four on TikTok, Instagram and Facebook, once it can reach the Mac
+- [ ] Claude: upload and schedule YouTube from January 3 (due 2027-01-02): besides those four, it stops after January 2
+- [ ] Claude: add the December 29 and 30 AI videos to RemitTok with `feed.py`, on the Mac
+- [ ] Claude: TikTok copies of the four videos with his face from December 27 and 28, once Account check is clear; he posts them from his phone (D309)
 - [ ] Claude: captions for February and March (due 2027-01-24)
 - [ ] Claude: thumbnails, once Angad says go
 - [x] Claude: the plan starts December 25, with a calendar, posting times and timing insights, 2026-12-25 (D252, D253)
@@ -103,12 +159,17 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] Claude: cut the first recordings, with captions and the outro (due 2026-12-30)
 - [x] Claude: scripts for the long videos to March 15, 2026-12-25 (D255)
 - [ ] Claude: the last long script, "What three months of this taught me", from what really happened (due 2027-03-18)
+- [x] Claude: "I saved the money you sent", "Don't tell your father", "Did it arrive?" and "When are you coming home?", 2026-12-31 (D331)
+- [x] Claude: louder music at one steady volume in those four, 2026-12-31 (D333)
+- [ ] Claude: put those four on the dashboard for his yes (needs the Mac)
 - [ ] Claude: February and March's AI videos and carousels (due 2027-01-24)
 
 ## Wise's estimates of other providers (D211, 2026-12-23)
 
 - [x] **Migration and first live run**, done by Claude at Angad's request, 2026-12-23: 344 estimated prices on 20 routes, smoke test 83/83.
-- [ ] **Say the app covers more than the US** in the store listing and on the site, when the build with the new routes ships (D315).
+- [ ] **Say the app covers more than the US** in the store listing and on the site, when the build with the new routes ships (D315). Now 42 countries to send from and 119 to send to (D327).
+- [ ] **The next app build** brings the 2,156 new routes to people (D327).
+- [ ] **Look at the database size around January 15** (Claude): 188 MB of the free 500 MB on 2026-12-31, up 11 MB in one day.
 - [ ] **Instarem is blocking our price checks** (HTTP 403 since 2026-12-04), so it has no prices in Compare. Left as is (Angad, 2026-12-23): the engine stays paused and tries one request per cooldown.
 - [ ] **If Wise starts refusing requests** (D212): a token from a Wise account. Nothing to do until then.
 
@@ -244,7 +305,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Sign in with Apple and Google on the iPhone**
 - [ ] **Delete an Apple-signed-in test account**: checks the Apple revoke (D145).
 - [ ] **A blurry receipt**: a shaky photo is turned back, a sharp one isn't (D131).
-- [ ] **A rate alert notification arrives**: iPhone first, Android once on Play. Make the alert with the build that has D316: before it, an alert could wait for a price that never comes.
+- [ ] **A rate alert notification arrives**: iPhone first, Android once on Play. Make the alert with the build that has D316: before it, an alert could wait for a price that never comes. Tap it once with the app fully closed: Compare should open on its route (D323, needs the version after 1.3.0).
 - [ ] **The first tap works right away**: the dropped-tap fix (D136).
 - [ ] **The age screen before an account**: on the phone, not just the simulator (D164).
 - [ ] **A partner link opens the app**: `app.remitbridgelabs.org/p/...` on iPhone and Android.
@@ -260,6 +321,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] **Deploy the two functions**: `send-newsletter` and `newsletter-unsubscribe` deployed 2026-10-12; the unsubscribe link redirects to the live `/unsubscribe` page.
 - [x] **Redeploy send-newsletter**: redeployed 2026-10-12 without the postal-address block.
 - [x] **Apple's email relay**: registered 2026-10-12 in your dad's account: remitbridgelabs.org, send.remitbridgelabs.org (Resend's bounce domain), RemitBridge@ and hello@, all four passing SPF. Resend's open and click tracking were never set up, so they're off.
+- [ ] **Website sign-up (D322)**: run its SQL, deploy `newsletter-signup` and `send-newsletter`, then Claude puts the form live (steps in `HANDOFF.md`).
 - [ ] **Store privacy answers**: email is now also used for the newsletter (`docs/store/listing.md`); pick those when you fill in App Store Connect and Play.
 - [x] **Hindi for the six newsletter rows**: approved by your mom; Hindi no longer shows Draft (2026-10-12).
 
@@ -319,6 +381,8 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] **Tablet screenshots for Play**: new ones made and sent with the listing, 2026-12-23 (D217, D218).
 - [x] **Tax-help flyer** (2026-12-23): `marketing/flyer/RemitBridge-flyer-uwkc.pdf`, plus a general one.
 
+- [ ] **The blog's Monito page (D321)**: once 1.3.0 is live on Google Play, change its Countries row, which says Android has fewer.
+- [ ] **The blog's price pages (D321)**: written and waiting, with no prices public until Wise says yes.
 - [ ] **Provider permissions**: if still silent by 2026-10-25, find a named partnerships contact at each (log in `docs/outreach/permission-request.md`).
 - [ ] **Run the ChatGPT research task**: `docs/outreach/chatgpt-research-task.md` (providers per route, APIs, terms, official contacts, Xoom's new contact); bring the results to Claude to check and log.
 - [ ] **Xoom by another route**: the follow-up to PayPal's media desk bounced on 2026-10-11 (now an Asana inbox); use the newsroom contact form or find a named contact.

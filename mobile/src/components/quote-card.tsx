@@ -1,11 +1,13 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { Icon } from '@/components/icon';
 import { Arrow } from '@/components/list-row';
 import { Lit } from '@/components/surface';
 import { AppText, Card } from '@/components/ui';
 import { Fonts, Radius, Spacing } from '@/constants/theme';
+import { useIconSize } from '@/hooks/use-icon-size';
 import { useTheme } from '@/hooks/use-theme';
-import { useCopy } from '@/i18n';
+import { deliveryTimeIn, useCopy } from '@/i18n';
 import { money, moneySpoken } from '@/lib/format';
 import type { LatestQuote, ShownQuote } from '@/lib/quotes';
 import { GrowIn } from '@/components/motion-views';
@@ -20,12 +22,15 @@ export function QuoteCard({
   quote,
   highlight,
   featured,
+  mine,
   onPress,
 }: {
   quote: ShownQuote;
   highlight?: string;
   /** The top-ranked card: the lit green panel, since it's the answer (D284). */
   featured?: boolean;
+  /** A company this person said they use (lib/my-companies.ts). */
+  mine?: boolean;
   /** Opens the quote's detail (PRD 14.7 screen 3). */
   onPress?: () => void;
 }) {
@@ -33,7 +38,10 @@ export function QuoteCard({
   const copy = useCopy();
   const q = quote;
   const estimate = q.basedOn !== null ? copy.quote.estimatedFrom(money(q.basedOn, q.send_currency).replace('.00', '')) : null;
-  const spoken = `${moneySpoken(q.amount_received, q.receive_currency)} ${copy.quote.arrives}, ${moneySpoken(q.total_cost, q.send_currency)} ${copy.quote.cost}${estimate ? `. ${estimate}` : ''}`;
+  // How long it takes, when the company's price comes with it.
+  const speed = q.delivery_time ? `${copy.quoteDetail.arrivesIn}: ${deliveryTimeIn(copy, q.delivery_time)}` : null;
+  const small = useIconSize(13);
+  const spoken = `${moneySpoken(q.amount_received, q.receive_currency)} ${copy.quote.arrives}, ${moneySpoken(q.total_cost, q.send_currency)} ${copy.quote.cost}${speed ? `. ${speed}` : ''}${estimate ? `. ${estimate}` : ''}${mine ? `. ${copy.companies.youUse}` : ''}`;
   const ink = featured ? t.heroText : t.text;
   const soft = featured ? t.heroMuted : t.textSecondary;
   const card = (
@@ -65,10 +73,23 @@ export function QuoteCard({
             <AppText style={{ color: soft }}>
               {copy.quote.arrives} · {money(q.total_cost, q.send_currency)} {copy.quote.cost}
             </AppText>
+            {speed ? (
+              <AppText variant="small" style={{ color: soft }}>
+                {speed}
+              </AppText>
+            ) : null}
             {estimate ? (
               <AppText variant="small" style={{ color: soft }}>
                 {estimate}
               </AppText>
+            ) : null}
+            {mine ? (
+              <View style={styles.mine}>
+                <Icon pointerEvents="none" name="star.fill" size={small} tintColor={featured ? t.heroText : t.primary} fallback={null} />
+                <AppText variant="small" style={{ color: soft }}>
+                  {copy.companies.youUse}
+                </AppText>
+              </View>
             ) : null}
           </View>
           {onPress ? <Arrow color={featured ? t.heroText : undefined} /> : null}
@@ -146,6 +167,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1, gap: 2 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: Spacing.two },
   tag: { fontFamily: Fonts.semibold },
+  mine: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one },
   bar: { height: 28, borderRadius: Radius.sm, overflow: 'hidden' },
   barParts: { flex: 1, flexDirection: 'row', gap: 2 },
   legend: { gap: Spacing.two, marginTop: Spacing.three },

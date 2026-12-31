@@ -384,7 +384,7 @@ function website() {
 }
 
 // ---- downloads, from the stores themselves ----
-const STORE = { apple: 'https://apps.apple.com/us/app/remitbridge/id6828251107', google: 'https://play.google.com/store/apps/details?id=org.remitbridgelabs.app' };
+const STORE = { apple: 'https://apps.apple.com/us/app/remitbridge-compare-transfers/id6828251107', google: 'https://play.google.com/store/apps/details?id=org.remitbridgelabs.app' };
 const downloads = () => Object.fromEntries(Object.keys(STORE).filter((x) => D.web.stores?.[x]).map((x) => [x, Object.values(D.web.stores[x].days).reduce((a, b) => a + b, 0)]));
 function adsPart() {  // what the App Store ads cost and brought in. A day is [times shown, taps, downloads, cents]
   const A = D.web.ads, days = Object.entries(A?.days || {}).sort(), [seen, taps, got, cents] = [0, 1, 2, 3].map((i) => days.reduce((a, [, n]) => a + n[i], 0)), usd = (c) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });

@@ -17,6 +17,8 @@ const KEYS = {
   ageGate: 'rb.ageGate',
   rating: 'rb.rating',
   commentName: 'rb.commentName',
+  myCompanies: 'rb.myCompanies',
+  converter: 'rb.converter',
 } as const;
 
 function get(key: string): string | null {
@@ -65,6 +67,19 @@ export const prefs = {
   /** What this person called themselves on their last RemitTok comment (D281). */
   commentName: () => get(KEYS.commentName),
   setCommentName: (name: string) => set(KEYS.commentName, name),
+  /** The companies this person sends with (lib/my-companies.ts), never sent anywhere. */
+  myCompanies: (): string[] => {
+    try {
+      const ids = JSON.parse(get(KEYS.myCompanies) ?? '[]');
+      return Array.isArray(ids) ? ids.filter((x) => typeof x === 'string') : [];
+    } catch {
+      return [];
+    }
+  },
+  setMyCompanies: (ids: readonly string[]) => set(KEYS.myCompanies, JSON.stringify(ids)),
+  /** The converter's last pair, as "USD|MXN". */
+  converter: () => get(KEYS.converter),
+  setConverter: (pair: string) => set(KEYS.converter, pair),
   installId: (): string => {
     let id = get(KEYS.installId);
     if (!id) {

@@ -3272,3 +3272,115 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **Bing hears about new pages once a day** through IndexNow (`.github/workflows/indexnow.yml`), for both sites.
 - **"26 countries" became "more than 20 countries"**, the store listing's words, because the count changes as routes get prices (D315).
 - **Not promised:** being named in an AI answer. Google says there is no special trick beyond good pages it can read, and mentions on other sites matter too.
+
+**D321. A promotional blog on the app's site, with honest comparison pages** (Rahul, 2026-12-29: "separate these blog posts from the ones that are on RemitBridge Labs", "If they're more promotional, keep them on the RemitBridge App. Don't post informational blog posts to be honest; not yet", and "Write honest comparison pages"). It is at app.remitbridgelabs.org/blog. The research blog stays on the lab's site. Defaults picked by Claude:
+- **No company's price is on it for now.** Wise's written yes was about the app, its figures for other companies are its estimates, and Remitly, Xoom, Ria and Xe bar showing their content elsewhere. The comparison pages that need prices are written and kept out of this public repo, as a private preview for Rahul. The public ones compare how the companies work, from their own pages and filings, each linked.
+- **A comparison says when the other one is better**, says who wrote it, and ends with "What this does not tell you". Monito's page says plainly that it covers more companies and countries.
+- **Posts are written in `marketing/blog/posts/`**, and `make.mjs` turns them into whole pages in `site/blog/`, because most AI crawlers run no script. A held post takes its prices from a file and lists the claims it makes, so it can't be published with a sentence that is no longer true. A price within 0.1% of another has no winner.
+- **The WhatsApp number is in the post about the bot.** It was already public, in the picture on the home page.
+- Rate alerts aren't promoted until the version that fixes them is out (D316).
+
+**D322. People can sign up for the newsletter on the website** (Rahul, 2026-12-29: "Setup a RemitBridge Newsletter through resend too", "and obviously add it to the website"). It's the same newsletter as the app's switch (D169), with the same composer, sender and unsubscribe link. Defaults picked by Claude:
+- **Confirmed by email first.** The app knows an address is yours because you signed in with it; a web form doesn't. An address waits in `newsletter_signups` until its owner presses a button behind an emailed link, and only then joins the list. Unconfirmed ones are deleted after 7 days. Nobody was added to the list for it.
+- **One person, one issue.** An address that belongs to an account turns on that account's newsletter, and the app's switch shows and stops a website sign-up made with the same address.
+- **The form gives the same answer** for a new address and one already on the list, so it can't be used to look people up.
+- **Limits:** 5 sign-ups an hour from one network address, 3 emails a day to one person, 40 a day in all, because Resend's free plan sends 100 a day and sign-in codes share it. The same plan means an issue to more than about 100 people needs a paid one.
+- **Our own list, not Resend's Audiences**, so addresses stay in one database and the app's rules for deleting them hold.
+- **The form goes live only after its SQL and functions do.** Until then it waits on the branch `claude/project-thread-s8yeiu`.
+
+**D323. Compare stays on the route it was opened on** (Rahul, 2026-12-31: "Continue working on whatever you can"; the bug came from the code review of December 29). Compare offers only routes with prices (D190), from a list the phone keeps from its last launch. An alert goes out when a route's prices come back, so that list could still miss the route, and the tap then opened another country's prices without saying so. Defaults picked by Claude:
+- **The route Compare is opened on is always offered**, from a rate alert, a saved comparison or anywhere else. If it really has no prices, the screen says so instead of showing another country.
+- **Everything else still follows D190**: the pickers add no other route without prices.
+
+**D324. The blog names its writer and has its own look** (the name stands; the look was replaced the same day by D328) (Rahul, 2026-12-31: "Add my name to the blog posts and make them more likely cluely's website in ui")
+
+- **Name:** every post says Angad Kochar, the name the lab's site already uses, on the page and in what search engines read. A round "AK" stands where a photo could go.
+- **Look, taken from Cluely's blog:** a faded glass tile of our logo over the title, one large dark post first, a search box with filters, then a timeline of posts with a tile, the name and the date. Posts sit on a misty tint with a wide picture, a dark "get the app" card and a contents list beside the text. Ours keeps the app's green, our logo and our words. Only `/blog` changed; the rest of the site looks as before. A first version, made before we could open Cluely's site, had serif titles and a painted sky; it was live for under an hour.
+- **Pictures are drawn, not bought:** `marketing/blog/covers.mjs` draws a landscape with the bridge from our logo and puts our own screens or plain words in front. Company names are plain text, never logos. Shared links show the post's own picture.
+- **Font:** Geist, under the SIL Open Font License and served from our own site, like the others.
+
+**D325. A 20-second Product Hunt video, as a draft** (2026-12-31, picked by Claude while Rahul was away: "Continue working on whatever you can"). From the to-do list made out of the reels. It opens on a made-up receipt instead of a real company's price, because Wise's permission doesn't cover pages outside the app yet, and it uses the market rate from Frankfurter so anyone can check it. The look is the store pictures' (D217). Not posted anywhere. Source and steps: `marketing/launch-video/README.md`.
+
+**D326. The app has what Monito's has, except what we can't check or can't get** (Rahul, 2026-12-31: "Goal is to make the app better than monito so look for every single feature that they have that we don't. We need to add everything"). Read from Monito's site, its app page and its App Store listing that day. Defaults picked by Claude:
+- **Built:** a currency converter, company pages, "I use this company", a bank details check, three more kinds of alert, arrival times on price cards, a week view in rate history, and a button that switches two currencies.
+- **No score out of ten.** Monito rates each company. Ours says how often a company pays the most and how far behind the top price it is, at $500 by bank account, from the prices Compare already shows. A score would be a number we can't verify.
+- **Licenses are looked up, not claimed.** Each company page links to the official register of the country the money is sent from, and never says a company is licensed.
+- **"I use this company" stays on the phone.** It changes one line in Compare and never the order.
+- **Bank numbers never leave the phone** and aren't saved. The app says "No typo found", never that an account is right or whose it is.
+- **A different company has to pay at least 0.25% more** before that alert goes out, so two near-equal companies don't send one every day. A company whose check was missed keeps its place for two days.
+- **No filter by speed.** Wise's API gave a delivery time only for Wise itself on the nine routes tried, so a filter would hide everybody else.
+- **No switch button in Compare.** No route has prices in both directions yet.
+- **Left out because they need a partner, money, a legal decision or people:** card, cash and wallet prices, more companies than Wise covers, exclusive promo codes, user reviews, eSIMs, airtime, bank and card comparisons, more languages, a web version. The full list is in the project's comparison document.
+
+**D327. Every route Wise prices** (Rahul, 2026-12-31: "Add as many routes as the WISE API lets us"). 2,156 new routes as tier 4, so 2,291 in all: 42 countries to send from and 119 to send to. Reopens the UAE and Japan as senders, left out in D315. Defaults picked by Claude:
+- **What was asked.** One request each on 2026-12-31 for 92 currencies the app didn't have. Kept: every one with Wise's own price whose rate is within 1.5% of a daily source. The first price runs decide the rest: a route shows only once it has a checked price.
+- **Left out:** Turkey, China and Israel as senders (Wise answers, but we couldn't confirm people there can send with it); Saudi Arabia, South Korea, India and 13 others as senders, and 25 currencies to send to, because Wise gives no price; Botswana, where the rate is 1.6% to 4.3% off both daily sources; more Nigeria routes, for the reason in D315.
+- **One company.** Many of the new routes have only Wise. Compare says "Only Wise has a checked price here, so there's nothing to compare it with yet" and drops the "RemitBridge choice" label. WhatsApp and Remmy say the same.
+- **The other euro countries need a company to name them.** OFX taking euros doesn't mean it takes them from Malta.
+- **Amounts fit the currency** (50,000 yen, 200,000 forints, 5,000 pesos), because 500 yen is about 3 dollars. The most Compare works out is 100 times that.
+- **Asking Wise.** Countries sharing a currency share one request, so this is about 980 requests once a day, plus 130 in each run. Still one at a time and 5 seconds apart. The limit goes from 300 to 600 a run (about an hour). The busiest 26 routes always go first, then the 109 from D315, so the new ones never make those older.
+- **Storage.** One archived answer serves every route it priced. Tier 4 prices are deleted after 16 days, which covers the two-week rate alerts (D326); Wise's answers stay, so a past price can still be worked out. The free database has 500 MB.
+- **Old app versions.** Android 1.2.0 reads only the first 10,000 prices to learn which countries to show, so `compare_quotes` lists the main routes first.
+- **Pickers are in alphabetical order**, and the route board lists only the main routes and what people asked for.
+- **Euro receipts lose their price match**, since a receipt names a currency and not a country (the rule in D315).
+
+**D328. The blog looks like the rest of the site, with a different 3D cover on every post** (Rahul, 2026-12-31: "The blog looks awful still; doesn't fit the green background of the rest of the site, moves the header for no reason and each one just has the same image. Make everything look extremely premium"). Replaces the look in D324; the byline stays.
+
+- **Page:** the header, the green light behind it, the type and the footer come from `styles.css`, and `blog.css` may not touch them. The header measures the same on `/`, `/about` and `/blog`, on a computer and a phone. The front page has one big post, then two shelves of large covers; a post has the site's contents list and the home page's own ending. Gone with the old look: Geist, the search box, the filters and `blog.js`. Eighteen posts fit on one page without a search.
+- **Covers:** 18 scenes modeled in code and rendered in Blender, in the style of the house in the trailer, each with its own subject, layout, light and main color (a night street, a sea bed, a meadow, a cinema, six doors, the globe). Before this, every post had the same bridge with small changes. Company names are plain letters, never logos; no company's price; and neither side of a comparison looks like the winner.
+
+**D329. Every video Rahul is in moves two days later** (Rahul, 2026-12-31: "update the dashboard accordingly too, pushing back all IRL ideas 2 days"). He hadn't filmed anything since December 28. All 86 talking videos and 86 software videos that weren't up yet move, in the same order, so the last ones go up March 25 and 26. AI videos and carousels keep their days, because they're already made and scheduled. Defaults picked by Claude:
+- **Four stay on their day** because their words name it: Tết (February 5), Eid (March 5), Holi (March 19) and Easter (March 23). The videos around them move three days instead of two.
+- **Filming starts again December 31**, one session a day through January 5, the same sessions as before.
+- **December 29 and 30 have two posts**, and a blog post's carousel now goes up two days before the video about it.
+- The rule is `push_back` in `marketing/calendar/plan.py`. The moved posts took their new days as ids, captions and YouTube titles included. None had an edit or an approval on the dashboard, so nothing of his was left behind.
+
+**D330. The next version is 1.4.0, built but not sent** (Rahul, 2026-12-31: "Find more needs and take action on them overnight... If something absolutely needs my approval, get everything ready but don't push it yet"). It has what was on `main` after 1.3.0: every route Wise prices (D327), the converter, company pages, "I use this company" and the bank details check (D326), and the alert and spinner fixes (D323). Defaults picked by Claude:
+
+- **1.4.0, not 1.3.1**, because it adds screens and countries.
+- **On Google Play, 1.4.0 (19) takes the place of 1.3.0 (18)**, which never got its file. Rahul drags in one file instead of two, and nobody on Android misses anything: 1.4.0 holds all of 1.3.0.
+- **Neither store gets it for review without Rahul's yes.** He gave it the same day, on a card: "Send to both stores". Then: "lets go ahead and publish it on the app store", so the iPhone version went in the same hour with the pictures already there, and the new pictures wait for the next version.
+- **Google Play gets Spanish (Latin America), Vietnamese and Hindi pages**, with the App Store's text. Before this it had English only.
+- **The three new alerts stay hidden** until their SQL runs (D326). The build works either way, so it doesn't wait for that.
+- **"More than 100 countries" and "more than 30"** in the store text are rounded well below what's set up (118 and 42), because a route shows only once it has a checked price. Counted in the live database at 14:06 UTC that day: 118 countries from the US, 42 to send from, and 2,283 of 2,291 routes with a price.
+- **Store pictures in Spanish, Vietnamese and Hindi**, drawn from the app in each language. Before this those pages showed English pictures.
+
+**D331. New AI videos are made to be watched first, not to teach** (Rahul, 2026-12-31: "make them more engaging than educational. Analyze the ones that went viral and base the posts scripts off that"). What the first six showed on December 31: "Did you eat?" had 1,071 views on YouTube and 475 on Instagram, "Dad says stop sending" 152 and 364, and the word and fee explainers 2 to 42 on YouTube. Six videos is a small sample. Defaults picked by Claude:
+- **What the best one does:** opens on a line a parent really says, says who it's for, gets sillier with every line, ends on a feeling, and has no money lesson. New scripts follow that. The app shows up only in the ending.
+- **Drawn first:** the "Things parents say" videos whose voices already exist (stories 38, 45, 52 and 59), before the explainers dated ahead of them.
+- **The explainers aren't dropped.** Which ones give up their dates is Rahul's call.
+- **Drawing in the cloud** is allowed at 12 light samples instead of 32, which is quicker. The one difference seen is that the soft shadow of something in the air looks a little stepped.
+
+**D332. The provider button opens the provider's page for the route, not its homepage** (Rahul, 2026-12-31: "it shouldnt just be the company website it should be specific for that particular route"). Defaults picked by Claude:
+- **Three steps:** the provider's page for this route (Remitly's US to India page), then its page for sending abroad, then the website in the `providers` table, so a button always goes somewhere real.
+- **The addresses are in the app** (`mobile/src/lib/provider-pages.ts`), so no SQL is needed. The catch: fixing one takes an app build.
+- **Found by web search and in the providers' own country lists, not by opening every page.** Each provider's address pattern was seen for real, and so were the countries listed for it, but not every pair of sending and receiving country. MoneyGram's countries go by its claim of a page for each of 200 and more. No affiliate or tracking codes.
+- **Banks get one page**, their page for sending abroad, because they have none per country.
+- **1.4.0 keeps the homepages.** It asks the database for one address per provider and never says which route, so no database change can fix it there.
+
+**D333. The music in an AI video plays at one volume the whole way** (Rahul, 2026-12-31: "the actual video itself is perfect, just make the music a little louder and playing consistently. it doesnt have to play during the sad parts but it should be playing at a consistent volume for the rest"). It used to sit about 19 dB under the voice, dip under every word and stop between jokes. Defaults picked by Claude: one continuous tune per video, 14 dB under the voice with no dipping, quiet only in the one sad part, and the same level under the RemitBridge ending. Done for stories 38, 45, 52 and 59. Every new AI video uses it (`song()` in `marketing/dilemmas/music.py`). Videos already approved keep the sound they have.
+
+**D334. One address for the app's site, and a plain answer about the name** (Rahul, 2026-12-31: "the remitbridge.org website beats ours which is really bad"). Several projects are called RemitBridge, and remitbridge.org is one: a one-page concept site with an address in Abuja and sample prices, not ours.
+- **remitbridge-app-site.vercel.app redirects to app.remitbridgelabs.org.** It was a full second copy of the site, it turned up in search ahead of the real one, and this repo's public page on GitHub links to it.
+- The home page says RemitBridge in its first sentence, and a new question says other projects use the name and which two websites are ours. That also helps someone who meets a fake one. It names no other site.
+- The lab's site links to the app as "RemitBridge app" on every page, and its structured data says the lab is also called RemitBridge.
+- Buying a RemitBridge domain is Rahul's call. Google says the words in an address earn no ranking bonus, and moving the site costs a few weeks of settling.
+
+**D335. The four new "Things parents say" videos are approved, and two go up sooner** (Rahul, 2026-12-31: "videos are good, go ahead and schedule on all platforms you can and take care of business there"). Their yes came in the chat, so it counts without the button on the dashboard. Defaults picked by Claude:
+- **"I saved the money you sent" goes up January 12 and "Don't tell your father" January 19,** because "Did you eat?" is the best AI video so far and the word videos do far worse. They trade days with "Exchange-rate markup" (now January 31) and "Amount received" (now February 7), which need a new OK, since a changed date asks again. "Did it arrive?" (February 14) and "When are you coming home?" (February 21) keep their days. The trade is `TRADED` in `marketing/calendar/plan.py`.
+- **TikTok's upload page blocks files brought in from another site, and Claude leaves that block alone.** YouTube Studio allows it, so YouTube could be done from the cloud.
+
+**D336. A page for each country people send to** (Rahul, 2026-12-29: "Build country pages on the RemitBridge website so people can find us on Google"). India, the Philippines and Mexico, from one template in `site/countries/`. Live since 2026-12-31, after Rahul saw the redesigned preview: "Perfect page looks good". Defaults picked by Claude:
+- **One switch turns them all off again:** `LIVE` in `site/countries/index.mjs`. Off, a normal build writes no country page, picture or sitemap line.
+- **No company's price on them.** The brief asked for what $200, $500 and $1,000 deliver with each company. Every current price comes from Wise's API, and Wise's yes covers the app only (D321). The template keeps one place for prices, `pricesSection()`, which sends people to the app for now.
+- **What makes them worth a visit without prices:** what $200 cost in the World Bank's survey, split into the fee and the part hidden in the exchange rate; what the family needs for each way of receiving; and a box that compares two quotes a person types in, with the shared formula. Every fact has a source on the page.
+- **Pictures:** a 3D scene of a home in each country, made like the blog's covers (D328). The app's screen in it is real down to the form; the price rows under it are blank.
+- **No plain columns of text** (Rahul, 2026-12-31, about three columns between thin lines: "this is a very lazy UI style so make that better"). Each fact now gets a picture that shows it: a stopwatch, bills with the tax tied on, a magnifier on the account number, the trip on a globe, a hundred dots for a percentage. The small 3D things are in `marketing/blog/covers/country-things.py`; every number on their papers is a sample.
+- **Store button taps** are counted as `store_tapped` in our events table, with a new random id each time. The privacy policy says so since 2026-12-31, and a test holds that. Its new date means signed-in people are asked to agree again, but only once they have an app build made after that day: the app carries its own copy.
+- **Left out:** Directo a México, which Banco de México's site says has closed.
+
+**D337. Answer "suggest an app to check rates from the US to India" on our own pages** (Rahul, 2026-12-31: "lets also focus on AEO", with an answer each from Claude and ChatGPT that left us out). Both answers drew on App Store pages and on Monito's page about the US to India. We had neither: no page on that question until the country pages went live that day, and our App Store page doesn't turn up in searches.
+- **A post that compares five apps for this question**, ours included, saying which one is ours and what it's bad at. List pages are what assistants quote most. It names CompareRemit, Monito, RemitFinder and Xe, which the rule for store and directory listings doesn't cover.
+- **Each country page answers "Is there an app to check exchange rates from the US to ...?"**, and the home page answers the same about any country. The words match how people ask, and the same text is on the page and in the structured data.
+- **Every App Store link uses Apple's own address for the page** (`remitbridge-compare-transfers`). Ours used a shorter one that Apple doesn't list as the page's address.
+- Nothing is hidden for AI tools, and there are no made-up reviews. No company's price is shown.

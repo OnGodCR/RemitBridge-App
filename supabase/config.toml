@@ -462,6 +462,11 @@ verify_jwt = false
 [functions.newsletter-unsubscribe]
 verify_jwt = false
 
+# The website's sign-up form (D322). Nobody is signed in there; the database limits each address
+# and the day, and only the link sent to the inbox adds anyone to the list.
+[functions.newsletter-signup]
+verify_jwt = false
+
 # Remmy, the in-app assistant (D175). Signed out works too, so the gateway's check is off; the
 # function limits each install and address itself.
 [functions.remmy]

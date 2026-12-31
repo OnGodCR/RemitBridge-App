@@ -104,6 +104,10 @@ function Navigator() {
           <Stack.Screen name="true-cost" options={{ ...pushed, title: titles.trueCost }} />
           <Stack.Screen name="yearly-cost" options={{ ...pushed, title: titles.yearlyCost }} />
           <Stack.Screen name="rate-history" options={{ ...pushed, title: titles.rateHistory }} />
+          <Stack.Screen name="converter" options={{ ...pushed, title: titles.converter }} />
+          <Stack.Screen name="companies" options={{ ...pushed, title: titles.companies }} />
+          <Stack.Screen name="company/[id]" options={{ ...pushed, title: '' }} />
+          <Stack.Screen name="bank-details" options={{ ...pushed, title: titles.bankDetails }} />
           <Stack.Screen name="glossary" options={{ ...pushed, title: titles.glossary }} />
           <Stack.Screen name="module/[id]" options={{ ...pushed, title: '' }} />
           {/* A lesson (D136) takes the whole screen, like Duolingo's, and closes with its own button. */}
