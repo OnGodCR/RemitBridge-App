@@ -53,18 +53,20 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 ## Version 1.3.0
 
 - [x] Claude: new builds, 21 for iPhone and 18 for Android, 2026-12-29 (D319).
-- [x] **1.3.0 (21) sent to Apple**, 2026-12-29. It goes live by itself once approved.
+- [x] **1.3.0 (21) sent to Apple**, 2026-12-29. Live on the App Store by 2026-12-30.
 - [ ] **You: drag the Android file into Google Play** (due 2026-12-29). The release draft is filled in. Then Claude sends it for review.
-- [ ] **You: try 1.3.0 on a phone** once it's out: compare from Canada or the UK, tap a price, and open the provider's website.
+- [ ] **You: try 1.3.0 on an iPhone**, now that it's out: compare from Canada or the UK, tap a price, and open the provider's website.
 - [ ] Hindi: the new store text (`mobile/store.config.json`, What's New and two lines of the description) for Angad's mother.
-- [ ] Claude, once 1.3.0 is live: the site's FAQ still says 26 countries from the US.
+- [x] Claude: the site says iPhone compares more than 50 countries, 2026-12-31.
+- [ ] Claude, once 1.3.0 is on Google Play: take the Android line out of the site's FAQ, How it works, and two blog posts.
+- [ ] The terms still say "from the United States" only. For the legal review.
 
 ## Getting featured in the stores (2026-12-29)
 
 The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 
 - [x] Claude: Apple's featuring nomination is saved as a draft in App Store Connect, for February 22 to March 28.
-- [ ] **You: read Apple's draft and press Submit Nomination** once 1.3.0 is live, because the text says what 1.3.0 adds. (due 2027-01-15)
+- [ ] **You: read Apple's draft and press Submit Nomination**. 1.3.0, which the text describes, is live. (due 2027-01-15)
 - [ ] **You: decide on Google Play's form.** It asks if the app meets every requirement, and it has no rating yet.
 - [ ] The Eid, Holi and Easter videos go up in RemitTok in March: Apple's text promises them.
 
