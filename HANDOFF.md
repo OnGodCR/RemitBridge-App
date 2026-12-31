@@ -6,6 +6,24 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-31: YouTube is filled through January 8
+
+The 8 am AI videos for January 3 to 8 are scheduled, each at 8 am Pacific, checked in YouTube Studio. All were approved on the dashboard. The files came off the Mac by copying them into the project's shared files, `youtube-january/`.
+
+| Post | YouTube |
+|---|---|
+| `2027-01-03-1` | https://www.youtube.com/shorts/-6lDL0jOy4M |
+| `2027-01-04-1` | https://www.youtube.com/shorts/HIMCqUTcl5w |
+| `2027-01-05-1` | https://www.youtube.com/shorts/-K98uEEkfPY |
+| `2027-01-06-1` | https://www.youtube.com/shorts/XawMPXi85Sc |
+| `2027-01-07-1` | https://www.youtube.com/shorts/_54HHeKIGoc |
+| `2027-01-08-1` | https://www.youtube.com/shorts/qKqbX9Tc9zM |
+
+- **Left on YouTube:** January 9, 10, 11, 13 to 18 and 20 to 27, all approved, with the files ready. YouTube stopped at its daily limit after ten uploads that day. It takes more after 24 hours, or at once if Rahul does YouTube's one-time verification. January 25, 26 and 27 still need a title in `youtube.md`.
+- **YouTube turns a hyphen in a file name into a space,** so check the title after uploading ("first-time" became "first time", fixed).
+- **RemitTok has December 29, 30 and 31.** `feed.py` ran in the cloud, without the story film, whose entry was kept as it was.
+- **The branch `claude/project-thread-gbt33y` carries the videos to YouTube, encrypted, until those are up.** It's a few hundred megabytes, so on the Mac fetch only `main` (`git fetch origin main`). Delete the branch afterwards.
+
 ## 2026-12-31: the first monthly price report (D338)
 
 app.remitbridgelabs.org/price-reports lists them, and the footer links to it. The pages are `site/price-reports/`, their charts are styled in `site/price-report.css`, and the cover is in `site/covers/`. The report's numbers are computed by a script from saved prices, so change the script and not the page; both are in the Claude project's files, under `price-reports/december-2026`, with the cover's Blender scene.
@@ -42,7 +60,6 @@ Rahul approved all four in the chat. All go up at 8 am Pacific, and each time wa
 - **Left: TikTok, Instagram and Facebook.** They need the files on the Mac. The full files are in the project's shared files, `ai-videos/`; they're too big for the Drive connector. Meta Business Suite also needs Rahul to sign in to Facebook in Claude's built-in browser.
 - **Before the next `dashboard.py live` on the Mac, rename two old files,** or it puts the wrong pictures back: in `marketing/dashboard/data/media` and `data/thumbs`, `2027-01-12-1` becomes `2027-01-31-1` (Exchange-rate markup) and `2027-01-19-1` becomes `2027-02-07-1` (Amount received). Do the same to those ids in `data/drive.json`. Then add the four new videos, with the pictures from `marketing/dashboard/new/`.
 - **`marketing/dashboard/new/`** holds pictures of posts finished in the cloud, so the live page can copy them into its store. Delete them once the Mac has them.
-- **The branch `claude/project-thread-gbt33y` is empty and can be deleted.** It carried the videos to YouTube, encrypted.
 
 ## 2026-12-31: four AI videos made to be watched, not to teach (D331)
 
@@ -66,7 +83,7 @@ Order once Rahul says yes: (1) the alert SQL, its own yes; (2) App Store: sign i
 
 Checked on each platform at about 5 am Pacific. **No finished post was missed**: everything due through December 31 at noon is up on Instagram, Facebook, YouTube and TikTok, and the links are in `posts.json`. The dashboard only looked late because nobody had recorded them. Trial 3 went up December 28 at 6:30 pm; it also went to the Facebook Page, and its Instagram link still has to be found.
 - **Held:** the TikTok copies of the four videos with his face (`2026-12-27-2`, `2026-12-27-4`, `2026-12-28-2`, `2026-12-28-4`). The account gets 0 views, so they wait for Account check, and he posts them from his phone anyway (D309).
-- **YouTube stops after January 2.** `2027-01-03-1` on still has to be uploaded and scheduled. Claude's Chrome tools can't attach a video, so somebody drags the files in from Drive (04 Videos, AI videos).
+- **YouTube** was only scheduled through January 2 then. It now runs through January 8: see the section on it above.
 - TikTok is scheduled through January 8 (seen in TikTok Studio). Instagram and Facebook should be through January 6; not seen, because Meta Business Suite is signed out in Claude's built-in browser.
 - **RemitTok is behind:** run `feed.py` on the Mac, where the video files are, for `2026-12-29-1`, `2026-12-30-1` and `2026-12-31-1`.
 - **He films next:** 11 scripts for December 31, on the dashboard under Scripts. The first two go up that day: "Why families often send small amounts frequently" at 4 pm and "You can make an app without writing code" at 7 pm.
