@@ -66,7 +66,9 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 - [x] Claude: builds 22 for iPhone and 19 for Android, tests, store text and pictures in four languages, 2026-12-31.
 - [x] Rahul said yes to sending 1.4.0 to both stores, and signed in to App Store Connect, 2026-12-31.
-- [ ] **You: drop the new pictures into both stores**, after the Android file. Then Claude sends both for review.
+- [x] iPhone 1.4.0 sent to Apple for review, 2026-12-31. It goes live by itself.
+- [ ] Send Android 1.4.0 to Google, once the file is in the draft.
+- [ ] Put the new App Store pictures in with the next version. 1.4.0 kept the old ones.
 - [ ] Hindi: What's New, the new lines of the description and the picture captions (`marketing/store-pictures/scenes.mjs`) for Angad's mother.
 - [ ] **Run the alert SQL**: `supabase/migrations/20261231000000_alert_kinds.sql` turns on the three new alerts. Claude can run it after a yes.
 - [ ] **Try the new screens on a phone**: Tools, then Companies, Check bank details and Currency converter.
@@ -95,8 +97,11 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 
 - [x] **Give Google the app site's page list** (2026-12-31): Search Console read both sitemaps the same day, 22 pages on the app's site and 49 on the lab's, no errors.
 - [ ] **Sign in to Bing Webmaster Tools** (optional): Bing already gets the pages of both sites every day. Its AI Performance page shows which of our pages Copilot quotes.
-- [ ] **Add the app to SourceForge**: free, at sourceforge.net/software/vendors/new. Its money transfer lists come up when someone looks for an app like ours.
+- [ ] **Add the app to SourceForge**: free, at sourceforge.net/software/vendors/new. Its money transfer lists come up when someone looks for an app like ours. The free listing shows our address without a link, so it doesn't help our Google ranking. The text to paste is ready.
+- [ ] **Links from other sites**: Google counts none. They can only come from people, so the outreach emails (follow-ups from January 6) are the way.
 - [x] **Ask Google to add the missing pages** (2026-12-31): 10 asked for, the most Google takes in a day. The app's home page, How it works and 12 of the 18 posts were already on Google.
+- [x] **Other sites called RemitBridge** (D334, 2026-12-31): on Google, "remitbridge" gives remitbridge.org first and the lab second; "remitbridge app" gives our Google Play page first; "remit bridge" gives the lab first. Search Console counts no links to us from other sites.
+- [ ] **Ask Google to read both home pages again** (Claude, January 1): the day's 10 requests were used up.
 - [ ] **Check again on January 12** (Claude): whether searches for remittance comparison apps show us yet, and whether Google has added the 10 pages. If the lab's `/remittok` and its sharding and sidechains posts are still missing, ask for those three.
 
 ## Version 1.2.0
@@ -128,7 +133,9 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [x] Claude: a new outro in RemitBridge colors on all eight AI videos, 2026-12-25
 - [x] Claude: rewrite January's openings to the hook guide, 2026-12-25 (D251)
 - [x] Claude: every video he is in moved two days later, and the live links recorded, 2026-12-31 (D329)
-- [ ] Claude: upload and schedule YouTube from January 3 (due 2027-01-02): it stops after January 2
+- [x] Claude: the four new "Things parents say" videos scheduled on YouTube, 2026-12-31 (D335)
+- [ ] Claude: the same four on TikTok, Instagram and Facebook, once it can reach the Mac
+- [ ] Claude: upload and schedule YouTube from January 3 (due 2027-01-02): besides those four, it stops after January 2
 - [ ] Claude: add the December 29 and 30 AI videos to RemitTok with `feed.py`, on the Mac
 - [ ] Claude: TikTok copies of the four videos with his face from December 27 and 28, once Account check is clear; he posts them from his phone (D309)
 - [ ] Claude: captions for February and March (due 2027-01-24)
@@ -149,6 +156,7 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [x] Claude: scripts for the long videos to March 15, 2026-12-25 (D255)
 - [ ] Claude: the last long script, "What three months of this taught me", from what really happened (due 2027-03-18)
 - [x] Claude: "I saved the money you sent", "Don't tell your father", "Did it arrive?" and "When are you coming home?", 2026-12-31 (D331)
+- [x] Claude: louder music at one steady volume in those four, 2026-12-31 (D333)
 - [ ] Claude: put those four on the dashboard for his yes (needs the Mac)
 - [ ] Claude: February and March's AI videos and carousels (due 2027-01-24)
 

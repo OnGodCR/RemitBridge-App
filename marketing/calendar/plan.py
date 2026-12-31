@@ -222,6 +222,7 @@ SERIES = {'What would you do?': 'A short A or B story about family and money, to
 TIMES = {'ai': '08:00', 'carousel': '12:00', 'camera': '16:00', 'misc': '19:00'}
 FIRST = {'ai': '16:00', 'carousel': '18:00', 'camera': '19:30', 'misc': '21:00'}
 PLACE = {'ai': 1, 'camera': 2, 'carousel': 3, 'misc': 4}  # the number at the end of a post's id
+TRADED = {'I saved the money you sent': 'Exchange-rate markup', "Don't tell your father": 'Amount received'}  # these AI videos trade days, so two "Things parents say" go up sooner (D335)
 MOVED = {'2026-12-26-2': '19:00', '2026-12-26-4': '16:00'}  # day two at 7 pm (Angad, 2026-12-26), so the other one of him takes 4 pm
 
 def address(title):
@@ -265,6 +266,8 @@ def build():
     assert len(days) == 90; turn = 0; turns = {}  # which way he asks for REMIT at the end, counted before anything moves, so a script he has read keeps its words
     for _, rows in days:
         for r in rows: turns[r['slot'], r['title']] = turn; turn += r['series'] == SOFTWARE[0][0] if 'software' in r else 'film' in r  # Mondays used to be a long video, which took a turn
+    ai = {r['title']: r for _, rows in days for r in rows if r['slot'] == 'ai'}
+    for one, two in TRADED.items(): a, b = dict(ai[one]), dict(ai[two]); [(r.clear(), r.update(new)) for r, new in ((ai[one], b), (ai[two], a))]
     days, put = push_back(days), []
     for d, rows in days:
         for r in rows:

@@ -77,6 +77,11 @@ use the cut-out letters, as stories 38, 45, 52 and 59 do.
 `story99.js` is the RemitBridge outro, made like a story (`./still.sh 99 events`, then `./full.sh 99 work/story99.mp4`). `./join.sh 1 2 3`
 puts it on finished stories, in `work/final`. `./outro.sh in.mp4 all out.mp4` puts it on any other upright video. It shows no prices.
 
+**Music, from story 38 on (D333):** write the tune with `song()`, one call from the first word to the last, or two with a gap where the sad part is.
+`music.py` then holds it 14 dB under the voice (`UNDER`) without dipping, and prints the level for every second. `fill()` adds a run that fits the beat
+and the chord. `resound.py 38 old.mp4 new.mp4` puts a new tune under a finished video without touching the picture, and evens out the ending's music too.
+Use it on every new video after `join.sh`, because `finish.sh` and the ending still move the music up and down.
+
 `finish.sh 1 out.mp4` joins the picture and the sound, and `patch.sh 1 134 end` redraws only one shot (between two word numbers).
 `STORY=1 node render.mjs stills <folder> 10 2.4 17` makes still pictures at those seconds, and `sheet.sh` puts a folder of them on one page.
 
@@ -90,5 +95,6 @@ puts it on finished stories, in `work/final`. `./outro.sh in.mp4 all out.mp4` pu
 | `captions.js` | The paper strips with the words, and the badge |
 | `film.js` | The camera and the light |
 | `music.py` | The music and the table sounds. All our own |
+| `resound.py` | A new tune under a finished video, with the picture copied as it is |
 
 The idea of a two-choice story with a countdown comes from @d1lemm0 on Instagram. The art, the music and the stories are ours.
