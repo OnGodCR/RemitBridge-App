@@ -86,6 +86,8 @@ app.remitbridgelabs.org now has a title that says what the app does, a `/how-it-
 
 **Checked again 2026-12-31:** a blog title too long for Google drops "| RemitBridge" (`searchTitle` in `marketing/blog/make.mjs`), and the newer posts are linked from more of the older ones. When a new post goes up, put it in `related` of two older ones.
 
+**The name (D334):** other projects are called RemitBridge, remitbridge.org among them. The site's vercel.app address redirects to the real one; never link to it.
+
 ## 2026-12-31: version 1.3.0 is live on iPhone, Google Play waits for its file (D319)
 
 **Apple:** 1.3.0 (21) was sent for review 2026-12-29, 4:43 am Pacific, and was live on the App Store by 2026-12-30 (seen on its public page). **Google Play:** 18 (1.3.0) is built, and the release draft (name and notes) and the new description are saved. Left: Rahul drags the .aab in, because Claude's browser tools stop at 10 MB, then it goes for review.
