@@ -83,7 +83,8 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [x] **Give Google the app site's page list** (2026-12-31): Search Console read both sitemaps the same day, 22 pages on the app's site and 49 on the lab's, no errors.
 - [ ] **Sign in to Bing Webmaster Tools** (optional): Bing already gets the pages of both sites every day. Its AI Performance page shows which of our pages Copilot quotes.
 - [ ] **Add the app to SourceForge**: free, at sourceforge.net/software/vendors/new. Its money transfer lists come up when someone looks for an app like ours.
-- [ ] **Check again on January 12** (Claude): whether searches for remittance comparison apps show us yet.
+- [x] **Ask Google to add the missing pages** (2026-12-31): 10 asked for, the most Google takes in a day. The app's home page, How it works and 12 of the 18 posts were already on Google.
+- [ ] **Check again on January 12** (Claude): whether searches for remittance comparison apps show us yet, and whether Google has added the 10 pages. If the lab's `/remittok` and its sharding and sidechains posts are still missing, ask for those three.
 
 ## Version 1.2.0
 
