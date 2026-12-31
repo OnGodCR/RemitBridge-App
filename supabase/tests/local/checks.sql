@@ -923,6 +923,9 @@ select pg_temp.ok(exists (select 1 from public.available_routes where route_id =
 select pg_temp.ok(not exists (select route_id, delivery_method from public.available_routes except select route_id, delivery_method from public.compare_quotes where payment_method = 'bank_account')
   and not exists (select route_id, delivery_method from public.compare_quotes where payment_method = 'bank_account' except select route_id, delivery_method from public.available_routes),
   'available routes: exactly what Compare has');
+select pg_temp.ok((select bool_and(r.tier is null) from (select route_id from public.compare_quotes limit 100000 offset (select count(*) - 1 from public.compare_quotes)) q left join public.routes r on r.id = q.route_id)
+  and (select r.tier is not null from (select route_id from public.compare_quotes limit 1) q left join public.routes r on r.id = q.route_id),
+  'tier 4: listed after the main routes, for Android 1.2.0');
 select pg_temp.expect($$select public.prune_quiet_routes()$$, '42501', 'tier 4: nobody but the engine removes prices');
 reset role;
 set role service_role;

@@ -8,7 +8,7 @@ resume. Update it at the end of every working session.
 
 ## 2026-12-31: 2,156 more routes (D327)
 
-Everything Wise's API prices: 42 countries to send from, 119 to send to. The code is on `main`. To turn it on: run `supabase/migrations/20261231010000_every_wise_route.sql` and record it in the migration history, set Max rows to 20000 (Project Settings, Data API; 1.2.0 on Android reads the whole price list), redeploy `whatsapp`, then start a Scrape run. `remmy` and `scan-receipt` wait for the next app build, because they'd name routes that 1.3.0 doesn't have. It takes about three runs to fill, and people see the routes with the next app build.
+Everything Wise's API prices: 42 countries to send from, 119 to send to. The code is on `main`. To turn it on: run `supabase/migrations/20261231010000_every_wise_route.sql` and record it in the migration history, redeploy `whatsapp`, then start a Scrape run. `remmy` and `scan-receipt` wait for the next app build, because they'd name routes that 1.3.0 doesn't have. It takes about three runs to fill, and people see the routes with the next app build.
 The lists are in three places that a test keeps alike: `config.py`, `mobile/src/lib/routes.ts` and the migration. A price run now takes up to an hour (limit 100 minutes). After a few runs, take routes that never got a price out of all three, so Wise isn't asked for nothing.
 
 ## 2026-12-31: the features Monito had and we didn't (D326)

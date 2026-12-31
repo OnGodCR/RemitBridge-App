@@ -212,3 +212,10 @@ def test_a_run_asks_for_due_routes_longest_wait_first_within_the_limit(monkeypat
     monkeypatch.setattr(wise_module, "ROUTES_BY_ID", {x.id: x for x in routes})
     a.plan(asked, now)
     assert a.due == {"us-aa", "us-dd"}  # the every-run routes come before a once-a-day one
+    # Tier 4 (D327) never pushes back an older route, even one asked more recently.
+    new = RouteConfig("DE", "EUR", "BB", "BBB", 4, (DeliveryMethod.BANK_DEPOSIT,), amounts=(500,), refresh_every_s=72000)
+    old = r("BB", "BBB", amounts=(500,), refresh_every_s=72000)
+    monkeypatch.setattr(wise_module, "ROUTES_BY_ID", {x.id: x for x in (new, old)})
+    monkeypatch.setattr(wise_module, "WISE_MAX_REQUESTS_PER_RUN", 1)
+    a.plan({"us-bb": (now - timedelta(hours=21)).isoformat()}, now)
+    assert a.due == {"us-bb"}

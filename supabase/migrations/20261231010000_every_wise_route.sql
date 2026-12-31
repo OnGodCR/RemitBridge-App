@@ -87,6 +87,45 @@ where validation_status = 'published'
   and payment_method = 'bank_account'
   and (captured_at > now() - interval '48 hours' or source = 'manual');
 
+-- The prices are the same as before (D314); only their order is new. Android 1.2.0 reads the
+-- first 10,000 of them to learn which countries have prices, so the busiest routes come first
+-- and these new ones last (tier 4 can't be seen in routes, so its tier is null here).
+create or replace view public.compare_quotes with (security_invoker = true) as
+select c.* from (
+  select distinct on (q.provider_id, q.route_id, q.send_amount, q.delivery_method, q.payment_method)
+    q.id, q.provider_id, p.name as provider_name, q.route_id, q.send_currency,
+    q.receive_currency, q.send_amount, q.delivery_method, q.payment_method, q.fee,
+    q.offered_rate, q.mid_market_rate, q.mid_market_source, q.pickup_charge,
+    q.amount_received, q.markup_pct, q.total_cost, q.total_cost_pct, q.delivery_time,
+    q.is_promotional, q.source, q.captured_at,
+    (now() - q.captured_at) > interval '24 hours' as is_stale,
+    (now() - q.captured_at) > interval '48 hours' as is_older
+  from public.quotes q
+  join public.providers p on p.id = q.provider_id
+  where q.validation_status = 'published'
+    and (
+      q.captured_at > now() - interval '48 hours'
+      or q.source = 'manual'
+    )
+    and not (
+      q.source = 'manual' and exists (
+        select 1 from public.quotes n
+        where n.provider_id = q.provider_id
+          and n.route_id = q.route_id
+          and (n.source = 'Wise estimate' or n.captured_at > q.captured_at + interval '1 day')
+          and n.delivery_method = q.delivery_method
+          and n.payment_method = q.payment_method
+          and n.send_amount between q.send_amount / 1.05 and q.send_amount * 1.05
+          and n.validation_status = 'published'
+          and (n.source = 'manual' or n.captured_at > now() - interval '48 hours')
+      )
+    )
+  order by q.provider_id, q.route_id, q.send_amount, q.delivery_method, q.payment_method,
+    q.captured_at desc
+) c
+left join public.routes r on r.id = c.route_id
+order by r.tier nulls last;
+
 -- 50,000 was a dollar limit. An alert can now be in yen or forints.
 alter table public.rate_alerts drop constraint rate_alerts_send_amount_check;
 alter table public.rate_alerts add constraint rate_alerts_send_amount_check

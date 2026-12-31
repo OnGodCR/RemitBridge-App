@@ -76,14 +76,14 @@ class WiseAdapter(Adapter):
 
     def plan(self, asked: dict[str, str], now: datetime) -> None:
         """Choose this run's routes: those due by their own refresh time, the every-run ones
-        first and then the longest wait, until the run's request limit is reached. `asked` is
+        first, then the lower tier, then the longest wait, until the run's request limit is reached. `asked` is
         when each route was last asked."""
         def waited(route_id: str) -> float:
             at = asked.get(route_id)
             return (now - datetime.fromisoformat(at)).total_seconds() if at else math.inf
 
         self.due, requests = set(), set()
-        for r in sorted(ROUTES_BY_ID.values(), key=lambda r: (r.refresh_every_s > 0, -waited(r.id))):
+        for r in sorted(ROUTES_BY_ID.values(), key=lambda r: (r.refresh_every_s > 0, r.tier, -waited(r.id))):
             if waited(r.id) < r.refresh_every_s:
                 continue
             more = requests | {(r.send_currency, r.receive_currency, a) for a in r.amounts}

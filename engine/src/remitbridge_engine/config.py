@@ -269,7 +269,7 @@ WISE_ESTIMATES_EVERY_S = 10 * 60 * 60
 # live rate for every answer, but reads a bank's markup only about once a week (Chase was 6 days
 # old, Wells Fargo 4, on 2026-12-29). Banks change theirs rarely; everyone else gets two days.
 WISE_ESTIMATE_MAX_AGE_S = {"bank": 10 * 24 * 60 * 60}
-# At 5 seconds apart, 42 minutes. The busiest routes (asked every run) come first; when more of
-# the once-a-day ones are due than fit, the ones waiting longest go and the rest wait for the
-# next run. About 1,250 of those a day plus 130 a run, over the two to four runs GitHub starts.
-WISE_MAX_REQUESTS_PER_RUN = 500
+# At 5 seconds apart, 50 to 70 minutes. The busiest routes (asked every run) come first, then
+# the 109 from D315, then tier 4 by longest wait; what doesn't fit waits for the next run. 980 a
+# day plus 130 a run just fits the two runs a day GitHub usually starts.
+WISE_MAX_REQUESTS_PER_RUN = 600

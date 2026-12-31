@@ -3318,7 +3318,8 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **One company.** Many of the new routes have only Wise. Compare says "Only Wise has a checked price here, so there's nothing to compare it with yet" and drops the "RemitBridge choice" label. WhatsApp and Remmy say the same.
 - **The other euro countries need a company to name them.** OFX taking euros doesn't mean it takes them from Malta.
 - **Amounts fit the currency** (50,000 yen, 200,000 forints, 5,000 pesos), because 500 yen is about 3 dollars. The most Compare works out is 100 times that.
-- **Asking Wise.** Countries sharing a currency share one request, so this is about 980 requests once a day, plus 130 in each run. Still one at a time and 5 seconds apart. The limit goes from 300 to 500 a run, and the busiest 26 routes always go first.
+- **Asking Wise.** Countries sharing a currency share one request, so this is about 980 requests once a day, plus 130 in each run. Still one at a time and 5 seconds apart. The limit goes from 300 to 600 a run (about an hour). The busiest 26 routes always go first, then the 109 from D315, so the new ones never make those older.
 - **Storage.** One archived answer serves every route it priced. Tier 4 prices are deleted after 16 days, which covers the two-week rate alerts (D326); Wise's answers stay, so a past price can still be worked out. The free database has 500 MB.
+- **Old app versions.** Android 1.2.0 reads only the first 10,000 prices to learn which countries to show, so `compare_quotes` lists the main routes first.
 - **Pickers are in alphabetical order**, and the route board lists only the main routes and what people asked for.
 - **Euro receipts lose their price match**, since a receipt names a currency and not a country (the rule in D315).
