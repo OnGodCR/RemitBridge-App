@@ -10,7 +10,7 @@ export default {
   updated: '2026-12-31',
   checked: 'December 31, 2026',
   title: 'Send money to India from the US: compare what arrives',
-  description: 'Compare ways to send money from the US to India by the rupees that arrive. Real costs, UPI and bank deposit, what your family needs, and the tax rules.',
+  description: 'Compare fees and exchange rates for sending money from the US to India, and see how many rupees arrive. UPI, bank deposit, cash pickup and tax rules.',
   h1: 'Send money to India from the US',
   lead: 'See who gets the most rupees to your family, after the fee and the exchange rate.',
   pictureAlt: 'A family home in India with marigold garlands on the door, an auto-rickshaw outside, and a phone showing the RemitBridge app set to send $500 to India',
@@ -50,6 +50,7 @@ export default {
     ['Is there a limit on what I can send?', 'For cash pickup, yes: $2,500 a transfer and 30 transfers a year for each person. India sets no limit on personal transfers to a bank account, but each company has its own.'],
     ['Why isn’t the rate the one I see on Google?', 'That’s the mid-market rate, the middle of what banks charge each other. Most companies give you a little less and keep the difference. Compare the rupees that arrive, not the rate.'],
   ],
+  appsPost: 'apps-to-check-us-to-india-rates',
   post: { slug: 'check-before-you-send', title: 'what to check before you send' },
   sources: [
     ['World Bank: money sent home in 2024', 'https://blogs.worldbank.org/en/peoplemove/in-2024--remittance-flows-to-low--and-middle-income-countries-ar'],

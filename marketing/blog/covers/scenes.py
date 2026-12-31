@@ -636,12 +636,47 @@ def remittok():
     camera((0, -10, 2.7), (0, 0, 2.35), 44, (0, .2, 2.3))
 
 
+def apps_to_check_us_to_india_rates():
+    # A departures board at the airport. Everything but the route is still a question.
+    studio('#8f7fc0', key=1050, warm='#ffe9d2', fill='#d9d2ff')
+    rows, n, w, h = ('US TO INDIA', 'RATE      ?', 'FEE       ?', 'ARRIVES   ?'), 11, .56, .76
+    bw, bh, z0 = n * w + .5, len(rows) * h + .55, 3.05
+    box((bw + .3, .5, bh + .3), mat('#2a2347', .45, .2, .05, coat=.4), (0, .9, z0), r=.14, seg=6)
+    box((bw, .1, bh), mat('#120f22', .7, bump=.05), (0, .63, z0), r=.06)
+    tile, lit = mat('#262040', .5, bump=.05, vary=.05, coat=.2), mat('#ffc65c', .5, bump=0, vary=0, glow=.5)
+    white, gap = mat('#fbf6ea', .5, bump=0, vary=0, glow=.25), mat('#0a0814', .8, bump=0)
+    for r, row in enumerate(rows):
+        for c in range(n):
+            x, z = (c - (n - 1) / 2) * w, z0 + ((len(rows) - 1) / 2 - r) * h
+            box((w - .06, .08, h - .09), tile, (x, .56, z), r=.04)
+            if row[c] != ' ':
+                text(row[c], .58, lit if r == 0 or row[c] == '?' else white, (x, .512, z), depth=.004, bevel=0, w=700)
+            box((w - .06, .012, .016), gap, (x, .505, z), r=0)
+    for x in (-2.6, 2.6):
+        cyl(.05, 4, mat('iron', .4, .6, 0), (x, .9, 6.7), bevel=0)
+    # The traveler's things: a suitcase, a phone resting on it, and the money to send.
+    g = empty((4.35, -.7, 0), (0, 0, -.32))
+    box((1.75, .85, 2.3), paint('clay', .06), (0, 0, 1.32), r=.2, seg=8, parent=g)
+    for i in range(5):
+        box((.05, .87, 2.0), paint('#a34a33', .04), (-.6 + i * .3, 0, 1.32), r=.02, parent=g)
+    for x in (-.62, .62):
+        ball(.14, mat('iron', .4, bump=0), (x, 0, .14), parent=g); cyl(.035, .9, mat('stone', .3, .9, 0), (x * .6, .2, 2.85), bevel=0, parent=g)
+    box((.95, .1, .12), mat('iron', .4, bump=0), (0, .2, 3.3), r=.05, parent=g)
+    phone(art('screen-remitbridge.png'), (-4.3, -.75, 1.86), (-.12, 0, .3), 1.02)
+    cyl(1.05, .1, paint('paper'), (-4.3, -.6, .05), bevel=.04, seg=96)
+    for i, (x, y, k) in enumerate(((-2.7, -1.5, 5), (-2.15, -1.75, 3), (2.75, -1.6, 6), (2.2, -1.85, 2))):
+        stack(k, (x, y, .02), i, 1.1)
+    spill(8, (0, -1.9, 0), .55, 5, 1.05)
+    camera((0, -13.1, 3.0), (0, 0, 2.4), 45, (0, .3, 2.6))
+
+
 SCENES = {k.replace('_', '-'): v for k, v in dict(
     remitbridge_vs_monito=remitbridge_vs_monito, remitly_vs_western_union_mexico=remitly_vs_western_union_mexico, wise_vs_remitly=wise_vs_remitly,
     moneygram_vs_western_union=moneygram_vs_western_union, xoom_vs_remitly=xoom_vs_remitly, wise_vs_western_union=wise_vs_western_union,
     ria_vs_western_union=ria_vs_western_union, monito_alternatives=monito_alternatives, check_before_you_send=check_before_you_send,
     scan_your_receipt=scan_your_receipt, compare_on_whatsapp=compare_on_whatsapp, meet_remmy=meet_remmy, nobody_pays_us=nobody_pays_us,
-    what_it_costs_in_a_year=what_it_costs_in_a_year, scam_check=scam_check, learn_with_games=learn_with_games, in_your_language=in_your_language, remittok=remittok).items()}
+    what_it_costs_in_a_year=what_it_costs_in_a_year, scam_check=scam_check, learn_with_games=learn_with_games, in_your_language=in_your_language, remittok=remittok,
+    apps_to_check_us_to_india_rates=apps_to_check_us_to_india_rates).items()}
 
 if __name__ == '__main__':
     main(SCENES, __file__)

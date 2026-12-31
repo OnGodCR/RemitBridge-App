@@ -10,7 +10,7 @@ export default {
   updated: '2026-12-31',
   checked: 'December 31, 2026',
   title: 'Send money to the Philippines from the US: compare costs',
-  description: 'Compare ways to send money from the US to the Philippines by the pesos that arrive. GCash, bank and cash pickup costs, and what your family needs.',
+  description: 'Compare fees and exchange rates for sending money from the US to the Philippines, and see how many pesos arrive. GCash, bank or cash.',
   h1: 'Send money to the Philippines from the US',
   lead: 'See who gets the most pesos to your family, after the fee and the exchange rate.',
   pictureAlt: 'A house on stilts by the sea in the Philippines with star lanterns, and a phone showing the RemitBridge app set to send $500 to the Philippines',

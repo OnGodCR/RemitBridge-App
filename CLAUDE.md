@@ -356,6 +356,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       assistants (`site/search.mjs`), and both sites tell Bing about new pages daily. Google read both sitemaps
       without errors on 2026-12-31. remitbridge.org (not ours) is first for "remitbridge", the lab second; Google knows of no
       links to us (D334). Left: links from other sites (outreach), a SourceForge listing (no link in the free one), and a look on 2027-01-12 at whether we show up yet.
+      For "an app to check rates from the US to India", assistants quoted App Store pages, Monito and list articles; our own post and answers are live (D337). Left: getting into those articles, ratings, the App Store text.
 
 ### Before launch
 

@@ -14,7 +14,7 @@
 
 export const ORIGIN = 'https://app.remitbridgelabs.org';
 const LAB = 'https://www.remitbridgelabs.org';
-const APP_STORE = 'https://apps.apple.com/us/app/remitbridge/id6828251107';
+const APP_STORE = 'https://apps.apple.com/us/app/remitbridge-compare-transfers/id6828251107';
 const PLAY = 'https://play.google.com/store/apps/details?id=org.remitbridgelabs.app';
 
 const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ' };
@@ -122,7 +122,7 @@ export function structuredData(html, path, legalEntity) {
       alternateName: 'RemitBridge: Compare Transfers',
       url: `${ORIGIN}/`,
       description:
-        'A free app that compares money transfer apps before you send money abroad. It ranks them by how much your family would receive, with the fee and the exchange rate counted together.',
+        'A free app that compares money transfer apps before you send money abroad. It shows each company’s exchange rate and fee, and ranks them by how much your family would receive.',
       disambiguatingDescription: 'The RemitBridge made by RemitBridge Labs. Other apps with similar names are not related to it.',
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'iOS, Android',

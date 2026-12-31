@@ -150,7 +150,7 @@ ${main}
 </html>
 `;
 
-const BADGES = `<div class="badges"><a class="appstore" href="https://apps.apple.com/us/app/remitbridge/id6828251107"><img src="/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a><a class="play" href="https://play.google.com/store/apps/details?id=org.remitbridgelabs.app"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a></div>`;
+const BADGES = `<div class="badges"><a class="appstore" href="https://apps.apple.com/us/app/remitbridge-compare-transfers/id6828251107"><img src="/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a><a class="play" href="https://play.google.com/store/apps/details?id=org.remitbridgelabs.app"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a></div>`;
 
 const TAG = { compare: 'Compared', app: 'The app' };
 const picture = (x, { big = false } = {}) => `<span class="pic"><img src="/covers/${x.cover}${big ? '' : '-small'}.webp" alt="" width="${big ? 1600 : 960}" height="${big ? 900 : 540}"${big ? ' fetchpriority="high"' : ' loading="lazy"'}></span>`;

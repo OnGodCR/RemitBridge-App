@@ -43,12 +43,12 @@ test('a search result shows the whole title and description', () => {
   }
 });
 
-test('no company, no price, no em dash, four or five questions, and every picture is there', () => {
+test('no company, no price, no em dash, five or six questions, and every picture is there', () => {
   for (const { path, html } of pages) {
     const words = plain(html.slice(html.indexOf('<main>'), html.indexOf('</main>')));
     assert.equal(words.match(COMPANIES), null, path);
     assert.ok(!/—/.test(words), path);
-    assert.ok([4, 5].includes(questionsOf(html).length), path);
+    assert.ok([5, 6].includes(questionsOf(html).length), path);
     for (const [, file] of html.matchAll(/\/covers\/((?:send-money-to|thing)-[^" ]+)/g)) assert.ok(existsSync(join(here, 'pictures', file)), file);
     for (const [, slug] of html.matchAll(/href="\/blog\/([^"]+)"/g)) assert.ok(existsSync(join(here, '..', 'blog', `${slug}.html`)), slug);
   }

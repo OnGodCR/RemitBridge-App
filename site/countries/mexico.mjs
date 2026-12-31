@@ -10,7 +10,7 @@ export default {
   updated: '2026-12-31',
   checked: 'December 31, 2026',
   title: 'Send money to Mexico from the US: compare what arrives',
-  description: 'Compare ways to send money from the US to Mexico by the pesos that arrive. Bank deposit and cash pickup costs, what a CLABE is, and what your family needs.',
+  description: 'Compare fees and exchange rates for sending money from the US to Mexico, and see how many pesos arrive. Bank deposit, cash pickup and CLABE explained.',
   h1: 'Send money to Mexico from the US',
   lead: 'See who gets the most pesos to your family, after the fee and the exchange rate.',
   pictureAlt: 'A street of painted houses in Mexico under cut-paper flags, and a phone showing the RemitBridge app set to send $500 to Mexico',

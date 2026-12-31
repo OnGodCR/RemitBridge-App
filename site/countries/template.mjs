@@ -1,7 +1,7 @@
 // What every country page has in common. The words that are only true of one country live in its
 // own file. Look: the landing page's (landing.css), plus countries.css.
 
-const APP_STORE = 'https://apps.apple.com/us/app/remitbridge/id6828251107';
+const APP_STORE = 'https://apps.apple.com/us/app/remitbridge-compare-transfers/id6828251107';
 const PLAY = 'https://play.google.com/store/apps/details?id=org.remitbridgelabs.app';
 const RPW = 'https://remittanceprices.worldbank.org';
 
@@ -185,6 +185,14 @@ function numbersSection(c) {
   </section>`;
 }
 
+/** "Suggest an app to check rates from the US to India" is how people ask ChatGPT and Claude, so
+ *  every page answers it in the open (D337). The answer says the app is ours. */
+const withApp = (c) => [
+  c.questions[0],
+  [`Is there an app to check exchange rates from the US to ${c.name}?`, `Yes, ours. RemitBridge shows each company’s exchange rate and fee, and lists them by the ${c.money} that arrive, most first. It’s free on iPhone and Android, with no ads, and you don’t need an account.${c.appsPost ? ` We also compared <a href="/blog/${c.appsPost}">five apps that show the rate</a>.` : ''}`],
+  ...c.questions.slice(1),
+];
+
 export function page(c, others) {
   return `<!doctype html>
 <html lang="en">
@@ -252,7 +260,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         ${thing('ask')}
       </div>
       <div class="qa">
-        ${c.questions.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('\n        ')}
+        ${withApp(c).map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('\n        ')}
       </div>
     </div>
   </section>
