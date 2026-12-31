@@ -6,13 +6,21 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
-## 2026-12-31: two AI videos made to be watched, not to teach (D330)
+## 2026-12-31: two AI videos made to be watched, not to teach (D331)
 
 - **"I saved the money you sent" (`2027-01-31-1`) and "Don't tell your father" (`2027-02-07-1`)** are drawn: `marketing/dilemmas/story38.js` and `story45.js`. Their captions and YouTube titles are in the plan. The finished files are in the project's shared files, not on the dashboard yet: putting them there needs `dashboard.py made` and `live` from the Mac. Not posted or scheduled.
 - **Every AI video through February 25 already has its voice** (recorded December 27 and 28, timings in `cues.js`). From January 28 on they only need drawing. They can now be drawn in the cloud, without the Mac: see `marketing/dilemmas/README.md`.
 - **Next to draw, because they're the same kind:** story 52, "Did it arrive?" (February 14), and 59, "When are you coming home?" (February 21).
 - **Six new scripts** wait for Rahul's yes in a Claude Doc (linked in the project thread "Make more engaging AI videos"). None is recorded or in the calendar.
 - **Suggested, not done:** move the two videos up to January 12 and 19 and give January 31 and February 7 to the word explainers planned there.
+
+## 2026-12-31: version 1.4.0 is built, and waits for a yes (D330)
+
+**Nothing was submitted.** Both builds are from commit a51e894: **iPhone 1.4.0 (22)** is uploaded to App Store Connect, for TestFlight. **Android 1.4.0 (19)** is on expo.dev, build e0251957, and Expo keeps the file about a month. All 949 tests, the type check and lint pass. No native package changed since 1.3.0. Seen in web renders with that day's real prices, in five languages, not on a phone.
+- **Fixed on the way:** arrival times ("about 3 hours") stayed in English in the other four languages.
+- **Ready:** store text in four languages (`mobile/store.config.json`, and `docs/store/listing.md` for Google Play and App Review), and store pictures in four languages (`marketing/store-pictures/pictures`).
+- **Google Play:** put 19 in the open draft instead of 18, and change the draft's name and notes to 1.4.0.
+Order once Rahul says yes: (1) the alert SQL, its own yes; (2) App Store: sign in to App Store Connect, add version 1.4.0, choose build 22, paste the text and pictures, submit; (3) Google Play: drag 19 in, new notes, description and pictures, submit; (4) when it's live, deploy `remmy` and `scan-receipt`; (5) when it's on Google Play too, take the Android line out of the site and the two blog posts, and give both the new country counts.
 
 ## 2026-12-31: posts checked on every account, and his videos moved two days (D329)
 
