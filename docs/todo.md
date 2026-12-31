@@ -55,7 +55,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 - [x] Claude: new builds, 21 for iPhone and 18 for Android, 2026-12-29 (D319).
 - [x] **1.3.0 (21) sent to Apple**, 2026-12-29. Live on the App Store by 2026-12-30.
-- [ ] **You: drag the Android file into Google Play**. Use 1.4.0 (19) instead of 1.3.0 (18): it holds everything 1.3.0 had (D330).
+- [x] Rahul uploaded the Android file, 1.4.0 (19) instead of 1.3.0 (18), 2026-12-31 (D330).
 - [ ] **You: try 1.3.0 on an iPhone**, now that it's out: compare from Canada or the UK, tap a price, and open the provider's website.
 - [ ] Hindi: the new store text (`mobile/store.config.json`, What's New and two lines of the description) for Angad's mother.
 - [x] Claude: the site says iPhone compares more than 50 countries, 2026-12-31.
@@ -67,8 +67,9 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] Claude: builds 22 for iPhone and 19 for Android, tests, store text and pictures in four languages, 2026-12-31.
 - [x] Rahul said yes to sending 1.4.0 to both stores, and signed in to App Store Connect, 2026-12-31.
 - [x] iPhone 1.4.0 sent to Apple for review, 2026-12-31. It goes live by itself.
-- [ ] Send Android 1.4.0 to Google, once the file is in the draft.
-- [ ] Put the new App Store pictures in with the next version. 1.4.0 kept the old ones.
+- [x] Android 1.4.0 sent to Google for review, 2026-12-31. It goes live by itself.
+- [ ] Put the new store pictures in with the next version, in both stores. 1.4.0 kept the old ones.
+- [ ] Next version's store text: say "from the US to India, Mexico, the Philippines" in the description's first paragraph, so searches and AI assistants find it.
 - [ ] Hindi: What's New, the new lines of the description and the picture captions (`marketing/store-pictures/scenes.mjs`) for Angad's mother.
 - [ ] **Run the alert SQL**: `supabase/migrations/20261231000000_alert_kinds.sql` turns on the three new alerts. Claude can run it after a yes.
 - [ ] **Try the new screens on a phone**: Tools, then Companies, Check bank details and Currency converter.
