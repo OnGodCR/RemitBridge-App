@@ -265,6 +265,7 @@ const styles = StyleSheet.create({
   fieldText: { flexShrink: 1, gap: 1, paddingVertical: Spacing.two, maxWidth: '58%' },
   fieldInput: {
     flex: 1,
+    minWidth: 0,
     fontFamily: Fonts.medium,
     fontSize: 17,
     paddingVertical: Spacing.two,

@@ -30,6 +30,7 @@ import { availableRoutes, methodsFor, useAvailability } from '@/lib/availability
 import { RECEIVING, SENDING } from '@/lib/countries';
 import { agoIn, useCopy, useLanguage } from '@/i18n';
 import { currencySymbol, money } from '@/lib/format';
+import { standing as standingOf, useMyCompanies } from '@/lib/my-companies';
 import { prefs } from '@/lib/prefs';
 import { fundingWord } from '@/lib/receipt-format';
 import { atAmount, type QuotesResult, type ShownQuote } from '@/lib/quotes';
@@ -221,6 +222,7 @@ function Results({
   const t = useTheme();
   const copy = useCopy();
   const { language } = useLanguage();
+  const mine = useMyCompanies();
   const shown = useMemo(() => {
     if (!result || result.kind !== 'ok') return null;
     const at = (list: typeof result.standing) =>
@@ -282,6 +284,7 @@ function Results({
   const tax = first.tax;
   const receive = first.receive_currency;
   const received = standing.map((q) => q.amount_received);
+  const yours = standingOf(standing, mine);
   return (
     <View style={styles.results}>
       {offline}
@@ -289,6 +292,15 @@ function Results({
         <AppText style={[styles.summary, { color: t.text }]}>
           {copy.compare.summary(money(Math.min(...received), receive), money(Math.max(...received), receive))}
         </AppText>
+      ) : null}
+      {yours ? (
+        <View style={[styles.yours, { backgroundColor: t.accent }]}>
+          <AppText style={{ color: t.accentForeground }}>
+            {yours.less > 0
+              ? copy.companies.yoursLess(yours.yours.provider_name, money(yours.less, receive), yours.top.provider_name)
+              : copy.companies.yoursTop(yours.yours.provider_name)}
+          </AppText>
+        </View>
       ) : null}
       {tax > 0 ? (
         <AppText variant="small" muted>
@@ -302,6 +314,7 @@ function Results({
             quote={q}
             featured={i === 0}
             highlight={i === 0 ? copy.compare.mostToFamily : undefined}
+            mine={mine.includes(q.provider_id)}
             onPress={() => open(q)}
           />
         </RiseIn>
@@ -312,7 +325,7 @@ function Results({
             {copy.compare.firstTransferOffers}
           </AppText>
           {promotional.map((q) => (
-            <QuoteCard key={q.id} quote={q} highlight={copy.compare.promotion} onPress={() => open(q)} />
+            <QuoteCard key={q.id} quote={q} highlight={copy.compare.promotion} mine={mine.includes(q.provider_id)} onPress={() => open(q)} />
           ))}
         </>
       ) : null}
@@ -450,6 +463,7 @@ const styles = StyleSheet.create({
   ruleDown: { width: StyleSheet.hairlineWidth, marginVertical: Spacing.two },
   ruleAcross: { height: StyleSheet.hairlineWidth, marginHorizontal: Spacing.three },
   countries: { flexDirection: 'row' },
+  yours: { borderRadius: Radius.lg, padding: Spacing.three },
   saveLinks: { gap: Spacing.three },
   stacked: { flexDirection: 'column' },
   amount: {

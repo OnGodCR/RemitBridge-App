@@ -26,6 +26,34 @@ const TEXT = {
   vi: { title: (c) => `Cảnh báo tỷ giá: ${c}`, body: (p, r, s, t) => `${p} hiện trả ${r} cho ${s}, cao hơn mục tiêu ${t} của bạn.` },
 };
 
+/**
+ * The other kinds of alert (D326): the best in two weeks, a different company on top, and
+ * today's price every two weeks. (company, received, sent) in, the sentence out.
+ */
+const KINDS = {
+  two_week_best: {
+    en: (p, r, s) => `Best in two weeks: ${p} gives ${r} for ${s}.`,
+    es: (p, r, s) => `Lo mejor en dos semanas: ${p} da ${r} por ${s}.`,
+    hi: (p, r, s) => `दो हफ़्तों में सबसे अच्छा: ${p} ${s} पर ${r} दे रहा है।`,
+    tl: (p, r, s) => `Pinakamaganda sa dalawang linggo: nagbibigay ang ${p} ng ${r} para sa ${s}.`,
+    vi: (p, r, s) => `Tốt nhất trong hai tuần: ${p} trả ${r} cho ${s}.`,
+  },
+  new_leader: {
+    en: (p, r, s) => `${p} now pays the most: ${r} for ${s}.`,
+    es: (p, r, s) => `${p} es ahora quien más paga: ${r} por ${s}.`,
+    hi: (p, r, s) => `अब ${p} सबसे ज़्यादा दे रहा है: ${s} पर ${r}।`,
+    tl: (p, r, s) => `${p} na ang nagbibigay ng pinakamalaki: ${r} para sa ${s}.`,
+    vi: (p, r, s) => `${p} hiện trả nhiều nhất: ${r} cho ${s}.`,
+  },
+  fortnightly: {
+    en: (p, r, s) => `Best price today: ${r} for ${s}, with ${p}.`,
+    es: (p, r, s) => `El mejor precio de hoy: ${r} por ${s}, con ${p}.`,
+    hi: (p, r, s) => `आज की सबसे अच्छी कीमत: ${s} पर ${r}, ${p} के साथ।`,
+    tl: (p, r, s) => `Pinakamagandang presyo ngayon: ${r} para sa ${s}, sa ${p}.`,
+    vi: (p, r, s) => `Giá tốt nhất hôm nay: ${r} cho ${s}, với ${p}.`,
+  },
+};
+
 /** "the Philippines", in the alert's language; the English name if that language lacks it. */
 export function country(routeId, lang) {
   const code = String(routeId).split('-')[1]?.toUpperCase() ?? '';
@@ -49,7 +77,10 @@ function parts(a) {
 export function pushText(a) {
   const lang = TEXT[a.language] ? a.language : 'en';
   const { received, sent, target } = parts(a);
-  return { title: TEXT[lang].title(country(a.route_id, lang)), body: TEXT[lang].body(a.provider_name, received, sent, target) };
+  const title = TEXT[lang].title(country(a.route_id, lang));
+  // No kind: the database is older than D326, where every alert was a target.
+  const body = KINDS[a.kind] ? KINDS[a.kind][lang](a.provider_name, received, sent) : TEXT[lang].body(a.provider_name, received, sent, target);
+  return { title, body };
 }
 
 /** The WhatsApp template's values, in the order its body uses them (docs/whatsapp-templates.md). */

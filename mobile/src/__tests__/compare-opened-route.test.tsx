@@ -21,7 +21,7 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => mockParams,
   useFocusEffect: jest.fn(),
 }));
-jest.mock('@/lib/prefs', () => ({ prefs: { language: () => null, setLanguage: () => undefined, homeRoute: () => null } }));
+jest.mock('@/lib/prefs', () => ({ prefs: { language: () => null, setLanguage: () => undefined, homeRoute: () => null, myCompanies: () => [] } }));
 jest.mock('@/lib/auth', () => ({ useAuth: () => ({ ready: true, session: null, onboarded: true }) }));
 jest.mock('expo-notifications', () => ({}));
 jest.mock('@/lib/supabase', () => ({ supabase: null }));

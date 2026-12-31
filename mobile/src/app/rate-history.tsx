@@ -1,13 +1,14 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator } from 'react-native';
 
+import { CurrencyPair } from '@/components/currency-pair';
 import { RateHistoryArt } from '@/components/illustrations';
 import { LineChart } from '@/components/line-chart';
-import { CurrencySelect } from '@/components/select-field';
 import { Breakdown, Section, SourceNote, ToolScreen } from '@/components/tool';
 import { AppText, Segmented } from '@/components/ui';
-import { Spacing } from '@/constants/theme';
 import { dayIn, useCopy, useLanguage } from '@/i18n';
+import { CURRENCIES } from '@/lib/currencies';
 import { daysAgo, FX_SOURCE, fetchRateSeries, today, type RatePoint } from '@/lib/fx';
 import { track } from '@/lib/track';
 
@@ -19,21 +20,27 @@ import { track } from '@/lib/track';
  * The chart is components/line-chart.tsx, shared with the quote detail.
  */
 const PERIODS = [
+  { value: '7', label: '1W' },
   { value: '30', label: '1M' },
   { value: '90', label: '3M' },
   { value: '180', label: '6M' },
   { value: '365', label: '1Y' },
 ];
 
-const fmt = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: n >= 100 ? 2 : 4 });
+// Below 1 (a rupee in dollars), four digits that mean something rather than four decimals.
+const fmt = (n: number) =>
+  n.toLocaleString('en-US', n >= 1 ? { maximumFractionDigits: n >= 100 ? 2 : 4 } : { maximumSignificantDigits: 4 });
+const known = (code: string | undefined, otherwise: string) => (CURRENCIES.some((c) => c.code === code) ? code! : otherwise);
 
 export default function RateHistoryScreen() {
   const copy = useCopy();
   const r = copy.rateHistory;
   const { language } = useLanguage();
   const day = (d: string) => dayIn(language, d);
-  const [from, setFrom] = useState('USD');
-  const [to, setTo] = useState('MXN');
+  // The converter opens it on its own pair.
+  const p = useLocalSearchParams<{ from?: string; to?: string }>();
+  const [from, setFrom] = useState(() => known(p.from, 'USD'));
+  const [to, setTo] = useState(() => known(p.to, 'MXN'));
   const [days, setDays] = useState('90');
   const key = `${from}|${to}|${days}`;
   const [answer, setAnswer] = useState<{ key: string; points: RatePoint[] | 'error' } | null>(null);
@@ -60,10 +67,14 @@ export default function RateHistoryScreen() {
   return (
     <ToolScreen intro={r.intro} art={<RateHistoryArt />}>
       <Section title={r.pair}>
-        <View style={styles.pair}>
-          <CurrencySelect label={copy.common.from} value={from} onChange={setFrom} />
-          <CurrencySelect label={copy.common.to} value={to} onChange={setTo} />
-        </View>
+        <CurrencyPair
+          from={from}
+          to={to}
+          onChange={(f, x) => {
+            setFrom(f);
+            setTo(x);
+          }}
+        />
         <Segmented options={PERIODS} value={days} onChange={setDays} />
       </Section>
 
@@ -93,7 +104,3 @@ export default function RateHistoryScreen() {
     </ToolScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  pair: { flexDirection: 'row', gap: Spacing.two },
-});

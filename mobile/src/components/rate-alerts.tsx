@@ -59,11 +59,11 @@ export function RateAlerts() {
       {alerts.map((x) => {
         const route = ROUTES.find((r) => r.id === x.route_id);
         const code = x.route_id.split('-')[1] ?? '';
-        const name = a.row(
-          money(x.send_amount, route?.sendCurrency ?? 'USD').replace('.00', ''),
-          countryIn(copy, code),
-          money(x.target_received, route?.receiveCurrency ?? 'USD'),
-        );
+        const amount = money(x.send_amount, route?.sendCurrency ?? 'USD').replace('.00', '');
+        const name =
+          x.kind && x.kind !== 'target'
+            ? `${copy.saved.amountTo(amount, countryIn(copy, code))}: ${a.kinds[x.kind]}`
+            : a.row(amount, countryIn(copy, code), money(x.target_received, route?.receiveCurrency ?? 'USD'));
         return (
           <ListItem key={x.id} style={styles.row}>
             <Pressable

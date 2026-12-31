@@ -255,6 +255,63 @@ update public.rate_alerts set last_notified_at = now();
 select pg_temp.ok((select count(*) = 0 from public.due_rate_alerts()), 'alerts: not again within a day of being sent');
 reset role;
 
+-- The other kinds of alert (20261231000000_alert_kinds.sql, D326).
+begin;
+delete from public.rate_alerts;
+create function pg_temp.price(k text, pid text, got numeric, at timestamptz, promo boolean default false) returns void language sql as $f$
+  insert into public.quotes (dedupe_key, provider_id, route_id, send_currency, receive_currency, send_amount, delivery_method,
+    payment_method, fee, offered_rate, mid_market_rate, mid_market_source, amount_received, computed_amount_received,
+    markup_pct, total_cost, total_cost_pct, source, strategy, captured_at, validation_status, is_promotional)
+  values (k, pid, 'us-vn', 'USD', 'VND', 500, 'bank_deposit', 'bank_account', 0, got / 500, 26000, 'check', got, got,
+    0, 0, 0, 'api', 'check', at, 'published', promo);
+$f$;
+-- Thirteen days of history, Wise at 12,900,000 to 12,912,000, and today's price from Wise and Xoom.
+select pg_temp.price('d326-h' || d, 'wise', 12900000 + 1000 * d, now() - make_interval(days => d) - interval '1 hour') from generate_series(1, 12) d;
+select pg_temp.price('d326-wise', 'wise', 12910000, now() - interval '2 hours');
+select pg_temp.price('d326-xoom', 'xoom', 12905000, now() - interval '2 hours');
+select pg_temp.price('d326-promo', 'remitly', 13500000, now() - interval '2 hours', true);
+set role authenticated;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000b2');
+insert into public.rate_alerts (user_id, route_id, send_amount, delivery_method, target_received, push_token, kind, leader_id)
+select '00000000-0000-4000-8000-0000000000b2', 'us-vn', 500, 'bank_deposit', 12910000, 'ExponentPushToken[abcdefghijklmnop]', k, 'xoom'
+  from unnest(array['two_week_best', 'new_leader', 'fortnightly']) k;
+select pg_temp.ok((select leader_id = 'wise' from public.rate_alerts where kind = 'new_leader')
+  and (select bool_and(leader_id is null) from public.rate_alerts where kind <> 'new_leader'),
+  'alert kinds: the leader comes from the prices, whatever the client says');
+update public.rate_alerts set leader_id = 'xoom';
+select pg_temp.ok((select leader_id = 'wise' from public.rate_alerts where kind = 'new_leader'), 'alert kinds: a person can''t change the leader');
+select pg_temp.expect($$insert into public.rate_alerts (user_id, route_id, send_amount, delivery_method, target_received, push_token, kind)
+  values ('00000000-0000-4000-8000-0000000000b2', 'us-vn', 500, 'bank_deposit', 1, 'ExponentPushToken[abcdefghijklmnop]', 'hourly')$$,
+  '23514', 'alert kinds: only the four there are');
+select pg_temp.expect($$select * from private.best_price('us-vn', 500, 'bank_deposit', 'bank_account')$$, '42501', 'alert kinds: the price helper isn''t public');
+reset role;
+select pg_temp.as_user(null);
+select pg_temp.ok((select count(*) = 0 from public.due_rate_alerts()),
+  'alert kinds: quiet when nothing changed (12,912,000 was higher, Wise still leads, two weeks not up)');
+-- Xoom edges ahead by less than 0.25%: the best in two weeks, but not a new leader.
+select pg_temp.price('d326-xoom2', 'xoom', 12920000, now() - interval '1 hour');
+select pg_temp.ok((select array_agg(kind) = array['two_week_best'] and min(provider_name) = 'Xoom' from public.due_rate_alerts()),
+  'alert kinds: best in two weeks, and a near tie isn''t a new leader');
+select pg_temp.price('d326-xoom3', 'xoom', 12960000, now());
+select pg_temp.ok((select array_agg(kind order by kind) = array['new_leader', 'two_week_best'] and min(provider_id) = 'xoom' from public.due_rate_alerts()),
+  'alert kinds: a different company paying clearly more');
+-- As the sender does.
+set role service_role;
+update public.rate_alerts set leader_id = 'xoom' where kind = 'new_leader';
+update public.rate_alerts set last_notified_at = now() - interval '2 days';
+select pg_temp.ok((select count(*) = 0 from public.due_rate_alerts()), 'alert kinds: told once, and best in two weeks at most weekly');
+reset role;
+update public.rate_alerts set last_notified_at = now() - interval '14 days';
+select pg_temp.ok((select array_agg(kind order by kind) = array['fortnightly', 'two_week_best'] from public.due_rate_alerts()),
+  'alert kinds: today''s best price every two weeks');
+-- The leader's price goes stale: a gap in the checks, not news. Gone 48 hours: news.
+delete from public.quotes where dedupe_key in ('d326-xoom', 'd326-xoom2', 'd326-xoom3');
+select pg_temp.price('d326-xoom4', 'xoom', 12960000, now() - interval '30 hours');
+select pg_temp.ok((select not 'new_leader' = any(array_agg(kind)) from public.due_rate_alerts()), 'alert kinds: a leader with a missed check keeps its place');
+delete from public.quotes where dedupe_key = 'd326-xoom4';
+select pg_temp.ok((select 'new_leader' = any(array_agg(kind)) from public.due_rate_alerts()), 'alert kinds: a leader with no prices for two days gives it up');
+rollback;
+
 -- Wise's estimate stands in for a hand price at the same amount, however recent, and only there (D314).
 insert into public.quotes (dedupe_key, provider_id, route_id, send_currency, receive_currency, send_amount, delivery_method,
   payment_method, fee, offered_rate, mid_market_rate, mid_market_source, amount_received, computed_amount_received,

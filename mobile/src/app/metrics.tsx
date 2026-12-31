@@ -29,6 +29,9 @@ const TOOL_LABELS: Record<string, string> = {
   true_cost: 'TrueCost',
   yearly_cost: 'Yearly cost',
   rate_history: 'Rate history',
+  converter: 'Currency converter',
+  companies: 'Companies',
+  bank_details: 'Check bank details',
 };
 
 function MetricsScreen() {

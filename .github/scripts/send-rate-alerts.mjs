@@ -88,6 +88,17 @@ const ids = (list) => `(${list.join(',')})`;
 function redactTokens(text) {
   return String(text ?? '').replace(/Expo(nent)?PushToken\[[^\]]*\]/g, 'ExpoPushToken[hidden]');
 }
+// "A different company pays the most" remembers which one it just named, or it would repeat
+// itself; everything else only needs the time.
+const leaders = new Map(push.filter((a) => a.kind === 'new_leader').map((a) => [a.id, a.provider_id]));
+for (const id of sent.filter((x) => leaders.has(x))) {
+  const r = await fetch(`${REST}/rate_alerts?id=eq.${id}`, {
+    method: 'PATCH',
+    headers: { ...H, Prefer: 'return=minimal' },
+    body: JSON.stringify({ leader_id: leaders.get(id) }),
+  });
+  if (!r.ok) throw new Error(`saving who pays the most: HTTP ${r.status}`);
+}
 if (sent.length) {
   const r = await fetch(`${REST}/rate_alerts?id=in.${ids(sent)}`, {
     method: 'PATCH',

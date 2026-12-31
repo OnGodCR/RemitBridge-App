@@ -4,6 +4,9 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { HeroBackdrop, HeroHeader, StatusBarShield } from '@/components/hero-header';
 import {
+  BankDetailsArt,
+  CompaniesArt,
+  ConverterArt,
   FairRateArt,
   SavedArt,
   RateHistoryArt,
@@ -35,6 +38,8 @@ export default function ToolsScreen() {
       title: copy.tools.before,
       tools: [
         { href: '/fair-rate', title: copy.titles.fairRate, subtitle: copy.tools.fairRateSub, art: <FairRateArt /> },
+        { href: '/companies', title: copy.titles.companies, subtitle: copy.tools.companiesSub, art: <CompaniesArt /> },
+        { href: '/bank-details', title: copy.titles.bankDetails, subtitle: copy.tools.bankDetailsSub, art: <BankDetailsArt /> },
         { href: '/scam-check', title: copy.titles.scamCheck, subtitle: copy.tools.scamCheckSub, art: <ScamCheckArt /> },
       ],
     },
@@ -47,7 +52,10 @@ export default function ToolsScreen() {
     },
     {
       title: copy.tools.rates,
-      tools: [{ href: '/rate-history', title: copy.titles.rateHistory, subtitle: copy.tools.rateHistorySub, art: <RateHistoryArt /> }],
+      tools: [
+        { href: '/converter', title: copy.titles.converter, subtitle: copy.tools.converterSub, art: <ConverterArt /> },
+        { href: '/rate-history', title: copy.titles.rateHistory, subtitle: copy.tools.rateHistorySub, art: <RateHistoryArt /> },
+      ],
     },
   ];
   return (

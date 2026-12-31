@@ -6,6 +6,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 
 import { DoesNotTellYou } from '@/components/does-not-tell-you';
 import { Icon, type SFSymbol } from '@/components/icon';
+import { MyCompanyButton } from '@/components/my-company-button';
 import { GrowBar } from '@/components/motion-views';
 import { CostBreakdownBar } from '@/components/quote-card';
 import { Lit } from '@/components/surface';
@@ -146,6 +147,8 @@ export default function QuoteDetail() {
         />
       ) : null}
 
+      <MyCompanyButton id={q.provider_id} />
+
       <View style={styles.section}>
         <AppText variant="heading" accessibilityRole="header">
           {copy.quoteDetail.whereMoneyGoes}
@@ -167,6 +170,15 @@ export default function QuoteDetail() {
       </View>
 
       <View>
+        <TextLink
+          label={copy.companies.more(q.provider_name)}
+          onPress={() =>
+            router.push({
+              pathname: '/company/[id]',
+              params: { id: q.provider_id, from: q.route_id.split('-')[0].toUpperCase(), name: q.provider_name },
+            })
+          }
+        />
         <TextLink
           label={copy.quoteDetail.whatsMarkup}
           onPress={() => router.push({ pathname: '/glossary', params: { term: 'exchange-rate-markup' } })}

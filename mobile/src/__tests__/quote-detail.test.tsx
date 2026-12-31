@@ -9,7 +9,7 @@ import { openPage } from '@/lib/links';
 import { fetchProviderWebsite, fetchQuote, type LatestQuote } from '@/lib/quotes';
 
 jest.mock('@/lib/supabase', () => ({ supabase: null }));
-jest.mock('@/lib/prefs', () => ({ prefs: { language: () => null, setLanguage: () => undefined } }));
+jest.mock('@/lib/prefs', () => ({ prefs: { language: () => null, setLanguage: () => undefined, myCompanies: () => [] } }));
 jest.mock('@/lib/track', () => ({ track: jest.fn() }));
 jest.mock('@/lib/rate-app', () => ({ noteResult: jest.fn() }));
 jest.mock('@/lib/links', () => ({ openPage: jest.fn(), writeToUs: jest.fn() }));

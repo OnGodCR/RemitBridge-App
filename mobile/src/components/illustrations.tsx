@@ -239,6 +239,49 @@ export const RateHistoryArt = depth(function RateHistoryArt({ size }: Art) {
   );
 });
 
+/** Currency converter: two coins trading places. */
+export const ConverterArt = depth(function ConverterArt({ size }: Art) {
+  const c = useInk();
+  const line = useLine();
+  return (
+    <Frame size={size}>
+      <Circle cx={20} cy={26} r={11} fill={c.paper} {...line} />
+      <Circle cx={44} cy={40} r={11} fill={c.green} {...line} />
+      <Path d="M38 14 H50 V22 M46 18 L50 22 L54 18" {...line} fill="none" />
+      <Path d="M26 52 H14 V44 M10 48 L14 44 L18 48" {...line} fill="none" />
+    </Frame>
+  );
+});
+
+/** Companies: a podium, the top step in green. */
+export const CompaniesArt = depth(function CompaniesArt({ size }: Art) {
+  const c = useInk();
+  const line = useLine();
+  return (
+    <Frame size={size}>
+      <Rect x={8} y={34} width={16} height={18} fill={c.paper} {...line} />
+      <Rect x={24} y={22} width={16} height={30} fill={c.green} {...line} />
+      <Rect x={40} y={40} width={16} height={12} fill={c.grey} {...line} />
+      <Circle cx={32} cy={14} r={4} fill={c.paper} {...line} />
+    </Frame>
+  );
+});
+
+/** Check bank details: a bank card with its number ticked off. */
+export const BankDetailsArt = depth(function BankDetailsArt({ size }: Art) {
+  const c = useInk();
+  const line = useLine();
+  return (
+    <Frame size={size}>
+      <Rect x={8} y={16} width={42} height={28} rx={4} fill={c.paper} {...line} />
+      <Path d="M8 24 H50" {...line} />
+      <Path d="M14 34 H18 M22 34 H26 M30 34 H34" {...line} />
+      <Circle cx={47} cy={44} r={9} fill={c.green} {...line} />
+      <Path d="M43 44 L46 47 L51.5 41" stroke={c.paper} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </Frame>
+  );
+});
+
 // Learn --------------------------------------------------------------------------------
 
 /** Fee + hidden markup: a grey coin plus a highlighted one. */

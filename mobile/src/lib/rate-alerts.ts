@@ -14,12 +14,18 @@ import { supabase } from '@/lib/supabase';
  * with the account), with this phone's Expo push token. The "Rate alerts" workflow checks
  * them after every price update and sends at most one notification a day per alert.
  */
+export type AlertKind = 'target' | 'two_week_best' | 'new_leader' | 'fortnightly';
+export const ALERT_KINDS: AlertKind[] = ['target', 'two_week_best', 'new_leader', 'fortnightly'];
+
 export interface RateAlert {
   id: number;
   route_id: string;
   send_amount: number;
   delivery_method: DeliveryMethod;
+  /** What was asked for; for any kind but 'target', the best price when it was made. */
   target_received: number;
+  /** Missing until the alert kinds migration is applied (D326): then every alert is a target. */
+  kind?: AlertKind;
   /** A phone notification, or a WhatsApp message to the linked chat (D139). */
   channel: AlertChannel;
   created_at: string;
@@ -59,6 +65,7 @@ export async function createAlert(a: {
   funding: FundingMethod;
   target: number;
   language: string;
+  kind?: AlertKind;
   channel?: AlertChannel;
 }): Promise<CreateResult> {
   if (!supabase) return 'error';
@@ -76,6 +83,8 @@ export async function createAlert(a: {
     delivery_method: a.method,
     payment_method: a.funding,
     target_received: a.target,
+    // Left out for a target, which is what a database without the column makes anyway.
+    ...(a.kind && a.kind !== 'target' ? { kind: a.kind } : {}),
     channel: whatsapp ? 'whatsapp' : 'push',
     push_token: token?.ok ? token.token : null,
     language: ['en', 'es', 'hi', 'tl', 'vi'].includes(a.language) ? a.language : 'en',
@@ -85,15 +94,24 @@ export async function createAlert(a: {
   return error.message.includes('at most 10') ? 'limit' : 'error';
 }
 
+/** Whether the database knows the kinds beyond a target yet (D326). Until it does, they aren't offered. */
+export async function alertKindsReady(): Promise<boolean> {
+  if (!supabase) return false;
+  const { error } = await supabase.from('rate_alerts').select('kind').limit(1);
+  // 42501: signed out, so not allowed to read alerts. Postgres looks for the column first, so it's there.
+  return !error || error.code === '42501';
+}
+
 export async function fetchAlerts(): Promise<RateAlert[] | null> {
   if (!supabase) return null;
   const { data: s } = await supabase.auth.getSession();
   if (!s.session) return null;
-  const { data, error } = await supabase
-    .from('rate_alerts')
-    .select('id, route_id, send_amount, delivery_method, target_received, channel, created_at')
-    .order('created_at', { ascending: false });
-  return error ? null : (data as RateAlert[]);
+  const read = (columns: string) => supabase!.from('rate_alerts').select(columns).order('created_at', { ascending: false });
+  const columns = 'id, route_id, send_amount, delivery_method, target_received, channel, created_at';
+  let { data, error } = await read(`${columns}, kind`);
+  // 42703, no such column: the alert kinds migration isn't applied yet.
+  if (error?.code === '42703') ({ data, error } = await read(columns));
+  return error ? null : (data as unknown as RateAlert[]);
 }
 
 export async function deleteAlert(id: number): Promise<boolean> {
