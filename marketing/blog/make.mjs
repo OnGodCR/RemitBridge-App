@@ -8,6 +8,8 @@
 // No company's price goes on a public page until Wise says yes to that (D321), so prices.json and
 // the posts that need it stay out of this public repo. `held` is how they're previewed.
 //
+// Each post has a picture in site/covers/: add it to covers.mjs and run that before this.
+//
 // A post starts with a JSON comment: title (search result), h1, description, published, kind
 // ("compare" or "app"), related (other posts), and `holds`, the claims its sentences make.
 // Prices are never typed into a post. In a held post they come from prices.json, through these tokens:
@@ -114,7 +116,13 @@ export function checkHolds(holds, p, name) {
   }
 }
 
-const shell = ({ title, description, published, modified, main }) => `<!doctype html>
+const AUTHOR = 'Angad Kochar';
+const missing = (slug) => {
+  throw new Error(`${slug} has no picture: add it to covers.mjs and run that first`);
+};
+
+/** `cover` is a picture in site/covers/, drawn by covers.mjs. */
+const shell = ({ title, description, published, modified, cover, main }) => `<!doctype html>
 <html lang="en">
 <!-- Written by marketing/blog/make.mjs. Change the post there, not here. -->
 <head>
@@ -122,16 +130,17 @@ const shell = ({ title, description, published, modified, main }) => `<!doctype 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | RemitBridge</title>
 <meta name="description" content="${description}">
-${published ? `<meta property="article:published_time" content="${published}">\n` : ''}<meta property="article:modified_time" content="${modified}">
+${published ? `<meta name="author" content="${AUTHOR}">\n<meta property="article:published_time" content="${published}">\n<meta name="share-image" content="/covers/${cover}.jpg">\n` : ''}<meta property="article:modified_time" content="${modified}">
 <meta name="theme-color" content="#ffffff">
 <!--HEAD-->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="preload" href="/fonts/PlusJakartaSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/EBGaramond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog.css">
 </head>
-<body>
+<body class="blog${published ? '' : ' front'}">
 <header><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>RemitBridge</a><nav><a href="/about">About</a><a href="/lab">Full lab</a><a href="/blog">Blog</a><a href="/support">Support</a><a class="cta" href="/#get">Get the app</a></nav></div></header>
 ${main}
 <!--FOOTER-->
@@ -140,6 +149,27 @@ ${main}
 `;
 
 const BADGES = `<div class="badges"><a class="appstore" href="https://apps.apple.com/us/app/remitbridge/id6828251107"><img src="/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a><a class="play" href="https://play.google.com/store/apps/details?id=org.remitbridgelabs.app"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a></div>`;
+
+const TAG = { compare: 'Comparison', app: 'The app' };
+const shortDate = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const picture = (x, { small = false, eager = false } = {}) => `<img src="/covers/${x.cover}${small ? '-small' : ''}.webp" alt="" width="${small ? 640 : 1600}" height="${small ? 360 : 900}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+const initials = AUTHOR.split(' ').map((w) => w[0]).join('');
+const byline = (x) => `<p class="byline"><span class="face" aria-hidden="true">${initials}</span><b>${AUTHOR}</b><span${x.modified > x.published ? ' class="old"' : ''}>${longDate(x.published)}</span>${x.modified > x.published ? `<span>Updated ${longDate(x.modified)}</span>` : ''}<span>${x.minutes} min read</span></p>`;
+const card = (x) => `<li><a href="/blog/${x.slug}">${picture(x, { small: true })}<b>${x.h1}</b><span>${x.description}</span></a></li>`;
+const row = (x) => `<li><a href="/blog/${x.slug}">${picture(x, { small: true })}<b>${x.h1}</b><span>${AUTHOR}</span><time datetime="${x.published}">${shortDate(x.published)}</time></a></li>`;
+const getApp = (line) => `<section class="get"><h2>Check it before you send</h2><p>${line}</p>${BADGES}</section>`;
+
+/** Every h2 gets an id, and the list beside the text is made from them. */
+function contents(body) {
+  const list = [];
+  const html = body.replace(/<h2>(.*?)<\/h2>/g, (_, text) => {
+    const id = text.toLowerCase().replace(/<[^>]+>|['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    list.push(`<li><a href="#${id}">${text}</a></li>`);
+    return `<h2 id="${id}">${text}</h2>`;
+  });
+  return { html, list: `<aside class="toc" aria-label="On this page"><p>On this page</p><ol>${list.join('')}</ol></aside>` };
+}
+
 const day = (iso) => iso.slice(0, 10);
 
 /** With no `held` folder there are no prices, so a price token in a public post stops the build. */
@@ -158,46 +188,51 @@ export function pages(held) {
     post.description = fill(post.description, p, used);
     post.body = fill(m[2].trim(), p, used);
     if (/["<>]/.test(post.title + post.description)) throw new Error(`${file}: no quotes or tags in the title or description`);
+    post.minutes = Math.max(1, Math.round(post.body.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 220));
+    // A held post has no picture of its own yet, so its preview borrows one.
+    post.cover = existsSync(join(OUT, `../covers/${post.slug}.webp`)) ? post.slug : dir === join(HERE, 'posts') ? missing(post.slug) : 'wise-vs-remitly';
     post.modified = [post.published, post.updated ?? '', used.prices ? day(p.asked_at) : ''].sort().at(-1);
     return post;
   });
   const bySlug = new Map(posts.map((x) => [x.slug, x]));
-  const link = (slug) => {
-    const x = bySlug.get(slug);
-    if (!x) throw new Error(`no post called ${slug}`);
-    return `<li><a href="/blog/${slug}">${x.h1}</a></li>`;
+  const find = (slug) => {
+    if (!bySlug.has(slug)) throw new Error(`no post called ${slug}`);
+    return bySlug.get(slug);
   };
   const out = new Map();
   for (const x of posts) {
-    const dates = `${longDate(x.published)}${x.modified > x.published ? `, updated ${longDate(x.modified)}` : ''}`;
-    out.set(`${x.slug}.html`, shell({ ...x, main: `<main class="wrap">
+    const { html, list } = contents(x.body);
+    out.set(`${x.slug}.html`, shell({ ...x, main: `<main class="post">
+<div class="top">
+<p class="tag"><a href="/blog">Blog</a><span>${TAG[x.kind]}</span></p>
 <h1>${x.h1}</h1>
-<p class="muted">${dates}</p>
-${x.body}
-<h2>Check your own transfer</h2>
-<p>${x.holds ? 'The prices above are from one day. ' : ''}Type your amount in the app and see what would arrive. It’s free, there are no ads, and you don’t need an account to compare.</p>
-${BADGES}
-<h2>Read next</h2>
-<ul>${x.related.map(link).join('')}</ul>
+<p class="dek">${x.description}</p>
+${byline(x)}
+</div>
+<div class="cover">${picture(x, { eager: true })}</div>
+<div class="read">
+${list}
+<article class="sheet">
+${html}
+</article>
+</div>
+${getApp(`${x.holds ? 'The prices above are from one day. ' : ''}Type your amount in the app and see what would arrive. It’s free, there are no ads, and you don’t need an account to compare.`)}
+<section class="more"><h2>Read next</h2><ul>${x.related.map(find).map(card).join('')}</ul></section>
 </main>` }));
   }
   const order = (kind) => posts.filter((x) => x.kind === kind).sort((a, b) => a.order - b.order);
-  const card = (x) => `<li><a href="/blog/${x.slug}"><b>${x.h1}</b><span>${x.description}</span></a></li>`;
+  const first = find('check-before-you-send');
   out.set('index.html', shell({
     title: 'Blog: money transfer apps compared',
     description: 'Honest comparisons of money transfer apps, and how to use RemitBridge to see what arrives before you send.',
     modified: posts.map((x) => x.modified).sort().at(-1),
-    main: `<div class="doc-hero"><div class="wrap">
-<h1>Blog</h1>
-<p class="updated">How to get more of your money home.</p>
-</div></div>
-<main class="wrap posts">
-<h2>Compared</h2>
-<p class="muted">No company here pays us.</p>
-<ul>${order('compare').map(card).join('')}</ul>
-<h2>The app</h2>
-<ul>${order('app').map(card).join('')}</ul>
-<p class="muted">Looking for the research? That’s on <a href="https://www.remitbridgelabs.org/blog">the lab’s own blog</a>.</p>
+    main: `<div class="sky"><img src="/covers/hero.webp" alt="" width="2400" height="1100" fetchpriority="high"><div><h1>Blog</h1><p>How to get more of your money home.</p></div></div>
+<main class="list">
+<a class="lead" href="/blog/${first.slug}">${picture(first, { eager: true })}<div><p class="tag"><span>Start here</span><span>${first.minutes} min read</span></p><h2>${first.h1}</h2><p>${first.description}</p><p class="go">Read the post</p></div></a>
+<section><h2>Compared</h2><p>No company here pays us.</p><ul>${order('compare').map(row).join('')}</ul></section>
+<section><h2>The app</h2><p>What it does, and what it doesn’t.</p><ul>${order('app').filter((x) => x !== first).map(row).join('')}</ul></section>
+<p class="lab">Looking for the research? That’s on <a href="https://www.remitbridgelabs.org/blog">the lab’s own blog</a>.</p>
+${getApp('Pick a country, type an amount, and see how much each company would get there. It’s free, with no ads and no account needed.')}
 </main>` }));
   return out;
 }

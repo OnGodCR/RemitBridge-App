@@ -6,6 +6,10 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-31: a draft of the Product Hunt video (D325)
+
+`marketing/launch-video/` makes a 20-second video for the launch page. The MP4 is in the project's shared files, `product-hunt/video/`. Left: Rahul's or Angad's yes, then a link to put on Product Hunt (its page takes videos by link).
+
 ## 2026-12-31: a stuck Compare spinner and alerts that opened the wrong country (D323)
 
 On `main`, for the version after 1.3.0; nothing to run on the server.
@@ -25,6 +29,8 @@ Tested on a throwaway database with the real functions and pages in a browser; n
 ## 2026-12-29: a blog on the app's site (D321)
 
 Eighteen pages and an index at app.remitbridgelabs.org/blog (five added 2026-12-31): eight comparisons (RemitBridge vs Monito, Monito alternatives, and six between companies) and ten about the app. Two posts play a RemitTok video from `site/videos/`, so if `feed.py` ever drops `2026-12-25-1` or `2026-12-26-1`, change those posts. When 1.3.0 is live on Google Play, change the Countries row on the Monito page. The priced Wise vs Remitly replaces the public one if Wise says yes. Write or change a post in `marketing/blog/posts/`, run `node marketing/blog/make.mjs`, and never edit `site/blog/` by hand (CI checks). No company's price is on any of them until Wise says yes. The pages with prices wait in the project's shared files, under `blog-preview/`: `node marketing/blog/make.mjs held <that folder>` builds them.
+
+**New look and a byline (D324, 2026-12-31):** every post says Angad Kochar and has a drawn picture. A new post needs a line in `marketing/blog/covers.mjs`; run that first (it draws only what's missing), then `make.mjs`, which stops if a picture isn't there.
 
 ## 2026-12-29: search and AI answers for the app's site (D320)
 
@@ -46,7 +52,7 @@ Merged as PR 7, not in a store build yet. Tapping a price card opens a shorter s
 
 ## 2026-12-29: Product Hunt draft, and the site's share picture
 
-The Product Hunt launch page is a finished draft, not scheduled (suggested: January 12). Left: Angad's own first comment, his or Rahul's yes, and a fresh look at the prices in `marketing/product-hunt/2-compare-and-remmy.png`, which are from December 26.
+The Product Hunt launch page is a finished draft, not scheduled (suggested: January 12). Left: Angad's own first comment, his or Rahul's yes, and swapping the second picture on the draft for `marketing/product-hunt/2-compare-and-remmy-no-prices.png` (2026-12-31, drawn by `2-no-prices.html` next to it at 1270x760, twice the pixels). The old one shows a company's price, which Wise's permission doesn't cover outside the app.
 `site/og-image.png`, the picture people see when somebody shares a link to app.remitbridgelabs.org, said "Coming soon to iPhone and Android". It now says "On iPhone and Android". Its address ends in `?v=2` in `site/build.mjs`, so apps that saved the old picture fetch the new one: raise the number whenever the picture changes.
 
 ## Who does what until January 2 (D312)

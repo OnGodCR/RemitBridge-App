@@ -305,6 +305,8 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **Blog on the app's site (D321, 2026-12-29):** promotional posts and comparison pages at app.remitbridgelabs.org/blog, written in
       `marketing/blog/posts/`. No informational posts there yet (Rahul). Left: Wise's yes, then the comparison pages with prices.
 
+- [ ] **Product Hunt launch video (D325, 2026-12-31):** a 20-second draft, made by `marketing/launch-video/`. Left: a yes, then a link on the launch page.
+
 - [ ] **Permission requests:** all 8 sent 2026-09-28; Wise said yes, the rest only
       auto-replies (Xoom's media desk, Xe ticket 26724746). Follow-ups sent 2026-10-04 to
       all seven (Angad's request). **Second follow-ups to all 14 silent providers sent 2026-10-11**

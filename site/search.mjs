@@ -175,7 +175,8 @@ export function structuredData(html, path, legalEntity) {
       description,
       image: meta(html, 'og:image'),
       ...dates,
-      author: lab,
+      // Whoever the page names as its writer, or the lab when it names nobody.
+      author: meta(html, 'author') ? { '@type': 'Person', name: meta(html, 'author'), affiliation: lab } : lab,
       publisher: lab,
       mainEntityOfPage: { '@id': `${url}#page` },
       inLanguage: 'en',
