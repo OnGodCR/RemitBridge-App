@@ -104,6 +104,7 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [ ] **Add the app to SourceForge**: free, at sourceforge.net/software/vendors/new. Its money transfer lists come up when someone looks for an app like ours. The free listing shows our address without a link, so it doesn't help our Google ranking. The text to paste is ready.
 - [x] **Answer "an app to check rates from the US to India" ourselves** (D337, 2026-12-31): a post comparing five apps, an answer on each country page and the home page, and Apple's own address in every App Store link.
 - [ ] **Get into the articles assistants quote**: Gerald's rate comparison guide and Desi Return's list of 12 apps already name apps like ours. Claude drafts, you send. Desi Return was emailed 2026-12-31. So was Your Guide In USA. Five more are drafted, one email each: https://claude.ai/artifact/7zxz9QTxH8yWjzCV96KKZd
+- [ ] **You: say yes or no to the new store name and words** (December 31): "RemitBridge: Remittance Rates". The drafts are in https://claude.ai/artifact/A3qzcNnz8Ew9F1UFgFWdwL. They go in with the version after 1.4.0.
 - [ ] **More real App Store ratings**: 2 so far; Monito has 58. Never bought, traded or made up.
 - [ ] **Say "US to India exchange rates" in the App Store text**: Claude's answer linked App Store pages, and ours doesn't come up.
 - [ ] **Links from other sites**: Google counts none. They can only come from people, so the outreach emails (follow-ups from January 6) are the way.

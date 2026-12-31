@@ -355,6 +355,9 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **Features Monito had and we didn't (D326, 2026-12-31):** converter, company pages, "I use this company", bank details check, three new
       alerts. On main, tested. Left: the alert SQL, the next app build, then `remmy`, a look on both phones, 75 Hindi rows. Steps in `HANDOFF.md`.
 
+- [ ] **Store search ranking (2026-12-31):** 13th for "compare money transfer" on the App Store, not in Google Play's first 30. New name, subtitle and keywords
+      are drafted (`marketing/app-store-research.md`, section 9). Left: Angad's yes, then the version after 1.4.0, then the same searches two weeks later.
+
 - [ ] **Search and AI answers (D320, 2026-12-29):** the app's site now says what the app is to search engines and AI
       assistants (`site/search.mjs`), and both sites tell Bing about new pages daily. Google read both sitemaps
       without errors on 2026-12-31. remitbridge.org (not ours) is first for "remitbridge", the lab second; Google knows of no
