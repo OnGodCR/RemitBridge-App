@@ -13,7 +13,7 @@ A new post needs a new scene. Make it look like none of the others: another subj
 python3 -m venv /tmp/bv && /tmp/bv/bin/pip install bpy pillow
 cd marketing/blog/covers
 /tmp/bv/bin/python scenes.py /tmp/covers --draft wise-vs-remitly    # half size, under a minute
-/tmp/bv/bin/python scenes.py /tmp/covers wise-vs-remitly            # full size, a few minutes
+/tmp/bv/bin/python scenes.py /tmp/covers wise-vs-remitly            # full size, about four minutes
 /tmp/bv/bin/python export.py /tmp/covers wise-vs-remitly
 node ../make.mjs
 ```

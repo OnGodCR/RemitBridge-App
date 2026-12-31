@@ -39,7 +39,7 @@ def reset(res=(1600, 900), samples=96):
     s.cycles.use_denoising = True
     s.cycles.denoiser = 'OPENIMAGEDENOISE'
     s.cycles.max_bounces = 6
-    s.cycles.transparent_max_bounces = 6
+    s.cycles.transparent_max_bounces = 20
     s.cycles.sample_clamp_indirect = 4
     s.cycles.caustics_reflective = s.cycles.caustics_refractive = False
     s.render.resolution_x, s.render.resolution_y = res
@@ -172,11 +172,12 @@ def glass(color='#ffffff', rough=.02):
         m = bpy.data.materials.new('glass')
         m.use_nodes = True
         n, l = m.node_tree.nodes, m.node_tree.links
-        g, t, mix, lp = n.new('ShaderNodeBsdfGlossy'), n.new('ShaderNodeBsdfTransparent'), n.new('ShaderNodeMixShader'), n.new('ShaderNodeFresnel')
+        g, t, mix, lp = n.new('ShaderNodeBsdfGlossy'), n.new('ShaderNodeBsdfTransparent'), n.new('ShaderNodeMixShader'), n.new('ShaderNodeLayerWeight')
         g.inputs['Roughness'].default_value = rough
         t.inputs['Color'].default_value = lin(color)
-        lp.inputs['IOR'].default_value = 1.45
-        l.new(lp.outputs['Fac'], mix.inputs['Fac'])
+        # The same from both sides. A real Fresnel turns the inside of a jar black.
+        lp.inputs['Blend'].default_value = .12
+        l.new(lp.outputs['Facing'], mix.inputs['Fac'])
         l.new(t.outputs['BSDF'], mix.inputs[1])
         l.new(g.outputs['BSDF'], mix.inputs[2])
         l.new(mix.outputs['Shader'], n['Material Output'].inputs['Surface'])
@@ -197,11 +198,14 @@ def picture(path, glow=0, rough=.5, alpha=False):
     t.image = bpy.data.images.load(path if os.path.isabs(path) else os.path.join(SITE, path))
     t.extension = 'EXTEND'
     b.inputs['Roughness'].default_value = rough
-    l.new(t.outputs['Color'], b.inputs['Base Color'])
     if glow:
+        # A screen makes its own light. Lit from outside as well, its words wash out.
         l.new(t.outputs['Color'], b.inputs['Emission Color'])
         b.inputs['Emission Strength'].default_value = glow
         b.inputs['Base Color'].default_value = (0, 0, 0, 1)
+        b.inputs['Specular IOR Level'].default_value = .25
+    else:
+        l.new(t.outputs['Color'], b.inputs['Base Color'])
     if alpha:
         l.new(t.outputs['Alpha'], b.inputs['Alpha'])
     _mats[k] = m
@@ -422,6 +426,20 @@ def studio(color='mint', key=1100, warm='#fff0dc', fill='#cfeee4', z=0):
     area((2, 6.5, 7), (0, 0, 1), 3, key * .4, '#ffffff')
 
 
+def sun(rot, power, color='#fff1d8', soft=.03):
+    li = bpy.data.lights.new('sun', 'SUN')
+    li.energy, li.color, li.angle = power, lin(color)[:3], soft
+    return link(bpy.data.objects.new('sun', li), None, (0, 0, 20), rot)
+
+
+def day(ground='#6fb35f', sky=('#4fa9d6', '#dff3f2'), light='#fff0d2', power=3.6, strength=.8, rot=(.85, .1, -.65)):
+    """Outdoors in the sun."""
+    world(sky[0], sky[1], strength)
+    if ground:
+        link(bpy.data.objects.new('ground', plane_mesh(60)), mat(ground, .95, bump=.4, scale=5, vary=.2))
+    sun(rot, power, light)
+
+
 def dusk(ground='#2a7a5c', sky=('#0c4644', '#4fb59c'), strength=.75):
     """The film's evening: green air, a low moon, and warm light from the windows."""
     world(sky[0], sky[1], strength)
@@ -496,7 +514,7 @@ def spill(n, center, spread, seed=0, s=1.0, sign='$'):
         coin((center[0] + math.cos(a) * r, center[1] + math.sin(a) * r * .7, center[2] + .036 * s + i * .0012), (q.uniform(-.04, .04), q.uniform(-.04, .04), q.uniform(0, 6)), s, sign)
 
 
-def phone(screen=None, loc=(0, 0, 0), rot=(0, 0, 0), s=1.0, body='#20302c', glow=.72, crop=None, m=None):
+def phone(screen=None, loc=(0, 0, 0), rot=(0, 0, 0), s=1.0, body='#20302c', glow=.9, crop=None, m=None):
     """1.7 by 3.5, standing, its screen facing -Y."""
     g = empty(loc, rot, s)
     w, h, d = 1.7, 3.56, .17
@@ -510,9 +528,17 @@ def phone(screen=None, loc=(0, 0, 0), rot=(0, 0, 0), s=1.0, body='#20302c', glow
 
 
 def leaf_mesh():
+    """An oval leaf, folded along its middle, its tip bending down."""
     if 'leaf' not in _images:
+        nx, ny, vs = 4, 8, []
+        for j in range(ny + 1):
+            v = j / ny
+            w = .36 * math.sin(math.pi * min(1, v * .97 + .02)) ** .75 * (1 - .25 * v)
+            for i in range(nx + 1):
+                u = i / nx * 2 - 1
+                vs.append((u * w, v * 1.15, abs(u) * w * .38 - .22 * v * v + .03 * math.sin(v * 9) * abs(u)))
         me = bpy.data.meshes.new('leaf')
-        me.from_pydata([(0, 0, 0), (.32, .5, .06), (0, .55, -.02), (-.32, .5, .06), (0, 1.15, -.12)], [], [(0, 1, 2), (0, 2, 3), (1, 4, 2), (2, 4, 3)])
+        me.from_pydata(vs, [], [(a, a + 1, a + nx + 2, a + nx + 1) for j in range(ny) for i in range(nx) for a in (j * (nx + 1) + i,)])
         me.shade_smooth()
         _images['leaf'] = me
     return _images['leaf']
@@ -527,6 +553,7 @@ def foliage(center, radius, n, m, seed=0, size=.2, squash=1.0, parent=None):
         me.materials.clear()
         me.materials.append(m)
         _images[key] = me
+    n, size = int(n * 2.4), size * .72
     for i in range(n):
         v = Vector((q.gauss(0, 1), q.gauss(0, 1), q.gauss(0, 1))).normalized()
         r = radius * (.62 + .42 * q.random()) * (1 + .16 * math.sin(v.x * 5 + seed) * math.cos(v.z * 6))
@@ -983,7 +1010,7 @@ def path(points, w, m, seed=0):
             t = i / n
             for sx in (-1, 0, 1):
                 x, y = x0 + (x1 - x0) * t + sx * w / 3 + q.uniform(-.05, .05), y0 + (y1 - y0) * t + q.uniform(-.06, .06)
-                o = cyl(.2, .06, m, (x, y, .05), (0, 0, q.uniform(0, 6)), seg=7, bevel=.02)
+                o = cyl(.2, .06, m, (x, y, .04 + q.uniform(0, .02)), (0, 0, q.uniform(0, 6)), seg=7, bevel=.02)
                 o.scale = (q.uniform(.8, 1.15), q.uniform(.7, 1), 1)
 
 
@@ -999,6 +1026,11 @@ def fence(x0, x1, y, seed=0, m=None):
 
 def table(color='wood', y=0, m=None):
     box((40, 12, .3), m or wood(color, .5), (0, y + 3, -.15), r=.04)
+
+
+def paint(color, coat=.35):
+    """A smooth painted surface."""
+    return mat(color, .42, bump=.02, vary=.02, coat=coat)
 
 
 def mug(loc, color='green', s=1.0):
@@ -1107,7 +1139,7 @@ def main(scenes, file):
     os.makedirs(out, exist_ok=True)
     for name in names:
         t = time.time()
-        reset(samples=32 if draft else 128)
+        reset(samples=32 if draft else 80)
         random.seed(name)
         scenes[name]()
         render(os.path.join(out, name + '.png'), 50 if draft else 100)
