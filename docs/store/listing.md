@@ -82,6 +82,8 @@ New in Tools: a currency converter, a page for each company that shows how often
 Compare also shows how long the money takes, when we know. And it no longer gets stuck loading when you switch countries.
 ```
 
+**Google Play's other languages** (2026-12-31): Spanish (Latin America), Vietnamese and Hindi, with the App Store's names and descriptions, and these short descriptions: "Compara comisiones y tipos de cambio antes de enviar dinero al extranjero.", "So sánh phí chuyển tiền và tỷ giá trước khi gửi tiền ra nước ngoài." and "विदेश पैसे भेजने से पहले फ़ीस और एक्सचेंज रेट की तुलना करें।"
+
 **What's New on Google Play** (1.4.0; 500 max, this is 432. Google Play goes from 1.2.0 straight to 1.4.0, so it includes 1.3.0's price screen):
 
 ```

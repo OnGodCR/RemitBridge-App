@@ -65,8 +65,8 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 ## Version 1.4.0 (D326, D327, D330, 2026-12-31)
 
 - [x] Claude: builds 22 for iPhone and 19 for Android, tests, store text and pictures in four languages, 2026-12-31.
-- [ ] **You: say yes to sending 1.4.0 to both stores.** Nothing has been submitted.
-- [ ] **You: sign in to App Store Connect**, so Claude can fill in 1.4.0 there.
+- [x] Rahul said yes to sending 1.4.0 to both stores, and signed in to App Store Connect, 2026-12-31.
+- [ ] **You: drop the new pictures into both stores**, after the Android file. Then Claude sends both for review.
 - [ ] Hindi: What's New, the new lines of the description and the picture captions (`marketing/store-pictures/scenes.mjs`) for Angad's mother.
 - [ ] **Run the alert SQL**: `supabase/migrations/20261231000000_alert_kinds.sql` turns on the three new alerts. Claude can run it after a yes.
 - [ ] **Try the new screens on a phone**: Tools, then Companies, Check bank details and Currency converter.

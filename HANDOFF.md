@@ -18,9 +18,9 @@ On `main` after 1.4.0 was built, so it needs the next app build. The button behi
 - **Six new scripts** wait for Rahul's yes in a Claude Doc (linked in the project thread "Make more engaging AI videos"). None is recorded or in the calendar.
 - **Suggested, not done:** move the first two videos up to January 12 and 19 and give January 31 and February 7 to the word explainers planned there.
 
-## 2026-12-31: version 1.4.0 is built, and waits for a yes (D330)
+## 2026-12-31: version 1.4.0 is being sent to both stores (D330)
 
-**Nothing was submitted.** Both builds are from commit a51e894: **iPhone 1.4.0 (22)** is uploaded to App Store Connect, for TestFlight. **Android 1.4.0 (19)** is on expo.dev, build e0251957, and Expo keeps the file about a month. All 949 tests, the type check and lint pass. No native package changed since 1.3.0. Seen in web renders with that day's real prices, in five languages, not on a phone.
+**Rahul said yes to sending it to both stores, 2026-12-31, 1:15 pm Pacific.** Filled in the same afternoon: App Store 1.4.0 (build 22, text in four languages, review notes) and Google Play (draft named 19 (1.4.0), description, and new Spanish es-419, Vietnamese and Hindi pages). Left: Rahul drops in the Android file and the pictures (App Store Connect's Asset Library takes them all at once), then both get sent. Both builds are from commit a51e894: **iPhone 1.4.0 (22)** is uploaded to App Store Connect, for TestFlight. **Android 1.4.0 (19)** is on expo.dev, build e0251957, and Expo keeps the file about a month. All 949 tests, the type check and lint pass. No native package changed since 1.3.0. Seen in web renders with that day's real prices, in five languages, not on a phone.
 - **Fixed on the way:** arrival times ("about 3 hours") stayed in English in the other four languages.
 - **Ready:** store text in four languages (`mobile/store.config.json`, and `docs/store/listing.md` for Google Play and App Review), and store pictures in four languages (`marketing/store-pictures/pictures`).
 - **The country counts in the text are true:** 2,283 of the 2,291 routes had a price in the live database at 14:06 UTC, so 118 countries from the US and 42 to send from. Eight routes still have none.
