@@ -6,6 +6,14 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-31: two AI videos made to be watched, not to teach (D330)
+
+- **"I saved the money you sent" (`2027-01-31-1`) and "Don't tell your father" (`2027-02-07-1`)** are drawn: `marketing/dilemmas/story38.js` and `story45.js`. Their captions and YouTube titles are in the plan. The finished files are in the project's shared files, not on the dashboard yet: putting them there needs `dashboard.py made` and `live` from the Mac. Not posted or scheduled.
+- **Every AI video through February 25 already has its voice** (recorded December 27 and 28, timings in `cues.js`). From January 28 on they only need drawing. They can now be drawn in the cloud, without the Mac: see `marketing/dilemmas/README.md`.
+- **Next to draw, because they're the same kind:** story 52, "Did it arrive?" (February 14), and 59, "When are you coming home?" (February 21).
+- **Six new scripts** wait for Rahul's yes in a Claude Doc (linked in the project thread "Make more engaging AI videos"). None is recorded or in the calendar.
+- **Suggested, not done:** move the two videos up to January 12 and 19 and give January 31 and February 7 to the word explainers planned there.
+
 ## 2026-12-31: posts checked on every account, and his videos moved two days (D329)
 
 Checked on each platform at about 5 am Pacific. **No finished post was missed**: everything due through December 30 is up on Instagram, Facebook, YouTube and TikTok, and the links are in `posts.json`. The dashboard only looked late because nobody had recorded them. Trial 3 went up December 28 at 6:30 pm; it also went to the Facebook Page, and its Instagram link still has to be found.

@@ -3334,3 +3334,9 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **Filming starts again December 31**, one session a day through January 5, the same sessions as before.
 - **December 29 and 30 have two posts**, and a blog post's carousel now goes up two days before the video about it.
 - The rule is `push_back` in `marketing/calendar/plan.py`. The moved posts took their new days as ids, captions and YouTube titles included. None had an edit or an approval on the dashboard, so nothing of his was left behind.
+
+**D330. New AI videos are made to be watched first, not to teach** (Rahul, 2026-12-31: "make them more engaging than educational. Analyze the ones that went viral and base the posts scripts off that"). What the first six showed on December 31: "Did you eat?" had 1,071 views on YouTube and 475 on Instagram, "Dad says stop sending" 152 and 364, and the word and fee explainers 2 to 42 on YouTube. Six videos is a small sample. Defaults picked by Claude:
+- **What the best one does:** opens on a line a parent really says, says who it's for, gets sillier with every line, ends on a feeling, and has no money lesson. New scripts follow that. The app shows up only in the ending.
+- **Drawn first:** the "Things parents say" videos whose voices already exist (stories 38 and 45), before the explainers dated ahead of them.
+- **The explainers aren't dropped.** Which ones give up their dates is Rahul's call.
+- **Drawing in the cloud** is allowed at 12 light samples instead of 32, which is quicker. The one difference seen is that the soft shadow of something in the air looks a little stepped.
