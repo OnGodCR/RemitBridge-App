@@ -105,3 +105,4 @@ El Centro de la Raza takes messages through its web form, so paste the standard 
 | Seattle Office of Immigrant and Refugee Affairs | 2026-10-01, to OIRA@seattle.gov | |
 | Kandelia | 2026-10-01, to info@kandelia.org | |
 | East African Community Services | 2026-10-01, to info@eastafricancs.org | |
+| Desi Return (article, not a partner: its guide to 12 apps for sending money to India) | 2026-12-31, to info@desireturn.com, with Rahul's edits, from the RemitBridge Gmail | |
