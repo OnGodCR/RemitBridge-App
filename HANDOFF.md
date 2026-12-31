@@ -21,7 +21,7 @@ Eighteen pages and an index at app.remitbridgelabs.org/blog (five added 2026-12-
 
 ## 2026-12-29: search and AI answers for the app's site (D320)
 
-app.remitbridgelabs.org now has a title that says what the app does, a `/how-it-works` page, structured data, an `llms.txt`, a sitemap that lists every page by itself, and a daily note to Bing (`.github/workflows/indexnow.yml`, by hand with "all" after a change to every page). All of it is made by `site/search.mjs`; its opening comment says what a new page needs. Tests: `node --test site/search.test.mjs`. Left, for a person: ask Search Console and Bing Webmaster Tools to read `https://app.remitbridgelabs.org/sitemap.xml`.
+app.remitbridgelabs.org now has a title that says what the app does, a `/how-it-works` page, structured data, an `llms.txt`, a sitemap that lists every page by itself, and a daily note to Bing (`.github/workflows/indexnow.yml`, by hand with "all" after a change to every page). All of it is made by `site/search.mjs`; its opening comment says what a new page needs. Tests: `node --test site/search.test.mjs`. Both sitemaps are in Search Console, read without errors on 2026-12-31 (22 and 49 pages). Google reads them again by itself.
 
 ## 2026-12-31: version 1.3.0 is live on iPhone, Google Play waits for its file (D319)
 

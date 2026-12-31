@@ -72,8 +72,8 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 
 ## Showing up in search and AI answers (D320, 2026-12-29)
 
-- [ ] **Give Google the app site's page list**: in Search Console, remitbridgelabs.org, Sitemaps, add `https://app.remitbridgelabs.org/sitemap.xml`. The property already covers the app's address.
-- [ ] **Give Bing the same list**: in Bing Webmaster Tools, Sitemaps. Its AI Performance page shows which of our pages Copilot quotes.
+- [x] **Give Google the app site's page list** (2026-12-31): Search Console read both sitemaps the same day, 22 pages on the app's site and 49 on the lab's, no errors.
+- [ ] **Sign in to Bing Webmaster Tools** (optional): Bing already gets the pages of both sites every day. Its AI Performance page shows which of our pages Copilot quotes.
 - [ ] **Add the app to SourceForge**: free, at sourceforge.net/software/vendors/new. Its money transfer lists come up when someone looks for an app like ours.
 - [ ] **Check again on January 12** (Claude): whether searches for remittance comparison apps show us yet.
 
