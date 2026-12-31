@@ -52,7 +52,7 @@ Merged as PR 7, not in a store build yet. Tapping a price card opens a shorter s
 
 ## 2026-12-29: Product Hunt draft, and the site's share picture
 
-The Product Hunt launch page is a finished draft, not scheduled (suggested: January 12). Left: Angad's own first comment, his or Rahul's yes, and swapping the second picture on the draft for `marketing/product-hunt/2-compare-and-remmy-no-prices.png` (2026-12-31, drawn by `2-no-prices.html` next to it at 1270x760, twice the pixels). The old one shows a company's price, which Wise's permission doesn't cover outside the app.
+The Product Hunt launch page is a finished draft, not scheduled (suggested: January 12). Left: Angad's own first comment, his or Rahul's yes, and a choice about the video. The second picture is now `marketing/product-hunt/2-compare-and-remmy-no-prices.png` (swapped on the draft 2026-12-31, drawn by `2-no-prices.html` next to it at 1270x760, twice the pixels). The old one showed a company's price, which Wise's permission doesn't cover outside the app. The draft's YouTube demo (`W_eArDmC6X0`) has the same problem: companies and their October prices at about 1:04 to 1:12, 1:39 to 1:41 and 1:55 to 1:58.
 `site/og-image.png`, the picture people see when somebody shares a link to app.remitbridgelabs.org, said "Coming soon to iPhone and Android". It now says "On iPhone and Android". Its address ends in `?v=2` in `site/build.mjs`, so apps that saved the old picture fetch the new one: raise the number whenever the picture changes.
 
 ## Who does what until January 2 (D312)
