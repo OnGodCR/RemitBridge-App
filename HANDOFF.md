@@ -19,6 +19,7 @@ resume. Update it at the end of every working session.
 **Nothing was submitted.** Both builds are from commit a51e894: **iPhone 1.4.0 (22)** is uploaded to App Store Connect, for TestFlight. **Android 1.4.0 (19)** is on expo.dev, build e0251957, and Expo keeps the file about a month. All 949 tests, the type check and lint pass. No native package changed since 1.3.0. Seen in web renders with that day's real prices, in five languages, not on a phone.
 - **Fixed on the way:** arrival times ("about 3 hours") stayed in English in the other four languages.
 - **Ready:** store text in four languages (`mobile/store.config.json`, and `docs/store/listing.md` for Google Play and App Review), and store pictures in four languages (`marketing/store-pictures/pictures`).
+- **The country counts in the text are true:** 2,283 of the 2,291 routes had a price in the live database at 14:06 UTC, so 118 countries from the US and 42 to send from. Eight routes still have none.
 - **Google Play:** put 19 in the open draft instead of 18, and change the draft's name and notes to 1.4.0.
 Order once Rahul says yes: (1) the alert SQL, its own yes; (2) App Store: sign in to App Store Connect, add version 1.4.0, choose build 22, paste the text and pictures, submit; (3) Google Play: drag 19 in, new notes, description and pictures, submit; (4) when it's live, deploy `remmy` and `scan-receipt`; (5) when it's on Google Play too, take the Android line out of the site and the two blog posts, and give both the new country counts.
 
@@ -33,8 +34,8 @@ Checked on each platform at about 5 am Pacific. **No finished post was missed**:
 
 ## 2026-12-31: 2,156 more routes (D327)
 
-Everything Wise's API prices: 42 countries to send from, 119 to send to. Turned on in Supabase 2026-12-31, after Angad's yes on a card: `20261231010000_every_wise_route.sql` run and recorded, `whatsapp` redeployed as one bundled file, and a Scrape run started. `remmy` and `scan-receipt` wait for the next app build, because they'd name routes that 1.3.0 doesn't have. It takes about three runs to fill, and people see the routes with the next app build.
-The lists are in three places that a test keeps alike: `config.py`, `mobile/src/lib/routes.ts` and the migration. A price run now takes up to an hour (limit 130 minutes). The database was 177 MB of the free 500 MB that day; 121 MB of it is the list of archived answers, which grows with every run, so look at the size again in a month. After a few runs, take routes that never got a price out of all three, so Wise isn't asked for nothing.
+Everything Wise's API prices: 42 countries to send from, 119 to send to. Turned on in Supabase 2026-12-31, after Angad's yes on a card: `20261231010000_every_wise_route.sql` run and recorded, `whatsapp` redeployed as one bundled file, and a Scrape run started. `remmy` and `scan-receipt` wait for the next app build, because they'd name routes that 1.3.0 doesn't have. After two runs 2,283 of the 2,291 routes had a price (118 countries from the US; 1,381 routes have one company). The other eight are to Nigeria and Ghana, held because the daily rate sources disagree. People see the routes with the next app build.
+The lists are in three places that a test keeps alike: `config.py`, `mobile/src/lib/routes.ts` and the migration. A price run now takes up to an hour (limit 130 minutes). The database was 177 MB of the free 500 MB that day; 121 MB of it is the list of archived answers, which grows with every run. After the two runs it was 188 MB, so look again in mid-January; keeping tier 4 prices for fewer than 16 days is the easy fix.
 
 ## 2026-12-31: the features Monito had and we didn't (D326)
 
