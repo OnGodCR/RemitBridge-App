@@ -6,6 +6,13 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-31: the Share button on Compare (D330), built, waiting for Rahul's OK
+
+On the branch `claude/project-thread-sfd4zs` only. The picture is `mobile/src/lib/share-picture.ts`, the rules and the message `share-compare.ts`, the button `components/share-comparison.tsx`, and Android's half `mobile/modules/share-picture` (a new native module, so it needs a new build). To see the pictures: `cd mobile && SHARE_PICTURES=/tmp npx jest share-picture`.
+Tested: the picture drawn by the real Skia in five languages, the button in web renders (iPhone and Pixel sizes, light, dark, large text), and the Android code compiled against Android 14 with stand-ins for Expo. **Not tested: the share sheet itself, on any phone.**
+Left: Rahul's OK, with the open question about prices in D330; merge; a test build tried on an iPhone and an Android phone, into WhatsApp, Messages and Instagram; nine new Hindi rows, and a fluent speaker for Spanish, Tagalog and Vietnamese.
+The counts are in `events`: `compare_shared`, and `partner_link_opened` where `props->>'partner'` is `share`. Admin's metrics screen doesn't show them yet.
+
 ## 2026-12-31: posts checked on every account, and his videos moved two days (D329)
 
 Checked on each platform at about 5 am Pacific. **No finished post was missed**: everything due through December 30 is up on Instagram, Facebook, YouTube and TikTok, and the links are in `posts.json`. The dashboard only looked late because nobody had recorded them. Trial 3 went up December 28 at 6:30 pm; it also went to the Facebook Page, and its Instagram link still has to be found.

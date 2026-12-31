@@ -256,6 +256,8 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **Rate alerts that could never fire (D316, 2026-12-29):** merged the same day, and notifications
       use the right names from the next price check. Left: the next app build, his mother's Hindi for `alerts.latest`, and one real alert arriving on a phone.
 
+- [ ] **Share button on Compare (D330, 2026-12-31):** built and tested on the branch `claude/project-thread-sfd4zs`, not on `main`. Left: Rahul's OK, a try on both phones, his mother's Hindi for nine rows.
+
 - [ ] **Instarem blocked us (HTTP 403) on 2026-12-04**, so it has no prices in Compare. Left alone for
       now (Angad, 2026-12-23): the engine retries one request per cooldown; never work around it.
 

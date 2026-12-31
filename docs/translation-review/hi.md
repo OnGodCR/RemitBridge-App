@@ -1403,3 +1403,12 @@ The name RemitTok stays in English.
 | time.aboutHours | about {n} hours | करीब {n} घंटे | | NEW 2026-12-31; review pending |
 | time.aboutDays | about {n} days | करीब {n} दिन | | NEW 2026-12-31; review pending |
 | time.businessDays | {a} to {b} business days | {a} से {b} कामकाजी दिन | | NEW 2026-12-31; review pending |
+| share.button | Share | शेयर करें | | NEW 2026-12-31; draft; review pending |
+| share.lead | Your family could get | आपके परिवार को मिल सकते हैं | | NEW 2026-12-31; draft; review pending |
+| share.checked | Prices checked {when} | कीमतें जाँची गईं: {when} | | NEW 2026-12-31; draft; review pending |
+| share.byWise | Estimated by Wise: {names} | Wise का अनुमान: {names} | | NEW 2026-12-31; draft; review pending |
+| share.warning | Prices change, check before you send | कीमतें बदलती हैं, भेजने से पहले जाँच लें | | NEW 2026-12-31; draft; review pending |
+| share.message | I checked what {amount} to {country} would really deliver today. You can check yours free: {link} | मैंने देखा कि आज {country} के लिए {amount} भेजने पर असल में कितना पहुँचेगा। आप भी मुफ़्त में देखें: {link} | | NEW 2026-12-31; draft; review pending |
+| share.offline | Couldn’t get the newest prices, so nothing was shared. Check your connection and try again. | सबसे नई कीमतें नहीं मिलीं, इसलिए कुछ शेयर नहीं हुआ। अपना कनेक्शन जाँचकर फिर कोशिश करें। | | NEW 2026-12-31; draft; review pending |
+| share.old | Too few prices here were checked in the last day to share. Try again later. | पिछले एक दिन में यहाँ बहुत कम कीमतें जाँची गई हैं, इसलिए शेयर नहीं हो सकता। बाद में फिर कोशिश करें। | | NEW 2026-12-31; draft; review pending |
+| share.failed | Couldn’t make the picture. Try again. | तस्वीर नहीं बन सकी। फिर कोशिश करें। | | NEW 2026-12-31; draft; review pending |

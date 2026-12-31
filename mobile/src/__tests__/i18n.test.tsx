@@ -13,7 +13,7 @@ import { vi } from '@/i18n/vi';
 jest.mock('@/lib/prefs', () => ({ prefs: { language: () => null, setLanguage: () => undefined } }));
 
 const LANGS = { en, es, hi, tl, vi } as const;
-const GROUPS = ['scan', 'confirm', 'result', 'receiptFields', 'receiptPaths', 'funding'] as const;
+const GROUPS = ['scan', 'confirm', 'result', 'receiptFields', 'receiptPaths', 'funding', 'share'] as const;
 
 type Tree = { [key: string]: unknown };
 

@@ -326,6 +326,20 @@ export const tl: Copy = {
     signInToSaveBody: 'Buksan sa isang tap, sa kahit anong phone.',
   },
 
+  share: {
+    // Draft (D330): no fluent speaker has checked these yet.
+    button: 'Ibahagi',
+    lead: 'Puwedeng matanggap ng pamilya mo',
+    checked: (when) => `Sinuri ang mga presyo: ${when}`,
+    byWise: (names) => `Tantiya ng Wise: ${names}`,
+    warning: 'Nagbabago ang presyo, tingnan muna bago magpadala',
+    message: (amount, country, link) =>
+      `Tiningnan ko kung magkano talaga ang darating ngayon kung magpapadala ng ${amount} sa ${country}. Libre mong matitingnan ang sa iyo: ${link}`,
+    offline: 'Hindi nakuha ang pinakabagong presyo, kaya walang naibahagi. Tingnan ang koneksyon mo at subukan ulit.',
+    old: 'Kulang ang mga presyong nasuri dito sa nakaraang araw para maibahagi. Subukan ulit mamaya.',
+    failed: 'Hindi nagawa ang larawan. Subukan ulit.',
+  },
+
   quote: {
     arrives: 'matatanggap',
     cost: 'gastos',

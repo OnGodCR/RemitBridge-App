@@ -58,6 +58,19 @@ export function useQuotes(route: Route | undefined, checked: number, method: Del
     loadedAt.current = Date.now();
   };
 
+  /**
+   * The newest prices, for sharing (D330). Null when they couldn't be loaded, or when the
+   * choice changed meanwhile. A failure leaves what's on screen alone.
+   */
+  const reload = async (): Promise<QuotesResult | null> => {
+    if (!route || !key) return null;
+    const result = await fetchQuotes(route.id, checked, method);
+    if (onScreen.current !== key || result.kind !== 'ok' || result.savedAt) return null;
+    setLoaded({ key, result });
+    loadedAt.current = Date.now();
+    return result;
+  };
+
   const refetchIfOld = useCallback(() => {
     if (!route || !key || !loadedAt.current || Date.now() - loadedAt.current < REFETCH_AFTER_MS) return;
     loadedAt.current = Date.now();
@@ -72,5 +85,5 @@ export function useQuotes(route: Route | undefined, checked: number, method: Del
     return () => sub.remove();
   }, [refetchIfOld]);
 
-  return { result: key && loaded?.key === key ? loaded.result : null, refresh, refreshing: key !== null && refreshingKey === key };
+  return { result: key && loaded?.key === key ? loaded.result : null, refresh, reload, refreshing: key !== null && refreshingKey === key };
 }

@@ -18,6 +18,7 @@ import { HeroBackdrop, HeroHeader, StatusBarShield } from '@/components/hero-hea
 import { QuoteCard } from '@/components/quote-card';
 import { RouteNotCovered } from '@/components/route-request';
 import { CountrySelect } from '@/components/select-field';
+import { ShareComparison } from '@/components/share-comparison';
 import { AppText, Button, Segmented, TextLink, useLargeText } from '@/components/ui';
 import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useGutter } from '@/hooks/use-gutter';
@@ -201,6 +202,14 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
                     funding={funding}
                     onRetry={quotes.refresh}
                     retrying={quotes.refreshing}
+                  />
+                  <ShareComparison
+                    route={route}
+                    amount={amount}
+                    method={activeMethod}
+                    funding={funding}
+                    result={quotes.result}
+                    reload={quotes.reload}
                   />
                   <SaveComparison routeId={route.id} amount={amount} method={activeMethod} />
                   <AlertLink routeId={route.id} amount={checked} method={activeMethod} funding={funding} result={quotes.result} />
