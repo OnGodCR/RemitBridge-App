@@ -136,14 +136,15 @@ export function structuredData(html, path, legalEntity) {
   ];
 
   const crumbs = path === '/' ? [] : path.slice(1).split('/');
+  const parent = path.startsWith('/blog/') ? ['Blog', '/blog'] : path.startsWith('/send-money-to-') ? ['Send money abroad', '/send-money'] : null;
   if (crumbs.length) {
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'RemitBridge', item: `${ORIGIN}/` },
-        ...(path.startsWith('/blog/') ? [{ '@type': 'ListItem', position: 2, name: 'Blog', item: `${ORIGIN}/blog` }] : []),
-        { '@type': 'ListItem', position: path.startsWith('/blog/') ? 3 : 2, name: title.replace(/ \| RemitBridge$/, ''), item: url },
+        ...(parent ? [{ '@type': 'ListItem', position: 2, name: parent[0], item: `${ORIGIN}${parent[1]}` }] : []),
+        { '@type': 'ListItem', position: parent ? 3 : 2, name: title.replace(/ \| RemitBridge$/, ''), item: url },
       ],
     });
   }

@@ -76,22 +76,29 @@ def number_page(title, groups, rows):
     return draw
 
 
-def id_card(d, w, h):
+def id_card(d, w, h, names=(('Last name', 'Santos'), ('First name', 'Maria Cristina'), ('Middle name', 'Reyes'))):
     d.rectangle((0, 0, w, 140), fill='#14705a')
     d.text((60, 70), 'Sample ID', '#ffffff', f(58, '700Bold'), anchor='lm')
     d.rounded_rectangle((60, 200, 380, 600), 28, fill='#d3e6de')
     d.ellipse((150, 260, 290, 410), fill='#14705a')
     d.pieslice((98, 430, 342, 760), 180, 360, fill='#14705a')
     d.rectangle((60, 596, 380, 660), fill='#fbf8f0')
-    for i, (label, value) in enumerate((('Last name', 'Santos'), ('First name', 'Maria Cristina'), ('Middle name', 'Reyes'))):
+    for i, (label, value) in enumerate(names):
         y = 228 + i * 142
         d.text((440, y), label, QUIET, f(34), anchor='lm')
         d.text((440, y + 56), value, INK, f(68, '700Bold'), anchor='lm')
 
 
-def first_name(d, w, h):
-    d.text((w / 2, h * .36), 'First name', QUIET, f(64), anchor='mm')
-    d.text((w / 2, h * .55), 'Maria', INK, f(190, '700Bold'), anchor='mm')
+def two_last_names(d, w, h):
+    id_card(d, w, h, (('First last name', 'Peña'), ('Second last name', 'Cruz'), ('First names', 'Ana Altagracia')))
+
+
+def close_up(label, value, size=190):
+    """What the magnifier shows of an ID."""
+    def draw(d, w, h):
+        d.text((w / 2, h * .36), label, QUIET, f(64), anchor='mm')
+        d.text((w / 2, h * .55), value, INK, f(size, '700Bold'), anchor='mm')
+    return draw
 
 
 def arrived(d, w, h):
@@ -209,19 +216,21 @@ def pickup():
 
 # ---- before you send ----
 
-def cash():
-    """Paying in cash, with the tax tied on."""
-    set_up((0, 0, .62), (-2.4, -7.2, 4.4), 60, res=(1000, 900))
-    notes(12, (.1, .5, 0), .22, 0, 1.55, 1); notes(16, (-.35, -.25, .26), -.12, 0, 1.55, 4)
-    box((.42, 1.38, .42), mat('paper', .8, bump=.1), (-.35, -.25, .455), (0, 0, -.12), .02)
-    # The tag stands against the pile.
-    g = empty((.82, -1.15, .78), (-.3, .12, .2))
-    m = mat('#e98a2f', .55, bump=.12, scale=50, coat=.15)
-    outline([(-.82, -.5), (.82, -.5), (.82, .3), (.6, .5), (-.6, .5), (-.82, .3)], .07, m, bevel=.03, parent=g)
-    tube([(math.cos(a) * .1, -.055, .33 + math.sin(a) * .1) for a in (i / 16 * TAU for i in range(16))], .022, gold(), cyclic=True, parent=g)
-    text('+1% tax', .42, mat('white', .5, bump=0, vary=0), (0, -.066, -.12), depth=.02, bevel=.006, w=800, width=1.42, parent=g)
-    tube([(.75, -1.12, 1.14), (.5, -.95, 1.32), (.05, -.7, 1.1), (-.3, -.5, .72)], .02, mat('#f3e2c4', .9, bump=.3, scale=60))
-    stack(4, (-1.75, -1.35, 0), 1, 1.1); spill(4, (-1.05, -1.7, 0), .16, 5, 1.1)
+def tagged(words, color='#e98a2f'):
+    """A pile of money with a tag tied on: the tax on cash, or what a government adds or pays for."""
+    def scene():
+        set_up((0, 0, .62), (-2.4, -7.2, 4.4), 60, res=(1000, 900))
+        notes(12, (.1, .5, 0), .22, 0, 1.55, 1); notes(16, (-.35, -.25, .26), -.12, 0, 1.55, 4)
+        box((.42, 1.38, .42), mat('paper', .8, bump=.1), (-.35, -.25, .455), (0, 0, -.12), .02)
+        # The tag stands against the pile.
+        g = empty((.82, -1.15, .78), (-.3, .12, .2))
+        m = mat(color, .55, bump=.12, scale=50, coat=.15)
+        outline([(-.82, -.5), (.82, -.5), (.82, .3), (.6, .5), (-.6, .5), (-.82, .3)], .07, m, bevel=.03, parent=g)
+        tube([(math.cos(a) * .1, -.055, .33 + math.sin(a) * .1) for a in (i / 16 * TAU for i in range(16))], .022, gold(), cyclic=True, parent=g)
+        text(words, .42, mat('white', .5, bump=0, vary=0), (0, -.066, -.12), depth=.02, bevel=.006, w=800, width=1.42, parent=g)
+        tube([(.75, -1.12, 1.14), (.5, -.95, 1.32), (.05, -.7, 1.1), (-.3, -.5, .72)], .02, mat('#f3e2c4', .9, bump=.3, scale=60))
+        stack(4, (-1.75, -1.35, 0), 1, 1.1); spill(4, (-1.05, -1.7, 0), .16, 5, 1.1)
+    return scene
 
 
 def timer():
@@ -277,7 +286,14 @@ def checked(kind):
         'account': (number_page('Bank passbook', '1234 5678 9012', ('Account number', ('Name', 520), ('IFSC', 360))), (1120, 760), (.63, .5, .24)),
         'clabe': (number_page('Bank statement', '123 456 78901234567 8', ('CLABE, 18 digits', ('Name', 520), ('Bank', 360))), (1120, 760), (.55, .5, .24)),
         'name': (id_card, (1120, 700), (.6, .43, .24)),
+        'last-names': (two_last_names, (1120, 700), (.62, .66, .24)),
+        'zeros': (number_page('Transfer receipt', '13,000,000 dong', ('Your family gets', ('Name', 520), ('Bank', 360))), (1120, 760), (.4, .5, .24)),
+        'quote': (number_page('Transfer quote', '1,700,000 pesos', ('Your family gets', ('Exchange rate', 420), ('Fee', 260))), (1120, 760), (.42, .5, .24)),
+        'mpesa': (number_page('Mobile money', '+254 712 345 678', ('Phone number', ('Name on the line', 520), ('Country', 300))), (1120, 760), (.5, .5, .24)),
+        'iban': (number_page('Bank account', 'PK12 BANK 0000 1234 5678 9012', ('IBAN, 24 characters', ('Name', 520), ('Bank', 360))), (1120, 760), (.42, .5, .24)),
+        'bd-wallet': (number_page('Mobile wallet', '+880 1712 345678', ('Phone number', ('Full name', 560), ('Wallet', 300))), (1120, 760), (.5, .5, .24)),
     }
+    lens = {'name': ('Maria', 'First name', 190), 'last-names': ('Peña', 'First last name', 200)}
 
     def scene():
         draw, (w, h), (cx, cy, half) = papers[kind]
@@ -285,13 +301,53 @@ def checked(kind):
         path = sheet(kind, draw, (w, h))
         W, H = 3.5, 3.5 * h / w
         g = paper(path, W, H, (0, .1, H / 2 * math.cos(.2) + .02), (-.2, 0, .1))
-        seen = (sheet('first', first_name, (800, 800)), (.5, .5, .5, 1)) if kind == 'name' else (path, (cx, cy, half * .62, w / h))
+        seen = (sheet(f'lens-{kind}', close_up(lens[kind][1], lens[kind][0], lens[kind][2]), (800, 800)), (.5, .5, .5, 1)) if kind in lens else (path, (cx, cy, half * .62, w / h))
         looking_glass(((cx - .5) * W, -.42, (cy - .5) * H), *seen, .74, g, (0, 0, 0), .72)
         stack(3, (-1.6, -1.1, 0), 2, 1.0); coin((-1.0, -1.45, .04), (0, 0, .4), 1.0)
     return scene
 
 
 # ---- the rest ----
+
+def scooter():
+    """Cash brought to the door."""
+    set_up((0, 0, .98), (-3.6, -9.4, 3.2), 60)
+    p, dark, chrome = mat('#e9583a', .35, bump=.02, coat=.8), mat('#1b2321', .75, bump=.1), mat('#cfd6d3', .25, .9, .03)
+    cream = mat('#fbf1dc', .5, bump=.05, coat=.4)
+    for x in (-1.12, 1.0):
+        cyl(.36, .2, dark, (x, 0, .36), (PI / 2, 0, 0), bevel=.07)
+        cyl(.2, .22, cream, (x, 0, .36), (PI / 2, 0, 0), bevel=.03)
+        cyl(.07, .26, chrome, (x, 0, .36), (PI / 2, 0, 0), bevel=.01)
+    # The front: mudguard, leg shield, lamp and handlebars.
+    outline([(-.46 * math.cos(a), .46 * math.sin(a)) for a in (i / 18 * PI for i in range(19))] + [(.38 * math.cos(a), .38 * math.sin(a)) for a in (i / 18 * PI for i in range(19))], .26, p, (-1.12, 0, .38), bevel=.02)
+    tube([(-1.1, 0, .5), (-.92, 0, 1.0), (-.74, 0, 1.62)], .07, chrome)
+    outline([(-.3, 0), (.3, 0), (.36, .5), (.26, .98), (-.26, .98), (-.36, .5)], .09, p, (-.7, 0, .42), (PI / 2 - .0, 0, -PI / 2), bevel=.04).rotation_euler = (PI / 2, -.0, -PI / 2)
+    box((.95, .56, .1), dark, (-.2, 0, .4), r=.04)
+    ball(.2, p, (-.82, 0, 1.52), (1.0, 1.1, .9)); cyl(.13, .06, chrome, (-1.0, 0, 1.54), (0, PI / 2, 0), bevel=.02)
+    ball(.11, mat('#fff1cf', .2, bump=0, vary=0, glow=1.8), (-1.02, 0, 1.54), (.4, 1, 1), seg=24)
+    tube([(-.5, -.42, 1.68), (-.72, -.22, 1.66), (-.74, 0, 1.62), (-.72, .22, 1.66), (-.5, .42, 1.68)], .025, chrome)
+    for y in (-.42, .42):
+        tube([(-.56, y, 1.68), (-.38, y, 1.68)], .038, dark, smooth=False)
+        tube([(-.66, y * .8, 1.68), (-.68, y * 1.05, 1.95)], .012, chrome); ball(.1, chrome, (-.68, y * 1.08, 2.0), (.3, 1, .8), seg=20)
+    # The body behind the rider's feet, the seat, and the box.
+    outline([(.18, .36), (1.3, .5), (1.42, .78), (1.28, 1.02), (.3, 1.06), (.16, .8)], .5, p, bevel=.1)
+    outline([(.42, .5), (1.16, .58), (1.2, .78), (.5, .82)], .56, cream, bevel=.05)
+    ball(.4, mat('#5b3420', .7, bump=.2), (.62, 0, 1.12), (1.35, .62, .3))
+    box((.5, .5, .04), chrome, (1.18, 0, 1.16), r=.01)
+    box((.72, .74, .66), mat('green', .45, bump=.05, coat=.4), (1.2, 0, 1.52), r=.07)
+    box((.76, .78, .1), mat('deep', .5, bump=.05, coat=.3), (1.2, 0, 1.86), r=.04)
+    coin((1.2, -.385, 1.5), (PI / 2, 0, 0), .72)
+    tube([(.1, -.2, .36), (.25, -.42, .02)], .02, chrome, smooth=False)
+    # The envelope for the family, money showing.
+    g = empty((-1.75, -1.25, .52), (-.32, 0, .28))
+    box((1.5, .05, .88), mat('#f3e2c4', .85, bump=.15), (0, 0, 0), r=.02, parent=g)
+    for i, x in enumerate((-.12, .0, .14)):
+        e = empty((x, .03 + i * .012, .3 + i * .06), (0, .05 * (i - 1), 0), parent=g)
+        plate(1.3, .56, picture(sheet('bill', bill, (1200, 510)), 0, .75), parent=e)
+    outline([(-.75, .44), (.75, .44), (0, -.12)], .02, mat('#e8d3ac', .85, bump=.15), (0, -.035, 0), bevel=.008, parent=g)
+    ball(.08, mat('#d9542b', .5, bump=.1, coat=.5), (0, -.05, -.08), (1, .35, 1), seg=24, parent=g)
+    stack(5, (.15, -1.45, 0), 1, 1.05); spill(3, (.85, -1.6, 0), .15, 5, 1.05)
+
 
 def ask():
     set_up((.25, 0, .15), (0, -9.5, .5), 58, floor=False, res=(1000, 900), key=800)
@@ -356,9 +412,15 @@ def from_the_us(lat, lon, high, close=None):
 
 SCENES = {
     'bank': bank, 'wallet-in': wallet('₹'), 'wallet-ph': wallet('₱'), 'card-mx': card_and_phone, 'pickup': pickup,
-    'cash': cash, 'timer': timer, 'check-in': checked('account'), 'check-mx': checked('clabe'), 'check-ph': checked('name'),
+    'cash': tagged('+1% tax'), 'timer': timer, 'check-in': checked('account'), 'check-mx': checked('clabe'), 'check-ph': checked('name'),
     'ask': ask, 'bills': bills,
     'globe-in': from_the_us(22, 79, .2), 'globe-ph': from_the_us(13, 122, .2), 'globe-mx': from_the_us(21, -101, .3, (18, -76)),
+    'delivery': scooter, 'wallet-co': wallet('$'), 'wallet-ke': wallet('KSh'), 'wallet-pk': wallet('₨'), 'wallet-bd': wallet('Tk'),
+    'bonus-bd': tagged('+2.5%', '#2f9a7c'), 'free-pk': tagged('$0 fee', '#2f9a7c'),
+    'check-vn': checked('zeros'), 'check-do': checked('last-names'), 'check-co': checked('quote'), 'check-ke': checked('mpesa'),
+    'check-pk': checked('iban'), 'check-bd': checked('bd-wallet'),
+    'globe-vn': from_the_us(16, 107, .2), 'globe-do': from_the_us(18.8, -70.2, .3, (24, -80)), 'globe-co': from_the_us(4.6, -74, .3, (14, -82)),
+    'globe-ke': from_the_us(.2, 37.9, .2), 'globe-pk': from_the_us(30, 70, .2), 'globe-bd': from_the_us(24, 90, .2),
 }
 
 if __name__ == '__main__':

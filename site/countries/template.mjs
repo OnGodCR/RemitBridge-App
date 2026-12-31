@@ -3,7 +3,7 @@
 
 const APP_STORE = 'https://apps.apple.com/us/app/remitbridge-compare-transfers/id6828251107';
 const PLAY = 'https://play.google.com/store/apps/details?id=org.remitbridgelabs.app';
-const RPW = 'https://remittanceprices.worldbank.org';
+export const RPW = 'https://remittanceprices.worldbank.org';
 
 export const usd = (n) => `$${n.toFixed(2)}`;
 /** The one total-cost formula's first step: the fee comes off, then the rate applies (packages/formula). */
@@ -11,7 +11,8 @@ export const arrives = (sent, fee, rate) => (sent - fee) * rate;
 /** Rounded to the whole rupee or peso. en-US commas, as the app writes them. */
 export const local = (n, sign) => `${sign}${Math.round(n).toLocaleString('en-US')}`;
 
-const badges = `<div class="badges">
+/** Shared with hub.mjs. */
+export const badges = `<div class="badges">
         <a class="appstore" href="${APP_STORE}"><img src="/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a>
         <a class="play" href="${PLAY}"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
       </div>`;
@@ -19,7 +20,7 @@ const badges = `<div class="badges">
 /** A small 3D picture (marketing/blog/covers/country-things.py). It repeats the words beside it, so it has no alt text. */
 const thing = (name) => `<img class="thing" src="/covers/thing-${name}.webp" alt="" width="820" height="600" loading="lazy">`;
 
-const words = (text) => text.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ');
+export const words = (text) => text.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ');
 
 /**
  * PRICES. This is the one place on the page for what $200, $500 and $1,000 would deliver with each
@@ -104,7 +105,7 @@ function quotesSection(c) {
   const card = (p, i) => `<fieldset class="quote${i === best ? ' best' : ''}">
           <legend>Quote ${'AB'[i]}</legend>
           <label>Fee<span class="field"><i>$</i><input id="fee${i}" inputmode="decimal" autocomplete="off" value="${p.fee}"></span></label>
-          <label>Rate<span class="field"><input id="rate${i}" inputmode="decimal" autocomplete="off" value="${p.rate.toFixed(2)}"><i>${c.code} for $1</i></span></label>
+          <label>Rate<span class="field"><input id="rate${i}" inputmode="decimal" autocomplete="off" value="${p.rate >= 1000 ? p.rate : p.rate.toFixed(2)}"><i>${c.code} for $1</i></span></label>
           <p class="out"><span>Arrives</span><output id="out${i}" for="sent fee${i} rate${i}">${local(out[i], c.sign)}</output></p>
         </fieldset>`;
   return `<section aria-labelledby="hidden">
@@ -193,17 +194,13 @@ const withApp = (c) => [
   ...c.questions.slice(1),
 ];
 
-export function page(c, others) {
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+export const head = ({ title, description, updated, picture }) => `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${c.title}</title>
-<meta name="description" content="${c.description}">
+<title>${title}</title>
+<meta name="description" content="${description}">
 <meta name="theme-color" content="#ffffff">
-<meta name="share-image" content="/covers/send-money-to-${c.slug}.jpg">
-<meta property="article:modified_time" content="${c.updated}">
+<meta name="share-image" content="/covers/${picture}.jpg">
+<meta property="article:modified_time" content="${updated}">
 <!--HEAD-->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
@@ -218,10 +215,19 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 </script>
 <link rel="stylesheet" href="/landing.css">
 <link rel="stylesheet" href="/motion.css">
-<link rel="stylesheet" href="/countries.css">
+<link rel="stylesheet" href="/countries.css">`;
+
+export const header = `<header><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>RemitBridge</a><nav><a href="/about">About</a><a href="/lab">Full lab</a><a href="/blog">Blog</a><a href="/support">Support</a><a class="cta" href="#get">Get the app</a></nav></div></header>`;
+
+/** `near` is the three countries shown at the end, `count` how many have a page. */
+export function page(c, near, count) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head({ ...c, picture: `send-money-to-${c.slug}` })}
 </head>
 <body class="landing country" data-country="${c.slug}">
-<header><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>RemitBridge</a><nav><a href="/about">About</a><a href="/lab">Full lab</a><a href="/blog">Blog</a><a href="/support">Support</a><a class="cta" href="#get">Get the app</a></nav></div></header>
+${header}
 
 <main>
   <section class="hero app" aria-label="${c.h1}">
@@ -288,12 +294,12 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   <section aria-labelledby="next">
     <div class="wrap">
       <h2 id="next">Sending somewhere else?</h2>
-      <div class="places">${others
+      <div class="places three">${near
         .map((o) => `
         <a href="${o.path}"><img src="/covers/send-money-to-${o.slug}-wide.webp" alt="" width="960" height="540" loading="lazy"><b>Send money to ${o.name}</b></a>`)
         .join('')}
       </div>
-      <p class="more">The app covers many more countries. Read <a href="/how-it-works">how we work out the prices</a>, or <a href="/blog/${c.post.slug}">${c.post.title}</a>.</p>
+      <p class="more"><a href="/send-money">See all ${count} countries and what each one cost</a>, or find more in the app. Read <a href="/how-it-works">how we work out the prices</a>, or <a href="/blog/${c.post.slug}">${c.post.title}</a>.</p>
       <details class="sources">
         <summary>Sources</summary>
         <ul>${[...c.sources, ...US_SOURCES].map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>

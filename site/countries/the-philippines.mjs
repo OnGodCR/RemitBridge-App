@@ -51,6 +51,8 @@ export default {
     ['Why isn’t the rate the one I see on Google?', 'That’s the mid-market rate, the middle of what banks charge each other. Most companies give you a little less and keep the difference. Compare the pesos that arrive, not the rate.'],
   ],
   appsPost: 'apps-to-check-us-to-the-philippines-rates',
+  card: 'GCash, an account or cash.',
+  near: ['vietnam', 'india', 'mexico'],
   post: { slug: 'nobody-pays-us', title: 'why no company pays us' },
   sources: [
     ['Bangko Sentral ng Pilipinas figures for 2025, in the Manila Bulletin', 'https://mb.com.ph/2026/02/16/filipino-remittances-hit-record-356-billion-in-2025-on-holiday-surge'],

@@ -20,7 +20,7 @@ node ../make.mjs
 
 Rules: a company's name in plain letters, never its logo. No company's price. Our logo never goes on money. In a comparison, neither side looks like the winner.
 
-The country pages (`site/countries`, D336) use the same kit. `countries.py` has their scenes, and `country-screens.py` draws the app's form for each country:
+The country pages (`site/countries`, D336) use the same kit. `countries.py` and `countries_more.py` have their scenes (render both through `countries.py`), and `country-screens.py` draws the app's form for each country:
 
 ```
 /tmp/bv/bin/python country-screens.py

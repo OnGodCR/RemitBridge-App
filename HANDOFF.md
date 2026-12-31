@@ -30,6 +30,13 @@ app.remitbridgelabs.org/price-reports lists them, and the footer links to it. Th
 - **January's report** can compare a full month for every company. Prices on the less used routes are deleted after 16 days, so save them during the month.
 - **Not a bug:** Wise's own rate for US to Pakistan has been 276.425 since November 24. Our data is right: Wise's API gave the same rate when asked fresh on December 31. Why Wise holds it is not known. The report leaves Pakistan out of the part about the month.
 
+## 2026-12-31: six more country pages, and a list of them (D340)
+
+Vietnam, the Dominican Republic, Colombia, Kenya, Pakistan and Bangladesh, at app.remitbridgelabs.org/send-money-to-<country>, and `/send-money`, which lists all nine and compares what $200 cost. Everything follows `PAGES` in `site/countries/index.mjs`; the list is `hub.mjs`. Each country file also has `near` (the three countries shown at its end) and `card` (its line on the list). Their homes are drawn in `marketing/blog/covers/countries_more.py`.
+- **Facts were read on December 31, 2026**, and each page lists its sources. Go stale first: Pakistan's free transfers of $200 or more, Bangladesh's 2.5% bonus (kept to June 2027), and the Dominican Republic's 24-hour bank transfers (due 2027).
+- **Next wave:** pick from the US routes with a World Bank survey and three companies, after Google has indexed these. Don't add all of them at once; D340 says why.
+- **Left:** Request indexing for the new addresses in Search Console, and a look on a real phone.
+
 ## 2026-12-31: country pages, live (D336)
 
 India, the Philippines and Mexico, in `site/countries/`, at app.remitbridgelabs.org/send-money-to-india, /send-money-to-the-philippines and /send-money-to-mexico. The footer links and the sitemap follow `PAGES` by themselves. `LIVE` in `index.mjs` takes them all off again. Checked at widths from 320 to 1920, without script, and on a slowed-down phone; not on a real phone.

@@ -51,6 +51,8 @@ export default {
     ['Why isn’t the rate the one I see on Google?', 'That’s the mid-market rate, the middle of what banks charge each other. Most companies give you a little less and keep the difference. Compare the rupees that arrive, not the rate.'],
   ],
   appsPost: 'apps-to-check-us-to-india-rates',
+  card: 'UPI, an account or cash.',
+  near: ['pakistan', 'bangladesh', 'the-philippines'],
   post: { slug: 'check-before-you-send', title: 'what to check before you send' },
   sources: [
     ['World Bank: money sent home in 2024', 'https://blogs.worldbank.org/en/peoplemove/in-2024--remittance-flows-to-low--and-middle-income-countries-ar'],

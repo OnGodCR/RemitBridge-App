@@ -15,7 +15,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / 'art'
 font = lambda size, w='600SemiBold': ImageFont.truetype(str(ROOT / f'site/fonts/PlusJakartaSans_{w}.ttf'), size)
-COUNTRIES = {'in': 'India', 'ph': 'Philippines', 'mx': 'Mexico'}
+COUNTRIES = {'in': 'India', 'ph': 'Philippines', 'mx': 'Mexico', 'vn': 'Vietnam', 'do': 'Dom. Republic', 'co': 'Colombia',
+             'ke': 'Kenya', 'pk': 'Pakistan', 'bd': 'Bangladesh'}
 INK, LINE, BAR, MINT = '#1c2024', '#e2e8e5', '#e8eeeb', '#bfe0d3'
 
 

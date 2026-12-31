@@ -10,7 +10,8 @@ from PIL import Image, ImageChops
 
 OUT = Path(__file__).resolve().parents[3] / 'site/countries/pictures'
 OUT.mkdir(exist_ok=True)
-for name in ('india', 'the-philippines', 'mexico'):
+HOMES = ('india', 'the-philippines', 'mexico', 'vietnam', 'the-dominican-republic', 'colombia', 'kenya', 'pakistan', 'bangladesh')
+for name in HOMES:
     tall, wide = (Path(sys.argv[1]) / f'{name}{end}.png' for end in ('-tall', ''))
     out = lambda end: OUT / f'send-money-to-{name}{end}'
     if tall.exists():
@@ -33,7 +34,7 @@ def fade(size, edge):
 
 for src in Path(sys.argv[1]).glob('*.png'):
     im = Image.open(src)
-    if im.mode != 'RGBA':
+    if im.mode != 'RGBA' or src.stem.removesuffix('-tall') in HOMES:
         continue
     # Cut to the thing itself, with room for its shadow.
     left, top, right, bottom = im.getchannel('A').point(lambda a: 255 if a > 236 else 0).getbbox()

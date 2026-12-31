@@ -94,7 +94,9 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 ## Country pages for Google (D336, 2026-12-31)
 
 - [x] India, the Philippines and Mexico built, with sources, redesigned, and live after Rahul's yes (2026-12-31).
-- [ ] Claude: ask Google to index the three pages in Search Console, once its daily limit resets.
+- [x] Vietnam, the Dominican Republic, Colombia, Kenya, Pakistan, Bangladesh and a page that lists all nine (D340, 2026-12-31).
+- [ ] Claude: ask Google to index all ten pages in Search Console, once its daily limit resets.
+- [ ] Claude: the next countries, once Google has indexed these (D340 has the rule).
 - [ ] Rahul: decide whether they should ever show companies' prices.
 
 ## Showing up in search and AI answers (D320, 2026-12-29)

@@ -52,6 +52,8 @@ export default {
   ],
   appsPost: 'apps-to-check-us-to-mexico-rates',
   appsPostSays: 'five apps and sites that show the rate',
+  card: 'CLABE, a card number or cash.',
+  near: ['the-dominican-republic', 'colombia', 'the-philippines'],
   post: { slug: 'what-it-costs-in-a-year', title: 'what sending money home costs in a year' },
   sources: [
     ['BBVA Research: money sent to Mexico in 2025', 'https://www.bbvaresearch.com/wp-content/uploads/2026/02/Mexico_Remesas_Cierre_2025.pdf'],

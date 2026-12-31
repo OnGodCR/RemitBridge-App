@@ -25,7 +25,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { LIVE, PAGES, countryPages, pathOf } from './countries/index.mjs';
+import { HUB, LIVE, PAGES, countryPages, pathOf } from './countries/index.mjs';
 import { APP_LEGAL, appLegalText, checkAppLegal } from './legal-for-app.mjs';
 import { ORIGIN, isListed, llmsTxt, robotsTxt, sitemapXml, structuredData } from './search.mjs';
 
@@ -79,7 +79,7 @@ export function render(html, c, pagePath = '/') {
   const footer = [
     '<footer><div class="wrap">',
     '<nav><a href="/">Home</a><a href="/how-it-works">How it works</a><a href="/about">About</a><a href="/lab">Full lab</a><a href="/blog">Blog</a><a href="/price-reports">Price reports</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/licenses">Licenses</a><a href="/support">Contact</a><a href="https://www.remitbridgelabs.org">remitbridgelabs.org</a></nav>',
-    withCountries && `<nav aria-label="Countries">${PAGES.map((c) => `<a href="${pathOf(c)}">Send money to ${c.name}</a>`).join('')}</nav>`,
+    withCountries && `<nav aria-label="Countries">${PAGES.slice(0, 6).map((c) => `<a href="${pathOf(c)}">Send money to ${c.name}</a>`).join('')}<a href="${HUB}">All countries</a></nav>`,
     `<p class="legal">${escape(copyrightLine(c))}<br><a href="mailto:${email}">${email}</a>${address ? `<br>${escape(address)}` : ''}</p>`,
     '</div></footer>',
   ].filter(Boolean).join('\n');

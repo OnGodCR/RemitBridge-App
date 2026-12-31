@@ -164,8 +164,35 @@
 .places b { display: block; margin-top: 20px; font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
 .places a:hover b { text-decoration: underline; text-underline-offset: 4px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .places a:hover img { transform: translateY(-4px); box-shadow: 0 36px 60px -28px rgba(6, 38, 31, 0.6); } }
+.places.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
+.places.three b { margin-top: 16px; font-size: 20px; text-wrap: balance; }
+.places span { display: block; margin-top: 4px; color: var(--muted); }
+
+/* The list of countries: three homes fanned out, then what each country cost. */
+.fan { position: relative; width: min(560px, 44vw); aspect-ratio: 1 / 0.94; }
+.fan img { position: absolute; display: block; width: 52%; height: auto; border-radius: 28px; box-shadow: 0 0 0 1px rgba(6, 38, 31, 0.08), 0 40px 70px -34px rgba(6, 38, 31, 0.65); }
+.fan img:nth-child(1) { left: 0; top: 11%; transform: rotate(-7deg); }
+.fan img:nth-child(3) { right: 0; top: 11%; transform: rotate(7deg); }
+.fan img:nth-child(2) { left: 22%; top: 0; width: 56%; z-index: 1; }
+.board { max-width: 880px; margin: 48px auto 0; padding: 30px 36px 22px; border-radius: 32px; background: radial-gradient(70% 80% at 70% 110%, #2b8a72, rgba(12, 62, 51, 0) 100%), linear-gradient(#0d4a3c, #0a3a31); color: #ffffff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 40px 70px -40px rgba(6, 38, 31, 0.7); }
+.landing .key { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0 0 14px; font-size: 15px; color: rgba(255, 255, 255, 0.86); }
+.key span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 9px; border-radius: 3px; background: #ffffff; }
+.key span + span::before { background: #f2c14e; }
+.landing .ranks { margin: 0; padding: 0; list-style: none; }
+.landing .ranks li { margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.landing .ranks li::before { display: none; }
+.ranks a { display: grid; grid-template-columns: 190px minmax(0, 1fr) 64px; gap: 16px; align-items: center; min-height: 54px; color: #ffffff; text-decoration: none; }
+.ranks a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.ranks a:focus-visible { outline-color: #ffffff; }
+.ranks b { font-weight: 600; font-size: 17px; letter-spacing: -0.015em; }
+.rank { display: flex; gap: 3px; }
+.rank i { height: 20px; border-radius: 3px; background: #ffffff; }
+.rank i:first-child { border-radius: 7px 3px 3px 7px; }
+.rank i + i { border-radius: 3px 7px 7px 3px; background: #f2c14e; }
+.sum { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.country .aside { max-width: 46ch; margin: 34px auto 0; text-align: center; text-wrap: balance; font-size: 20px; line-height: 1.45; letter-spacing: -0.015em; }
 .more { max-width: 60ch; margin: 40px auto 0; text-align: center; text-wrap: balance; color: var(--muted); }
-.more a, .sources a, .country .qa p a { color: var(--primary); }
+.more a, .aside a, .sources a, .country .qa p a { color: var(--primary); }
 .sources { max-width: 720px; margin: 28px auto 0; font-size: 15px; color: var(--muted); }
 .sources summary { width: max-content; margin: 0 auto; padding: 10px 0; cursor: pointer; }
 .landing .sources ul { margin: 10px 0; padding: 0; list-style: none; }
@@ -183,14 +210,21 @@
   .asker p { align-self: start; }
   .asker h2 { align-self: end; }
   .world .thing { right: -90px; }
+  .places.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .honest { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .country .hero .fan { width: 100%; max-width: 520px; margin: 44px auto 0; }
 }
 @media (max-width: 760px) {
   .cost, .pair, .places, .numbers { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .cost, .ways, .quotes, .places, .before, .numbers { margin-top: 36px; }
   .lit, .bars, .stat, .limits { padding: 28px 24px; border-radius: 26px; }
   .how { gap: 14px; }
-  .places { gap: 32px; }
+  .places.three { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .board { margin-top: 36px; padding: 24px 20px 12px; border-radius: 26px; }
+  .ranks a { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 14px 0; }
+  .rank { grid-column: 1 / 3; grid-row: 2; }
   .quotes { padding: 24px 14px 26px; border-radius: 26px; }
   .quote { padding: 22px 18px 16px; }
   .way { border-radius: 26px; padding: 28px 10px 10px; }
