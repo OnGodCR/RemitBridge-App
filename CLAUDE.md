@@ -313,7 +313,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       Left: Google's indexing requests (its daily limit was used up that day), and a look on a real phone.
 
 - [ ] **Monthly price reports (D338, 2026-12-31):** December's is at `/price-reports/december-2026`, with companies' prices, by Rahul's yes. Left: January's, with
-      prices saved by mid-January (some are deleted after 16 days), and why Wise's rate for Pakistan never moved in December.
+      prices saved by mid-January (some are deleted after 16 days).
 
 - [ ] **Product Hunt launch video (D325, 2026-12-31):** a 20-second draft, made by `marketing/launch-video/`. Left: a yes, then a link on the launch page.
 
