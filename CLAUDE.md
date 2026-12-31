@@ -251,7 +251,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       turned on in Supabase 2026-12-29 (SQL, Max rows 10000, four functions). Left: the next app build, and the store and
       site wording that still says "from the US".
 
-- [ ] **Every route Wise prices (D327, 2026-12-31):** 2,156 more, 42 countries to send from. Turned on in Supabase the same day. Left: the next app build, his mother's Hindi for the new names and `compare.onlyOne`, and removing routes that never got a price.
+- [ ] **Every route Wise prices (D327, 2026-12-31):** 2,156 more, 42 countries to send from. Turned on in Supabase the same day. Left: the next app build, and his mother's Hindi for the new names and `compare.onlyOne`.
 
 - [ ] **Rate alerts that could never fire (D316, 2026-12-29):** merged the same day, and notifications
       use the right names from the next price check. Left: the next app build, his mother's Hindi for `alerts.latest`, and one real alert arriving on a phone.
