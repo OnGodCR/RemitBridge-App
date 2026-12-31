@@ -16,6 +16,9 @@ const badges = `<div class="badges">
         <a class="play" href="${PLAY}"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
       </div>`;
 
+/** A small 3D picture (marketing/blog/covers/country-things.py). It repeats the words beside it, so it has no alt text. */
+const thing = (name) => `<img class="thing" src="/covers/thing-${name}.webp" alt="" width="820" height="600" loading="lazy">`;
+
 const words = (text) => text.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ');
 
 /**
@@ -82,6 +85,7 @@ const arriveSection = (c) => `<section aria-labelledby="arrives">
       <div class="ways">${c.ways
         .map((w) => `
         <article class="way">
+          ${thing(w.picture)}
           <h3>${w.title}</h3>
           <p>${w.text}</p>
           <div class="slip"><h4>${w.needTitle ?? 'Ask your family for'}</h4><ul>${w.need.map((n) => `<li>${n}</li>`).join('')}</ul></div>
@@ -117,7 +121,69 @@ function quotesSection(c) {
   </section>`;
 }
 
-const facts = (list) => `<div class="facts">${list.map(([h, p]) => `<div class="fact"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`;
+/** Two lines that look alike until you read them: the one to use, and the one that goes wrong. */
+const pair = ([yes, no]) => `<ul class="pair-up">${[[yes, 'yes'], [no, 'no']]
+  .map(([[value, note], kind]) => `<li class="${kind}"><b>${value}</b><span>${note}</span></li>`)
+  .join('')}</ul>`;
+
+function beforeSection(c) {
+  const k = c.check;
+  return `<section aria-labelledby="before">
+    <div class="wrap">
+      <h2 id="before">Before you send</h2>
+      <div class="before">
+        <article class="tip clock">
+          ${thing('timer')}
+          <h3>You have 30 minutes to change your mind</h3>
+          <ol class="line">
+            <li><b>30 minutes</b><span>Cancel for a full refund, unless the money has already been picked up or deposited.</span></li>
+            <li><b>180 days</b><span>Report it if something went wrong.</span></li>
+          </ol>
+        </article>
+        <article class="tip">
+          <div>
+            <h3>Don’t pay in cash</h3>
+            <p>Since January 1, 2026, the US taxes transfers paid for with cash, a money order or a cashier’s check.</p>
+            <dl class="tax"><div><dt>$500 paid in cash</dt><dd>$5 tax</dd></div><div><dt>US bank account or card</dt><dd>No tax</dd></div></dl>
+          </div>
+          ${thing('cash')}
+        </article>
+        <article class="tip">
+          <div>
+            <h3>${k.title}</h3>
+            <p>${k.text}</p>
+            ${pair(k.pair)}
+          </div>
+          ${thing(k.picture)}
+        </article>
+      </div>
+    </div>
+  </section>`;
+}
+
+/** `n` of 100 dots, filled column by column. Exact to the half dot. */
+function dots(n, id) {
+  const full = Math.floor(n / 5), rest = (n - full * 5) * 20;
+  const at = (color) => `<pattern id="${id}${color ? 'on' : 'off'}" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="7.5" fill="${color || '#c9ddd5'}"/></pattern>`;
+  return `<svg class="dots100" viewBox="0 0 400 100" aria-hidden="true"><defs>${at('')}${at('#14705a')}</defs><path fill="url(#${id}off)" d="M0 0h400v100H0z"/><path fill="url(#${id}on)" d="M0 0h${full * 20}v100H0z${rest ? `M${full * 20} 0h20v${rest}h-20z` : ''}"/></svg>`;
+}
+
+function numbersSection(c) {
+  const n = c.numbers;
+  const card = (x, i) => `<article class="stat"><h3>${x.value}</h3><p>${x.text}</p>${x.picture ? thing(x.picture) : dots(x.of100, `d${i}`)}</article>`;
+  return `<section aria-labelledby="big">
+    <div class="wrap">
+      <h2 id="big">${n.title}</h2>
+      <div class="numbers">
+        <article class="world">
+          <div><h3>${n.total.value}</h3><p>${n.total.text}</p></div>
+          ${thing(n.globe)}
+        </article>
+        ${n.cards.map(card).join('\n        ')}
+      </div>
+    </div>
+  </section>`;
+}
 
 export function page(c, others) {
   return `<!doctype html>
@@ -174,38 +240,39 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
   ${quotesSection(c)}
 
-  <section aria-labelledby="before">
-    <div class="wrap">
-      <h2 id="before">Before you send</h2>
-      ${facts(c.before)}
-    </div>
-  </section>
+  ${beforeSection(c)}
 
-  <section aria-labelledby="big">
-    <div class="wrap">
-      <h2 id="big">${c.pictureTitle}</h2>
-      ${facts(c.picture).replace('class="facts"', 'class="facts figures"')}
-    </div>
-  </section>
+  ${numbersSection(c)}
 
   <section class="faq" aria-labelledby="questions">
-    <div class="wrap">
-      <h2 id="questions">Questions</h2>
+    <div class="wrap asked">
+      <div class="asker">
+        <h2 id="questions">Questions</h2>
+        <p>Something else? Ask Remmy, the assistant in the app.</p>
+        ${thing('ask')}
+      </div>
       <div class="qa">
-        ${c.questions.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('\n        ')}
+        ${c.questions.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('\n        ')}
       </div>
     </div>
   </section>
 
   <section aria-labelledby="honest">
     <div class="wrap honest">
-      <div>
-        <h2 id="honest">We earn nothing from this</h2>
-        <p>RemitBridge has no ads and no affiliate links, and no company can pay to rank higher. It never sends, holds or exchanges money. It’s made by {{LEGAL_ENTITY}}.</p>
+      <div class="nothing">
+        <img src="/covers/nobody-pays-us.webp" alt="" width="1600" height="900" loading="lazy">
+        <div>
+          <h2 id="honest">We earn nothing from this</h2>
+          <p>RemitBridge has no ads and no affiliate links, and no company can pay to rank higher. It never sends, holds or exchanges money. It’s made by {{LEGAL_ENTITY}}.</p>
+        </div>
       </div>
-      <div>
+      <div class="limits">
         <h2>What this page doesn’t tell you</h2>
-        <p>${c.limits}</p>
+        <ul>
+          <li><b>Today’s price.</b> The survey is an average from 2025.</li>
+          <li><b>What was a special offer.</b> Some of the survey’s prices were.</li>
+          <li><b>How long one transfer takes.</b> Check the company’s final quote before you pay.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -251,5 +318,3 @@ const US_SOURCES = [
   ['IRS: who pays the transfer tax', 'https://www.irs.gov/newsroom/treasury-irs-issue-proposed-regulations-on-the-new-remittance-transfer-tax-established-under-the-one-big-beautiful-bill'],
   ['CFPB: your rights when you send money abroad', 'https://www.consumerfinance.gov/ask-cfpb/what-is-a-remittance-transfer-and-what-are-my-rights-en-1161/'],
 ];
-export const TAX = ['Don’t pay in cash', 'Since January 1, 2026, the US adds a 1% tax when you pay with cash, a money order or a cashier’s check. Paying from a US bank account or with a US card isn’t taxed.'];
-export const CANCEL = ['You have 30 minutes', 'You can cancel for a full refund within 30 minutes of paying, unless the money has already been picked up or deposited. If something goes wrong, you have 180 days to report it.'];

@@ -26,5 +26,6 @@ The country pages (`site/countries`, D333) use the same kit. `countries.py` has 
 /tmp/bv/bin/python country-screens.py
 /tmp/bv/bin/python countries.py /tmp/countries --tall     # the top of the page, add --draft for a quick look
 /tmp/bv/bin/python countries.py /tmp/countries            # the share picture
+/tmp/bv/bin/python country-things.py /tmp/countries      # the small things on the cards: a bank, a stopwatch, the globes
 /tmp/bv/bin/python export-countries.py /tmp/countries
 ```

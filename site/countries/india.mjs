@@ -1,6 +1,5 @@
 // Send money to India. Survey figures: the lab's copy of the World Bank's file for US to India
 // (public/data/rpw/USA_IND.json in the website repo), every service, % of $200.
-import { CANCEL, TAX } from './template.mjs';
 
 export default {
   slug: 'india',
@@ -25,23 +24,25 @@ export default {
   waysTitle: 'How the money reaches your family',
   waysLead: 'A bank account is usually the cheaper way to receive it. Cash is there when your family needs it.',
   ways: [
-    { title: 'Bank deposit', text: 'The money lands in rupees in a savings account. India’s NEFT system moves payments between banks day and night, every day of the year.', need: ['Full name, as the bank has it', 'Account number', 'IFSC, the bank branch’s 11-character code'] },
-    { title: 'UPI', text: 'Money from abroad can go to a UPI ID, the one your family uses to pay at shops. It lands in the bank account behind it. Not every bank or transfer company offers this yet.', need: ['Their UPI ID', 'A bank that accepts money from abroad on UPI', 'Their OK inside the UPI app'] },
-    { title: 'Cash pickup', text: 'Useful when there’s no bank account. Each pickup transfer can be up to $2,500, one person can take 30 a year, and anything over ₹50,000 has to go into an account instead of being paid in notes.', need: ['Name exactly as on their ID', 'The pickup number you’re given', 'A photo ID at the counter'] },
+    { picture: 'bank', title: 'Bank deposit', text: 'The money lands in rupees in a savings account. India’s NEFT system moves payments between banks day and night, every day of the year.', need: ['Full name, as the bank has it', 'Account number', 'IFSC, the bank branch’s 11-character code'] },
+    { picture: 'wallet-in', title: 'UPI', text: 'Money from abroad can go to a UPI ID, the one your family uses to pay at shops. It lands in the bank account behind it. Not every bank or transfer company offers this yet.', need: ['Their UPI ID', 'A bank that accepts money from abroad on UPI', 'Their OK inside the UPI app'] },
+    { picture: 'pickup', title: 'Cash pickup', text: 'Useful when there’s no bank account. Each pickup transfer can be up to $2,500, one person can take 30 a year, and anything over ₹50,000 has to go into an account instead of being paid in notes.', need: ['Name exactly as on their ID', 'The pickup number you’re given', 'A photo ID at the counter'] },
   ],
   hiddenLead: 'Companies choose their own exchange rate. When it’s a rupee or two below the market’s, the gap is a cost nobody lists.',
   quotes: { sent: 500, pair: [{ fee: 0, rate: 91.2 }, { fee: 3.99, rate: 93.1 }] },
-  before: [
-    TAX,
-    CANCEL,
-    ['Check the account number twice', 'Indian banks credit a transfer by the account number alone. The name isn’t matched, so one wrong digit can pay a stranger.'],
-  ],
-  pictureTitle: 'You’re in good company',
-  picture: [
-    ['$129 billion', 'reached India from abroad in 2024. No country received more.'],
-    ['28%', 'came from the US in the year to March 2024, the largest share of any country.'],
-    ['73.5%', 'of the money sent through transfer companies arrived digitally, not as cash.'],
-  ],
+  check: {
+    picture: 'check-in', title: 'Check the account number twice',
+    text: 'Indian banks credit a transfer by the account number alone. The name isn’t matched.',
+    pair: [['1234 5678 9<mark>01</mark>2', 'Your family'], ['1234 5678 9<mark>10</mark>2', 'A stranger']],
+  },
+  numbers: {
+    title: 'You’re in good company', globe: 'globe-in',
+    total: { value: '$129 billion', text: 'reached India from abroad in 2024. No country received more.' },
+    cards: [
+      { value: '28%', of100: 28, text: 'came from the US in the year to March 2024, the largest share of any country.' },
+      { value: '73.5%', of100: 73.5, text: 'of the money sent through transfer companies arrived digitally, not as cash.' },
+    ],
+  },
   questions: [
     ['What is the cheapest way to send money to India?', 'It changes with the day and the amount, so compare what arrives each time. In the World Bank’s survey, debit cards and bank transfers cost the least, and money sent to a bank account cost less than cash pickup.'],
     ['Can I send money from the US to a UPI ID?', 'Sometimes. India’s payment network lets UPI users receive money from abroad if their bank takes part, and the transfer company has to offer it too. If yours doesn’t, use the account number and IFSC. The money ends up in the same account.'],
@@ -49,7 +50,6 @@ export default {
     ['Is there a limit on what I can send?', 'For cash pickup, yes: $2,500 a transfer and 30 transfers a year for each person. India sets no limit on personal transfers to a bank account, but each company has its own.'],
     ['Why isn’t the rate the one I see on Google?', 'That’s the mid-market rate, the middle of what banks charge each other. Most companies give you a little less and keep the difference. Compare the rupees that arrive, not the rate.'],
   ],
-  limits: 'The survey is an average from 2025, and some of its prices were special offers. It can’t tell you today’s price or how long one transfer will take. Check the company’s final quote before you pay.',
   post: { slug: 'check-before-you-send', title: 'what to check before you send' },
   sources: [
     ['World Bank: money sent home in 2024', 'https://blogs.worldbank.org/en/peoplemove/in-2024--remittance-flows-to-low--and-middle-income-countries-ar'],

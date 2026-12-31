@@ -29,6 +29,12 @@ test('the survey adds up', () => {
   for (const { name, survey: s } of PAGES) assert.ok(Math.abs(s.fee + s.rate - s.total) < 0.015, name);
 });
 
+test('the tax example is right', () => {
+  for (const { path, html } of pages) {
+    assert.match(html, /\$500 paid in cash<\/dt><dd>\$5 tax/, path); // 1% (26 USC 4475)
+  }
+});
+
 test('a search result shows the whole title and description', () => {
   for (const { title, description, h1, name } of PAGES) {
     assert.ok(title.length <= 60, `${title.length}: ${title}`);
@@ -43,7 +49,7 @@ test('no company, no price, no em dash, four or five questions, and every pictur
     assert.equal(words.match(COMPANIES), null, path);
     assert.ok(!/—/.test(words), path);
     assert.ok([4, 5].includes(questionsOf(html).length), path);
-    for (const [, file] of html.matchAll(/\/covers\/(send-money-to-[^" ]+)/g)) assert.ok(existsSync(join(here, 'pictures', file)), file);
+    for (const [, file] of html.matchAll(/\/covers\/((?:send-money-to|thing)-[^" ]+)/g)) assert.ok(existsSync(join(here, 'pictures', file)), file);
     for (const [, slug] of html.matchAll(/href="\/blog\/([^"]+)"/g)) assert.ok(existsSync(join(here, '..', 'blog', `${slug}.html`)), slug);
   }
 });

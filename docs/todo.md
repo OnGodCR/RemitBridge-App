@@ -87,6 +87,7 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 ## Country pages for Google (D333, 2026-12-31)
 
 - [x] India, the Philippines and Mexico built, with sources, as a private preview (2026-12-31).
+- [x] Redesigned after his note on the plain text columns: every fact has a picture now (2026-12-31).
 - [ ] Rahul: say yes to publishing them, and whether they should ever show companies' prices.
 - [ ] Claude, after that yes: the privacy sentence, the switch in `site/countries/index.mjs`, and indexing in Search Console.
 

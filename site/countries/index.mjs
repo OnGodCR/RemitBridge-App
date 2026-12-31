@@ -5,7 +5,7 @@
 //   node build.mjs preview     builds the site with them, to look at
 //
 // To add a country: copy india.mjs, change every fact and its source, add it to PAGES, render its
-// picture (marketing/blog/covers/countries.py), and run node --test site/countries. Only add one
+// pictures (marketing/blog/covers: countries.py for the top, country-things.py for the cards), and run node --test site/countries. Only add one
 // that has current prices from at least three companies in Compare.
 import india from './india.mjs';
 import mexico from './mexico.mjs';

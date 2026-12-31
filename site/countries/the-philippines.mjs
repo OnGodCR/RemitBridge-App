@@ -1,6 +1,5 @@
 // Send money to the Philippines. Survey figures: the lab's copy of the World Bank's file for US to
 // the Philippines (public/data/rpw/USA_PHL.json in the website repo), every service, % of $200.
-import { CANCEL, TAX } from './template.mjs';
 
 export default {
   slug: 'the-philippines',
@@ -25,23 +24,25 @@ export default {
   waysTitle: 'How the money reaches your family',
   waysLead: 'Wallets are more common than bank accounts: 36% of adults have e-money, and 23% have a bank account.',
   ways: [
-    { title: 'Mobile wallet', text: 'The money goes to the phone, ready to spend. To claim a transfer in GCash, the account has to be fully verified, and there are 90 days to do it.', need: ['The cell phone number on the wallet', 'The exact name it’s registered to', 'A fully verified account'] },
-    { title: 'Bank deposit', text: 'Pesos land in a bank account. Your family can move up to ₱50,000 at a time to other banks and wallets with InstaPay, at any hour.', need: ['Full name, as the bank has it', 'Account number', 'The bank’s name'] },
-    { title: 'Cash pickup', text: 'Pawnshops, malls and remittance centers pay out cash across the islands. It’s easy to find, and in the survey it was the most expensive way to receive.', need: ['Name exactly as on their ID', 'The reference number you’re given', 'A valid ID at the counter'] },
+    { picture: 'wallet-ph', title: 'Mobile wallet', text: 'The money goes to the phone, ready to spend. To claim a transfer in GCash, the account has to be fully verified, and there are 90 days to do it.', need: ['The cell phone number on the wallet', 'The exact name it’s registered to', 'A fully verified account'] },
+    { picture: 'bank', title: 'Bank deposit', text: 'Pesos land in a bank account. Your family can move up to ₱50,000 at a time to other banks and wallets with InstaPay, at any hour.', need: ['Full name, as the bank has it', 'Account number', 'The bank’s name'] },
+    { picture: 'pickup', title: 'Cash pickup', text: 'Pawnshops, malls and remittance centers pay out cash across the islands. It’s easy to find, and in the survey it was the most expensive way to receive.', need: ['Name exactly as on their ID', 'The reference number you’re given', 'A valid ID at the counter'] },
   ],
   hiddenLead: 'In the survey, services that charged no fee still took up to $5.90 of every $200 through the exchange rate.',
   quotes: { sent: 500, pair: [{ fee: 0, rate: 62.8 }, { fee: 3.99, rate: 64 }] },
-  before: [
-    TAX,
-    CANCEL,
-    ['Match the name exactly', 'A nickname or a missing middle name can hold up a wallet transfer or a pickup. Copy the name from your family’s ID, or from the app itself.'],
-  ],
-  pictureTitle: 'What it means back home',
-  picture: [
-    ['$35.6 billion', 'was sent home through banks in 2025, a record, and 3.3% more than in 2024.'],
-    ['95%', 'of families who receive money from abroad spend some of it on food and other household needs.'],
-    ['Half', 'of adults had an account of any kind in 2025, so cash pickup still matters.'],
-  ],
+  check: {
+    picture: 'check-ph', title: 'Match the name exactly',
+    text: 'A nickname or a missing middle name can hold up a wallet transfer or a pickup. Copy it from your family’s ID, or from the app itself.',
+    pair: [['Maria Cristina Reyes Santos', 'As on the ID'], ['Tina Santos', 'Can be held up']],
+  },
+  numbers: {
+    title: 'What it means back home', globe: 'globe-ph',
+    total: { value: '$35.6 billion', text: 'was sent home through banks in 2025, a record, and 3.3% more than in 2024.' },
+    cards: [
+      { value: '95%', of100: 95, text: 'of families who receive money from abroad spend some of it on food and other household needs.' },
+      { value: 'Half', of100: 50, text: 'of adults had an account of any kind in 2025, so cash pickup still matters.' },
+    ],
+  },
   questions: [
     ['What is the cheapest way to send money to the Philippines?', 'It changes with the day and the amount, so compare what arrives each time. In the World Bank’s survey, sending to a mobile wallet cost the least on average, though only six services offered it, and paying by debit card beat paying in cash.'],
     ['Can I send money from the US to GCash?', 'Yes, with transfer companies that offer it. The account has to be fully verified, and the name you type has to match the registered name. If your family claims with a reference number, three wrong tries lock it for 24 hours.'],
@@ -49,7 +50,6 @@ export default {
     ['Does a zero-fee transfer cost nothing?', 'Rarely. Five services in the survey charged no fee, and they still took 1.55% on average through a weaker exchange rate. That’s about $3 of every $200.'],
     ['Why isn’t the rate the one I see on Google?', 'That’s the mid-market rate, the middle of what banks charge each other. Most companies give you a little less and keep the difference. Compare the pesos that arrive, not the rate.'],
   ],
-  limits: 'The survey is an average from 2025, and some of its prices were special offers. It can’t tell you today’s price or how long one transfer will take. Check the company’s final quote before you pay.',
   post: { slug: 'nobody-pays-us', title: 'why no company pays us' },
   sources: [
     ['Bangko Sentral ng Pilipinas figures for 2025, in the Manila Bulletin', 'https://mb.com.ph/2026/02/16/filipino-remittances-hit-record-356-billion-in-2025-on-holiday-surge'],

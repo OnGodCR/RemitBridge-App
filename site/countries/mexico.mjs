@@ -1,6 +1,5 @@
 // Send money to Mexico. Survey figures: the lab's copy of the World Bank's file for US to Mexico
 // (public/data/rpw/USA_MEX.json in the website repo), every service, % of $200.
-import { CANCEL, TAX } from './template.mjs';
 
 export default {
   slug: 'mexico',
@@ -25,23 +24,25 @@ export default {
   waysTitle: 'How the money reaches your family',
   waysLead: 'In 2025, for the first time, more of the money went into accounts than was picked up as cash.',
   ways: [
-    { title: 'Bank deposit', text: 'Pesos go straight into an account. Mexico’s SPEI system moves money between banks in moments, at any hour of any day.', need: ['Full name, as the bank has it', 'CLABE, the account’s 18-digit number', 'The bank’s name'] },
-    { title: 'Card or phone number', text: 'An account can also be found by its debit card number, or by a cell phone number linked to it. Not every company takes these, so the CLABE is the safe choice.', need: ['The 16 digits of the debit card, or', 'The 10-digit cell number', 'The bank’s name'] },
-    { title: 'Cash pickup', text: 'Stores and bank branches across Mexico pay out cash. Only the person you name can collect it, and avoiding weekends and holidays helps.', need: ['Name exactly as on their ID', 'The tracking number you’re given', 'An official ID at the counter'] },
+    { picture: 'bank', title: 'Bank deposit', text: 'Pesos go straight into an account. Mexico’s SPEI system moves money between banks in moments, at any hour of any day.', need: ['Full name, as the bank has it', 'CLABE, the account’s 18-digit number', 'The bank’s name'] },
+    { picture: 'card-mx', title: 'Card or phone number', text: 'An account can also be found by its debit card number, or by a cell phone number linked to it. Not every company takes these, so the CLABE is the safe choice.', need: ['The 16 digits of the debit card, or', 'The 10-digit cell number', 'The bank’s name'] },
+    { picture: 'pickup', title: 'Cash pickup', text: 'Stores and bank branches across Mexico pay out cash. Only the person you name can collect it, and avoiding weekends and holidays helps.', need: ['Name exactly as on their ID', 'The tracking number you’re given', 'An official ID at the counter'] },
   ],
   hiddenLead: 'Companies choose their own exchange rate. A few cents less for each dollar is a cost nobody lists.',
   quotes: { sent: 500, pair: [{ fee: 0, rate: 19.4 }, { fee: 3.99, rate: 19.85 }] },
-  before: [
-    TAX,
-    CANCEL,
-    ['Use the CLABE', 'It’s the 18-digit number in your family’s banking app or on a statement. It isn’t the card number, which has 16 digits. Ask for it in writing and read it back.'],
-  ],
-  pictureTitle: 'What it means back home',
-  picture: [
-    ['$61.8 billion', 'reached Mexico in 2025, 4.6% less than the year before.'],
-    ['97%', 'of it came from the US.'],
-    ['$394', 'was the average transfer in 2025, so a few dollars of cost each time adds up.'],
-  ],
+  check: {
+    picture: 'check-mx', title: 'Use the CLABE',
+    text: 'It’s in your family’s banking app or on a statement. Ask for it in writing and read it back.',
+    pair: [['18 digits', 'The CLABE'], ['16 digits', 'That’s the card number']],
+  },
+  numbers: {
+    title: 'What it means back home', globe: 'globe-mx',
+    total: { value: '$61.8 billion', text: 'reached Mexico in 2025, 4.6% less than the year before.' },
+    cards: [
+      { value: '97%', of100: 97, text: 'of it came from the US.' },
+      { value: '$394', picture: 'bills', text: 'was the average transfer in 2025, so a few dollars of cost each time adds up.' },
+    ],
+  },
   questions: [
     ['What is the cheapest way to send money to Mexico?', 'It changes with the day and the amount, so compare what arrives each time. In the World Bank’s survey, paying by debit card cost $6.16 for every $200 on average, against $10.46 in cash and $11.76 by credit card.'],
     ['What is a CLABE?', 'The 18-digit number that identifies a bank account in Mexico, like a routing number and account number in one. Your family can find it in their banking app or on a statement.'],
@@ -49,7 +50,6 @@ export default {
     ['Is cash pickup more expensive than a bank deposit?', 'Barely, in the survey: $8.60 for every $200, against $8.26 to a bank account. How you pay on the US side made a much bigger difference.'],
     ['Does Mexico have its own price comparison?', 'Yes. Profeco, the consumer agency, publishes one in Spanish called <a href="https://qqed.profeco.gob.mx/">Quién es Quién en el Envío de Dinero</a>. It’s worth a look alongside ours.'],
   ],
-  limits: 'The survey is an average from 2025, and some of its prices were special offers. It can’t tell you today’s price or how long one transfer will take. Check the company’s final quote before you pay.',
   post: { slug: 'what-it-costs-in-a-year', title: 'what sending money home costs in a year' },
   sources: [
     ['BBVA Research: money sent to Mexico in 2025', 'https://www.bbvaresearch.com/wp-content/uploads/2026/02/Mexico_Remesas_Cierre_2025.pdf'],
