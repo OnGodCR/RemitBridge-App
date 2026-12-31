@@ -1,6 +1,7 @@
 // node --test marketing/blog/make.test.mjs
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { ahead, checkHolds, fill, loadPrices, pages } from './make.mjs';
@@ -47,8 +48,16 @@ test('every post names its writer and shares its own picture', () => {
   for (const [name, html] of pages()) {
     if (name === 'index.html') continue;
     assert.match(html, /<meta name="author" content="Angad Kochar">/, name);
-    assert.match(html, /<p class="byline">.*<\/span>Angad Kochar<\/span>/, name);
+    assert.match(html, /<p class="byline">.*<span class="who">Angad Kochar</, name);
     const [, share] = html.match(/name="share-image" content="([^"]+)"/);
     assert.ok(existsSync(new URL(`../../site${share}`, import.meta.url)), `${name}: ${share} is missing`);
   }
+});
+
+test('the blog leaves the site\'s header and footer alone, and no two posts share a picture', () => {
+  const css = readFileSync(new URL('../../site/blog.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(css, /(^|[\s,}])(header|footer|body|nav)\b/m);
+  const covers = [...pages()].filter(([name]) => name !== 'index.html').map(([, html]) => html.match(/name="share-image" content="([^"]+)"/)[1]);
+  const seen = new Set(covers.map((path) => createHash('sha256').update(readFileSync(new URL(`../../site${path}`, import.meta.url))).digest('hex')));
+  assert.equal(seen.size, covers.length);
 });

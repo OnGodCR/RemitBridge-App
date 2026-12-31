@@ -3292,7 +3292,7 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **The route Compare is opened on is always offered**, from a rate alert, a saved comparison or anywhere else. If it really has no prices, the screen says so instead of showing another country.
 - **Everything else still follows D190**: the pickers add no other route without prices.
 
-**D324. The blog names its writer and has its own look** (Rahul, 2026-12-31: "Add my name to the blog posts and make them more likely cluely's website in ui")
+**D324. The blog names its writer and has its own look** (the name stands; the look was replaced the same day by D328) (Rahul, 2026-12-31: "Add my name to the blog posts and make them more likely cluely's website in ui")
 
 - **Name:** every post says Angad Kochar, the name the lab's site already uses, on the page and in what search engines read. A round "AK" stands where a photo could go.
 - **Look, taken from Cluely's blog:** a faded glass tile of our logo over the title, one large dark post first, a search box with filters, then a timeline of posts with a tile, the name and the date. Posts sit on a misty tint with a wide picture, a dark "get the app" card and a contents list beside the text. Ours keeps the app's green, our logo and our words. Only `/blog` changed; the rest of the site looks as before. A first version, made before we could open Cluely's site, had serif titles and a painted sky; it was live for under an hour.
@@ -3323,3 +3323,8 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **Old app versions.** Android 1.2.0 reads only the first 10,000 prices to learn which countries to show, so `compare_quotes` lists the main routes first.
 - **Pickers are in alphabetical order**, and the route board lists only the main routes and what people asked for.
 - **Euro receipts lose their price match**, since a receipt names a currency and not a country (the rule in D315).
+
+**D328. The blog looks like the rest of the site, with a different 3D cover on every post** (Rahul, 2026-12-31: "The blog looks awful still; doesn't fit the green background of the rest of the site, moves the header for no reason and each one just has the same image. Make everything look extremely premium"). Replaces the look in D324; the byline stays.
+
+- **Page:** the header, the green light behind it, the type and the footer come from `styles.css`, and `blog.css` may not touch them. The header measures the same on `/`, `/about` and `/blog`, on a computer and a phone. The front page has one big post, then two shelves of large covers; a post has the site's contents list and the home page's own ending. Gone with the old look: Geist, the search box, the filters and `blog.js`. Eighteen posts fit on one page without a search.
+- **Covers:** 18 scenes modeled in code and rendered in Blender, in the style of the house in the trailer, each with its own subject, layout and light. Before this, every post had the same bridge with small changes. Company names are plain letters, never logos; no company's price; and neither side of a comparison looks like the winner.

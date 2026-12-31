@@ -8,7 +8,7 @@
 // No company's price goes on a public page until Wise says yes to that (D321), so prices.json and
 // the posts that need it stay out of this public repo. `held` is how they're previewed.
 //
-// Each post has a picture in site/covers/: add it to covers.mjs and run that before this.
+// Each post has a picture in site/covers/: a 3D scene of its own, made by covers/ (see covers/README.md).
 //
 // A post starts with a JSON comment: title (search result), h1, description, published, kind
 // ("compare" or "app"), related (other posts), and `holds`, the claims its sentences make.
@@ -118,13 +118,13 @@ export function checkHolds(holds, p, name) {
 
 const AUTHOR = 'Angad Kochar';
 const missing = (slug) => {
-  throw new Error(`${slug} has no picture: add it to covers.mjs and run that first`);
+  throw new Error(`${slug} has no picture: add a scene to covers/scenes.py and render it first`);
 };
 
 /** Google cuts a title at about 60 characters and prints the site's name above it anyway. */
 const searchTitle = (title) => (title.length + 14 > 60 ? title : `${title} | RemitBridge`);
 
-/** `cover` is a picture in site/covers/, drawn by covers.mjs. */
+/** `cover` is a picture in site/covers/, rendered by covers/. */
 const shell = ({ title, description, published, modified, cover, main }) => `<!doctype html>
 <html lang="en">
 <!-- Written by marketing/blog/make.mjs. Change the post there, not here. -->
@@ -138,12 +138,11 @@ ${published ? `<meta name="author" content="${AUTHOR}">\n<meta property="article
 <!--HEAD-->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/PlusJakartaSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog.css">
-<script src="/blog.js" defer></script>
 </head>
-<body class="blog${published ? '' : ' front'}">
+<body>
 <header><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>RemitBridge</a><nav><a href="/about">About</a><a href="/lab">Full lab</a><a href="/blog">Blog</a><a href="/support">Support</a><a class="cta" href="/#get">Get the app</a></nav></div></header>
 ${main}
 <!--FOOTER-->
@@ -153,21 +152,13 @@ ${main}
 
 const BADGES = `<div class="badges"><a class="appstore" href="https://apps.apple.com/us/app/remitbridge/id6828251107"><img src="/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a><a class="play" href="https://play.google.com/store/apps/details?id=org.remitbridgelabs.app"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a></div>`;
 
-const TAG = { compare: 'Comparisons', app: 'The app' };
-const shortDate = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-const month = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-const picture = (x, { small = false, eager = false } = {}) => `<img src="/covers/${x.cover}${small ? '-small' : ''}.webp" alt="" width="${small ? 640 : 1600}" height="${small ? 360 : 900}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
-const writer = `<span class="who"><span class="face" aria-hidden="true">${AUTHOR.split(' ').map((w) => w[0]).join('')}</span>${AUTHOR}</span>`;
-const byline = (x) => `<p class="byline">${writer}<span>${x.modified > x.published ? `Updated ${shortDate(x.modified)}, ${x.modified.slice(0, 4)}` : longDate(x.published)}</span><span>${x.minutes} min read</span></p>`;
-const card = (x) => `<li><a href="/blog/${x.slug}">${picture(x, { small: true })}<div><small>${longDate(x.published)} · ${x.minutes} min read</small><b>${x.h1}</b><p>${x.description}</p><span class="tag">${TAG[x.kind]}</span></div></a></li>`;
-const icon = (paths) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
-const ICON = {
-  compare: icon('<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>'),
-  app: icon('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>'),
-};
-const row = (x) => `<li data-kind="${x.kind}"><a href="/blog/${x.slug}"><span class="tile ${x.kind}">${ICON[x.kind]}</span><span class="what"><b>${x.h1}</b><span>${writer}<time datetime="${x.published}">${shortDate(x.published)}</time></span></span></a></li>`;
-const MARK = '<svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17Q24 3 46 17"/><path d="M14 30v-6q10-9 20 0v6"/></svg>';
-const getApp = (line) => `<section class="get"><span class="mark">${MARK}</span><h2>Check it before you send</h2><p>${line}</p>${BADGES}</section>`;
+const TAG = { compare: 'Compared', app: 'The app' };
+const picture = (x, { big = false } = {}) => `<span class="pic"><img src="/covers/${x.cover}${big ? '' : '-small'}.webp" alt="" width="${big ? 1600 : 960}" height="${big ? 900 : 540}"${big ? ' fetchpriority="high"' : ' loading="lazy"'}></span>`;
+const byline = (x, tag = 'p') => `<${tag} class="byline"><span class="face" aria-hidden="true">${AUTHOR.split(' ').map((w) => w[0]).join('')}</span><span class="who">${AUTHOR}<span class="when">${x.modified > x.published ? `Updated ${longDate(x.modified)}` : longDate(x.published)} · ${x.minutes} min read</span></span></${tag}>`;
+const card = (x, big = false) => `<li${big ? ' class="big"' : ''}><a href="/blog/${x.slug}">${picture(x)}<b>${x.h1}</b><small>${AUTHOR} · ${longDate(x.published)}</small></a></li>`;
+const shelf = (name, line, list, big = 0) => `<section class="shelf wrap"><h2>${name}</h2>${line ? `<p class="dek">${line}</p>` : ''}<ul>${list.map((x, i) => card(x, i < big)).join('')}</ul></section>`;
+/** The end of the home page, word for word. */
+const getApp = (line) => `<section class="get"><div class="wrap"><img class="remmy3d" src="/screens/remmy-proud.webp" alt="" width="900" height="881" loading="lazy"><h2>Get more money home.</h2><p>${line}</p>${BADGES}</div></section>`;
 
 /** Every h2 gets an id, and the list beside the text is made from them. */
 function contents(body) {
@@ -177,8 +168,11 @@ function contents(body) {
     list.push(`<li><a href="#${id}">${text}</a></li>`);
     return `<h2 id="${id}">${text}</h2>`;
   });
-  return { html, list: `<nav class="toc" aria-label="On this page"><p>On this page</p><ol>${list.join('')}</ol></nav>` };
+  return { html, list: `<aside class="toc" aria-label="On this page"><p>On this page</p><ol>${list.join('')}</ol></aside>` };
 }
+
+/** Marks the section being read, as docLayout() in site/build.mjs does. */
+const HIGHLIGHT = `<script>(function(){var l=document.querySelectorAll('.toc a');if(!('IntersectionObserver'in window))return;var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){l.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id)})}})},{rootMargin:'-80px 0px -70% 0px'});document.querySelectorAll('.sheet h2[id]').forEach(function(h){o.observe(h)})})()</script>`;
 
 const day = (iso) => iso.slice(0, 10);
 
@@ -212,37 +206,43 @@ export function pages(held) {
   const out = new Map();
   for (const x of posts) {
     const { html, list } = contents(x.body);
-    out.set(`${x.slug}.html`, shell({ ...x, main: `<main class="post">
-<p class="tags"><a class="tag" href="/blog">${TAG[x.kind]}</a></p>
+    out.set(`${x.slug}.html`, shell({ ...x, main: `<main>
+<div class="blog-top post"><div class="wrap">
+<p class="kind"><a href="/blog">${TAG[x.kind]}</a></p>
 <h1>${x.h1}</h1>
-${byline(x)}
 <p class="dek">${x.description}</p>
-<div class="cover">${picture(x, { eager: true })}</div>
-<div class="read">
+${byline(x)}
+${picture(x, { big: true })}
+</div></div>
+<div class="doc wrap post-body">
+${list}
 <article class="sheet">
 ${html}
 </article>
-<aside><div class="try"><p>See what arrives before you send</p><a href="/#get">Get the free app</a></div>${list}</aside>
 </div>
-<section class="more"><p>Other posts</p><h2>Read next</h2><ul>${x.related.map(find).map(card).join('')}</ul></section>
+${shelf('Read next', '', x.related.map(find))}
 ${getApp(`${x.holds ? 'The prices above are from one day. ' : ''}Type your amount and see how much would get there. It’s free, with no ads, and you don’t need an account.`)}
-</main>` }));
+</main>
+${HIGHLIGHT}` }));
   }
   const first = find('check-before-you-send');
-  // Newest first; posts from the same day keep the order in their headers, comparisons before the app.
-  const rest = posts.filter((x) => x !== first).sort((a, b) => b.published.localeCompare(a.published) || b.kind.localeCompare(a.kind) || a.order - b.order);
-  const months = [...Map.groupBy(rest, (x) => month(x.published))];
+  const kind = (name) => posts.filter((x) => x.kind === name && x !== first).sort((a, b) => a.order - b.order);
+  // Rows of three, with the first posts bigger so that no row is left short.
+  const big = (list) => [0, 4, 2][list.length % 3];
+  const [compared, app] = [kind('compare'), kind('app')];
   out.set('index.html', shell({
     title: 'Blog: money transfer apps compared',
     description: 'Honest comparisons of money transfer apps, and how to use RemitBridge to see what arrives before you send.',
     modified: posts.map((x) => x.modified).sort().at(-1),
-    main: `<main class="list">
-<div class="open"><span class="mark ghost">${MARK}</span><h1>Blog</h1><p>Money transfer apps compared, and how to get more of your money home.</p></div>
-<a class="lead" href="/blog/${first.slug}">${picture(first, { eager: true })}<div><p><span class="tag">Start here</span><small>${longDate(first.published)}</small><small>${first.minutes} min read</small></p><h2>${first.h1}</h2><span class="go">Read the post</span></div></a>
-<div class="find" hidden><input type="search" placeholder="Search posts" aria-label="Search posts"><div role="group" aria-label="Show"><button type="button" data-kind="" aria-pressed="true">All</button>${Object.entries(TAG).map(([kind, name]) => `<button type="button" data-kind="${kind}" aria-pressed="false">${ICON[kind]}${name}</button>`).join('')}</div></div>
-${months.map(([name, list]) => `<section><h2>${name}</h2><ul>${list.map(row).join('')}</ul></section>`).join('\n')}
-<p class="none" role="status" hidden>No posts match that.</p>
-<p class="lab">No company here pays us. Looking for our research? It’s on <a href="https://www.remitbridgelabs.org/blog">the lab’s own blog</a>.</p>
+    main: `<main>
+<div class="blog-top index"><div class="wrap">
+<h1>Blog</h1>
+<p class="dek">How to get more of your money home.</p>
+<a class="first" href="/blog/${first.slug}">${picture(first, { big: true })}<div><span class="kind">Start here</span><h2>${first.h1}</h2><p>${first.description}</p>${byline(first)}</div></a>
+</div></div>
+${shelf('Transfer companies, compared.', 'No company here pays us.', compared, big(compared))}
+${shelf('Inside the app.', 'What it does, and how to use it.', app, big(app))}
+<p class="lab-note wrap">Looking for our research? It’s on <a href="https://www.remitbridgelabs.org/blog">the lab’s own blog</a>.</p>
 ${getApp('Pick a country, type an amount, and see how much each company would get there. It’s free, with no ads, and you don’t need an account.')}
 </main>` }));
   return out;
