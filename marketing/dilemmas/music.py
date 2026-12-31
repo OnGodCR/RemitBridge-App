@@ -20,6 +20,15 @@ def tick(t, g=1., f=1900): x = np.arange(int(.09*SR))/SR; put(fx, np.sin(2*np.pi
 def build(t0, t1, chords): m = (t0+t1)/2; pulse(t0, t1, chords, 1., True); band(t0, t1, chords, pno=.75, half=True); band(m, t1, chords[int((m-t0)//(4*BEAT)) % len(chords):]+chords, dr=.8, mar=.6)
 def countdown(back):  # three ticks, a hit, and a chord left hanging
     riser(count-.2, count+3); [(tick(count+k/2, 1. if k % 2 == 0 else .45, 1900 if k % 2 == 0 else 1300)) for k in range(6)]; pulse(count, count+2.95, ['E'], .9, True); boom(count+3, 1.15); chord(count+3, back, 1.2)
+STEADY = None; UNDER, SAD = 14, 0; _grid = []  # a story that calls song() keeps its music at one level the whole way (Rahul, 2026-12-31: a little louder, and the same volume throughout)
+def song(t0, t1, *parts, end=None):  # one tune on one beat from t0 to t1. A part is (when it takes over, its chords, its instruments) and waits for the next half bar
+    global STEADY; STEADY = STEADY or []; STEADY.append((t0, t1)); half = 2*BEAT; at = [t0]+[t0+round((p[0]-t0)/half)*half for p in parts[1:]]+[t1]
+    for (_, chords, kw), a, b in zip(parts, at, at[1:]):
+        if b-a > .1: band(a, b, chords, **{**dict(pick=.9, bs=.7, mar=.6), **kw}); _grid.append((a, b, chords, t0))
+    if end: chord(t1, end, .8)
+def fill(t, k=4, up=True, g=.11):  # a little run on the beat, out of whatever chord is playing
+    a, b, chords, t0 = next(x for x in _grid if x[0]-.2 <= t < x[1]); t = t0+round((t-t0)/(BEAT/4))*BEAT/4; tones = CH[chords[int(max(0, t-a+.01)//(4*BEAT)) % len(chords)]][1]
+    q = [m+12*o for o in (1, 2) for m in tones][1:1+k]; [put(mus, marimba(m, .8), t+i*BEAT/4, g, .2) for i, m in enumerate(q if up else q[::-1])]
 if n == 1:
     band(.05, word(21), ['C', 'G', 'Am', 'F'], pick=.9, bs=.6, mar=.5); band(word(11), word(21), ['Am', 'F'], dr=.5)
     band(word(21)+.1, word(52), ['Am', 'F', 'C', 'G'], pno=.8, half=True, pick=.35); chord(word(52), 'Am', .7)
@@ -55,7 +64,15 @@ if not quietone: w = wave.open(f'work/voice{n}.wav'); v = np.frombuffer(w.readfr
 v = sosfilt(butter(2, 75, 'high', fs=SR, output='sos'), v); vo = np.zeros(len(mus)); vo[:len(v)] = v[:len(vo)]
 env = np.sqrt(np.maximum(0, sosfilt(butter(1, 3.2, 'low', fs=SR, output='sos'), vo**2))); duck = 1-.62*np.clip(env/.045, 0, 1); duck = lpf(np.r_[duck[int(.12*SR):], np.ones(int(.12*SR))], 3, 1)
 rms = lambda x: np.sqrt((x[np.abs(x) > 1e-3]**2).mean()); mus *= .05/rms(mus)*(2.6 if quietone else 1); fx *= .72*(.5 if quietone else np.abs(vo).max())/np.abs(fx).max()
-mix = mus*duck[:, None]+fx*(.4+.6*duck)[:, None]+vo[:, None]; mix = mix[:N]; mix[-int(.5*SR):] *= np.linspace(1, 0, int(.5*SR))[:, None]
+def loud(x, sec=1.2): x = x if x.ndim == 1 else x.mean(1); y = sosfilt(butter(2, 90, 'high', fs=SR, output='sos'), x); y = y+.6*sosfilt(butter(1, 1500, 'high', fs=SR, output='sos'), y); k = int(sec*SR); c = np.cumsum(np.r_[np.zeros(k//2+1), y**2, np.zeros(k-k//2)]); return np.sqrt(np.maximum(c[k:]-c[:-k], 0)/k)[:len(x)]  # how loud it sounds, roughly
+if STEADY:  # no dipping under the words: evened out, a small space cleared where speech sits, then held UNDER dB below the voice. It only steps back between two song()s, for the sad part
+    t = np.arange(len(mus))/SR; talk = loud(vo, .4); talk = np.sqrt((talk[talk > .15*talk.max()]**2).mean()); mus -= .3*np.stack([bp(mus[:, c], 1000, 3500, 1) for c in (0, 1)], 1)
+    for _ in range(3): lv = loud(mus); mus *= np.clip(talk*10**(-UNDER/20)/np.maximum(lv, 1e-6), 0, 12 if _ == 0 else 2)[:, None]
+    on = np.interp(t, *zip(*sorted({p for i, (a, b) in enumerate(STEADY) for p in (((a-.05, SAD), (a+.1, 1)) if i else ((0, 1),))+(((b-.05, 1), (b+.5, SAD)) if i < len(STEADY)-1 else ((b+9, 1),))})))
+    mus *= on[:, None]; bed = mus
+else: bed = mus*duck[:, None]
+mix = bed+fx*(.4+.6*duck)[:, None]+vo[:, None]; mix = mix[:N]; mix[-int((.12 if STEADY else .5)*SR):] *= np.linspace(1, 0, int((.12 if STEADY else .5)*SR))[:, None]
 mix = np.tanh(mix*1.4/np.abs(mix).max())/np.tanh(1.4)*.95
 with wave.open(f'work/mix{n}.wav', 'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((mix*32767).astype(np.int16).tobytes())
-db = lambda x: round(20*np.log10(np.sqrt((x**2).mean())+1e-9), 1); print(n, 'voice/music dB every 5 s:', [(db(vo[i*SR:(i+5)*SR]), db((mus*duck[:, None])[i*SR:(i+5)*SR])) for i in range(0, int(DURATION)-4, 5)])
+db = lambda x: round(float(20*np.log10(np.sqrt((x**2).mean())+1e-9)), 1); print(n, 'voice/music dB every 5 s:', [(db(vo[i*SR:(i+5)*SR]), db(bed[i*SR:(i+5)*SR])) for i in range(0, int(DURATION)-4, 5)])
+if STEADY: print('music as it sounds, dB under the voice, every second:', [round(float(20*np.log10(talk/max(1e-5, loud(bed, 1.)[int((i+.5)*SR)])))) for i in range(int(DURATION))])

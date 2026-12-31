@@ -144,6 +144,7 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [x] Claude: scripts for the long videos to March 15, 2026-12-25 (D255)
 - [ ] Claude: the last long script, "What three months of this taught me", from what really happened (due 2027-03-18)
 - [x] Claude: "I saved the money you sent", "Don't tell your father", "Did it arrive?" and "When are you coming home?", 2026-12-31 (D331)
+- [x] Claude: louder music at one steady volume in those four, 2026-12-31 (D333)
 - [ ] Claude: put those four on the dashboard for his yes (needs the Mac)
 - [ ] Claude: February and March's AI videos and carousels (due 2027-01-24)
 

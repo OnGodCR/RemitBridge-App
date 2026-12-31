@@ -13,6 +13,7 @@ On `main` after 1.4.0 was built, so it needs the next app build. The button behi
 ## 2026-12-31: four AI videos made to be watched, not to teach (D331)
 
 - **"I saved the money you sent" (`2027-01-31-1`), "Don't tell your father" (`2027-02-07-1`), "Did it arrive?" (`2027-02-14-1`) and "When are you coming home?" (`2027-02-21-1`)** are drawn: `story38.js`, `story45.js`, `story52.js` and `story59.js` in `marketing/dilemmas`. Their captions and YouTube titles are in the plan. The finished files are in the project's shared files, not on the dashboard yet: putting them there needs `dashboard.py made` and `live` from the Mac. Not posted or scheduled.
+- **Rahul called the pictures perfect on 2026-12-31** and asked for louder, steadier music. That's done (D333): only the sound changed, and the new files took the place of the old ones under the same names. Left: a yes on the dashboard.
 - **Every AI video through February 25 already has its voice** (recorded December 27 and 28, timings in `cues.js`). From January 28 on they only need drawing. They can now be drawn in the cloud, without the Mac: see `marketing/dilemmas/README.md`.
 - **That's every "Things parents say" video with a recorded voice.** The next ones of that kind start with "You look thin" (February 28) and need Rahul's yes and a recording.
 - **Six new scripts** wait for Rahul's yes in a Claude Doc (linked in the project thread "Make more engaging AI videos"). None is recorded or in the calendar.
