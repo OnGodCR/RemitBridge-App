@@ -121,6 +121,9 @@ const missing = (slug) => {
   throw new Error(`${slug} has no picture: add it to covers.mjs and run that first`);
 };
 
+/** Google cuts a title at about 60 characters and prints the site's name above it anyway. */
+const searchTitle = (title) => (title.length + 14 > 60 ? title : `${title} | RemitBridge`);
+
 /** `cover` is a picture in site/covers/, drawn by covers.mjs. */
 const shell = ({ title, description, published, modified, cover, main }) => `<!doctype html>
 <html lang="en">
@@ -128,7 +131,7 @@ const shell = ({ title, description, published, modified, cover, main }) => `<!d
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} | RemitBridge</title>
+<title>${searchTitle(title)}</title>
 <meta name="description" content="${description}">
 ${published ? `<meta name="author" content="${AUTHOR}">\n<meta property="article:published_time" content="${published}">\n<meta name="share-image" content="/covers/${cover}.jpg">\n` : ''}<meta property="article:modified_time" content="${modified}">
 <meta name="theme-color" content="#ffffff">

@@ -53,6 +53,8 @@ Eighteen pages and an index at app.remitbridgelabs.org/blog (five added 2026-12-
 
 app.remitbridgelabs.org now has a title that says what the app does, a `/how-it-works` page, structured data, an `llms.txt`, a sitemap that lists every page by itself, and a daily note to Bing (`.github/workflows/indexnow.yml`, by hand with "all" after a change to every page). All of it is made by `site/search.mjs`; its opening comment says what a new page needs. Tests: `node --test site/search.test.mjs`. Both sitemaps are in Search Console, read without errors on 2026-12-31 (22 and 49 pages). Google reads them again by itself.
 
+**Checked again 2026-12-31:** a blog title too long for Google drops "| RemitBridge" (`searchTitle` in `marketing/blog/make.mjs`), and the newer posts are linked from more of the older ones. When a new post goes up, put it in `related` of two older ones.
+
 ## 2026-12-31: version 1.3.0 is live on iPhone, Google Play waits for its file (D319)
 
 **Apple:** 1.3.0 (21) was sent for review 2026-12-29, 4:43 am Pacific, and was live on the App Store by 2026-12-30 (seen on its public page). **Google Play:** 18 (1.3.0) is built, and the release draft (name and notes) and the new description are saved. Left: Rahul drags the .aab in, because Claude's browser tools stop at 10 MB, then it goes for review.
