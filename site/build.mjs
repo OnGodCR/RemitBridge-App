@@ -6,8 +6,8 @@
 //
 //   node build.mjs        writes dist/
 //   node build.mjs check  only checks the config and the pages, writes nothing
-//   node build.mjs preview  dist/ with the country pages too, which a normal build leaves out
-//                           until countries/index.mjs says LIVE (D333)
+//   node build.mjs preview  dist/ with the country pages even if countries/index.mjs has
+//                           LIVE false, which takes them off the site (D336)
 //
 // In a page:
 //   <!--HEAD-->                  Meta's domain verification tag, when the value is set, the

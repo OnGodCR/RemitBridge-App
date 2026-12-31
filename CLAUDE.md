@@ -309,8 +309,8 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **Blog on the app's site (D321, 2026-12-29):** promotional posts and comparison pages at app.remitbridgelabs.org/blog, written in
       `marketing/blog/posts/`. No informational posts there yet (Rahul). Left: Wise's yes, then the comparison pages with prices.
 
-- [ ] **Country pages for Google (D333, 2026-12-31):** India, the Philippines and Mexico, built in `site/countries/` and held. Left: Rahul's yes, then the
-      steps in `HANDOFF.md`.
+- [ ] **Country pages for Google (D336, 2026-12-31):** India, the Philippines and Mexico are live at `/send-money-to-<country>`, from `site/countries/`.
+      Left: Google's indexing requests (its daily limit was used up that day), and a look on a real phone.
 
 - [ ] **Product Hunt launch video (D325, 2026-12-31):** a 20-second draft, made by `marketing/launch-video/`. Left: a yes, then a link on the launch page.
 

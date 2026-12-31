@@ -6,13 +6,12 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
-## 2026-12-31: country pages, built and held (D333)
+## 2026-12-31: country pages, live (D336)
 
-India, the Philippines and Mexico, in `site/countries/`. **Not live:** `LIVE` in `index.mjs` is false. Look with `node site/build.mjs preview`, then open `site/dist/send-money-to-india.html` from any local web server. Checked at widths from 320 to 1920, without script, and on a slowed-down phone; not on a real phone.
-To publish, after Rahul's yes:
-1. Say in `site/privacy.html` that taps on the store buttons are counted by page, and change its date. Signed-in people are then asked to accept the new version in the app.
-2. Set `LIVE` to true, run `node --test site/countries/countries.test.mjs` and `node site/build.mjs`, and push. The footer links and the sitemap follow by themselves.
-3. In Search Console, inspect each address and press Request indexing.
+India, the Philippines and Mexico, in `site/countries/`, at app.remitbridgelabs.org/send-money-to-india, /send-money-to-the-philippines and /send-money-to-mexico. The footer links and the sitemap follow `PAGES` by themselves. `LIVE` in `index.mjs` takes them all off again. Checked at widths from 320 to 1920, without script, and on a slowed-down phone; not on a real phone.
+- **The privacy policy changed the same day** to say store button taps are counted. The app carries its own copy (`mobile/src/content/legal.json`), so signed-in people are asked to agree again when they get the next app build.
+- **Taps** are `store_tapped` rows in `events`, with the page and the store.
+- **Left:** press Request indexing for each address in Search Console once Google's daily limit resets.
 Prices would go in `pricesSection()` in `template.mjs`, which lists the rules. To add a country, see the top of `index.mjs`.
 
 ## 2026-12-31: provider links open the page for the route (D332)
