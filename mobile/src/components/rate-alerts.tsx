@@ -14,7 +14,7 @@ import { announce } from '@/lib/announce';
 import { money } from '@/lib/format';
 import { openCompare } from '@/lib/open-compare';
 import { deleteAlert, fetchAlerts, type RateAlert } from '@/lib/rate-alerts';
-import { ROUTES } from '@/lib/routes';
+import { routeById } from '@/lib/routes';
 
 /**
  * The rate alerts turned on from Compare (D113), on the Saved screen: each opens Compare on
@@ -57,7 +57,7 @@ export function RateAlerts() {
   return (
     <ListGroup title={a.yours}>
       {alerts.map((x) => {
-        const route = ROUTES.find((r) => r.id === x.route_id);
+        const route = routeById(x.route_id);
         const code = x.route_id.split('-')[1] ?? '';
         const amount = money(x.send_amount, route?.sendCurrency ?? 'USD').replace('.00', '');
         const name =

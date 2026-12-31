@@ -20,7 +20,7 @@ import { countryIn, useCopy } from '@/i18n';
 import { money, moneySpoken, pct } from '@/lib/format';
 import { openPage, writeToUs } from '@/lib/links';
 import { atAmount, fetchProviderWebsite, fetchQuote, type LatestQuote } from '@/lib/quotes';
-import { DELIVERY_LABELS, ROUTES } from '@/lib/routes';
+import { DELIVERY_LABELS, routeById } from '@/lib/routes';
 import { noteResult } from '@/lib/rate-app';
 import { track } from '@/lib/track';
 
@@ -86,7 +86,7 @@ export default function QuoteDetail() {
   }
 
   const q = quote;
-  const route = ROUTES.find((r) => r.id === q.route_id);
+  const route = routeById(q.route_id);
   // A live rate can beat the daily reference rate, and then the total can go below zero.
   const beatsMid = q.total_cost - q.fee - q.pickup_charge / q.mid_market_rate < 0;
   const site = website?.id === id ? website.value : undefined;

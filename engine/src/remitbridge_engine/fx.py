@@ -128,22 +128,23 @@ def _pct(a: float, b: float) -> float:
 
 
 async def fetch_mid_market(
-    base: str, quotes: list[str], client: httpx.AsyncClient | None = None
+    base: str, quotes: list[str], client: httpx.AsyncClient | None = None, *, ask_wise: bool = True
 ) -> dict[str, MidMarketRate | FxUnavailable]:
-    """One entry per quote currency: a cross-checked rate, or the reason there isn't one."""
+    """One entry per quote currency: a cross-checked rate, or the reason there isn't one.
+    `ask_wise` off for prices that carry Wise's rate already: no need to ask it again."""
     own = client is None
     client = client or httpx.AsyncClient(
         timeout=REQUEST_TIMEOUT_S, headers={"User-Agent": USER_AGENT}
     )
     try:
-        return await _cross_check(client, base, quotes)
+        return await _cross_check(client, base, quotes, ask_wise)
     finally:
         if own:
             await client.aclose()
 
 
 async def _cross_check(
-    client: httpx.AsyncClient, base: str, quotes: list[str]
+    client: httpx.AsyncClient, base: str, quotes: list[str], ask_wise: bool
 ) -> dict[str, MidMarketRate | FxUnavailable]:
     ref, chk = await asyncio.gather(
         _frankfurter(client, base, quotes), _er_api(client, base, quotes),
@@ -169,7 +170,7 @@ async def _cross_check(
         if disagreement > FX_MAX_DISAGREEMENT_PCT:
             # Asked one pair at a time, and only for pairs in dispute, so Wise sees a handful
             # of requests a run at most.
-            wise_rate = await _wise_mid(client, base, q)
+            wise_rate = await _wise_mid(client, base, q) if ask_wise else None
             sides = [("Frankfurter", ref_rate, ref_date), ("open.er-api", chk_rate, chk_date)]
             agree = [s for s in sides if wise_rate is not None and _pct(s[1], wise_rate) <= FX_MAX_DISAGREEMENT_PCT]
             if len(agree) != 1:

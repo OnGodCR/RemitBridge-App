@@ -47,15 +47,28 @@ def mid_market_rows(rate: MidMarketRate) -> list[dict[str, Any]]:
     ]
 
 
+PAGE = 1000  # rows read or written in one request
+
+
+def _by_price(rows: list[dict]) -> dict[tuple[str, float, str], list[float]]:
+    out: dict[tuple[str, float, str], list[float]] = {}
+    for q in rows:
+        key = (q["route_id"], float(q["send_amount"]), str(q["delivery_method"]))
+        out.setdefault(key, []).append(float(q["total_cost_pct"]))
+    return out
+
+
 class Store(Protocol):
     async def create_run(self, adapter_id: str, adapter_version: str, strategy: str) -> str: ...
     async def finish_run(self, run_id: str, **fields: Any) -> None: ...
     async def save_quotes(self, quotes: list[Quote]) -> None: ...
     async def save_mid_market(self, rates: list[MidMarketRate]) -> None: ...
-    async def recent_total_cost_pct(
-        self, provider_id: str, route_id: str, send_amount: float,
-        delivery_method: str, since: datetime,
-    ) -> list[float]: ...
+    async def recent_total_costs(
+        self, provider_id: str, since: datetime,
+    ) -> dict[tuple[str, float, str], list[float]]:
+        """A provider's published total costs by (route, amount, delivery method)."""
+        ...
+    async def prune_quiet_routes(self) -> None: ...
     async def published_manual_keys(self) -> set[str]: ...
     async def mid_market_near(self, base: str, quote: str, at: datetime) -> MidMarketRate | None: ...
     async def get_adapter_state(self, adapter_id: str) -> dict[str, Any]: ...
@@ -120,14 +133,16 @@ class LocalStore:
             self.data["mid_market"].extend(mid_market_rows(r))
         self._flush()
 
-    async def recent_total_cost_pct(self, provider_id, route_id, send_amount, delivery_method, since):
-        return [
-            q["total_cost_pct"] for q in self.data["quotes"].values()
-            if q["provider_id"] == provider_id and q["route_id"] == route_id
-            and q["send_amount"] == send_amount and q["delivery_method"] == delivery_method
+    async def recent_total_costs(self, provider_id, since):
+        return _by_price([
+            q for q in self.data["quotes"].values()
+            if q["provider_id"] == provider_id
             and q["validation_status"] == ValidationStatus.PUBLISHED
             and datetime.fromisoformat(q["captured_at"]) >= since
-        ]
+        ])
+
+    async def prune_quiet_routes(self) -> None:
+        pass
 
     async def published_manual_keys(self) -> set[str]:
         return {k for k, q in self.data["quotes"].items()
@@ -207,27 +222,38 @@ class SupabaseStore:
         r.raise_for_status()
 
     async def save_quotes(self, quotes: list[Quote]) -> None:
-        if quotes:
-            await self._post("quotes", [quote_row(q) for q in quotes], upsert_on="dedupe_key")
+        for i in range(0, len(quotes), PAGE):
+            await self._post("quotes", [quote_row(q) for q in quotes[i:i + PAGE]], upsert_on="dedupe_key")
 
     async def save_mid_market(self, rates: list[MidMarketRate]) -> None:
         rows = [row for r in rates for row in mid_market_rows(r)]
-        if rows:
-            await self._post("mid_market_rates", rows)
+        for i in range(0, len(rows), PAGE):
+            await self._post("mid_market_rates", rows[i:i + PAGE])
 
-    async def recent_total_cost_pct(self, provider_id, route_id, send_amount, delivery_method, since):
-        r = await self.client.get(
-            f"{self.rest}/quotes",
-            params={
-                "select": "total_cost_pct",
-                "provider_id": f"eq.{provider_id}", "route_id": f"eq.{route_id}",
-                "send_amount": f"eq.{send_amount}", "delivery_method": f"eq.{delivery_method}",
-                "validation_status": "eq.published", "captured_at": f"gte.{since.isoformat()}",
-            },
-            headers=self.headers,
-        )
-        r.raise_for_status()
-        return [row["total_cost_pct"] for row in r.json()]
+    async def recent_total_costs(self, provider_id, since):
+        rows: list[dict] = []
+        while True:
+            r = await self.client.get(
+                f"{self.rest}/quotes",
+                params={
+                    "select": "route_id,send_amount,delivery_method,total_cost_pct",
+                    "provider_id": f"eq.{provider_id}", "validation_status": "eq.published",
+                    "captured_at": f"gte.{since.isoformat()}",
+                    "order": "id", "limit": PAGE, "offset": len(rows),
+                },
+                headers=self.headers,
+            )
+            r.raise_for_status()
+            page = r.json()
+            rows += page
+            if len(page) < PAGE:
+                return _by_price(rows)
+
+    async def prune_quiet_routes(self) -> None:
+        """Old prices on tier 4 routes (D327). Never costs a run anything if it fails."""
+        r = await self.client.post(f"{self.rest}/rpc/prune_quiet_routes", json={}, headers=self.headers)
+        print(f"old prices removed from quiet routes: {r.text}" if r.is_success
+              else f"old prices not removed: HTTP {r.status_code}")
 
     async def published_manual_keys(self) -> set[str]:
         keys: set[str] = set()

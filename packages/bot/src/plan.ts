@@ -6,15 +6,13 @@
  */
 import {
   checkedAmountFor,
+  maxAmount,
+  routeById,
   routeFor,
-  ROUTES,
   type DeliveryMethod,
   type Route,
 } from '../../../mobile/src/lib/routes.ts'
 import type { Command, Language } from './parse.ts'
-
-/** The app's limit too (Compare's MAX_AMOUNT). */
-export const MAX_AMOUNT = 50000
 
 export interface State {
   language: Language
@@ -33,7 +31,7 @@ export type Say =
   | { key: 'askCountry'; amount: number }
   | { key: 'askBoth' }
   | { key: 'askRequestCountry' }
-  | { key: 'tooMuch' }
+  | { key: 'tooMuch'; currency: string }
   | { key: 'notCovered'; from: string; to: string }
   | { key: 'methodUnavailable'; method: DeliveryMethod; route: Route }
   | { key: 'language'; language: Language }
@@ -80,7 +78,7 @@ export function plan(cmd: Command, state: State): { action: Action; state: Parti
     case 'forget':
       return { action: { type: 'forget' }, state: {} }
     case 'why': {
-      const route = ROUTES.find((r) => r.id === state.lastRoute) ?? null
+      const route = routeById(state.lastRoute) ?? null
       return { action: { type: 'why', route, method: route ? state.lastMethod : null }, state: {} }
     }
     case 'yes': {
@@ -100,7 +98,7 @@ export function plan(cmd: Command, state: State): { action: Action; state: Parti
       // Where to: said now; or implied by UPI, which only India has; or the last route.
       let to = cmd.to
       if (!to && cmd.method === 'upi') to = 'IN'
-      const last = ROUTES.find((r) => r.id === state.lastRoute)
+      const last = routeById(state.lastRoute)
       if (!to && last && last.id.startsWith(`${from.toLowerCase()}-`)) to = last.id.split('-')[1].toUpperCase()
       if (!to) return say(cmd.amount ? { key: 'askCountry', amount: cmd.amount } : { key: 'askBoth' })
 
@@ -112,7 +110,7 @@ export function plan(cmd: Command, state: State): { action: Action; state: Parti
       if (!cmd.amount) {
         return say({ key: 'askAmount', to }, { lastRoute: route.id, lastMethod: cmd.method ?? null })
       }
-      if (cmd.amount > MAX_AMOUNT) return say({ key: 'tooMuch' })
+      if (cmd.amount > maxAmount(route.sendCurrency)) return say({ key: 'tooMuch', currency: route.sendCurrency })
 
       const kept = state.lastRoute === route.id && state.lastMethod && route.deliveryMethods.includes(state.lastMethod)
       const method = cmd.method ?? (kept ? state.lastMethod! : route.deliveryMethods[0])

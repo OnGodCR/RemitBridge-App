@@ -31,8 +31,8 @@ class RouteConfig:
     receive_currency: str
     tier: int
     delivery_methods: tuple[DeliveryMethod, ...]
-    # Lighter settings for a quieter route (D314): fewer amounts, always a subset of
-    # AMOUNT_GRID, and Wise asked no more often than this. 0 means every run. Prices leave
+    # Lighter settings for a quieter route (D314): fewer amounts, the ones that fit the
+    # sending currency (see _AMOUNTS), and Wise asked no more often than this. 0 means every run. Prices leave
     # Compare at 48 hours, so nothing above about 20 hours.
     amounts: tuple[int, ...] = AMOUNT_GRID
     refresh_every_s: int = 0
@@ -132,7 +132,78 @@ TIER3_ROUTES: tuple[RouteConfig, ...] = tuple(
     for (send, paid), receivers in _TIER3.items()
     for country, currency in receivers
 )
-ALL_ROUTES: tuple[RouteConfig, ...] = TIER1_ROUTES + TIER2_ROUTES + TIER3_ROUTES
+
+# Tier 4 (D327, 2026-12-31): everything else Wise prices, one line per group of sending
+# countries, then where they can send. The same lines are in mobile/src/lib/routes.ts, and
+# tests/test_routes.py keeps the two alike. Countries that share a currency share one request,
+# so the 21 euro countries cost what one does. A pair already in an earlier tier, or with the
+# same currency on both sides, is skipped.
+_EURO = "AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK"
+_WORLD = (
+    "US CA GB AU NZ IN MX PH VN CN GT HN DO ET KE PK BD KR UA CO PE NI JM HT BR GH NP LK EG UG PL RO CZ HU RS AL "
+    "CH SE NO DK TR GE IL AE JP SG HK MY TH ID FJ MA TN ZA TZ RW ZM CR AR CL UY PY BO " + _EURO
+)
+# The euro countries people could already send from in D315.
+EURO_SENDERS_FIRST = ("DE", "ES", "FR", "IT")
+_TIER4: tuple[tuple[str, str], ...] = (
+    ("US", "AM AO AZ BB BH BN BS CV DZ GM GN GY IS KG KH KW LA MN MU MV MW MZ NA OM PG QA SA SB SC SR TO TT VU WS " + _EURO),
+    ("CA GB AU " + _EURO, _WORLD),
+    ("SG", "US CA GB AU NZ JP HK KR TH LK NP PK CH " + _EURO),
+    ("NZ", "US CA GB AU CN VN LK NP PK ID TH MY SG JP ZA KR " + _EURO),
+    ("HK", "US CA GB AU NZ IN ID CN TH VN PK BD NP LK SG MY JP KR " + _EURO),
+    ("CH", "US GB IN PH LK PK BD VN TH TR RS AL BR CO DO PE KE GH MA TN PL RO HU CZ UA " + _EURO),
+    ("SE", "US GB NO DK IN PH TH VN PK BD LK KE ET UG GH TR PL RO RS " + _EURO),
+    ("NO", "US GB SE DK IN PH TH VN PK LK KE ET UG GH TR PL RO " + _EURO),
+    ("DK", "US GB SE NO IN PH TH VN PK LK KE UG GH TR PL RO " + _EURO),
+    ("AE", "US CA GB AU IN PH PK BD NP LK EG KE UG ET GH ID TH VN CN MA ZA TR " + _EURO),
+    ("JP", "US CA GB AU PH VN CN NP ID IN KR TH LK BD PK BR PE " + _EURO),
+    ("MY", "US GB AU SG ID IN BD NP PH PK LK VN TH CN " + _EURO),
+    ("PL", "US GB UA IN VN GE TR " + _EURO),
+    ("RO", "US GB IN NP LK PH TR " + _EURO),
+    ("CZ", "US GB UA VN IN PL PH " + _EURO),
+    ("HU", "US GB UA IN VN RO RS " + _EURO),
+    ("BR", "US GB CO BO PE PY AR IN CN JP " + _EURO),
+    ("MX", "US CA GB GT HN CO IN " + _EURO),
+    ("PH", "US CA GB AU IN SG JP AE " + _EURO),
+)
+_TIER4_CURRENCY: dict[str, str] = (
+    dict.fromkeys(_EURO.split(), "EUR")
+    | {r.receive_country: r.receive_currency for r in TIER1_ROUTES + TIER2_ROUTES + TIER3_ROUTES}
+    | {
+        "US": "USD", "AM": "AMD", "AO": "AOA", "AZ": "AZN", "BB": "BBD", "BH": "BHD", "BN": "BND",
+        "BS": "BSD", "CV": "CVE", "DZ": "DZD", "GM": "GMD", "GN": "GNF", "GY": "GYD", "IS": "ISK",
+        "KG": "KGS", "KH": "KHR", "KW": "KWD", "LA": "LAK", "MN": "MNT", "MU": "MUR", "MV": "MVR",
+        "MW": "MWK", "MZ": "MZN", "NA": "NAD", "OM": "OMR", "PG": "PGK", "QA": "QAR", "SA": "SAR",
+        "SB": "SBD", "SC": "SCR", "SR": "SRD", "TO": "TOP", "TT": "TTD", "VU": "VUV", "WS": "WST",
+    }
+)
+# Amounts that mean something in the currency: 500 yen is about 3 dollars. Two for the
+# currencies most people here send, one for the rest. Mirrors AMOUNTS_IN in routes.ts.
+_AMOUNTS: dict[str, tuple[int, ...]] = {
+    "HKD": (2000,), "AED": (2000,), "MYR": (2000,), "PLN": (2000,), "RON": (2000,), "BRL": (2000,),
+    "SEK": (5000,), "NOK": (5000,), "DKK": (5000,), "MXN": (5000,), "CZK": (10000,),
+    "PHP": (20000,), "JPY": (50000,), "HUF": (200000,),
+}
+
+
+def _tier4() -> tuple[RouteConfig, ...]:
+    seen = {r.id for r in TIER1_ROUTES + TIER2_ROUTES + TIER3_ROUTES}
+    out = []
+    for senders, receivers in _TIER4:
+        for send in senders.split():
+            for to in receivers.split():
+                paid, got = _TIER4_CURRENCY[send], _TIER4_CURRENCY[to]
+                if paid == got or f"{send}-{to}".lower() in seen:
+                    continue
+                out.append(RouteConfig(
+                    send, paid, to, got, 4, (DeliveryMethod.BANK_DEPOSIT,),
+                    amounts=_AMOUNTS.get(paid, (500, 2000)), refresh_every_s=20 * 60 * 60,
+                ))
+    return tuple(out)
+
+
+TIER4_ROUTES = _tier4()
+ALL_ROUTES: tuple[RouteConfig, ...] = TIER1_ROUTES + TIER2_ROUTES + TIER3_ROUTES + TIER4_ROUTES
 ROUTES_BY_ID = {r.id: r for r in ALL_ROUTES}
 
 # --- Conduct (PRD 9.12) --------------------------------------------------------------
@@ -198,6 +269,7 @@ WISE_ESTIMATES_EVERY_S = 10 * 60 * 60
 # live rate for every answer, but reads a bank's markup only about once a week (Chase was 6 days
 # old, Wells Fargo 4, on 2026-12-29). Banks change theirs rarely; everyone else gets two days.
 WISE_ESTIMATE_MAX_AGE_S = {"bank": 10 * 24 * 60 * 60}
-# At 5 seconds apart, 25 minutes. When more routes are due than fit, the ones waiting longest
-# go first and the rest wait for the next run.
-WISE_MAX_REQUESTS_PER_RUN = 300
+# At 5 seconds apart, 42 minutes. The busiest routes (asked every run) come first; when more of
+# the once-a-day ones are due than fit, the ones waiting longest go and the rest wait for the
+# next run. About 1,250 of those a day plus 130 a run, over the two to four runs GitHub starts.
+WISE_MAX_REQUESTS_PER_RUN = 500

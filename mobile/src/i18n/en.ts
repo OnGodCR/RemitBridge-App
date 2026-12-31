@@ -260,6 +260,8 @@ export const en = {
     offlineNothing: 'You’re offline, and nothing is saved for this yet.',
     summary: (low: string, high: string) => `${low} to ${high} arrives, depending on the provider.`,
     mostToFamily: 'RemitBridge choice',
+    onlyOne: (company: string) =>
+      `Only ${company} has a checked price here, so there’s nothing to compare it with yet.`,
     promotion: 'Promotion',
     firstTransferOffers: 'First-transfer offers',
     olderPrices: 'Older prices',

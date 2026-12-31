@@ -9,7 +9,7 @@
 import { computeTransferCost } from '../../formula/src/index.ts'
 import { money } from '../../../mobile/src/lib/format.ts'
 import type { DeliveryMethod, Route } from '../../../mobile/src/lib/routes.ts'
-import { DELIVERY_LABELS } from '../../../mobile/src/lib/routes.ts'
+import { DELIVERY_LABELS, maxAmount, usualAmount } from '../../../mobile/src/lib/routes.ts'
 import { RECEIVING, SENDING } from '../../../mobile/src/lib/countries.ts'
 import type { Language } from './parse.ts'
 import type { Say } from './plan.ts'
@@ -141,7 +141,7 @@ export function formatCompare(
     const cost = `${q.total_cost_pct.toFixed(1)}%`
     const costText = i === 0 ? (lang === 'hi' ? `कुल लागत ${cost}` : `${cost} total cost`) : cost
     const arrives = lang === 'hi' ? 'पहुँचेंगे' : 'arrives'
-    return `${i + 1}. ${q.provider_name}: ${got} ${arrives} · ${costText}${q.delivery_time ? ` · ${q.delivery_time}` : ''}`
+    return `${standing.length > 1 ? `${i + 1}. ` : ''}${q.provider_name}: ${got} ${arrives} · ${costText}${q.delivery_time ? ` · ${q.delivery_time}` : ''}`
   })
 
   const out = [head]
@@ -153,6 +153,14 @@ export function formatCompare(
     )
   }
   out.push('', ...lines, '')
+  // One company is a price, not a comparison (D327).
+  if (standing.length === 1) {
+    out.push(
+      lang === 'hi'
+        ? `यहाँ सिर्फ़ ${standing[0].provider_name} की कीमत जाँची गई है, इसलिए अभी तुलना नहीं हो सकती।`
+        : `Only ${standing[0].provider_name} has a checked price here, so there's nothing to compare it with yet.`,
+    )
+  }
   if (promotions > 0) {
     out.push(
       lang === 'hi'
@@ -168,8 +176,8 @@ export function formatCompare(
 }
 
 /**
- * WHY (PRD 5.8): the hidden markup, explained on the last route with its best price at $500
- * when there is one. The amount is the $500 example, never one the person typed, since the
+ * WHY (PRD 5.8): the hidden markup, explained on the last route with its best price at the
+ * usual amount ($500, say) when there is one. The amount is that example, never one the person typed, since the
  * bot doesn't keep amounts. With no prices, a plainly hypothetical example.
  */
 export function formatWhy(lang: Language, p: { route: Route | null; top: QuoteRow | null }): string {
@@ -184,8 +192,9 @@ export function formatWhy(lang: Language, p: { route: Route | null; top: QuoteRo
   }
   const q = p.top
   const to = countryIn(lang, p.route.id.split('-')[1].toUpperCase())
+  const amount = usualAmount(p.route.sendCurrency)
   const cost = computeTransferCost({
-    sent: 500,
+    sent: amount,
     fee: Number(q.fee),
     quotedRate: Number(q.offered_rate),
     midRate: Number(q.mid_market_rate),
@@ -196,7 +205,7 @@ export function formatWhy(lang: Language, p: { route: Route | null; top: QuoteRo
   const theirs = per(Number(q.offered_rate))
   const kept = money(Math.max(0, cost.markupCost), p.route.sendCurrency)
   const one = money(1, p.route.sendCurrency).replace(/\.00$/, '')
-  const example = money(500, p.route.sendCurrency).replace(/\.00$/, '')
+  const example = money(amount, p.route.sendCurrency).replace(/\.00$/, '')
   if (lang === 'hi') {
     return `${example} ${to} भेजने पर बाकी पैसा कहाँ जाता है:\n\nफ़ीस वह लागत है जो आपको दिखती है। दूसरी लागत एक्सचेंज रेट में छिपी होती है। मिड-मार्केट रेट पर ${one} = ${mid} है, वही रेट जिस पर बैंक आपस में लेन-देन करते हैं। ${q.provider_name} ${theirs} देता है, यानी ${example} में से लगभग ${kept} उसके पास रह जाते हैं, फ़ीस के अलावा।\n\n${closing}`
   }
@@ -229,8 +238,10 @@ export function formatSay(lang: Language, s: Say): string {
       return hi ? 'कितने पैसे, और किस देश में? जैसे: 500 to Mexico' : 'How much, and to which country? For example: 500 to Mexico'
     case 'askRequestCountry':
       return hi ? 'कौन सा देश जोड़ें? जैसे: REQUEST NEPAL' : 'Which country should we add? For example: REQUEST NEPAL'
-    case 'tooMuch':
-      return hi ? 'हम $50,000 तक की रकम जाँचते हैं। कम रकम लिखें।' : 'We check amounts up to $50,000. Try a smaller amount.'
+    case 'tooMuch': {
+      const most = money(maxAmount(s.currency), s.currency).replace(/\.00$/, '')
+      return hi ? `हम ${most} तक की रकम जाँचते हैं। कम रकम लिखें।` : `We check amounts up to ${most}. Try a smaller amount.`
+    }
     case 'notCovered': {
       const from = countryIn(lang, s.from)
       const to = countryIn(lang, s.to)

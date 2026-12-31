@@ -87,8 +87,9 @@ async def _run(args) -> int:
                     print(f"{adapter.meta.adapter_id}: crashed: {e!r}", file=sys.stderr)
                     reports.append(None)
                 if isinstance(adapter, WiseAdapter):
-                    await _mark(store, "asked", {q.route_id for q in adapter.answers})
+                    await _mark(store, "asked", adapter.asked)
                     estimates = await _run_estimates(adapter, store, archive, http)
+            await store.prune_quiet_routes()
         finally:
             await http.aclose()
     for r in reports + estimates:
@@ -143,7 +144,8 @@ async def _run_estimates(wise: WiseAdapter, store, archive, http: PoliteClient) 
                 await store.add_provider(a.meta.provider_id, a.meta.provider_name, a.meta.provider_type)
                 print(f"wise estimates: new provider {a.meta.provider_name} ({a.meta.provider_id})")
         # One set of mid-market rates for all of them, rather than one lookup each.
-        rates = await mid_rates_for({(r.send_currency, r.receive_currency) for a in due for r in a.requests()})
+        rates = await mid_rates_for({(r.send_currency, r.receive_currency) for a in due for r in a.requests()},
+                                    ask_wise=False)
         await store.save_mid_market([m for m in rates.values() if isinstance(m, MidMarketRate)])
     except Exception as e:  # noqa: BLE001 - never costs Wise's own prices or the next adapter
         print(f"wise estimates: crashed: {e!r}", file=sys.stderr)

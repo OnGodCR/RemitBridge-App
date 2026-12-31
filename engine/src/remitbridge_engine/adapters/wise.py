@@ -22,12 +22,11 @@ import hashlib
 import json
 import math
 import re
-from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
 from ..config import ROUTES_BY_ID, WISE_MAX_REQUESTS_PER_RUN
 from ..fx import wise_live_mid
-from ..http import PoliteClient
+from ..http import AdapterError, PoliteClient
 from ..models import DeliveryMethod, ParsedQuote, QuoteRequest, RawResponse, Source, Strategy
 from .base import Adapter, AdapterMeta, RouteSupport, _shape
 
@@ -55,8 +54,8 @@ class WiseAdapter(Adapter):
             "\"The current documentation is correct and you can use it. If you are a "
             "considerate user it shouldn't be a problem.\""
         ),
-        # Considerate: one request at a time, well spaced. 130 requests a run (26 routes, 5
-        # amounts), about 11 minutes at this spacing, 4 runs a day (D158; it was 20 a run).
+        # Considerate: one request at a time, well spaced, never more than
+        # WISE_MAX_REQUESTS_PER_RUN (500, D327; it was 300, and 20 at first).
         min_delay_s=5.0,
     )
     source = Source.API
@@ -64,25 +63,27 @@ class WiseAdapter(Adapter):
 
     def __init__(self) -> None:
         self.due: set[str] | None = None  # this run's routes; None means every route (see plan)
-        # This run's answers, body and address, for wise_estimates.py to read.
-        self.answers: dict[QuoteRequest, tuple[bytes, str]] = {}
+        self.asked: set[str] = set()  # routes Wise was asked about, whether or not it had a price
+        # This run's answers, for wise_estimates.py to read.
+        self.answers: dict[QuoteRequest, RawResponse] = {}
         # One request per currency pair and amount: the answer covers every country that
         # shares the currency, so the euro area costs what one country does.
-        self._by_pair: dict[tuple[str, str, float], RawResponse] = {}
+        self._by_pair: dict[tuple[str, str, float], RawResponse | AdapterError] = {}
 
     def corridors(self) -> list[RouteSupport]:
         return [RouteSupport(route_id, (DeliveryMethod.BANK_DEPOSIT,)) for route_id in ROUTES_BY_ID
                 if self.due is None or route_id in self.due]
 
     def plan(self, asked: dict[str, str], now: datetime) -> None:
-        """Choose this run's routes: those due by their own refresh time, longest wait first,
-        until the run's request limit is reached. `asked` is when each route was last asked."""
+        """Choose this run's routes: those due by their own refresh time, the every-run ones
+        first and then the longest wait, until the run's request limit is reached. `asked` is
+        when each route was last asked."""
         def waited(route_id: str) -> float:
             at = asked.get(route_id)
             return (now - datetime.fromisoformat(at)).total_seconds() if at else math.inf
 
         self.due, requests = set(), set()
-        for r in sorted(ROUTES_BY_ID.values(), key=lambda r: -waited(r.id)):
+        for r in sorted(ROUTES_BY_ID.values(), key=lambda r: (r.refresh_every_s > 0, -waited(r.id))):
             if waited(r.id) < r.refresh_every_s:
                 continue
             more = requests | {(r.send_currency, r.receive_currency, a) for a in r.amounts}
@@ -92,21 +93,29 @@ class WiseAdapter(Adapter):
 
     async def fetch_quote(self, http: PoliteClient, strategy: Strategy, req: QuoteRequest) -> RawResponse:
         key = (req.send_currency, req.receive_currency, req.send_amount)
-        if (seen := self._by_pair.get(key)) is not None:
-            self.answers[req] = (seen.body, seen.url)
-            return replace(seen)  # a copy: the run gives each route's response its own archive path
-        r = await http.get(
-            API,
-            params={
-                "sourceCurrency": req.send_currency,
-                "targetCurrency": req.receive_currency,
-                "sendAmount": _amount(req.send_amount),
-            },
-        )
-        self.answers[req] = (r.content, str(r.url))
-        raw = RawResponse(r.content, r.headers.get("content-type", ""), str(r.url), r.status_code, strategy)
-        self._by_pair[key] = raw
-        return replace(raw)
+        self.asked.add(req.route_id)
+        seen = self._by_pair.get(key)
+        if isinstance(seen, AdapterError):  # refused for the first country is refused for all
+            raise seen
+        if seen is None:
+            try:
+                r = await http.get(
+                    API,
+                    params={
+                        "sourceCurrency": req.send_currency,
+                        "targetCurrency": req.receive_currency,
+                        "sendAmount": _amount(req.send_amount),
+                    },
+                )
+            except AdapterError as e:
+                self._by_pair[key] = e
+                raise
+            seen = RawResponse(r.content, r.headers.get("content-type", ""), str(r.url), r.status_code, strategy)
+            self._by_pair[key] = seen
+        # The same object every time, so countries sharing it share its one archived copy.
+        if seen.status_code == 200:
+            self.answers[req] = seen
+        return seen
 
     def live_mid(self, raw: RawResponse) -> float | None:
         return wise_live_mid(json.loads(raw.body))

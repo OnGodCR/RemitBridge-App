@@ -3311,3 +3311,14 @@ local copy the size of the live table it returned the same rows from 5,900 block
 - **No filter by speed.** Wise's API gave a delivery time only for Wise itself on the nine routes tried, so a filter would hide everybody else.
 - **No switch button in Compare.** No route has prices in both directions yet.
 - **Left out because they need a partner, money, a legal decision or people:** card, cash and wallet prices, more companies than Wise covers, exclusive promo codes, user reviews, eSIMs, airtime, bank and card comparisons, more languages, a web version. The full list is in the project's comparison document.
+
+**D327. Every route Wise prices** (Rahul, 2026-12-31: "Add as many routes as the WISE API lets us"). 2,156 new routes as tier 4, so 2,291 in all: 42 countries to send from and 119 to send to. Reopens the UAE and Japan as senders, left out in D315. Defaults picked by Claude:
+- **What was asked.** One request each on 2026-12-31 for 92 currencies the app didn't have. Kept: every one with Wise's own price whose rate is within 1.5% of a daily source. The first price runs decide the rest: a route shows only once it has a checked price.
+- **Left out:** Turkey, China and Israel as senders (Wise answers, but we couldn't confirm people there can send with it); Saudi Arabia, South Korea, India and 13 others as senders, and 25 currencies to send to, because Wise gives no price; Botswana, where the rate is 1.6% to 4.3% off both daily sources; more Nigeria routes, for the reason in D315.
+- **One company.** Many of the new routes have only Wise. Compare says "Only Wise has a checked price here, so there's nothing to compare it with yet" and drops the "RemitBridge choice" label. WhatsApp and Remmy say the same.
+- **The other euro countries need a company to name them.** OFX taking euros doesn't mean it takes them from Malta.
+- **Amounts fit the currency** (50,000 yen, 200,000 forints, 5,000 pesos), because 500 yen is about 3 dollars. The most Compare works out is 100 times that.
+- **Asking Wise.** Countries sharing a currency share one request, so this is about 980 requests once a day, plus 130 in each run. Still one at a time and 5 seconds apart. The limit goes from 300 to 500 a run, and the busiest 26 routes always go first.
+- **Storage.** One archived answer serves every route it priced. Tier 4 prices are deleted after 16 days, which covers the two-week rate alerts (D326); Wise's answers stay, so a past price can still be worked out. The free database has 500 MB.
+- **Pickers are in alphabetical order**, and the route board lists only the main routes and what people asked for.
+- **Euro receipts lose their price match**, since a receipt names a currency and not a country (the rule in D315).

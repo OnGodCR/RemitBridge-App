@@ -15,20 +15,17 @@ import { useGutter } from '@/hooks/use-gutter';
 import { useIconSize } from '@/hooks/use-icon-size';
 import { useTheme } from '@/hooks/use-theme';
 import { useCopy } from '@/i18n';
-import { fetchCompanies, STANDING_AMOUNT, type Company } from '@/lib/companies';
+import { COMPANY_SENDERS, fetchCompanies, standingAmount, type Company } from '@/lib/companies';
 import { SENDING } from '@/lib/countries';
 import { money, pct } from '@/lib/format';
 import { useMyCompanies } from '@/lib/my-companies';
 import { prefs } from '@/lib/prefs';
-import { ROUTES } from '@/lib/routes';
 import { track } from '@/lib/track';
 
 /**
  * Every company with prices from one sending country, in order of how often it pays the most
  * (lib/companies.ts). The answer to other sites' star ratings, made only of prices.
  */
-const FROM = SENDING.filter((c) => ROUTES.some((r) => r.id.startsWith(`${c.code.toLowerCase()}-`)));
-
 export default function CompaniesScreen() {
   const t = useTheme();
   const gutter = useGutter();
@@ -36,7 +33,10 @@ export default function CompaniesScreen() {
   const c = copy.companies;
   const star = useIconSize(16);
   const mine = useMyCompanies();
-  const [from, setFrom] = useState(() => (prefs.homeRoute() ?? 'us').split('-')[0].toUpperCase());
+  const [from, setFrom] = useState(() => {
+    const home = prefs.homeRoute()?.split('-')[0].toUpperCase();
+    return COMPANY_SENDERS.some((x) => x.code === home) ? home! : 'US';
+  });
   const [tries, setTries] = useState(0);
   const key = `${from}|${tries}`;
   const [answer, setAnswer] = useState<{ key: string; list: Company[] | null } | null>(null);
@@ -72,7 +72,7 @@ export default function CompaniesScreen() {
         label={copy.compare.sendFrom}
         title={copy.compare.sendFrom}
         value={from}
-        options={FROM}
+        options={COMPANY_SENDERS}
         covered={() => true}
         onChange={setFrom}
         tone="plain"
@@ -113,7 +113,7 @@ export default function CompaniesScreen() {
               );
             })}
           </ListGroup>
-          <SourceNote>{c.source(money(STANDING_AMOUNT, currency).replace('.00', ''))}</SourceNote>
+          <SourceNote>{c.source(money(standingAmount(from), currency).replace('.00', ''))}</SourceNote>
         </>
       ) : null}
       <DoesNotTellYou items={c.limits} />

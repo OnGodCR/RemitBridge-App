@@ -135,7 +135,8 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 ## Wise's estimates of other providers (D211, 2026-12-23)
 
 - [x] **Migration and first live run**, done by Claude at Angad's request, 2026-12-23: 344 estimated prices on 20 routes, smoke test 83/83.
-- [ ] **Say the app covers more than the US** in the store listing and on the site, when the build with the new routes ships (D315).
+- [ ] **Say the app covers more than the US** in the store listing and on the site, when the build with the new routes ships (D315). Now 42 countries to send from and 119 to send to (D327).
+- [ ] **The next app build** brings the 2,156 new routes to people (D327).
 - [ ] **Instarem is blocking our price checks** (HTTP 403 since 2026-12-04), so it has no prices in Compare. Left as is (Angad, 2026-12-23): the engine stays paused and tries one request per cooldown.
 - [ ] **If Wise starts refusing requests** (D212): a token from a Wise account. Nothing to do until then.
 

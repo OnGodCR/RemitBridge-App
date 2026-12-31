@@ -26,7 +26,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { useTypedNumber } from '@/hooks/use-typed-number';
 import { announce } from '@/lib/announce';
 import { saveComparison } from '@/lib/comparisons';
-import { availableRoutes, methodsFor, useAvailability } from '@/lib/availability';
+import { availableRoutes, methodsFor, routesFrom, useAvailability } from '@/lib/availability';
 import { RECEIVING, SENDING } from '@/lib/countries';
 import { agoIn, useCopy, useLanguage } from '@/i18n';
 import { currencySymbol, money } from '@/lib/format';
@@ -35,7 +35,7 @@ import { prefs } from '@/lib/prefs';
 import { fundingWord } from '@/lib/receipt-format';
 import { atAmount, type QuotesResult, type ShownQuote } from '@/lib/quotes';
 import { alertStart } from '@/lib/rate-alerts';
-import { checkedAmountFor, ROUTES, routeFor, type DeliveryMethod } from '@/lib/routes';
+import { checkedAmountFor, FIRST_ROUTES, maxAmount, routeById, routeFor, usualAmount, type DeliveryMethod } from '@/lib/routes';
 import { askForRating } from '@/lib/rate-app';
 import { track } from '@/lib/track';
 import { readTyped } from '@/lib/typed-number';
@@ -43,8 +43,6 @@ import { useTabFocus } from '@/lib/current-tab';
 import { FocusRise, RiseIn } from '@/components/motion-views';
 
 
-
-const MAX_AMOUNT = 50000;
 
 /**
  * Compare. It can be opened on a route, amount and method (a saved comparison, TrueCost's
@@ -67,22 +65,31 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
   // The one exception is the route Compare was opened on (a rate alert, a saved comparison):
   // the list can be from the last launch and miss a route whose prices just came back, and
   // showing another country's prices instead would be wrong (D323).
-  const live = availableRoutes(availability);
-  const shown = live.length ? ROUTES.filter((r) => live.includes(r) || r.id === initial.routeId) : ROUTES;
+  const opened = routeById(initial.routeId);
+  const shown = useMemo(() => {
+    const live = availableRoutes(availability);
+    return !live.length ? FIRST_ROUTES : opened && !live.includes(opened) ? [...live, opened] : live;
+  }, [availability, opened]);
   const start =
     shown.find((r) => r.id === initial.routeId) ?? shown.find((r) => r.id === prefs.homeRoute()) ?? shown[0];
   const [from, setFrom] = useState(() => start.id.split('-')[0].toUpperCase());
   const [picked, setTo] = useState(() => start.id.split('-')[1].toUpperCase());
-  const sending = SENDING.filter((c) => shown.some((r) => r.id.startsWith(`${c.code.toLowerCase()}-`)));
-  const receiving = RECEIVING.filter((c) => shown.some((r) => r.id === `${from}-${c.code}`.toLowerCase()));
+  const sending = useMemo(() => {
+    const codes = new Set(shown.map((r) => r.id.split('-')[0].toUpperCase()));
+    return SENDING.filter((c) => codes.has(c.code));
+  }, [shown]);
+  const receiving = useMemo(() => {
+    const codes = new Set(routesFrom(shown, from).map((r) => r.id.split('-')[1].toUpperCase()));
+    return RECEIVING.filter((c) => codes.has(c.code));
+  }, [shown, from]);
   // A country whose prices expired while the screen was open gives way to the first one left.
   const to = receiving.some((c) => c.code === picked) ? picked : (receiving[0]?.code ?? picked);
   const route = routeFor(from, to);
   const sendCurrency = route?.sendCurrency ?? SENDING.find((c) => c.code === from)?.currency ?? 'USD';
   const symbol = currencySymbol(sendCurrency);
   const methods = route ? methodsFor(availability, route) : [];
-  const [amountText, setAmountText] = useState(() => readTyped(initial.amount ?? '', 2, '.').value || '500');
-  const amount = Math.min(Number(amountText) || 0, MAX_AMOUNT);
+  const [amountText, setAmountText] = useState(() => readTyped(initial.amount ?? '', 2, '.').value || String(usualAmount(start.sendCurrency)));
+  const amount = Math.min(Number(amountText) || 0, maxAmount(sendCurrency));
   const [method, setMethod] = useState<DeliveryMethod>(() => (initial.method as DeliveryMethod) ?? 'bank_deposit');
   const activeMethod = methods.length && !methods.includes(method) ? methods[0] : method;
   // Compare offers verified bank-account-funded quotes only.
@@ -91,6 +98,13 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
   const quotes = useQuotes(route, checked, activeMethod);
   const large = useLargeText();
   const amountField = useTypedNumber(amountText, setAmountText);
+  const sendFrom = (code: string) => {
+    setFrom(code);
+    // 500 is a fair example in dollars and about 3 dollars in yen, so an amount nobody
+    // changed moves to the new currency's own (D327). One the person typed stays.
+    const next = SENDING.find((c) => c.code === code)?.currency ?? sendCurrency;
+    if (Number(amountText) === usualAmount(sendCurrency)) setAmountText(String(usualAmount(next)));
+  };
 
   // Back on Compare is the quiet moment to ask for a rating, never over a price someone is
   // reading. The short wait lets the screen finish sliding back first.
@@ -123,7 +137,7 @@ function Compare(initial: { routeId?: string; amount?: string; method?: string }
               value={from}
               options={sending}
               covered={() => true}
-              onChange={setFrom}
+              onChange={sendFrom}
             />
             <View style={[large ? styles.ruleAcross : styles.ruleDown, { backgroundColor: t.border }]} />
             <CountrySelect
@@ -302,6 +316,11 @@ function Results({
           </AppText>
         </View>
       ) : null}
+      {standing.length === 1 && promotional.length === 0 ? (
+        <AppText style={[styles.summary, { color: t.text }]}>
+          {copy.compare.onlyOne(standing[0].provider_name)}
+        </AppText>
+      ) : null}
       {tax > 0 ? (
         <AppText variant="small" muted>
           {copy.funding.compareTaxLine(fundingWord(funding, copy, language), money(tax, first.send_currency))}
@@ -313,7 +332,8 @@ function Results({
           <QuoteCard
             quote={q}
             featured={i === 0}
-            highlight={i === 0 ? copy.compare.mostToFamily : undefined}
+            // "RemitBridge choice" needs something to choose from (D327).
+            highlight={i === 0 && standing.length > 1 ? copy.compare.mostToFamily : undefined}
             mine={mine.includes(q.provider_id)}
             onPress={() => open(q)}
           />

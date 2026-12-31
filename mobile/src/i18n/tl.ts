@@ -138,6 +138,13 @@ export const tl: Copy = {
     TR: 'Türkiye', GE: 'Georgia', IL: 'Israel', JP: 'Japan', MY: 'Malaysia', TH: 'Thailand', FJ: 'Fiji',
     MA: 'Morocco', TN: 'Tunisia', ZA: 'South Africa', TZ: 'Tanzania', RW: 'Rwanda', ZM: 'Zambia',
     CR: 'Costa Rica', AR: 'Argentina', CL: 'Chile', UY: 'Uruguay', PY: 'Paraguay', BO: 'Bolivia',
+    AM: 'Armenia', AO: 'Angola', AZ: 'Azerbaijan', BB: 'Barbados', BH: 'Bahrain', BN: 'Brunei', BS: 'Bahamas',
+    CV: 'Cape Verde', DZ: 'Algeria', GM: 'Gambia', GN: 'Guinea', GY: 'Guyana', IS: 'Iceland', KG: 'Kyrgyzstan',
+    KH: 'Cambodia', KW: 'Kuwait', LA: 'Laos', MN: 'Mongolia', MU: 'Mauritius', MV: 'Maldives', MW: 'Malawi',
+    MZ: 'Mozambique', NA: 'Namibia', OM: 'Oman', PG: 'Papua New Guinea', QA: 'Qatar', SB: 'Solomon Islands',
+    SC: 'Seychelles', SR: 'Suriname', TO: 'Tonga', TT: 'Trinidad and Tobago', VU: 'Vanuatu', WS: 'Samoa',
+    AT: 'Austria', BE: 'Belgium', BG: 'Bulgaria', CY: 'Cyprus', EE: 'Estonia', FI: 'Finland', HR: 'Croatia',
+    LT: 'Lithuania', LU: 'Luxembourg', LV: 'Latvia', MT: 'Malta', SI: 'Slovenia', SK: 'Slovakia',
   },
 
   countriesShort: { US: 'Amerika', GB: 'UK', AE: 'UAE', DO: 'Dominican Rep.' },
@@ -159,6 +166,14 @@ export const tl: Copy = {
     ZAR: 'Rand ng Timog Africa', TZS: 'Tanzanian Shilling', RWF: 'Rwandan Franc', ZMW: 'Zambian Kwacha',
     CRC: 'Colón ng Costa Rica', ARS: 'Piso ng Argentina', CLP: 'Piso ng Chile', UYU: 'Piso ng Uruguay',
     PYG: 'Paraguayan Guarani', BOB: 'Boliviano ng Bolivia',
+    AMD: 'Armenian Dram', AOA: 'Angolan Kwanza', AZN: 'Azerbaijani Manat', BBD: 'Dolyar ng Barbados',
+    BHD: 'Bahraini Dinar', BND: 'Dolyar ng Brunei', BSD: 'Dolyar ng Bahamas', CVE: 'Cape Verdean Escudo',
+    DZD: 'Algerian Dinar', GMD: 'Gambian Dalasi', GNF: 'Guinean Franc', GYD: 'Dolyar ng Guyana',
+    ISK: 'Icelandic Króna', KGS: 'Kyrgystani Som', KHR: 'Cambodian Riel', KWD: 'Kuwaiti Dinar', LAK: 'Laotian Kip',
+    MNT: 'Mongolian Tugrik', MUR: 'Mauritian Rupee', MVR: 'Maldivian Rufiyaa', MWK: 'Malawian Kwacha',
+    MZN: 'Mozambican Metical', NAD: 'Dolyar ng Namibia', OMR: 'Omani Rial', PGK: 'Papua New Guinean Kina',
+    QAR: 'Qatari Rial', SBD: 'Dolyar ng Solomon Islands', SCR: 'Seychellois Rupee', SRD: 'Dolyar ng Suriname',
+    TOP: 'Tongan Pa’anga', TTD: 'Dolyar ng Trinidad and Tobago', VUV: 'Vanuatu Vatu', WST: 'Samoan Tala',
   },
 
   time: {
@@ -291,6 +306,8 @@ export const tl: Copy = {
     offlineNothing: 'Offline ka, at wala pang naka-save para dito.',
     summary: (low, high) => `${low} hanggang ${high} ang matatanggap, depende sa provider.`,
     mostToFamily: 'Pinili ng RemitBridge',
+    onlyOne: (company) =>
+      `${company} pa lang ang may nasuring presyo rito, kaya wala pang maikukumpara.`,
     promotion: 'Promo',
     firstTransferOffers: 'Mga alok sa unang padala',
     olderPrices: 'Mas lumang presyo',

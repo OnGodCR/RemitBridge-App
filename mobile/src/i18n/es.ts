@@ -137,6 +137,13 @@ export const es: Copy = {
     NO: 'Noruega', DK: 'Dinamarca', TR: 'Turquía', GE: 'Georgia', IL: 'Israel', JP: 'Japón', MY: 'Malasia',
     TH: 'Tailandia', FJ: 'Fiyi', MA: 'Marruecos', TN: 'Túnez', ZA: 'Sudáfrica', TZ: 'Tanzania', RW: 'Ruanda',
     ZM: 'Zambia', CR: 'Costa Rica', AR: 'Argentina', CL: 'Chile', UY: 'Uruguay', PY: 'Paraguay', BO: 'Bolivia',
+    AM: 'Armenia', AO: 'Angola', AZ: 'Azerbaiyán', BB: 'Barbados', BH: 'Baréin', BN: 'Brunéi', BS: 'Bahamas',
+    CV: 'Cabo Verde', DZ: 'Argelia', GM: 'Gambia', GN: 'Guinea', GY: 'Guyana', IS: 'Islandia', KG: 'Kirguistán',
+    KH: 'Camboya', KW: 'Kuwait', LA: 'Laos', MN: 'Mongolia', MU: 'Mauricio', MV: 'Maldivas', MW: 'Malaui',
+    MZ: 'Mozambique', NA: 'Namibia', OM: 'Omán', PG: 'Papúa Nueva Guinea', QA: 'Catar', SB: 'Islas Salomón',
+    SC: 'Seychelles', SR: 'Surinam', TO: 'Tonga', TT: 'Trinidad y Tobago', VU: 'Vanuatu', WS: 'Samoa',
+    AT: 'Austria', BE: 'Bélgica', BG: 'Bulgaria', CY: 'Chipre', EE: 'Estonia', FI: 'Finlandia', HR: 'Croacia',
+    LT: 'Lituania', LU: 'Luxemburgo', LV: 'Letonia', MT: 'Malta', SI: 'Eslovenia', SK: 'Eslovaquia',
   },
 
   countriesShort: { US: 'EE. UU.', GB: 'R. Unido', AE: 'EAU', DO: 'Rep. Dominicana', SA: 'A. Saudita' },
@@ -158,6 +165,14 @@ export const es: Copy = {
     TND: 'Dinar tunecino', ZAR: 'Rand sudafricano', TZS: 'Chelín tanzano', RWF: 'Franco ruandés',
     ZMW: 'Kuacha zambiano', CRC: 'Colón costarricense', ARS: 'Peso argentino', CLP: 'Peso chileno',
     UYU: 'Peso uruguayo', PYG: 'Guaraní paraguayo', BOB: 'Boliviano',
+    AMD: 'Dram armenio', AOA: 'Kuanza angoleño', AZN: 'Manat azerbaiyano', BBD: 'Dólar barbadense',
+    BHD: 'Dinar bareiní', BND: 'Dólar bruneano', BSD: 'Dólar bahameño', CVE: 'Escudo de Cabo Verde',
+    DZD: 'Dinar argelino', GMD: 'Dalasi gambiano', GNF: 'Franco guineano', GYD: 'Dólar guyanés',
+    ISK: 'Corona islandesa', KGS: 'Som kirguís', KHR: 'Riel camboyano', KWD: 'Dinar kuwaití', LAK: 'Kip laosiano',
+    MNT: 'Tugrik mongol', MUR: 'Rupia mauriciana', MVR: 'Rufiya maldiva', MWK: 'Kuacha malauí',
+    MZN: 'Metical mozambiqueño', NAD: 'Dólar namibio', OMR: 'Rial omaní', PGK: 'Kina papú', QAR: 'Rial catarí',
+    SBD: 'Dólar salomonense', SCR: 'Rupia seychellense', SRD: 'Dólar surinamés', TOP: 'Paanga tongano',
+    TTD: 'Dólar de Trinidad y Tobago', VUV: 'Vatu vanuatense', WST: 'Tala samoano',
   },
 
   time: {
@@ -290,6 +305,8 @@ export const es: Copy = {
     offlineNothing: 'Estás sin conexión y aún no hay nada guardado para esto.',
     summary: (low, high) => `Llegan entre ${low} y ${high}, según la empresa.`,
     mostToFamily: 'Elección de RemitBridge',
+    onlyOne: (company) =>
+      `Solo ${company} tiene un precio revisado aquí, así que todavía no hay con qué compararlo.`,
     promotion: 'Promoción',
     firstTransferOffers: 'Ofertas para el primer envío',
     olderPrices: 'Precios anteriores',

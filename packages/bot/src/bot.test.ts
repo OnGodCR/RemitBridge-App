@@ -9,7 +9,6 @@ import {
   formatUnlinked,
   formatWhy,
   isQuestion,
-  MAX_AMOUNT,
   NEW_STATE,
   parse,
   plan,
@@ -143,7 +142,8 @@ describe('plan', () => {
   })
 
   it('refuses amounts over the app’s limit', () => {
-    expect(plan(parse(`${MAX_AMOUNT + 1} to india`), s()).action).toEqual({ type: 'say', say: { key: 'tooMuch' } })
+    expect(plan(parse('50001 to india'), s()).action).toEqual({ type: 'say', say: { key: 'tooMuch', currency: 'USD' } })
+    expect(plan(parse('300000 jpy to india'), s()).action).toMatchObject({ type: 'compare', checked: 50000 })
   })
 
   it('switches language and keeps it', () => {
@@ -202,6 +202,8 @@ describe('replies', () => {
     expect(standing[0].amount_received).toBeCloseTo(expected.amountReceived, 6)
     expect(standing[0].basedOn).toBe(500)
     const text = formatCompare('en', { route: india, amount: 750, checked: 500, method: 'bank_deposit', rows: [row({})], now })
+    expect(text).toContain('Only Provider A has a checked price here') // D327
+    expect(text).not.toContain('1. ')
     expect(text).toContain('Estimated from our $500 check, same fee and rate.')
   })
 
@@ -240,9 +242,10 @@ describe('replies', () => {
 
   it('writes no em dashes anywhere', () => {
     const keys = [
-      'help', 'askBoth', 'askRequestCountry', 'tooMuch', 'scam', 'check', 'nothingPending', 'unknown',
+      'help', 'askBoth', 'askRequestCountry', 'scam', 'check', 'nothingPending', 'unknown',
     ] as const
     for (const lang of ['en', 'hi'] as const) {
+      expect(formatSay(lang, { key: 'tooMuch', currency: 'JPY' })).toContain('¥5,000,000')
       for (const key of keys) expect(formatSay(lang, { key })).not.toContain('—')
       expect(formatCompare(lang, { route: india, amount: 500, checked: 500, method: 'bank_deposit', rows, now })).not.toContain('—')
       expect(formatWhy(lang, { route: india, top: row({}) })).not.toContain('—')
@@ -284,6 +287,17 @@ describe('linking and saving (D138)', () => {
 describe('questions and places (D159)', () => {
   it('reads "for usa to india" as money going to India', () => {
     expect(parse('what is the middle market rate for usa to india')).toMatchObject({ kind: 'compare', to: 'IN' })
+  })
+
+  it('reads the newer sending countries as where money goes unless the message says otherwise (D327)', () => {
+    const places = (t: string) => { const c = parse(t); return c.kind === 'compare' ? [c.from, c.to] : c.kind }
+    expect(places('500 mexico')).toEqual([undefined, 'MX'])
+    expect(places('300 USD MXN')).toEqual(['US', 'MX'])
+    expect(places('philippines cash 200 usd')).toEqual(['US', 'PH'])
+    expect(places('5000 jpy to india')).toEqual(['JP', 'IN'])
+    expect(places('2000 from dubai to philippines')).toEqual(['AE', 'PH'])
+    expect(places('500 from uk to usa')).toEqual(['GB', 'US'])
+    expect(places('500 to papua new guinea')).toEqual([undefined, 'PG'])
   })
 
   it('sends question-shaped messages without an amount to the model first', () => {

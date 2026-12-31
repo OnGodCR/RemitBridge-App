@@ -14,7 +14,7 @@ import { money } from '@/lib/format';
 import { keepRate, keptRate, useMidRate } from '@/lib/fx';
 import { openCompare } from '@/lib/open-compare';
 import { prefs } from '@/lib/prefs';
-import { ROUTES } from '@/lib/routes';
+import { routeById, ROUTES } from '@/lib/routes';
 import { track } from '@/lib/track';
 
 /**
@@ -29,7 +29,7 @@ const known = (code?: string) => (CURRENCIES.some((c) => c.code === code) ? code
 function startingPair(): [string, string] {
   const [from, to] = (prefs.converter() ?? '').split('|');
   if (known(from) && known(to)) return [from, to];
-  const home = ROUTES.find((r) => r.id === prefs.homeRoute()) ?? ROUTES[0];
+  const home = routeById(prefs.homeRoute()) ?? ROUTES[0];
   return [known(home.sendCurrency) ?? 'USD', known(home.receiveCurrency) ?? 'MXN'];
 }
 

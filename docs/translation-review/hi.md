@@ -1319,3 +1319,83 @@ The name RemitTok stays in English.
 | bankDetails.privacy | Checked on your phone. Nothing is saved or sent. | जाँच आपके फ़ोन पर होती है। कुछ भी सेव या भेजा नहीं जाता। | | NEW 2026-12-31; review pending |
 | bankDetails.limits[0] | Whose account it is. Ask the person, by phone if you can. | खाता किसका है। उस व्यक्ति से पूछें, हो सके तो फ़ोन पर। | | NEW 2026-12-31; review pending |
 | bankDetails.limits[1] | Whether the account is open. | खाता चालू है या नहीं। | | NEW 2026-12-31; review pending |
+| countries.AM | Armenia | आर्मेनिया | | NEW 2026-12-31; standard name; review pending |
+| countries.AO | Angola | अंगोला | | NEW 2026-12-31; standard name; review pending |
+| countries.AZ | Azerbaijan | अज़रबैजान | | NEW 2026-12-31; standard name; review pending |
+| countries.BB | Barbados | बारबाडोस | | NEW 2026-12-31; standard name; review pending |
+| countries.BH | Bahrain | बहरीन | | NEW 2026-12-31; standard name; review pending |
+| countries.BN | Brunei | ब्रूनेई | | NEW 2026-12-31; standard name; review pending |
+| countries.BS | Bahamas | बहामास | | NEW 2026-12-31; standard name; review pending |
+| countries.CV | Cape Verde | केप वर्ड | | NEW 2026-12-31; standard name; review pending |
+| countries.DZ | Algeria | अल्जीरिया | | NEW 2026-12-31; standard name; review pending |
+| countries.GM | Gambia | गाम्बिया | | NEW 2026-12-31; standard name; review pending |
+| countries.GN | Guinea | गिनी | | NEW 2026-12-31; standard name; review pending |
+| countries.GY | Guyana | गुयाना | | NEW 2026-12-31; standard name; review pending |
+| countries.IS | Iceland | आइसलैंड | | NEW 2026-12-31; standard name; review pending |
+| countries.KG | Kyrgyzstan | किर्गिज़स्तान | | NEW 2026-12-31; standard name; review pending |
+| countries.KH | Cambodia | कंबोडिया | | NEW 2026-12-31; standard name; review pending |
+| countries.KW | Kuwait | कुवैत | | NEW 2026-12-31; standard name; review pending |
+| countries.LA | Laos | लाओस | | NEW 2026-12-31; standard name; review pending |
+| countries.MN | Mongolia | मंगोलिया | | NEW 2026-12-31; standard name; review pending |
+| countries.MU | Mauritius | मॉरीशस | | NEW 2026-12-31; standard name; review pending |
+| countries.MV | Maldives | मालदीव | | NEW 2026-12-31; standard name; review pending |
+| countries.MW | Malawi | मलावी | | NEW 2026-12-31; standard name; review pending |
+| countries.MZ | Mozambique | मोज़ांबिक | | NEW 2026-12-31; standard name; review pending |
+| countries.NA | Namibia | नामीबिया | | NEW 2026-12-31; standard name; review pending |
+| countries.OM | Oman | ओमान | | NEW 2026-12-31; standard name; review pending |
+| countries.PG | Papua New Guinea | पापुआ न्यू गिनी | | NEW 2026-12-31; standard name; review pending |
+| countries.QA | Qatar | क़तर | | NEW 2026-12-31; standard name; review pending |
+| countries.SB | Solomon Islands | सोलोमन द्वीपसमूह | | NEW 2026-12-31; standard name; review pending |
+| countries.SC | Seychelles | सेशेल्स | | NEW 2026-12-31; standard name; review pending |
+| countries.SR | Suriname | सूरीनाम | | NEW 2026-12-31; standard name; review pending |
+| countries.TO | Tonga | टोंगा | | NEW 2026-12-31; standard name; review pending |
+| countries.TT | Trinidad and Tobago | त्रिनिदाद और टोबैगो | | NEW 2026-12-31; standard name; review pending |
+| countries.VU | Vanuatu | वनुआतू | | NEW 2026-12-31; standard name; review pending |
+| countries.WS | Samoa | समोआ | | NEW 2026-12-31; standard name; review pending |
+| countries.AT | Austria | ऑस्ट्रिया | | NEW 2026-12-31; standard name; review pending |
+| countries.BE | Belgium | बेल्जियम | | NEW 2026-12-31; standard name; review pending |
+| countries.BG | Bulgaria | बुल्गारिया | | NEW 2026-12-31; standard name; review pending |
+| countries.CY | Cyprus | साइप्रस | | NEW 2026-12-31; standard name; review pending |
+| countries.EE | Estonia | एस्टोनिया | | NEW 2026-12-31; standard name; review pending |
+| countries.FI | Finland | फ़िनलैंड | | NEW 2026-12-31; standard name; review pending |
+| countries.HR | Croatia | क्रोएशिया | | NEW 2026-12-31; standard name; review pending |
+| countries.LT | Lithuania | लिथुआनिया | | NEW 2026-12-31; standard name; review pending |
+| countries.LU | Luxembourg | लग्ज़मबर्ग | | NEW 2026-12-31; standard name; review pending |
+| countries.LV | Latvia | लातविया | | NEW 2026-12-31; standard name; review pending |
+| countries.MT | Malta | माल्टा | | NEW 2026-12-31; standard name; review pending |
+| countries.SI | Slovenia | स्लोवेनिया | | NEW 2026-12-31; standard name; review pending |
+| countries.SK | Slovakia | स्लोवाकिया | | NEW 2026-12-31; standard name; review pending |
+| currencies.AMD | Armenian Dram | आर्मेनियाई द्राम | | NEW 2026-12-31; standard name; review pending |
+| currencies.AOA | Angolan Kwanza | अंगोला क्वांज़ा | | NEW 2026-12-31; standard name; review pending |
+| currencies.AZN | Azerbaijani Manat | अज़रबैजानी मैनेट | | NEW 2026-12-31; standard name; review pending |
+| currencies.BBD | Barbadian Dollar | बार्बेडियन डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.BHD | Bahraini Dinar | बहरीनी दिनार | | NEW 2026-12-31; standard name; review pending |
+| currencies.BND | Brunei Dollar | ब्रूनेई डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.BSD | Bahamian Dollar | बहामाई डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.CVE | Cape Verdean Escudo | केप वर्ड एस्कूडो | | NEW 2026-12-31; standard name; review pending |
+| currencies.DZD | Algerian Dinar | अल्जीरियाई दिनार | | NEW 2026-12-31; standard name; review pending |
+| currencies.GMD | Gambian Dalasi | गैंबियन डलासी | | NEW 2026-12-31; standard name; review pending |
+| currencies.GNF | Guinean Franc | गिनीयन फ़्रैंक | | NEW 2026-12-31; standard name; review pending |
+| currencies.GYD | Guyanaese Dollar | गयानीज़ डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.ISK | Icelandic Króna | आइसलैंडिक क्रोना | | NEW 2026-12-31; standard name; review pending |
+| currencies.KGS | Kyrgyz Som | किर्गिस्तानी सोम | | NEW 2026-12-31; standard name; review pending |
+| currencies.KHR | Cambodian Riel | कंबोडियाई रियाल | | NEW 2026-12-31; standard name; review pending |
+| currencies.KWD | Kuwaiti Dinar | कुवैती दिनार | | NEW 2026-12-31; standard name; review pending |
+| currencies.LAK | Laotian Kip | लाओशियन किप | | NEW 2026-12-31; standard name; review pending |
+| currencies.MNT | Mongolian Tugrik | मंगोलियाई टगरिक | | NEW 2026-12-31; standard name; review pending |
+| currencies.MUR | Mauritian Rupee | मॉरिशियन रुपया | | NEW 2026-12-31; standard name; review pending |
+| currencies.MVR | Maldivian Rufiyaa | मालदीवी रुफ़िया | | NEW 2026-12-31; standard name; review pending |
+| currencies.MWK | Malawian Kwacha | मालावियन क्वाचा | | NEW 2026-12-31; standard name; review pending |
+| currencies.MZN | Mozambican Metical | मोज़ाम्बिकन मेटिकल | | NEW 2026-12-31; standard name; review pending |
+| currencies.NAD | Namibian Dollar | नामीबियाई डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.OMR | Omani Rial | ओमानी रियाल | | NEW 2026-12-31; standard name; review pending |
+| currencies.PGK | Papua New Guinean Kina | पापुआ न्यू गिनीयन किना | | NEW 2026-12-31; standard name; review pending |
+| currencies.QAR | Qatari Riyal | क़तरी रियाल | | NEW 2026-12-31; standard name; review pending |
+| currencies.SBD | Solomon Islands Dollar | सोलोमन द्वीपसमूह डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.SCR | Seychellois Rupee | सेशेल्सियाई रुपया | | NEW 2026-12-31; standard name; review pending |
+| currencies.SRD | Surinamese Dollar | सूरीनामी डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.TOP | Tongan Pa’anga | टोंगन पांगा | | NEW 2026-12-31; standard name; review pending |
+| currencies.TTD | Trinidad and Tobago Dollar | त्रिनिदाद और टोबैगो डॉलर | | NEW 2026-12-31; standard name; review pending |
+| currencies.VUV | Vanuatu Vatu | वनुआतू वातू | | NEW 2026-12-31; standard name; review pending |
+| currencies.WST | Samoan Tala | समोआई ताला | | NEW 2026-12-31; standard name; review pending |
+| compare.onlyOne | Only {company} has a checked price here, so there’s nothing to compare it with yet. | यहाँ सिर्फ़ {company} की कीमत जाँची गई है, इसलिए अभी तुलना नहीं हो सकती। | | NEW 2026-12-31; review pending |

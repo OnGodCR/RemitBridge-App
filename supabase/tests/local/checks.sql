@@ -906,4 +906,28 @@ reset role;
 delete from auth.users where id = '00000000-0000-4000-8000-0000000000a1';
 select pg_temp.ok((select count(*) = 0 from public.remittok_comments), 'remittok: deleting the account deletes its comments');
 
+-- ---------------------------------------------------------------------------------------
+-- Tier 4 (20261231010000_every_wise_route.sql)
+-- ---------------------------------------------------------------------------------------
+select pg_temp.ok((select count(*) = 2156 from public.routes where tier = 4), 'tier 4: every route in config.py');
+insert into public.quotes (provider_id, route_id, send_currency, receive_currency, send_amount, delivery_method, payment_method,
+    fee, offered_rate, mid_market_rate, mid_market_source, pickup_charge, amount_received, computed_amount_received, markup_pct,
+    total_cost, total_cost_pct, source, strategy, validation_status, captured_at, dedupe_key)
+  select 'wise', r, 'AED', 'INR', 2000, 'bank_deposit', 'bank_account', 10, 23, 23, 'Wise', 0, 45770, 45770, 0, 10, 0.5, 'api', 'json_endpoint',
+    'published', now() - age, r || age
+  from (values ('ae-in'), ('us-ca')) v(r), (values (interval '1 hour'), (interval '17 days')) a(age);
+select pg_temp.as_user(null);
+set role anon;
+select pg_temp.ok((select count(*) = 0 from public.routes where tier = 4) and (select count(*) > 100 from public.routes), 'tier 4: the board''s list stays short');
+select pg_temp.ok(exists (select 1 from public.available_routes where route_id = 'ae-in'), 'tier 4: a route with a price is offered');
+select pg_temp.ok(not exists (select route_id, delivery_method from public.available_routes except select route_id, delivery_method from public.compare_quotes where payment_method = 'bank_account')
+  and not exists (select route_id, delivery_method from public.compare_quotes where payment_method = 'bank_account' except select route_id, delivery_method from public.available_routes),
+  'available routes: exactly what Compare has');
+select pg_temp.expect($$select public.prune_quiet_routes()$$, '42501', 'tier 4: nobody but the engine removes prices');
+reset role;
+set role service_role;
+select pg_temp.ok(public.prune_quiet_routes() = 1, 'tier 4: only its old prices go');
+reset role;
+select pg_temp.ok((select count(*) = 2 from public.quotes where route_id = 'us-ca' and dedupe_key like 'us-ca%'), 'tier 4: other routes keep theirs');
+
 \echo 'all local checks passed'

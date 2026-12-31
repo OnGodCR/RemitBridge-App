@@ -1,12 +1,13 @@
 /**
- * The live routes: Tier 1 (PRD 6.1), Tier 2 (D158) and Tier 3 (D315). Mirrors
+ * The live routes: Tier 1 (PRD 6.1), Tier 2 (D158), Tier 3 (D315) and Tier 4 (D327). Mirrors
  * engine/src/remitbridge_engine/config.py and the seeds in supabase/migrations; keep the three
  * in step. "Route" in the UI, "corridor" in docs
  * (PRD 14.4).
  *
- * No imports, on purpose: the WhatsApp bot (packages/bot) imports this file directly and
- * runs on Deno, which can't resolve the app's "@/" paths.
+ * One import, with its extension, on purpose: the WhatsApp bot (packages/bot) imports this
+ * file directly and runs on Deno, which can't resolve the app's "@/" paths.
  */
+import { RECEIVING, SENDING } from './countries.ts';
 
 export type DeliveryMethod =
   | 'bank_deposit'
@@ -37,7 +38,8 @@ export interface Route {
 /** Tier 3's amounts: the one Compare opens on, and a large one. Mirrors config.py. */
 const LIGHT = [500, 2000] as const;
 
-export const ROUTES: Route[] = [
+/** Tiers 1 to 3. The app offers these until it has read which routes have prices. */
+export const FIRST_ROUTES: Route[] = [
   {
     id: 'us-in',
     country: 'India',
@@ -217,9 +219,91 @@ export const ROUTES: Route[] = [
   { id: 'hk-ph', country: 'Philippines', sendCurrency: 'HKD', receiveCurrency: 'PHP', deliveryMethods: ['bank_deposit'], amounts: LIGHT },
 ];
 
+/**
+ * Tier 4 (D327, 2026-12-31): everything else Wise prices, one line per group of sending
+ * countries, then where they can send. The same lines are in config.py. A pair already above,
+ * or with the same currency on both sides, is skipped.
+ */
+const EURO = 'AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK';
+const WORLD =
+  'US CA GB AU NZ IN MX PH VN CN GT HN DO ET KE PK BD KR UA CO PE NI JM HT BR GH NP LK EG UG PL RO CZ HU RS AL ' +
+  `CH SE NO DK TR GE IL AE JP SG HK MY TH ID FJ MA TN ZA TZ RW ZM CR AR CL UY PY BO ${EURO}`;
+const TIER4: [senders: string, receivers: string][] = [
+  ['US', `AM AO AZ BB BH BN BS CV DZ GM GN GY IS KG KH KW LA MN MU MV MW MZ NA OM PG QA SA SB SC SR TO TT VU WS ${EURO}`],
+  [`CA GB AU ${EURO}`, WORLD],
+  ['SG', `US CA GB AU NZ JP HK KR TH LK NP PK CH ${EURO}`],
+  ['NZ', `US CA GB AU CN VN LK NP PK ID TH MY SG JP ZA KR ${EURO}`],
+  ['HK', `US CA GB AU NZ IN ID CN TH VN PK BD NP LK SG MY JP KR ${EURO}`],
+  ['CH', `US GB IN PH LK PK BD VN TH TR RS AL BR CO DO PE KE GH MA TN PL RO HU CZ UA ${EURO}`],
+  ['SE', `US GB NO DK IN PH TH VN PK BD LK KE ET UG GH TR PL RO RS ${EURO}`],
+  ['NO', `US GB SE DK IN PH TH VN PK LK KE ET UG GH TR PL RO ${EURO}`],
+  ['DK', `US GB SE NO IN PH TH VN PK LK KE UG GH TR PL RO ${EURO}`],
+  ['AE', `US CA GB AU IN PH PK BD NP LK EG KE UG ET GH ID TH VN CN MA ZA TR ${EURO}`],
+  ['JP', `US CA GB AU PH VN CN NP ID IN KR TH LK BD PK BR PE ${EURO}`],
+  ['MY', `US GB AU SG ID IN BD NP PH PK LK VN TH CN ${EURO}`],
+  ['PL', `US GB UA IN VN GE TR ${EURO}`],
+  ['RO', `US GB IN NP LK PH TR ${EURO}`],
+  ['CZ', `US GB UA VN IN PL PH ${EURO}`],
+  ['HU', `US GB UA IN VN RO RS ${EURO}`],
+  ['BR', `US GB CO BO PE PY AR IN CN JP ${EURO}`],
+  ['MX', `US CA GB GT HN CO IN ${EURO}`],
+  ['PH', `US CA GB AU IN SG JP AE ${EURO}`],
+];
+
+/**
+ * Amounts that mean something in the sending currency, where 500 wouldn't: 500 yen is about
+ * 3 dollars. Mirrors _AMOUNTS in config.py.
+ */
+const AMOUNTS_IN: Record<string, readonly number[]> = {
+  HKD: [2000], AED: [2000], MYR: [2000], PLN: [2000], RON: [2000], BRL: [2000],
+  SEK: [5000], NOK: [5000], DKK: [5000], MXN: [5000],
+  CZK: [10000], PHP: [20000], JPY: [50000], HUF: [200000],
+};
+
+/** The amount a screen starts on, and an answer uses when no amount was given. */
+export function usualAmount(sendCurrency: string): number {
+  return AMOUNTS_IN[sendCurrency]?.[0] ?? 500;
+}
+
+/** The most Compare works out: $50,000, or about as much in another currency. */
+export function maxAmount(sendCurrency: string): number {
+  return usualAmount(sendCurrency) * 100;
+}
+
+function tier4(): Route[] {
+  const seen = new Set(FIRST_ROUTES.map((r) => r.id));
+  const senders = new Map(SENDING.map((c) => [c.code, c]));
+  const receivers = new Map(RECEIVING.map((c) => [c.code, c]));
+  const out: Route[] = [];
+  for (const [from, to] of TIER4) {
+    for (const f of from.split(' ')) {
+      for (const t of to.split(' ')) {
+        const id = `${f}-${t}`.toLowerCase();
+        const s = senders.get(f)!;
+        const r = receivers.get(t)!;
+        if (s.currency === r.currency || seen.has(id)) continue;
+        out.push({
+          id, country: r.name, sendCurrency: s.currency, receiveCurrency: r.currency,
+          deliveryMethods: ['bank_deposit'], amounts: AMOUNTS_IN[s.currency] ?? LIGHT,
+        });
+      }
+    }
+  }
+  return out;
+}
+
+export const ROUTES: Route[] = [...FIRST_ROUTES, ...tier4()];
+
+const BY_ID = new Map(ROUTES.map((r) => [r.id, r]));
+
+/** A route by its id, "us-in". */
+export function routeById(id: string | null | undefined): Route | undefined {
+  return id ? BY_ID.get(id) : undefined;
+}
+
 /** The route between two country codes, if it's live. */
 export function routeFor(from: string, to: string): Route | undefined {
-  return ROUTES.find((r) => r.id === `${from}-${to}`.toLowerCase());
+  return routeById(`${from}-${to}`.toLowerCase());
 }
 
 /**

@@ -1,4 +1,5 @@
-import { ROUTES } from '@/lib/routes';
+import { SENDING } from '@/lib/countries';
+import { FIRST_ROUTES, ROUTES, usualAmount } from '@/lib/routes';
 import { supabase } from '@/lib/supabase';
 
 /**
@@ -6,10 +7,16 @@ import { supabase } from '@/lib/supabase';
  * ranks (`compare_quotes`): how often each one pays the most, and how far below the top price
  * it is on average. No score of our own making, nobody's opinion, and nobody pays to be here.
  *
- * $500 (or 500 of the sending currency) by bank account into a bank account, because every
- * route is checked at that amount. First-transfer offers and prices over 48 hours old are out.
+ * $500 (or the sending currency's usual amount) by bank account into a bank account, because
+ * every route is checked at that amount. First-transfer offers and prices over 48 hours old
+ * are out.
  */
-export const STANDING_AMOUNT = 500;
+export function standingAmount(from: string): number {
+  return usualAmount(SENDING.find((c) => c.code === from)?.currency ?? 'USD');
+}
+
+/** Sending countries with companies to rank. Most of the others have only Wise so far (D327). */
+export const COMPANY_SENDERS = SENDING.filter((c) => FIRST_ROUTES.some((r) => r.id.startsWith(`${c.code.toLowerCase()}-`)));
 
 export interface PriceRow {
   provider_id: string;
@@ -68,7 +75,7 @@ export async function fetchCompanies(from: string): Promise<Company[] | null> {
     .from('compare_quotes')
     .select('provider_id, provider_name, route_id, amount_received, receive_currency')
     .in('route_id', routes)
-    .eq('send_amount', STANDING_AMOUNT)
+    .eq('send_amount', standingAmount(from))
     .eq('delivery_method', 'bank_deposit')
     .eq('payment_method', 'bank_account')
     .eq('is_promotional', false)
@@ -90,8 +97,8 @@ export const REGISTERS: Record<string, { name: string; url: string }> = {
   NZ: { name: 'FSPR', url: 'https://fsp-register.companiesoffice.govt.nz/' },
   HK: { name: 'Hong Kong Customs', url: 'https://eservices.customs.gov.hk/MSOS/wsrh/001s0' },
   SG: { name: 'MAS', url: 'https://eservices.mas.gov.sg/fid' },
-  DE: EBA,
-  ES: EBA,
-  IT: EBA,
-  FR: EBA,
+  // The euro countries and the rest of the European Economic Area.
+  ...Object.fromEntries(
+    'AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL NO PL PT RO SE SI SK'.split(' ').map((c) => [c, EBA]),
+  ),
 };

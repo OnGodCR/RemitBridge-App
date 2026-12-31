@@ -137,6 +137,13 @@ export const vi: Copy = {
     TR: 'Thổ Nhĩ Kỳ', GE: 'Georgia', IL: 'Israel', JP: 'Nhật Bản', MY: 'Malaysia', TH: 'Thái Lan', FJ: 'Fiji',
     MA: 'Ma-rốc', TN: 'Tunisia', ZA: 'Nam Phi', TZ: 'Tanzania', RW: 'Rwanda', ZM: 'Zambia', CR: 'Costa Rica',
     AR: 'Argentina', CL: 'Chile', UY: 'Uruguay', PY: 'Paraguay', BO: 'Bolivia',
+    AM: 'Armenia', AO: 'Angola', AZ: 'Azerbaijan', BB: 'Barbados', BH: 'Bahrain', BN: 'Brunei', BS: 'Bahamas',
+    CV: 'Cape Verde', DZ: 'Algeria', GM: 'Gambia', GN: 'Guinea', GY: 'Guyana', IS: 'Iceland', KG: 'Kyrgyzstan',
+    KH: 'Campuchia', KW: 'Kuwait', LA: 'Lào', MN: 'Mông Cổ', MU: 'Mauritius', MV: 'Maldives', MW: 'Malawi',
+    MZ: 'Mozambique', NA: 'Namibia', OM: 'Oman', PG: 'Papua New Guinea', QA: 'Qatar', SB: 'Quần đảo Solomon',
+    SC: 'Seychelles', SR: 'Suriname', TO: 'Tonga', TT: 'Trinidad và Tobago', VU: 'Vanuatu', WS: 'Samoa', AT: 'Áo',
+    BE: 'Bỉ', BG: 'Bulgaria', CY: 'Síp', EE: 'Estonia', FI: 'Phần Lan', HR: 'Croatia', LT: 'Litva',
+    LU: 'Luxembourg', LV: 'Latvia', MT: 'Malta', SI: 'Slovenia', SK: 'Slovakia',
   },
 
   countriesShort: { AE: 'UAE', DO: 'CH Dominica', SA: 'Ả Rập Xê Út' },
@@ -157,6 +164,14 @@ export const vi: Copy = {
     TND: 'Dinar Tunisia', ZAR: 'Rand Nam Phi', TZS: 'Shilling Tanzania', RWF: 'Franc Rwanda',
     ZMW: 'Kwacha Zambia', CRC: 'Colón Costa Rica', ARS: 'Peso Argentina', CLP: 'Peso Chile',
     UYU: 'Peso Uruguay', PYG: 'Guarani Paraguay', BOB: 'Boliviano Bolivia',
+    AMD: 'Dram Armenia', AOA: 'Kwanza Angola', AZN: 'Manat Azerbaijan', BBD: 'Đô la Barbados', BHD: 'Dinar Bahrain',
+    BND: 'Đô la Brunei', BSD: 'Đô la Bahamas', CVE: 'Escudo Cape Verde', DZD: 'Dinar Algeria', GMD: 'Dalasi Gambia',
+    GNF: 'Franc Guinea', GYD: 'Đô la Guyana', ISK: 'Króna Iceland', KGS: 'Som Kyrgyzstan', KHR: 'Riel Campuchia',
+    KWD: 'Dinar Kuwait', LAK: 'Kip Lào', MNT: 'Tugrik Mông Cổ', MUR: 'Rupee Mauritius', MVR: 'Rufiyaa Maldives',
+    MWK: 'Kwacha Malawi', MZN: 'Metical Mozambique', NAD: 'Đô la Namibia', OMR: 'Rial Oman',
+    PGK: 'Kina Papua New Guinea', QAR: 'Rial Qatar', SBD: 'Đô la quần đảo Solomon', SCR: 'Rupee Seychelles',
+    SRD: 'Đô la Suriname', TOP: 'Pa’anga Tonga', TTD: 'Đô la Trinidad và Tobago', VUV: 'Vatu Vanuatu',
+    WST: 'Tala Samoa',
   },
 
   time: {
@@ -289,6 +304,8 @@ export const vi: Copy = {
     offlineNothing: 'Bạn đang ngoại tuyến và chưa có gì được lưu cho mục này.',
     summary: (low, high) => `Nhận được từ ${low} đến ${high}, tùy công ty.`,
     mostToFamily: 'Lựa chọn của RemitBridge',
+    onlyOne: (company) =>
+      `Ở đây mới chỉ có giá đã kiểm tra của ${company}, nên chưa có gì để so sánh.`,
     promotion: 'Khuyến mãi',
     firstTransferOffers: 'Ưu đãi cho lần gửi đầu tiên',
     olderPrices: 'Giá cũ hơn',

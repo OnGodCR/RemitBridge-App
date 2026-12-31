@@ -13,7 +13,7 @@ import { Fonts, Spacing } from '@/constants/theme';
 import { useGutter } from '@/hooks/use-gutter';
 import { useTheme } from '@/hooks/use-theme';
 import { countryIn, useCopy } from '@/i18n';
-import { fetchCompanies, REGISTERS, STANDING_AMOUNT, type Company } from '@/lib/companies';
+import { fetchCompanies, COMPANY_SENDERS, REGISTERS, standingAmount, type Company } from '@/lib/companies';
 import { SENDING } from '@/lib/countries';
 import { money, pct } from '@/lib/format';
 import { openPage } from '@/lib/links';
@@ -71,7 +71,7 @@ export default function CompanyScreen() {
           value={c.paysMost(company.first, company.routes.length)}
           note={company.behindPct < 0.05 ? c.level : c.behind(pct(company.behindPct))}
         />
-      ) : shown ? (
+      ) : shown && COMPANY_SENDERS.some((x) => x.code === from) ? (
         <AppText muted>{copy.compare.noPricesTitle}</AppText>
       ) : null}
 
@@ -92,7 +92,7 @@ export default function CompanyScreen() {
               .map((r) => (
                 <ListItem
                   key={r.routeId}
-                  onPress={() => openCompare({ routeId: r.routeId, amount: STANDING_AMOUNT })}
+                  onPress={() => openCompare({ routeId: r.routeId, amount: standingAmount(from) })}
                   accessibilityLabel={`${r.country}. ${c.place(r.place, r.of)}. ${money(r.received, r.currency)}`}>
                   <FlagSlot code={r.code} />
                   <View style={styles.text}>
@@ -106,7 +106,7 @@ export default function CompanyScreen() {
                 </ListItem>
               ))}
           </ListGroup>
-          <SourceNote>{c.source(money(STANDING_AMOUNT, currency).replace('.00', ''))}</SourceNote>
+          <SourceNote>{c.source(money(standingAmount(from), currency).replace('.00', ''))}</SourceNote>
         </View>
       ) : null}
 

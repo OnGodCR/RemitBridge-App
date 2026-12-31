@@ -12,9 +12,9 @@ import respx
 from remitbridge_engine.adapters import wise as wise_module
 from remitbridge_engine.adapters.wise import API, WiseAdapter, _delivery
 from remitbridge_engine.archive import LocalArchive
-from remitbridge_engine.config import ROUTES_BY_ID, RouteConfig
+from remitbridge_engine.config import ROUTES_BY_ID, TIER4_ROUTES, RouteConfig
 from remitbridge_engine.fx import wise_live_mid
-from remitbridge_engine.http import PoliteClient
+from remitbridge_engine.http import AdapterError, PoliteClient
 from remitbridge_engine.models import (
     DeliveryMethod,
     PaymentMethod,
@@ -67,7 +67,8 @@ def test_every_route_is_a_bank_deposit_paid_from_a_bank_account():
     assert {(r.delivery_method, r.payment_method) for r in reqs} == {
         (DeliveryMethod.BANK_DEPOSIT, PaymentMethod.BANK_ACCOUNT)
     }
-    assert len(reqs) == 26 * 5 + 109 * 2  # D158's routes x the 5-amount grid, D315's x two
+    # D158's routes x the 5-amount grid, D315's x two, and D327's x two or one
+    assert len(reqs) == 26 * 5 + 109 * 2 + sum(len(r.amounts) for r in TIER4_ROUTES)
 
 
 def test_an_answer_for_another_pair_or_amount_is_refused():
@@ -179,6 +180,18 @@ async def test_countries_sharing_a_currency_share_one_request(no_sleep):
     for r in (req(), twin):
         await wise.fetch_quote(http, wise.strategies[0], r)
     assert route.call_count == 1 and set(wise.answers) == {req(), twin}
+    assert wise.answers[req()] is wise.answers[twin]  # one object, so one archived copy
+
+
+@respx.mock
+async def test_a_pair_that_fails_is_not_asked_again_for_the_next_country_and_waits_its_turn(no_sleep):
+    route = respx.get(API).mock(return_value=httpx.Response(500))
+    wise, http = WiseAdapter(), PoliteClient(sleep=no_sleep)
+    twin = QuoteRequest("us-np", "USD", "INR", 500.0, DeliveryMethod.BANK_DEPOSIT)
+    for r in (req(), twin):
+        with pytest.raises(AdapterError):
+            await wise.fetch_quote(http, wise.strategies[0], r)
+    assert route.call_count == 3 and wise.asked == {"us-in", "us-np"}
 
 
 def test_a_run_asks_for_due_routes_longest_wait_first_within_the_limit(monkeypatch):
@@ -195,3 +208,7 @@ def test_a_run_asks_for_due_routes_longest_wait_first_within_the_limit(monkeypat
     monkeypatch.setattr(wise_module, "WISE_MAX_REQUESTS_PER_RUN", 5)
     a.plan(asked, now)
     assert a.due == {"us-cc"}  # never asked before, so ahead of aa; dd's five don't fit
+    routes[2] = r("CC", "CCC", amounts=(500,), refresh_every_s=72000)
+    monkeypatch.setattr(wise_module, "ROUTES_BY_ID", {x.id: x for x in routes})
+    a.plan(asked, now)
+    assert a.due == {"us-aa", "us-dd"}  # the every-run routes come before a once-a-day one

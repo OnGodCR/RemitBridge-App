@@ -7,7 +7,7 @@ beside the check time.
 
 No request is made here. The Wise adapter's answers already hold every provider, so these
 adapters read what it fetched earlier in the same run. The whole answer is archived by the
-Wise adapter; each price here also archives the part it was read from.
+Wise adapter, and each price here points at that copy.
 
 Wise doesn't say when a rate is a first-transfer offer. A rate better than mid-market almost
 always is one, so it is refused rather than ranked as if everyone could get it.
@@ -76,15 +76,18 @@ class WiseEstimateAdapter(Adapter):
 
     def requests(self) -> list[QuoteRequest]:
         """What Wise's answers from this run hold for this provider and is still recent."""
-        return [req for req, (body, _) in self.wise.answers.items()
-                if (self.routes is None or req.route_id in self.routes) and self._recent(body, req)]
+        return [req for req, raw in self.wise.answers.items()
+                if (self.routes is None or req.route_id in self.routes) and self._recent(raw.body, req)]
 
     def _quotes(self, body: bytes, req: QuoteRequest) -> list[dict]:
         """This provider's quotes for the route's own two countries. A listed provider may leave
         the sending country out; one we haven't looked at has to name it, so a bank from
-        another country that shares the currency can't slip in."""
+        another country that shares the currency can't slip in. The euro countries added in
+        D327 need it named by everyone: OFX or Xoom taking euros doesn't mean from Malta."""
         route = C.ROUTES_BY_ID[req.route_id]
-        senders = (None, route.send_country) if self.listed else (route.send_country,)
+        named = not self.listed or (route.tier == 4 and route.send_currency == "EUR"
+                                    and route.send_country not in C.EURO_SENDERS_FIRST)
+        senders = (route.send_country,) if named else (None, route.send_country)
         return [
             q
             for p in json.loads(body).get("providers", []) if p.get("alias") == self.alias
@@ -99,15 +102,15 @@ class WiseEstimateAdapter(Adapter):
                    for q in self._quotes(body, req))
 
     async def fetch_quote(self, http: PoliteClient, strategy: Strategy, req: QuoteRequest) -> RawResponse:
-        body, url = self.wise.answers[req]
-        d = json.loads(body)
+        answer = self.wise.answers[req]
+        d = json.loads(answer.body)
         part = {
             "sourceCurrency": d.get("sourceCurrency"), "targetCurrency": d.get("targetCurrency"),
             "amount": d.get("amount"), "amountType": d.get("amountType"), "alias": self.alias,
             "estimatedAt": datetime.now(UTC).isoformat(),
-            "quotes": self._quotes(body, req), "midMarketRate": wise_live_mid(d),
+            "quotes": self._quotes(answer.body, req), "midMarketRate": wise_live_mid(d),
         }
-        return RawResponse(json.dumps(part).encode(), "application/json", url, 200, strategy)
+        return RawResponse(json.dumps(part).encode(), "application/json", answer.url, 200, strategy, answer.archive_path)
 
     def live_mid(self, raw: RawResponse) -> float | None:
         return json.loads(raw.body)["midMarketRate"]
@@ -135,7 +138,7 @@ class WiseEstimateAdapter(Adapter):
             delivery_time=_delivery(q.get("deliveryEstimation") or {}),
             # When Wise worked this price out, which is when we asked: the rate is its live
             # mid-market rate less the provider's markup. When it read that markup
-            # (dateCollected) stays in the archived answer.
+            # (dateCollected) is in the archived answer.
             captured_at=datetime.fromisoformat(d["estimatedAt"]),
             source_url=raw.url,
         )
@@ -162,7 +165,7 @@ def estimate_adapters(
     out = [WiseEstimateAdapter(wise, *p, routes=routes) for p in PROVIDERS]
     taken = {a.alias for a in out} | {"wise"}
     ids = {a.meta.provider_id for a in out} | {"wise"}
-    for body, _ in wise.answers.values():
+    for body in {raw.body for raw in wise.answers.values()}:
         for p in json.loads(body).get("providers", []):
             alias, name, kind = p.get("alias"), p.get("name"), TYPES.get(p.get("type"))
             if not alias or not name or not kind or alias in taken:

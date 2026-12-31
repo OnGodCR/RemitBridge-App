@@ -1,5 +1,5 @@
 /** How companies stand (lib/companies.ts) and where the one someone uses sits (lib/my-companies.ts). */
-import { rankCompanies, REGISTERS } from '@/lib/companies';
+import { COMPANY_SENDERS, rankCompanies, REGISTERS } from '@/lib/companies';
 import { SENDING } from '@/lib/countries';
 import { standing } from '@/lib/my-companies';
 import { ROUTES } from '@/lib/routes';
@@ -31,9 +31,11 @@ test('counts how often each company pays the most, and how far behind it is on a
   expect(list[2].routes).toEqual([{ routeId: 'us-in', received: 98, currency: 'INR', place: 2, of: 3 }]);
 });
 
-test('every country people send from has a register to look a company up in', () => {
-  const from = SENDING.filter((c) => ROUTES.some((r) => r.id.startsWith(`${c.code.toLowerCase()}-`)));
-  expect(from.filter((c) => !REGISTERS[c.code]).map((c) => c.code)).toEqual([]);
+test('every country the company list covers has a register to look a company up in', () => {
+  expect(COMPANY_SENDERS.filter((c) => !REGISTERS[c.code])).toEqual([]);
+  // The company page leaves the section out for these until their register is looked up (D327).
+  const rest = SENDING.filter((c) => ROUTES.some((r) => r.id.startsWith(`${c.code.toLowerCase()}-`)) && !REGISTERS[c.code]);
+  expect(rest.map((c) => c.code).sort()).toEqual(['AE', 'BR', 'CH', 'JP', 'MX', 'MY', 'PH']);
 });
 
 test('says how the company someone uses stands, by their best one', () => {

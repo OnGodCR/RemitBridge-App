@@ -14,7 +14,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { countryIn, useCopy, useLanguage } from '@/i18n';
 import { money } from '@/lib/format';
 import { ALERT_KINDS, alertKindsReady, createAlert, startingTarget, targetStep, type AlertKind, type CreateResult } from '@/lib/rate-alerts';
-import { ROUTES, type DeliveryMethod } from '@/lib/routes';
+import { routeById, type DeliveryMethod } from '@/lib/routes';
 import { track } from '@/lib/track';
 
 /**
@@ -55,7 +55,7 @@ export default function AlertScreen() {
   }, []);
   const [state, setState] = useState<'idle' | 'busy' | CreateResult>('idle');
   const country = countryIn(copy, (p.route ?? '').split('-')[1] ?? '');
-  const sendCurrency = ROUTES.find((r) => r.id === p.route)?.sendCurrency ?? 'USD';
+  const sendCurrency = routeById(p.route)?.sendCurrency ?? 'USD';
   const turnOn = async () => {
     setState('busy');
     const result = await createAlert({
