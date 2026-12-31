@@ -154,6 +154,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-02-11-3: Save this for when somebody back home needs money really fast. #immigrantfamily #sendingmoney #scamawareness
 2027-02-12-3: These 5 things can make the money you send to family in Mexico late, or make it less. #mexico #sendmoneyhome #remittances
 2027-02-13-3: In 2023 the average person sent money to Mexico 16 times, says the Inter-American Dialogue, so what do the fees add up to? #mexico #moneytips #remittances
+2027-02-14-1: What does your mom send you when the money gets there? #immigrantparents #brownparents #familyabroad
 2027-02-14-3: Should the money you send home go in your mom’s bank account, or should she pick up cash? #sendmoneyhome #immigrantfamily #remittances
 2027-02-15-3: Do these 5 things before you send home a lot of money, like for a wedding or a hospital bill. #sendmoneyhome #moneytips #remittances
 2027-02-16-3: If you send $200 home, how much does your mom actually get? #exchangerate #sendmoneyhome #remittances
@@ -161,6 +162,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-02-18-3: Do these 5 things and your mom or dad can send money home without calling you every time. #immigrantparents #sendmoneyhome #moneytips
 2027-02-19-3: What do IFSC, NEFT and UTR even mean when you send money to India? #india #sendmoneytoindia #remittances
 2027-02-20-3: The average person sending money to Mexico sent $488 in 2023, says the Inter-American Dialogue, so check that amount. #mexico #moneytips #remittances
+2027-02-21-1: How many times have you told your mom soon? #immigrantparents #brownparents #familyabroad
 2027-02-21-3: When you send money home, is it worth paying more for it to get there fast? #sendmoneyhome #moneytips #remittances
 2027-02-22-3: You sent money home and it’s still not there, so what do you do first? #sendmoneyhome #moneytips #remittances
 2027-02-23-3: Why does the app say sent when your mom’s bank says there’s no money? #moneyexplained #sendmoneyhome #remittances

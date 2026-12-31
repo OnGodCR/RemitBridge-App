@@ -111,3 +111,5 @@ there should be no period, nothing. It should be very crisp"). The hashtags came
 2027-02-07-4: How to send real emails from your app for free #coding #appdev
 2027-02-08-4: Adding a feature to my app in one hour with AI #buildwithai #appdev
 2027-02-09-4: Why the red dot makes you open the app #uxdesign #tech
+2027-02-14-1: Your mom never says the money got there #immigrantparents #brownparents
+2027-02-21-1: What she means by when are you coming home #immigrantparents #brownparents
