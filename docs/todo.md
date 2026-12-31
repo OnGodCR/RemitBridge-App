@@ -90,7 +90,8 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 
 - [x] **Give Google the app site's page list** (2026-12-31): Search Console read both sitemaps the same day, 22 pages on the app's site and 49 on the lab's, no errors.
 - [ ] **Sign in to Bing Webmaster Tools** (optional): Bing already gets the pages of both sites every day. Its AI Performance page shows which of our pages Copilot quotes.
-- [ ] **Add the app to SourceForge**: free, at sourceforge.net/software/vendors/new. Its money transfer lists come up when someone looks for an app like ours.
+- [ ] **Add the app to SourceForge**: free, at sourceforge.net/software/vendors/new. Its money transfer lists come up when someone looks for an app like ours. The free listing shows our address without a link, so it doesn't help our Google ranking. The text to paste is ready.
+- [ ] **Links from other sites**: Google counts none. They can only come from people, so the outreach emails (follow-ups from January 6) are the way.
 - [x] **Ask Google to add the missing pages** (2026-12-31): 10 asked for, the most Google takes in a day. The app's home page, How it works and 12 of the 18 posts were already on Google.
 - [x] **Other sites called RemitBridge** (D334, 2026-12-31): on Google, "remitbridge" gives remitbridge.org first and the lab second; "remitbridge app" gives our Google Play page first; "remit bridge" gives the lab first. Search Console counts no links to us from other sites.
 - [ ] **Ask Google to read both home pages again** (Claude, January 1): the day's 10 requests were used up.
