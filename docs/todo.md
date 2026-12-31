@@ -66,7 +66,9 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 - [x] Claude: builds 22 for iPhone and 19 for Android, tests, store text and pictures in four languages, 2026-12-31.
 - [x] Rahul said yes to sending 1.4.0 to both stores, and signed in to App Store Connect, 2026-12-31.
-- [ ] **You: drop the new pictures into both stores**, after the Android file. Then Claude sends both for review.
+- [x] iPhone 1.4.0 sent to Apple for review, 2026-12-31. It goes live by itself.
+- [ ] Send Android 1.4.0 to Google, once the file is in the draft.
+- [ ] Put the new App Store pictures in with the next version. 1.4.0 kept the old ones.
 - [ ] Hindi: What's New, the new lines of the description and the picture captions (`marketing/store-pictures/scenes.mjs`) for Angad's mother.
 - [ ] **Run the alert SQL**: `supabase/migrations/20261231000000_alert_kinds.sql` turns on the three new alerts. Claude can run it after a yes.
 - [ ] **Try the new screens on a phone**: Tools, then Companies, Check bank details and Currency converter.

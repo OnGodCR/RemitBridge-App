@@ -3339,7 +3339,7 @@ local copy the size of the live table it returned the same rows from 5,900 block
 
 - **1.4.0, not 1.3.1**, because it adds screens and countries.
 - **On Google Play, 1.4.0 (19) takes the place of 1.3.0 (18)**, which never got its file. Rahul drags in one file instead of two, and nobody on Android misses anything: 1.4.0 holds all of 1.3.0.
-- **Neither store gets it for review without Rahul's yes.** He gave it the same day, on a card: "Send to both stores".
+- **Neither store gets it for review without Rahul's yes.** He gave it the same day, on a card: "Send to both stores". Then: "lets go ahead and publish it on the app store", so the iPhone version went in the same hour with the pictures already there, and the new pictures wait for the next version.
 - **Google Play gets Spanish (Latin America), Vietnamese and Hindi pages**, with the App Store's text. Before this it had English only.
 - **The three new alerts stay hidden** until their SQL runs (D326). The build works either way, so it doesn't wait for that.
 - **"More than 100 countries" and "more than 30"** in the store text are rounded well below what's set up (118 and 42), because a route shows only once it has a checked price. Counted in the live database at 14:06 UTC that day: 118 countries from the US, 42 to send from, and 2,283 of 2,291 routes with a price.
