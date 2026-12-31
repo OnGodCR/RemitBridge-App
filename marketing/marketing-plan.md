@@ -133,7 +133,7 @@ If the Congressional App Challenge goes well, that's the day to email all of the
 ### Long shots worth an hour each
 
 - **Apple featuring:** a nomination for Eid, Holi and Easter is saved as a draft in App Store Connect (2026-12-29). Angad submits it once 1.3.0 is live.
-- **Google Play featuring:** [its form](https://support.google.com/googleplay/contact/featuring_review?hl=en) is for new apps only and asks for a rating of 3.0 or higher, which the app doesn't have yet.
+- **Google Play featuring:** [the main form](https://support.google.com/googleplay/contact/featuring_review?hl=en) is closed to us, because its dates for new apps ran out on 2026-12-29. [Apps Innovation Corner](https://support.google.com/googleplay/contact/indie_corners) fits a small US team, once the app has a rating of 4.0 or higher.
 - **Hacker News and Product Hunt:** good for feedback and other builders, not for senders. Never ask friends to upvote.
 - **Reddit:** answer questions first, say you made it, and read each community's rules.
 - **Small creators** who talk about money in Spanish, Hindi or Tagalog: offer data and an interview, since there's no budget to pay.
