@@ -7,7 +7,8 @@ account first. `open.command` opens the same address.
 
 Five places (Angad, 2026-12-26: "there's a lot of tabs right now"). Don't add a sixth: a new page goes inside one of these. On a phone they sit at the bottom.
 
-- **Home:** everything waiting for his OK: today and the next two days, then posts made early. A post whose day passed stays at the top.
+- **Home:** everything waiting for his OK: today and the next two days, then posts made early. A post whose day passed stays at the top. **To answer** is the other half (D347):
+  posts on Reddit and other sites where somebody needs help sending money, each with a draft he can rewrite, copy and take to the post. He posts every reply himself. The best three also show under today.
 - **Calendar:** a month, a week and a day view, laid out like Google Calendar. Red needs him, yellow is approved and waiting for its time, green is
   up, and gray is still Claude's to make. Each color has its own small sign too. Search looks through every post. A post that isn't
   made shows its blog post's own picture, or a plain drawing of what kind of post it is: never a pretend thumbnail.
@@ -68,6 +69,24 @@ Links to the old tabs still work.
   of git. Approvals there don't reach the live one.
 - Tests: `python3 -m unittest test_dashboard` in this folder. They use fake platforms, fake storage and a throwaway folder.
 - The look follows cluely.com and the app website (`site/landing.css`): white with a soft green wash, pale panels, no outlines, few words.
+
+## Posts to answer
+
+The dashboard never sees the inbox. Claude's daily run ("Daily money questions", 3:40 PM Pacific) reads the alert emails through the Gmail connector, picks what is worth a reply, and saves **one new
+JSON file a day** in the private Drive folder "Posts to answer", on days with no picks too, so the page can say that it looked. The dashboard reads new files when it's opened (at most once an hour) and on its
+daily timers, with the same keyless Google account as the Google Play downloads, which is invited to view that one folder. **Keep the picks out of git: this repository is public.**
+
+```json
+{"at": "2026-12-30T15:43-08:00", "read": 99, "picks": [
+  {"site": "reddit", "place": "r/test", "link": "https://www.reddit.com/r/test/comments/1/", "title": "Their question", "date": "2026-12-30", "gist": "One line.",
+   "topic": "Which app, India", "app": "unknown", "check": "What to look at before posting.", "draft": "The reply, with [blanks] for him to fill in."}]}
+```
+
+- Best pick first. `site` is a name in `SITES` in `dashboard.py`, and the link has to go to that site. `date` is null when the site doesn't show it. Undated ones sit under "Answer any time".
+- `app`: `yes` (he may name RemitBridge there), `no` (leave it out of this one) or `unknown` (nobody has read the rules). `"idea": true` is an idea for his own post, for a site like Blind that bans promotion.
+- The same link again replaces the draft and keeps what he did. His own changes to a draft stay in his browser. Never put a username or the whole post in a file.
+- After a week a post moves to a folded list, and after 60 days it's gone.
+- By hand, if Drive is down: `dashboard.py answers '<share link>' < picks.json`.
 
 ## Uploading in full quality
 

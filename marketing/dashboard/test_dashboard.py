@@ -40,7 +40,11 @@ def platform(name, url, params=None, headers=None, form=None, body=None, raw=Fal
         KEYS['asked'] = body, headers; day = lambda at, *n: {'date': at, 'localSpend': {'amount': n[3], 'currency': KEYS.get('money', 'USD')}, 'impressions': n[0], 'taps': n[1], 'tapInstalls': n[2]}
         return {'result': {'rows': [{'metadata': {'id': 1}, 'granularMetrics': [day('2027-01-03', 0, 0, 0, '0'), day('2027-01-04', 90, 4, 1, '7.35')]}, {'metadata': {'id': 2}, 'granularMetrics': [day('2027-01-04', 10, 1, 1, '1.20'), day('2027-01-06', 5, 0, 0, '0')]}]}}
     if 'sts.googleapis' in url: KEYS['pass'] = body['subjectToken']; return {'access_token': 'lent'}
-    if 'iamcredentials' in url: assert headers['Authorization'] == 'Bearer lent' and body['scope'] == ['https://www.googleapis.com/auth/devstorage.read_only']; return {'accessToken': 'g'}
+    if 'iamcredentials' in url: assert headers['Authorization'] == 'Bearer lent'; KEYS['scope'] = body['scope']; return {'accessToken': 'g'}
+    if 'drive/v3/files' in url:
+        assert KEYS['scope'] == ['https://www.googleapis.com/auth/drive.readonly'] and headers['Authorization'] == 'Bearer g'
+        if raw: KEYS['opened'] = KEYS.get('opened', []) + [url.rsplit('/', 1)[1]]; return json.dumps(KEYS['drive'][url.rsplit('/', 1)[1]]).encode()
+        return {'files': [{'id': i, 'name': f'{i}.json', 'modifiedTime': '1'} for i in reversed(KEYS.get('drive', {}))]}  # newest first, as asked
     if raw: return ('Date,Package Name,Daily User Installs\n2026-10-20,x,7\n2026-11-05,x,1\n2026-11-06,x,0\n' if KEYS.get('good', True) else 'Date,Other\n').encode('utf-16')
     if 'storage.googleapis' in url: return {'items': [{'name': 'stats/installs/installs_org.remitbridgelabs.app_202611_overview.csv'}, {'name': 'stats/installs/installs_org.remitbridgelabs.app_202611_country.csv'}]}
     if url.endswith('/debug_token'): return {'data': {'expires_at': ENDS.get(p['input_token'], 0), 'data_access_expires_at': 0}}
@@ -49,7 +53,7 @@ def platform(name, url, params=None, headers=None, form=None, body=None, raw=Fal
 
 class Dashboard(unittest.TestCase):
     def setUp(self):
-        d.POSTS.write_text(json.dumps(UP)); [(TMP / f'{n}.json').unlink(missing_ok=True) for n in ('marks', 'numbers', 'files', 'web')]; KEYS.clear()
+        d.POSTS.write_text(json.dumps(UP)); [(TMP / f'{n}.json').unlink(missing_ok=True) for n in ('marks', 'numbers', 'files', 'web', 'answers')]; KEYS.clear()
         for target, new in (('ask', platform), ('blog_posts', lambda: 28), ('recall', KEYS.get), ('remember', KEYS.__setitem__), ('forget', lambda p: KEYS.pop(p, None))): m = mock.patch.object(pull, target, new); m.start(); self.addCleanup(m.stop)
 
     def call(self, method, path, body=None, headers=None):
@@ -62,6 +66,27 @@ class Dashboard(unittest.TestCase):
     def setUpClass(cls): cls.server = d.Server(('127.0.0.1', d.PORT), d.Page); threading.Thread(target=cls.server.serve_forever, daemon=True).start()
     @classmethod
     def tearDownClass(cls): cls.server.shutdown(); cls.server.server_close()
+
+    def test_posts_to_answer(self):
+        pick = lambda n, **more: {'site': 'reddit', 'place': 'r/test', 'link': f'https://www.reddit.com/r/test/comments/{n}/a/', 'title': f'Question {n}', 'date': '2026-12-30', 'gist': 'g', 'draft': 'Try [app].', **more}
+        file = lambda day, *picks: {'at': f'2026-12-{day}T15:45-08:00', 'read': 99, 'picks': list(picks)}
+        self.addCleanup(setattr, pull, 'PASS', ''); pull.PASS = 'v'; KEYS['drive'] = {'one': file(30, pick(1), pick(2)), 'two': file(31, pick(3), pick(1, draft='Better.'))}
+        self.assertEqual(d.pull_all()['answers'], 'ok'); a = d.build()['answers']; self.assertEqual(a['posts'][0]['title'], 'Question 3'); self.assertEqual(len(a['posts']), 3); by = {p['title']: p for p in a['posts']}
+        self.assertEqual((by['Question 1']['draft'], by['Question 1']['found'], by['Question 1']['updated']), ('Better.', '2026-12-30', '2026-12-31')); self.assertEqual(a['runs']['2026-12-30']['read'], 99); self.assertNotIn('updated', by['Question 2'])
+        # a file is opened once, and what he did outlives a better draft
+        d.pull_all(); self.assertEqual(KEYS['opened'], ['one', 'two']); r, out = self.call('POST', '/answer', {'id': by['Question 1']['id'], 'did': 'replied'}); self.assertEqual(r.status, 200)
+        KEYS['drive']['three'] = file(31, pick(1, draft='Best.')); d.pull_all(); p = next(p for p in d.build()['answers']['posts'] if p['title'] == 'Question 1'); self.assertEqual((p['draft'], p['did']), ('Best.', 'replied'))
+        self.call('POST', '/answer', {'id': p['id'], 'did': 'undo'}); self.assertNotIn('did', next(x for x in d.build()['answers']['posts'] if x['id'] == p['id'])); self.assertEqual(self.call('POST', '/answer', {'id': 'nope', 'did': 'replied'})[0].status, 400); self.assertEqual(self.call('POST', '/answer', {'id': p['id'], 'did': 'post'})[0].status, 400)
+        # what strangers write online ends up in these files, so a link only opens the site it names
+        for bad in ('javascript:alert(1)', 'http://www.reddit.com/r/a', 'https://reddit.com.evil.com/r/a', 'https://evil.com/reddit.com', 'https://notreddit.com/r/a'): self.assertRaises(d.Wrong, d.answers_read, {'x': file(31, pick(9, link=bad))})
+        self.assertRaises(d.Wrong, d.answers_read, {'x': file(31, pick(9, site='visajourney'))}); self.assertRaises(d.Wrong, d.answers_read, {'x': {'picks': []}}); self.assertRaises(d.Wrong, d.answers_read, {'x': file(31, pick(9, date='soon'))})
+        # an empty day still says it looked, and one put up by hand arrives the same way
+        r, out = self.call('POST', '/sync', {'files': {}, 'numbers': [], 'answers': {'hand': {'at': '2027-01-01T15:45-08:00', 'read': 5, 'picks': []}}}); self.assertEqual(r.status, 200); self.assertEqual(d.build()['answers']['runs']['2027-01-01']['read'], 5); self.assertIn('answers', json.loads(out))
+        KEYS['drive'] = {'broken': file(31, {'site': 'reddit'})}; self.assertIn('needs a site', d.pull_all()['answers'])
+        def shut(name, url, *x, **k):
+            if 'drive/v3' in url: no = pull.Failed('Google Drive said no (403).'); no.code = 403; raise no
+            return platform(name, url, *x, **k)
+        with mock.patch.object(pull, 'ask', shut): self.assertIn("hasn't let the dashboard", d.pull_all()['answers'])
 
     def test_calendar(self):
         posts = d.build('2026-12-25')['posts']; plan = [p for p in posts if p['id'] != 'a']; self.assertEqual(len(plan), 360)
@@ -285,7 +310,7 @@ class Dashboard(unittest.TestCase):
         self.assertEqual(pull.apple(today=date(2026, 11, 16)), {'2026-11-09': 0, '2026-11-10': 5, '2026-11-11': 0})  # only first downloads of this app, and the last days wait for their report
         KEYS['days'] = []; pull.apple(have={'2026-11-09', '2026-11-10', '2026-11-11'}, today=date(2026, 11, 16)); self.assertEqual(sorted(KEYS['days']), ['2026-11-12', '2026-11-13', '2026-11-14', '2026-11-15'])
         self.assertFalse(pull.connected()['google']); self.assertRaisesRegex(pull.Failed, 'only read on the live', pull.google)
-        self.addCleanup(setattr, pull, 'PASS', ''); self.call('GET', '/news', headers={'x-vercel-oidc-token': 'from-vercel'}); self.assertEqual(pull.google(), {'2026-11-05': 1, '2026-11-06': 0}); self.assertEqual(KEYS['pass'], 'from-vercel')
+        self.addCleanup(setattr, pull, 'PASS', ''); self.call('GET', '/news', headers={'x-vercel-oidc-token': 'from-vercel'}); self.assertEqual(pull.google(), {'2026-11-05': 1, '2026-11-06': 0}); self.assertEqual((KEYS['pass'], KEYS['scope']), ('from-vercel', ['https://www.googleapis.com/auth/devstorage.read_only']))
         def shut(name, url, *x, **k):
             if 'storage.googleapis' in url: no = pull.Failed('Google Play said no (403).'); no.code = 403; raise no
             return platform(name, url, *x, **k)

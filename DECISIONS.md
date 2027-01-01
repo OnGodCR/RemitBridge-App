@@ -3439,3 +3439,10 @@ sheet, and nothing is offered for a rating. Still once per version and once in 1
 **D346. Version 1.5.0 is numbered and worded, and waits for a yes** (Rahul, 2026-12-31, agreed to what goes in: the Share button, and the new store name, description and search words). It also has the provider buttons (D332) and the rating changes (D339). Rahul hasn't said yes to sending it to a store. Defaults picked by Claude:
 - **Both stores get the same What's New**, in four languages, because both have 1.4.0 behind it.
 - **The iPhone app now says why it would add a picture to Photos** (`NSPhotoLibraryAddUsageDescription`). Share offers Save Image there, and iOS closes an app that lets someone tap it without that line. Nothing else uses it. Android saves through other apps, so it asks for nothing new.
+
+**D347. Posts to answer are on the dashboard, and the inbox isn't** (Rahul, 2026-12-31: "a feature that pulls from my email and gives me all the posts I should reply to on reddit and any other social media
+platforms"). They are under Home, To answer, because the dashboard keeps its places few. Defaults picked by Claude:
+- **Picks, not every alert.** December 29 to 31 brought 294 alerts and four Reddit questions worth answering. The rest was mostly politics and taxes.
+- **The dashboard never gets into the email account.** Claude reads the alerts, and only its picks and drafts reach the dashboard, through one private Drive folder. An app password would have opened the whole inbox.
+- **Nothing on the page can post.** Rahul copies the reply, opens the post, and marks it as answered. Each one says what to check first and whether the app may be named.
+- **The picks stay out of this public repository.** Links only open the site they name, because what strangers write online ends up in those files.

@@ -18,6 +18,7 @@ APP, APP_KEY = 'https://gmzljjdnwndvqciqicbx.supabase.co/rest/v1', 'sb_publishab
 STORES = {'apple': '2026-11-09', 'google': '2026-10-23'}  # the day each store opened the app to everybody
 TRUST = '//iam.googleapis.com/projects/526944791895/locations/global/workloadIdentityPools/vercel/providers/vercel'  # set up 2026-12-26. None of these are secret: only the live dashboard can use them
 READER, BUCKET = 'remitbridge-dashboard@remittances-benchmarking.iam.gserviceaccount.com', 'pubsite_prod_7108998295782716759'
+DRIVE, ANSWERS = 'https://www.googleapis.com/drive/v3/files', '1bUavO_zPjc-aC0t0XBmpsaY_vppxzBYv'  # the private folder with the posts to answer. Its address opens nothing without being invited
 PASS = ''  # what Vercel hands the live dashboard with each visit, to prove who it is. It lasts two hours and is never kept
 APPLE_APP, PACKAGE = '6828251107', 'org.remitbridgelabs.app'
 FIRST = {'1', '1F', '1T'}  # Apple's codes for a first download. 3 is the same person getting it again, 7 is an update
@@ -207,12 +208,31 @@ def apple(k=None, have=(), today=None):
     return {d: n or 0 for d, n in got.items() if n is not None or d < late}
 
 
+def borrow(scope):
+    """Ten minutes of the dashboard's own Google account, allowed to do only what the scope says. Vercel vouches for the live dashboard, so there is no key."""
+    if not PASS: raise Failed('Google is only read on the live dashboard.')
+    lent = ask('Google', 'https://sts.googleapis.com/v1/token', body={'grantType': 'urn:ietf:params:oauth:grant-type:token-exchange', 'audience': TRUST, 'scope': 'https://www.googleapis.com/auth/cloud-platform', 'requestedTokenType': 'urn:ietf:params:oauth:token-type:access_token', 'subjectToken': PASS, 'subjectTokenType': 'urn:ietf:params:oauth:token-type:jwt'})['access_token']
+    return ask('Google', f'https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/{READER}:generateAccessToken', headers={'Authorization': f'Bearer {lent}'}, body={'scope': [scope], 'lifetime': '600s'})['accessToken']
+
+
+def answers(have=()):
+    """The days of posts to answer that it hasn't read yet, {file and version: what's in it}. Claude leaves one file a day in a private Drive folder, and that folder is all this account
+    was given in Drive. The dashboard never sees the inbox (D347)."""
+    h = {'Authorization': f"Bearer {borrow('https://www.googleapis.com/auth/drive.readonly')}"}
+    try: found = ask('Google Drive', DRIVE, {'q': f"'{ANSWERS}' in parents and trashed = false", 'orderBy': 'createdTime desc', 'pageSize': 30, 'fields': 'files(id,name,modifiedTime)'}, h).get('files', [])
+    except Failed as e: raise (Failed("Google Drive hasn't let the dashboard into the posts to answer yet.") if e.code in (403, 404) else e) from None
+    new = {}
+    for f in reversed(found):  # oldest first, so a later file can correct an earlier one
+        if f['name'].endswith('.json') and (k := f"{f['id']} {f['modifiedTime']}") not in have:
+            try: new[k] = json.loads(ask('Google Drive', f"{DRIVE}/{quote(f['id'], safe='')}", {'alt': 'media'}, h, raw=True))
+            except ValueError: raise Failed(f"The posts to answer in {f['name']} can't be read. Claude has to save that day again.") from None
+    return new
+
+
 def google():
     """People who installed it for each day, from the files Google Play leaves in Cloud Storage. They run a few days behind. No key: Vercel vouches for the live
-    dashboard, Google trusts exactly that one, and lends it an account that can only read reports."""
-    if not PASS: raise Failed('Google Play is only read on the live dashboard.')
-    lent = ask('Google', 'https://sts.googleapis.com/v1/token', body={'grantType': 'urn:ietf:params:oauth:grant-type:token-exchange', 'audience': TRUST, 'scope': 'https://www.googleapis.com/auth/cloud-platform', 'requestedTokenType': 'urn:ietf:params:oauth:token-type:access_token', 'subjectToken': PASS, 'subjectTokenType': 'urn:ietf:params:oauth:token-type:jwt'})['access_token']
-    key = ask('Google', f'https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/{READER}:generateAccessToken', headers={'Authorization': f'Bearer {lent}'}, body={'scope': ['https://www.googleapis.com/auth/devstorage.read_only'], 'lifetime': '600s'})['accessToken']
+    dashboard, Google trusts exactly that one, and lends it an account that can only read."""
+    key = borrow('https://www.googleapis.com/auth/devstorage.read_only')
     h = {'Authorization': f'Bearer {key}'}; base = f'https://storage.googleapis.com/storage/v1/b/{BUCKET}/o'
     try: found = ask('Google Play', base, {'prefix': f'stats/installs/installs_{PACKAGE}_'}, h).get('items', [])
     except Failed as e: raise (Failed("Google Play hasn't let the dashboard into its reports yet. A new invite can take a day or two, and it's tried again every day.") if e.code == 403 else e) from None

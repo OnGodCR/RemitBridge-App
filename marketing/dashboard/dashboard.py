@@ -15,6 +15,7 @@ it there, and runs a copy here for trying changes.
   dashboard.py made <id>             a post is finished, or finished again, so ask him to approve it
   dashboard.py posted <id> <platform> <link> [himself]      a post went up. "himself" when Angad posted it
   dashboard.py web <share link> < reading.json    put a website reading done by hand, or the app's accounts, on the live site
+  dashboard.py answers <share link> < picks.json  put a day of posts to answer on the live site by hand, when Google Drive can't
   dashboard.py pull                  get the numbers from every platform connected on this Mac
   dashboard.py read <platform> < reading.json               save numbers that were read by hand. The platform "website" takes {"sites": ..., "people": ..., "stores": ...}
 
@@ -25,7 +26,7 @@ private database on the live site (store.py). The live site never holds a video:
 doesn't show it: a blank is honest, a made-up 0 isn't."""
 import hashlib, json, os, re, subprocess, sys, threading, time, webbrowser
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timedelta
 from http.cookiejar import CookieJar
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -48,6 +49,7 @@ HOME = f"https://{os.environ.get('VERCEL_PROJECT_PRODUCTION_URL', '')}" if LIVE 
 PLATFORMS = {'tiktok': 'tiktok.com', 'youtube': 'youtube.com', 'instagram': 'instagram.com', 'facebook': 'facebook.com'}
 METRICS = ('views', 'likes', 'comments', 'shares', 'saves', 'reach', 'viewers', 'watch_seconds', 'up')
 PACIFIC = ZoneInfo('America/Los_Angeles')
+SITES = {'reddit': 'reddit.com', 'quora': 'quora.com', 'stackexchange': 'stackexchange.com', 'facebook': 'facebook.com', 'instagram': 'instagram.com', 'youtube': 'youtube.com', 'tiktok': 'tiktok.com', 'x': 'x.com', 'threads': 'threads.com', 'linkedin': 'linkedin.com', 'blind': 'teamblind.com'}  # where a post to answer can be
 VOICED = '2027-02-25'  # AI videos up to this day were recorded before he asked to approve the scripts first (2026-12-27)
 
 
@@ -119,7 +121,7 @@ def tune(p, music, songs):
     s = every[names[turn % len(names)]]; return {'kind': 'talk' if mine else 'pictures', 'title': s['title'], 'artist': s['artist'], 'sings': s.get('sings', False)}
 
 def build(today=None):
-    with ThreadPoolExecutor(6) as pool: marks, numbers, web, have, on, ends = [f.result() for f in (pool.submit(kept, 'marks', dict), pool.submit(kept, 'numbers', list), pool.submit(kept, 'web', dict), pool.submit(files), pool.submit(lambda: pull.connected()), pool.submit(lambda: pull.instagram_ends()))]
+    with ThreadPoolExecutor(7) as pool: marks, numbers, web, have, on, ends, answer = [f.result() for f in (pool.submit(kept, 'marks', dict), pool.submit(kept, 'numbers', list), pool.submit(kept, 'web', dict), pool.submit(files), pool.submit(lambda: pull.connected()), pool.submit(lambda: pull.instagram_ends()), pool.submit(kept, 'answers', dict))]
     today = today or datetime.now(PACIFIC).date().isoformat(); done = load(POSTS, {}); planned = {p['id']: p for p in load(CALENDAR, [])}; out = {}
     for i in {**planned, **done}:
         p = {**planned.get(i, {}), **done.get(i, {}), 'id': i}; p['links'] = p.get('links', {}); p['need'] = targets(p); p['v'] = version(p)
@@ -151,7 +153,7 @@ def build(today=None):
     for p in out.values():
         if p['state'] not in ('posted', 'skipped'): p['tune'] = tune(p, music, songs)
     every = marks.get('all', {})
-    return {'talk': every.get('talk', []), 'seen': None if every.get('unread') else every.get('read'), 'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'insights': insights(out, numbers), 'platforms': list(PLATFORMS), 'connected': on, 'ends': {'instagram': ends}, 'web': web, 'music': music, 'docs': load(HERE / 'docs.json', []), 'jobs': load(HERE / 'jobs.json', []), 'songs': songs}
+    return {'talk': every.get('talk', []), 'seen': None if every.get('unread') else every.get('read'), 'today': today, 'live': LIVE, 'home': HOME, 'posts': sorted(out.values(), key=lambda p: (p['date'], p['id'])), 'readings': numbers, 'insights': insights(out, numbers), 'platforms': list(PLATFORMS), 'connected': on, 'ends': {'instagram': ends}, 'web': web, 'answers': to_answer(answer), 'music': music, 'docs': load(HERE / 'docs.json', []), 'jobs': load(HERE / 'jobs.json', []), 'songs': songs}
 
 
 PARTS = [(5, 'Early morning', '5 to 8 am'), (8, 'Morning', '8 to 11 am'), (11, 'Midday', '11 am to 2 pm'), (14, 'Afternoon', '2 to 5 pm'), (17, 'Evening', '5 to 9 pm'), (21, 'Late night', '9 pm to 5 am')]
@@ -329,6 +331,51 @@ def web_read(new, at=None):
     keep('web', dict, edit)
 
 
+def answers_read(files, at=None):
+    """Save the posts to answer that Claude picked. A file is {"at", "read": how many alerts, "picks": [...]}, and the same link twice is the same post, so nobody is asked to answer it again."""
+    at = at or datetime.now().astimezone().isoformat(timespec='minutes'); runs, posts = {}, []
+    for f in files.values():
+        if not isinstance(f, dict) or not isinstance(f.get('picks'), list) or not isinstance(f.get('read'), int): raise Wrong('A day of posts to answer has "at", "read" and "picks".')
+        try: when = datetime.fromisoformat(f['at']).astimezone(PACIFIC)
+        except (KeyError, TypeError, ValueError): raise Wrong('A day of posts to answer needs the time it was made.') from None
+        runs[when.date().isoformat()] = {'at': when.isoformat(timespec='minutes'), 'read': f['read']}
+        for n, p in enumerate(f['picks']):
+            if not isinstance(p, dict) or not all(isinstance(p.get(k), str) and p[k].strip() for k in ('site', 'link', 'title', 'draft')): raise Wrong('A post to answer needs a site, a link, a title and a draft.')
+            u = urlsplit(p['link']); host = u.hostname or ''; home = SITES.get(p['site'])
+            if not home: raise Wrong(f"{p['site']!r} isn't a site this page knows.")
+            if u.scheme != 'https' or not (host == home or host.endswith('.' + home)): raise Wrong(f"That link doesn't go to {home}.")  # what people wrote online ends up in these files, so a link only ever opens the site it names
+            day = p.get('date')
+            if day is not None and not re.fullmatch(r'\d{4}-\d\d-\d\d', str(day)): raise Wrong('The day of a post looks like 2026-12-30, or is null.')
+            i = hashlib.sha256(f'{host}{u.path}'.rstrip('/').lower().encode()).hexdigest()[:12]
+            posts.append((i, {'site': p['site'], 'idea': p.get('idea') is True, 'app': p['app'] if p.get('app') in ('yes', 'no') else 'unknown', 'link': p['link'], 'date': day, 'found': when.date().isoformat(), 'rank': n, **{k: str(p.get(k) or '').strip()[:most] for k, most in (('place', 80), ('title', 300), ('topic', 60), ('gist', 400), ('draft', 4000), ('check', 400))}}))
+    def edit(a):
+        a['at'] = at; a['files'] = [*a.get('files', []), *files][-90:]; have = a.setdefault('posts', {})
+        for i, p in posts:
+            old = have.get(i, {}); have[i] = {**p, **{k: old[k] for k in ('found', 'did', 'did_at') if k in old}}  # a better draft never undoes what he did
+            if old and old['draft'] != p['draft']: have[i]['updated'] = p['found']
+            elif 'updated' in old: have[i]['updated'] = old['updated']
+        a['runs'] = dict(sorted({**a.get('runs', {}), **runs}.items())[-60:])
+        gone = (datetime.fromisoformat(at).date() - timedelta(60)).isoformat(); a['posts'] = {i: p for i, p in a.get('posts', {}).items() if p['found'] >= gone}
+    keep('answers', dict, edit)
+
+
+def answered(i, did):
+    """What he did with a post he could answer. He writes every reply himself: nothing here can post."""
+    if did not in ('replied', 'skipped', 'undo'): raise Wrong('The page asked for something this dashboard does not do.')
+    def edit(a):
+        p = a.get('posts', {}).get(i)
+        if not p: raise Wrong("That post isn't on the list any more. Reload the page.")
+        if did == 'undo': p.pop('did', None); p.pop('did_at', None)
+        else: p['did'] = did; p['did_at'] = datetime.now().astimezone().isoformat(timespec='minutes')
+    keep('answers', dict, edit)
+
+
+def to_answer(a):
+    """The best of the newest day first. What he did stays with the post."""
+    posts = sorted(({'id': i, **p} for i, p in a.get('posts', {}).items()), key=lambda p: p['rank']); posts.sort(key=lambda p: p['found'], reverse=True)
+    return {'at': a.get('at'), 'runs': a.get('runs', {}), 'posts': posts}
+
+
 def thin(readings, now=None):
     """One reading a day for each platform, and one a week once they're over two weeks old, so the page stays quick."""
     now = now or datetime.now().astimezone(); out = {}
@@ -344,6 +391,11 @@ def pull_all(hours=0, only=None):
         for k, get in (('facts', pull.facts), ('growth', lambda: pull.growth(web.get('growth', ())))):
             try: web_read({k: get()})
             except (pull.Failed, Wrong) as e: said[k] = str(e)
+    if pull.PASS and not only:
+        a = kept('answers', dict)
+        if not (hours and a.get('at') and (datetime.now().astimezone() - datetime.fromisoformat(a['at'])).total_seconds() < 3600):  # asked for more often than the numbers, because a post is worth answering the day it goes up
+            try: answers_read(pull.answers(a.get('files', ()))); said['answers'] = 'ok'
+            except (pull.Failed, Wrong) as e: said['answers'] = str(e)
     for platform, on in pull.connected().items():
         alone = platform in ('website', 'ads', *pull.STORES); web = kept('web', dict) if alone else {}; store = web.get('ads', {}) if platform == 'ads' else web.get('stores', {}).get(platform, {})
         last = ({'at': at} if (at := web.get('at') if platform == 'website' else store.get('at')) else None) if alone else next((r for r in reversed(numbers) if r['platform'] == platform), None)
@@ -440,6 +492,7 @@ class Page(BaseHTTPRequestHandler):
                 store.put(name, raw); return self.answer({})
             body = json.loads(raw or b'{}')
             if url.path == '/mark': mark(body['id'], body['what'], body.get('v'), body.get('text', '')); return self.answer(build())
+            if url.path == '/answer': answered(body['id'], body['did']); return self.answer(build())
             if url.path == '/pull': said = pull_all(int(body.get('hours', 0))); return self.answer({'said': said, 'data': build()})
             if url.path == '/connect': go = pull.connect(body['platform'], body['keys'], HOME); go or pull_all(only=body['platform']); return self.answer({'go': go, 'data': build()})
             if url.path == '/adkey': return self.answer({'key': pull.ads_key()})  # the public half only
@@ -452,10 +505,11 @@ class Page(BaseHTTPRequestHandler):
                 have = kept('numbers', list); add = [r for r in body['numbers'] if r not in have]
                 if add: keep('numbers', list, lambda old: old.__setitem__(slice(None), thin([*old, *add])))
                 if body.get('web'): web_read(body['web']['new'], body['web']['at'])
+                if body.get('answers'): answers_read(body['answers'])
                 if body.get('reply'): reply(body['reply']['id'], body['reply']['text'], body['reply'].get('rewrote'))
                 new = news(kept('marks', dict)) if body.get('read') else []
                 if new: keep('marks', dict, lambda m: seen(m, new))
-                return self.answer({'new': new, 'marks': kept('marks', dict), 'numbers': kept('numbers', list), 'files': kept('files', dict)})
+                return self.answer({'new': new, 'marks': kept('marks', dict), 'numbers': kept('numbers', list), 'files': kept('files', dict), 'answers': kept('answers', dict)})
             self.give(b'', status=404)
         except (Wrong, pull.Failed) as e: self.answer({'error': str(e)}, 400)
         except (ValueError, KeyError, TypeError) as e: self.answer({'error': f'The page sent something odd: {e}'}, 400)
@@ -503,6 +557,7 @@ def live(link):
     for name in ('marks', 'numbers'): save(DATA / f'{name}.json', got[name])
     posts = build()['posts']; print(told(got.get('new', []), {p['id']: p['title'] for p in posts}.get) or 'Nothing new from him'); say = lambda what, state, more=lambda p: '': print(f'{what}:', ', '.join(f"{p['id']} {p['title']}{more(p)}" for p in posts if p['state'] == state) or 'none')
     say('Approved', 'approved'); say('Waiting for his OK', 'review'); say('Scripts waiting for his OK', 'script'); say('He wants a change', 'changes', lambda p: f" ({p['note']})"); say('He filmed', 'editing'); print('His own words in the script:', ', '.join(p['id'] for p in posts if p.get('edited')) or 'none')
+    print('He answered:', ', '.join(p['link'] for p in to_answer(got.get('answers', {}))['posts'] if p.get('did') == 'replied') or 'none')
 
 
 def serve(show=True):
@@ -532,6 +587,7 @@ if __name__ == '__main__':
         elif a == ['insights']: tell()
         elif a == ['pull']: print('\n'.join(f'{k}: {v}' for k, v in pull_all().items()) or 'Nothing is connected on this Mac.')
         elif a[0] == 'web' and len(a) == 2: new = json.load(sys.stdin); web_read(new); visit(a[1])('/sync', json.dumps({'files': {}, 'numbers': [], 'web': {'new': new, 'at': datetime.now().astimezone().isoformat(timespec='minutes')}}).encode()); print('The Website tab has it')
+        elif a[0] == 'answers' and len(a) == 2: new = json.load(sys.stdin); answers_read({f"by hand {new.get('at')}": new}); visit(a[1])('/sync', json.dumps({'files': {}, 'numbers': [], 'answers': {f"by hand {new['at']}": new}}).encode()); print('Home, To answer has them')
         elif a == ['read', 'website']: web_read(json.load(sys.stdin)); print('Saved')
         elif a[0] == 'read' and len(a) == 2: print('\n'.join(read(a[1], json.load(sys.stdin))) or 'Saved')
         else: raise SystemExit(__doc__)

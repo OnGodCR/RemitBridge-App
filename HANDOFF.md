@@ -6,6 +6,12 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-31: posts to answer on the dashboard (D347)
+
+Built and tested: Home, To answer, on remitbridge-posts.vercel.app, with the best three under today on Home. How it works and the file it reads: `marketing/dashboard/README.md`, "Posts to answer". **Left, in order:**
+Rahul's yes; turn on the Google Drive API in `remittances-benchmarking`; share the Drive folder "Posts to answer" (view only) with `READER` in `pull.py`; put the files for December 29 to 31 in it; check the live page. Until then the
+page says nothing has arrived yet.
+
 ## 2027-01-01: version 1.5.0 is ready to build (D346)
 
 Numbered 1.5.0, with What's New in four languages, the new store name and words (D342), Share (D344), provider buttons that open the route's page (D332) and the rating changes (D339). **Rahul has not said yes to sending it to a store.** Order:
