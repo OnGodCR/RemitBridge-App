@@ -108,7 +108,8 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [ ] **Titles in the words people search** (D341, 2026-12-31): on main for the three app posts. Left: the app site's next deploy (Vercel's daily limit was used up on December 31), then telling Bing.
 - [x] **Answer "an app to check rates from the US to India" ourselves** (D337, 2026-12-31): a post comparing five apps, an answer on each country page and the home page, and Apple's own address in every App Store link.
 - [ ] **Get into the articles assistants quote**: Gerald's rate comparison guide and Desi Return's list of 12 apps already name apps like ours. Claude drafts, you send. Desi Return was emailed 2026-12-31. So was Your Guide In USA. Five more are drafted, one email each: https://claude.ai/artifact/7zxz9QTxH8yWjzCV96KKZd
-- [ ] **You: say yes or no to the new store name and words** (December 31): "RemitBridge: Remittance Rates". The drafts are in https://claude.ai/artifact/A3qzcNnz8Ew9F1UFgFWdwL. They go in with the version after 1.4.0.
+- [x] **You: say yes or no to the new store name and words**: yes, 2026-12-31 (D342).
+- [ ] **New store name, "RemitBridge: Remittance Rates"** (D342): the text is in the repo for 1.5.0. Left: 1.5.0 goes out, then the new name on the app's site (`site/how-it-works.html`, and two places in `site/search.mjs`), the same searches two weeks later, and his mother's Hindi for one paragraph.
 - [ ] **Rating changes, for the version after 1.4.0** (D339): built and tested. Left: tap "Rate RemitBridge" in Account on both phones, and a fluent reader for its two lines in Spanish, Tagalog, Vietnamese and Hindi.
 - [ ] **More real App Store ratings**: 2 so far; Monito has 58. Never bought, traded or made up.
 - [ ] **Say "US to India exchange rates" in the App Store text**: Claude's answer linked App Store pages, and ours doesn't come up.

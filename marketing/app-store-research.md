@@ -92,7 +92,7 @@ The App Store order comes from Apple's public search tool, so a phone may show a
    1. App Store: number 13 for "compare money transfer", 10 for "compare remittance", 1 for "compare transfers", 31 for "transfer fees", 83 for "remittance rates", 155 for "remittance comparison". On December 23 we weren't in any search but our own name and "remit".
    2. Google Play: number 2 for "compare transfers", but that search is mostly airport rides and file transfer apps. Not in the first 30 for "compare money transfer", "remittance comparison" or "compare remittance rates".
    3. The top three for "remittance rates" on the App Store have 13, 1 and 19 ratings. They're there because their names hold the words.
-   4. Proposed, waiting for a yes, and in neither store: name "RemitBridge: Remittance Rates", subtitle "Compare money transfer fees", and new keywords.
+   4. Approved December 31 (D342) for 1.5.0, and in neither store yet: name "RemitBridge: Remittance Rates", subtitle "Compare money transfer fees", and new keywords.
    5. How to repeat it: Apple's search tool (itunes.apple.com/search) for the App Store, a few seconds apart, because it starts refusing after about 13 quick searches. For Google Play, open the search page in a browser; its robots.txt asks scripts to stay out.
 
 10. The words checked against real searches, December 31, 2026
@@ -105,5 +105,6 @@ The App Store order comes from Apple's public search tool, so a phone may show a
    4. New keywords (98 of 100): send,exchange,currency,converter,calculator,dollar,peso,remit,usd,inr,php,india,mexico,philippines. They replace the set drafted earlier that day.
    5. Google Play's short description: "Compare money transfer apps, fees and exchange rates before you send money home." (80 of 80).
    6. Spanish subtitle: "Envío de dinero y comisiones", with "tipo" and "cambio" moving to the keywords.
-   7. All of it still waits for a yes. From October 2 to December 30 the App Store showed us 860 times, with 14 first downloads.
+   7. "RemitBridge: Money Transfer" and "RemitBridge: Send Money Rates" were weighed and turned down. They suggest we move money. The best small app with those words in its name is 32nd for "money transfer" and 30th for "send money".
+   8. Approved December 31 (D342). From October 2 to December 30 the App Store showed us 860 times, with 14 first downloads.
 

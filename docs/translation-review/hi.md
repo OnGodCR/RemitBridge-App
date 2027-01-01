@@ -1405,3 +1405,11 @@ The name RemitTok stays in English.
 | time.businessDays | {a} to {b} business days | {a} से {b} कामकाजी दिन | | NEW 2026-12-31; review pending |
 | account.rate | Rate RemitBridge | RemitBridge को रेट करें | | NEW 2026-12-31; review pending |
 | account.rateSub | Good or bad, your review helps | अच्छा हो या बुरा, आपका रिव्यू मदद करता है | | NEW 2026-12-31; review pending |
+
+## App Store and Google Play page, first paragraph, 2026-12-31 (D342)
+
+Not in the app: this is the first paragraph on our Hindi store pages (`mobile/store.config.json`). The second sentence is new, and the third no longer says to pick a country.
+
+| Key | English | Hindi | Reviewer's note | Status |
+|---|---|---|---|---|
+| store.description (first paragraph) | RemitBridge compares money transfer apps before you send money abroad. Check exchange rates and remittance fees to send money from the US to Mexico, India, the Philippines, Canada and more than 100 countries in all, or from more than 30 other countries. Pick an amount, and see how much your family would receive from each provider, with the fee and the exchange rate counted together. It's free, there are no ads, and you don't need an account to compare. | विदेश पैसे भेजने से पहले RemitBridge पैसे भेजने वाले ऐप की तुलना करता है। अमेरिका से भारत, मेक्सिको, फ़िलीपींस, कनाडा और कुल 100 से ज़्यादा देशों में, या 30 से ज़्यादा दूसरे देशों से पैसे भेजने की फ़ीस और एक्सचेंज रेट देखें। रकम चुनें, और देखें कि हर कंपनी से आपके परिवार को कितना मिलेगा, फ़ीस और एक्सचेंज रेट दोनों मिलाकर। यह मुफ़्त है, इसमें विज्ञापन नहीं हैं, और तुलना के लिए अकाउंट की ज़रूरत नहीं है। | | CHANGED 2026-12-31; review pending |
