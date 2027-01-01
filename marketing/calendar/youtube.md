@@ -92,10 +92,13 @@ there should be no period, nothing. It should be very crisp"). The hashtags came
 2027-01-24-1: This dad never needed an app #brownparents #immigrantparents
 2027-01-24-2: Ignore everything except this number #sendingmoney #moneytips
 2027-01-24-4: The free things my app runs on #appdev #coding
+2027-01-25-1: Would you pay for the medicine or the school fees #wouldyourather #immigrantfamily
 2027-01-25-2: Check the real exchange rate in ten seconds #exchangerate #moneytips
 2027-01-25-4: My dad found a bug in my app #appdev #coding
+2027-01-26-1: Sending money costs more than the fee #sendingmoney #wordoftheday
 2027-01-26-2: The one with the fee can still win #zerofees #sendingmoney
 2027-01-26-4: Why apps ask you one thing at a time #uxdesign #appdev
+2027-01-27-1: Send $600 once or $100 six times #guess #sendingmoney
 2027-01-27-4: My app turned a $9.99 fee into $999.99 #appdev #buildwithai
 2027-01-28-4: What happens in the second after you press search #howitworks #coding
 2027-01-29-4: Put a limit on your AI before you launch #buildwithai #coding
