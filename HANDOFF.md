@@ -14,8 +14,8 @@ The trailers followed on January 1 (D350, `marketing/intro-video/README.md`). No
 
 ## 2026-12-31: posts to answer on the dashboard (D347)
 
-Built and tested: Home, To answer, on remitbridge-posts.vercel.app, with the best three under today on Home. How it works and the file it reads: `marketing/dashboard/README.md`, "Posts to answer". **Left, in order:**
-Rahul's yes; turn on the Google Drive API in `remittances-benchmarking`; share the Drive folder "Posts to answer" (view only) with `READER` in `pull.py`; put the files for December 29 to 31 in it; check the live page. Until then the
+Live since December 31, 8:33 PM Pacific, with the picks of December 29 to 31 loaded by hand: Home, To answer, on remitbridge-posts.vercel.app, with the best three under today on Home. How it works and the file it reads: `marketing/dashboard/README.md`, "Posts to answer". **Left, in order:**
+Rahul's yes; turn on the Google Drive API in `remittances-benchmarking`; share the Drive folder "Posts to answer" (view only) with `READER` in `pull.py`; put the daily files in it; check the live page. Until then the
 page says nothing has arrived yet.
 
 ## 2027-01-01: version 1.5.0 is built and being tried on a phone (D346, D348)

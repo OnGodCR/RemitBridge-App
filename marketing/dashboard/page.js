@@ -152,7 +152,7 @@ function answerCard(p, open) {
   return `<details class="answer" name="answer" id="a-${p.id}"${open ? ' open' : ''}><summary>${badgeOf(p)}<div><p>${fromWhere(p)}</p><h3>${esc(p.title)}</h3>${p.gist ? `<p class="gist">${esc(p.gist)}</p>` : ''}</div>${arrow('M4 6l4 4 4-4')}</summary>
     <div class="reply"><div class="head"><label for="r-${p.id}">${p.idea ? 'An idea for your own post' : 'Your reply'}</label><span class="soft">${p.updated ? `Claude improved this draft ${ago(p.updated)}. ` : ''}<span class="whose">${own ? `Your words. <button class="link" data-act="redraft" ${id}>Go back to Claude's draft</button>` : "Claude's draft. Change it until it sounds like you."}</span></span></div>
       <textarea id="r-${p.id}" ${id} rows="${Math.min(lines + 1, 24)}" maxlength="6000">${esc(t)}</textarea><p class="blanks"${blanks(t).length ? '' : ' hidden'}>${fillIn(t)}</p>
-      ${p.idea ? '' : `<div class="before"><b>Before you post</b><p>${esc([p.check, p.app === 'unknown' && /naming your own app/.test(p.check) ? '' : APP[p.app]].filter(Boolean).join(' '))}</p></div>`}
+      ${p.idea ? '' : `<div class="before"><b>Before you post</b><p>${esc([p.check, /naming your own app/.test(p.check) ? '' : APP[p.app]].filter(Boolean).join(' '))}</p></div>`}
       <div class="row"><a class="btn main" data-act="answer" ${id} href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${p.idea ? 'See what they asked' : 'Copy it and open the post'}</a>${button('copyreply', 'Just copy it', id)}<span class="gap"></span>${button('did', p.idea ? 'I used it' : 'I replied', `${id} data-did="replied"`)}${button('did', 'Skip it', `${id} data-did="skipped"`, 'quiet')}</div></div></details>`;
 }
 let site = 'all';
