@@ -97,7 +97,10 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [x] India, the Philippines and Mexico built, with sources, redesigned, and live after Rahul's yes (2026-12-31).
 - [x] Vietnam, the Dominican Republic, Colombia, Kenya, Pakistan, Bangladesh and a page that lists all nine (D340, 2026-12-31).
 - [ ] Claude: ask Google to index all ten pages in Search Console, once its daily limit resets.
-- [ ] Claude: the next countries, once Google has indexed these (D340 has the rule).
+- [x] Claude: Canada and the UK built, picked from search records (D343), 2027-01-01.
+- [ ] Claude: put them live once Vercel takes deploys again (after 5 PM Pacific, January 1).
+- [ ] Claude: the next countries, once Google has indexed these (D343 has the order: Israel, Australia, China, Brazil, Germany, Japan, Ukraine).
+- [ ] Claude, by spring: newer rates for the Canada and UK charts, which end on December 31, 2026.
 - [ ] Rahul: decide whether they should ever show companies' prices.
 
 ## Showing up in search and AI answers (D320, 2026-12-29)

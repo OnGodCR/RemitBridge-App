@@ -30,6 +30,12 @@ app.remitbridgelabs.org/price-reports lists them, and the footer links to it. Th
 - **January's report** can compare a full month for every company. Prices on the less used routes are deleted after 16 days, so save them during the month.
 - **Not a bug:** Wise's own rate for US to Pakistan has been 276.425 since November 24. Our data is right: Wise's API gave the same rate when asked fresh on December 31. Why Wise holds it is not known. The report leaves Pakistan out of the part about the month.
 
+## 2027-01-01: Canada and the UK (D343)
+
+`/send-money-to-canada` and `/send-money-to-the-uk`, chosen from search records. The World Bank has no survey of either from the US, so they use `worth` in their country file instead of `survey`: a year of ECB reference rates, drawn by `worthSection` in `site/countries/template.mjs`. The chart reads the nearest week on hover or touch. The charts end on December 31, 2026; by spring, read newer rates from api.frankfurter.dev (the comment at the top of each file says which days). `hub.mjs` leaves countries without a survey out of its cost chart and says so. Scenes: `marketing/blog/covers/countries_north.py`.
+
+Vercel stopped taking deploys on December 31 after too many in one day, so push site changes in batches. These pages are on `main` and go live with the first push after about 5 PM Pacific on January 1 whose last commit touches `site/`.
+
 ## 2026-12-31: six more country pages, and a list of them (D340)
 
 Vietnam, the Dominican Republic, Colombia, Kenya, Pakistan and Bangladesh, at app.remitbridgelabs.org/send-money-to-<country>, and `/send-money`, which lists all nine and compares what $200 cost. Everything follows `PAGES` in `site/countries/index.mjs`; the list is `hub.mjs`. Each country file also has `near` (the three countries shown at its end) and `card` (its line on the list). Their homes are drawn in `marketing/blog/covers/countries_more.py`.

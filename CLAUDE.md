@@ -309,7 +309,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **Blog on the app's site (D321, 2026-12-29):** promotional posts and comparison pages at app.remitbridgelabs.org/blog, written in
       `marketing/blog/posts/`. No informational posts there yet (Rahul). Left: Wise's yes, then the comparison pages with prices.
 
-- [ ] **Country pages for Google (D336, D340, 2026-12-31):** nine countries are live at `/send-money-to-<country>`, listed at `/send-money`, from `site/countries/`.
+- [ ] **Country pages for Google (D336, D340, D343, 2027-01-01):** nine countries are live, and Canada and the UK are on main, waiting for Vercel to take deploys again (about 5 PM Pacific, January 1), at `/send-money-to-<country>`, listed at `/send-money`, from `site/countries/`.
       More go out in waves, never all at once: Google removes pages that only change the country's name. Left: the next wave, Google's indexing requests (its daily limit was used up that day), and a look on a real phone.
 
 - [ ] **Monthly price reports (D338, 2026-12-31):** December's is at `/price-reports/december-2026`, with companies' prices, by Rahul's yes. Left: January's, with

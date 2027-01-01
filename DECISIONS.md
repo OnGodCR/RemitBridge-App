@@ -3415,3 +3415,11 @@ sheet, and nothing is offered for a rating. Still once per version and once in 1
 - **What it may cost:** first place for "compare transfers", a search Apple gives its lowest score.
 - **Other languages keep their names.** Spanish gets a new subtitle and search words, Vietnamese two more search words, and all three the new first paragraph. They are Claude's drafts.
 - **Not in either store yet.** It goes in with 1.5.0, which needs its own yes. Only then do `site/how-it-works.html` and `site/search.mjs` switch to the new name, because both say what the stores call the app.
+
+**D343. The next country pages follow what people search for, and a survey isn't required** (Rahul, 2026-12-31: "base your SEO/AEO/App store off actual stuff being searched; find records and build based off that", with Canada and the UK next). This changes two parts of D340. Defaults picked by Claude:
+- **Canada and the UK came first.** Searches for sending money there are third and fifth of all countries, after Mexico and India (the Philippines are fourth). They have nine and eight companies with current prices.
+- **A country without a World Bank survey from the US shows the market rate instead**: what $1,000 was worth each week of the year (the European Central Bank's reference rates), the highest and lowest day, and what markups of 0.5% to 4% take from it. The markups are labelled as examples. The page says there is no survey, so there's no average cost to show. Three companies and facts of its own are still required.
+- **Next, in order of searches:** Israel, Australia, China, Brazil, Germany, Japan, Ukraine. Jamaica, South Africa, Nepal, Thailand, Indonesia, Egypt, Peru, Costa Rica and Honduras wait, because few people search for them. Nigeria and Ghana are searched more than most, and wait for prices.
+- **India, the Philippines and Mexico now answer "how do I get the best exchange rate for USD to INR"** (PHP, MXN), and their descriptions say "cheapest way", because those are the phrases Google suggests.
+- **The list and the footer are in search order too.**
+- **Search descriptions read like a person wrote them** (Rahul, the same evening: "sound more human for all pages", and no em-dash in any page title).
