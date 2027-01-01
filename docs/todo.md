@@ -109,9 +109,8 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 
 - [x] India, the Philippines and Mexico built, with sources, redesigned, and live after Rahul's yes (2026-12-31).
 - [x] Vietnam, the Dominican Republic, Colombia, Kenya, Pakistan, Bangladesh and a page that lists all nine (D340, 2026-12-31).
-- [ ] Claude: ask Google to index all ten pages in Search Console, once its daily limit resets.
-- [x] Claude: Canada and the UK built, picked from search records (D343), 2027-01-01.
-- [ ] Claude: put them live once Vercel takes deploys again (after 5 PM Pacific, January 1).
+- [ ] Claude: ask Google to index all twelve pages in Search Console, once its daily limit resets.
+- [x] Claude: Canada and the UK built and live, picked from search records (D343), 2027-01-01.
 - [ ] Claude: the next countries, once Google has indexed these (D343 has the order: Israel, Australia, China, Brazil, Germany, Japan, Ukraine).
 - [ ] Claude, by spring: newer rates for the Canada and UK charts, which end on December 31, 2026.
 - [ ] Rahul: decide whether they should ever show companies' prices.
@@ -121,7 +120,7 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [x] **Give Google the app site's page list** (2026-12-31): Search Console read both sitemaps the same day, 22 pages on the app's site and 49 on the lab's, no errors.
 - [ ] **Sign in to Bing Webmaster Tools** (optional): Bing already gets the pages of both sites every day. Its AI Performance page shows which of our pages Copilot quotes.
 - [ ] **Add the app to SourceForge**: free, at sourceforge.net/software/vendors/new. Its money transfer lists come up when someone looks for an app like ours. The free listing shows our address without a link, so it doesn't help our Google ranking. The text to paste is ready.
-- [ ] **Titles in the words people search** (D341, 2026-12-31): on main for the three app posts. Left: the app site's next deploy (Vercel's daily limit was used up on December 31), then telling Bing.
+- [x] **Titles in the words people search, and descriptions that sound like a person** (D341, D345, 2026-12-31): live on both sites the same evening.
 - [x] **Answer "an app to check rates from the US to India" ourselves** (D337, 2026-12-31): a post comparing five apps, an answer on each country page and the home page, and Apple's own address in every App Store link.
 - [ ] **Get into the articles assistants quote**: Gerald's rate comparison guide and Desi Return's list of 12 apps already name apps like ours. Claude drafts, you send. Desi Return was emailed 2026-12-31. So was Your Guide In USA. Five more are drafted, one email each: https://claude.ai/artifact/7zxz9QTxH8yWjzCV96KKZd
 - [x] **You: say yes or no to the new store name and words**: yes, 2026-12-31 (D342).
