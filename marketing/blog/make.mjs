@@ -118,7 +118,7 @@ export function checkHolds(holds, p, name) {
 
 const AUTHOR = 'Angad Kochar';
 /** The photo on the lab's team page, cropped. The name is always beside it, so it needs no alt. */
-const face = (size) => `<img class="face" src="/angad-kochar.webp" alt="" width="${size}" height="${size}">`;
+const face = (size) => `<img class="face" src="/angad/face.webp" alt="" width="${size}" height="${size}">`;
 const missing = (slug) => {
   throw new Error(`${slug} has no picture: add a scene to covers/scenes.py and render it first`);
 };
@@ -156,10 +156,10 @@ const BADGES = `<div class="badges"><a class="appstore" href="https://apps.apple
 
 const TAG = { find: 'Before you send', compare: 'Compared', app: 'The app' };
 const picture = (x, { big = false } = {}) => `<span class="pic"><img src="/covers/${x.cover}${big ? '' : '-small'}.webp" alt="" width="${big ? 1600 : 960}" height="${big ? 900 : 540}"${big ? ' fetchpriority="high"' : ' loading="lazy"'}></span>`;
-const byline = (x, tag = 'p') => `<${tag} class="byline">${face(44)}<span class="who">${AUTHOR}<span class="when">${x.modified > x.published ? `Updated ${longDate(x.modified)}` : longDate(x.published)} · ${x.minutes} min read</span></span></${tag}>`;
+const byline = (x, tag = 'p') => `<${tag} class="byline">${face(44)}<span class="who">${tag === 'p' ? `<a href="/angad-kochar">${AUTHOR}</a>` : AUTHOR}<span class="when">${x.modified > x.published ? `Updated ${longDate(x.modified)}` : longDate(x.published)} · ${x.minutes} min read</span></span></${tag}>`;
 const card = (x, big = false) => `<li${big ? ' class="big"' : ''}><a href="/blog/${x.slug}">${picture(x)}<b>${x.h1}</b><small>${face(24)}${AUTHOR} · ${longDate(x.published)}</small></a></li>`;
 /** At the foot of every post. The role is in the words of the lab's team page. */
-const writer = `<div class="writer">${face(72)}<p><b>${AUTHOR}</b><span>Founder and director of RemitBridge Labs</span><a href="/about">How RemitBridge started</a></p></div>`;
+const writer = `<div class="writer">${face(72)}<p><b>${AUTHOR}</b><span>Founder and director of RemitBridge Labs</span><a href="/angad-kochar">More about Angad</a></p></div>`;
 const shelf = (name, line, list, big = 0) => `<section class="shelf wrap"><h2>${name}</h2>${line ? `<p class="dek">${line}</p>` : ''}<ul>${list.map((x, i) => card(x, i < big)).join('')}</ul></section>`;
 /** The end of the home page, word for word. */
 const getApp = (line) => `<section class="get"><div class="wrap"><img class="remmy3d" src="/screens/remmy-proud.webp" alt="" width="900" height="881" loading="lazy"><h2>Get more money home.</h2><p>${line}</p>${BADGES}</div></section>`;
@@ -243,7 +243,7 @@ ${HIGHLIGHT}` }));
 <div class="blog-top index"><div class="wrap">
 <h1>Blog</h1>
 <p class="dek">How to get more of your money home.</p>
-<a class="first" href="/blog/${first.slug}">${picture(first, { big: true })}<div><span class="kind">Start here</span><h2>${first.h1}</h2><p>${first.description}</p>${byline(first)}</div></a>
+<a class="first" href="/blog/${first.slug}">${picture(first, { big: true })}<div><span class="kind">Start here</span><h2>${first.h1}</h2><p>${first.description}</p>${byline(first, 'div')}</div></a>
 </div></div>
 ${shelf('Find your best price.', 'Where to look, and what to look at.', before, big(before))}
 ${shelf('Transfer companies, compared.', 'No company here pays us.', compared, big(compared))}

@@ -3469,4 +3469,10 @@ platforms"). They are under Home, To answer, because the dashboard keeps its pla
 - **"Is Remitly safe?" says what public records say** (licenses, its annual report, the Better Business Bureau, federal rules) and doesn't tell anyone to use it or not.
 - **Fixed in two live posts:** CompareRemit was backward. It's on Google Play, last updated in March 2022, and gone from the App Store. Another site had it the other way around, so facts about an app now come from the two stores' own pages.
 
-**D352. The writer's name and photo on every blog post** (Rahul, 2027-01-01: "Add my name and picture under the blog posts"). It's the photo already public on the lab's team page, cropped to a circle, in place of the initials. It shows under the title, on every card, and in a small block at the foot of each post with the role from the team page and a link to how RemitBridge started. To change the photo, replace `site/angad-kochar.webp` (240 by 240).
+**D352. The writer's name and photo on every blog post** (Rahul, 2027-01-01: "Add my name and picture under the blog posts"). It's the photo already public on the lab's team page, cropped to a circle, in place of the initials. It shows under the title, on every card, and in a small block at the foot of each post with the role from the team page and a link to the page about him (D353). To change the photo, replace `site/angad/face.webp` (240 by 240).
+
+**D353. A page about Angad, and his bio on About** (Rahul, 2027-01-01: "make a page about just me; pull from angadkochar.me and write a bio for me", then "Add said bio to the about page too"). It's at app.remitbridgelabs.org/angad-kochar, and his name on every post opens it. Defaults picked by Claude:
+- **Only facts on angadkochar.me or our own pages.** The bio keeps to his work and why he started. Scores, his school, his town and his email stay on his own site, one tap away.
+- **No other student's face.** The greenhouse photo is a part without people.
+- **One bio, written once** in `site/angad-kochar.html`. The build copies it into About, so the two can't drift apart.
+- **The lab's site isn't changed.** Its posts name him but show no photo.
