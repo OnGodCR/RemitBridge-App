@@ -16,8 +16,8 @@ export const DURATION = 50;
 export async function makeFilm(canvas) {
   const gl = document.createElement('canvas'), R = new THREE.WebGLRenderer({ canvas: gl, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.NoToneMapping;
-  const tl = new THREE.TextureLoader(), tex = async (u) => { const t = await tl.loadAsync(u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t; }, SH = '../../docs/store/screenshots/iphone-6.9/';
-  const [ttf, scan, compare, quote] = await Promise.all([new TTFLoader().loadAsync('../../site/fonts/PlusJakartaSans_800ExtraBold.ttf'), tex(SH + '1-scan.png'), tex(SH + '2-compare.png'), tex(SH + '3-quote.png'), document.fonts.load('800 40px PJ'), document.fonts.load('600 40px PJ')]);
+  const tl = new THREE.TextureLoader(), tex = async (u) => { const t = await tl.loadAsync(u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t; };
+  const [ttf, scan, compare, quote] = await Promise.all([new TTFLoader().loadAsync('../../site/fonts/PlusJakartaSans_800ExtraBold.ttf'), tex('img/scan.jpg'), tex('img/compare.jpg'), tex('img/true-cost.jpg'), document.fonts.load('800 40px PJ'), document.fonts.load('600 40px PJ')]);
   const img = Object.fromEntries(await Promise.all([['apple', '../../site/app-store-badge.svg'], ['google', '../../site/google-play-badge.png']].map(async ([k, u]) => { const i = new Image(); i.src = u; await i.decode(); return [k, i]; })));
   const font = new FontLoader().parse(ttf);
   const night = softboxes(R, '#0a2a24', [[0, 30, -10, 40, 20, '#9fe0cf', 1.6], [-30, 10, 10, 14, 24, '#ffb678', 2.2], [30, 8, 14, 14, 18, '#bff5e2', 2]]);
@@ -57,7 +57,7 @@ export async function makeFilm(canvas) {
 
   // ---- targets and passes ----
   const mk = (s) => new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: s });
-  const rA = mk(4), rB = mk(4), acc = new THREE.WebGLRenderTarget(W, H, { type: THREE.FloatType, depthBuffer: false }), post = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, depthBuffer: false }); portalU.tex.value = rB.texture;
+  const SM = window.SAMPLES ?? 4, rA = mk(SM), rB = mk(SM), acc = new THREE.WebGLRenderTarget(W, H, { type: THREE.FloatType, depthBuffer: false }), post = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, depthBuffer: false }); portalU.tex.value = rB.texture;
   const addU = { a: { value: rA.texture }, b: { value: rB.texture }, w: { value: 1 }, wipe: { value: 0 }, k: { value: 0 }, t: { value: 0 } }, vs = 'varying vec2 u; void main(){ u=uv; gl_Position=vec4(position.xy,0.,1.); }';
   const add = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: addU, vertexShader: vs, depthTest: false, depthWrite: false, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, fragmentShader: `varying vec2 u; uniform sampler2D a,b; uniform float w,k,t; uniform int wipe;
     float eo(float x){ x=clamp(x,0.,1.); return x<.5?4.*x*x*x:1.-pow(-2.*x+2.,3.)/2.; }

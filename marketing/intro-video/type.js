@@ -72,10 +72,10 @@ export function overlay(g, t, { img, BITE_T }) {
   } else if (t < 30) {
     strip(g, 'Remmy reads the fine print with you.', 960, 1000, 46, t, 27.45, 28.75, { align: 'center' });
   } else if (t < 42) {
-    const note = (x, a, color, b = 99, y = 1024) => text(g, 'App screens from 2026. Prices change, so check before you send.', x, y, 24, color, { w: 600, a: 0.8 * p(t, a, a + 0.4) * (1 - p(t, b, b + 0.2)) });
+    const note = (x, a, color, b = 99, y = 1024, s = 'App screens from 2026. Prices change, so check before you send.') => text(g, s, x, y, 24, color, { w: 600, a: 0.8 * p(t, a, a + 0.4) * (1 - p(t, b, b + 0.2)) });
     if (t < 33.95) underSheet(g, t, () => { cut(g, 'Scan the', 112, 330, 162, '#0e4a3c', t, 30.1, 99, { step: 0.05 }); cut(g, 'receipt.', 112, 500, 162, '#0e4a3c', t, 30.45, 99, { step: 0.05 }); strip(g, 'Your name and number get covered first.', 116, 604, 33, t, 31.2); note(126, 30.9, '#0e3a30'); });
     else if (t < 38.05) torn(g, t, () => { cut(g, 'See the', 1122, 330, 162, CREAM, t, 34.15, 99, { step: 0.04 }); cut(g, 'rate.', 1122, 500, 162, CREAM, t, 34.4, 35.0, { step: 0.04 }); cut(g, 'markup.', 1122, 500, 162, CREAM, t, 35.2, 99, { step: 0.045 }); strip(g, "The cost that's tucked into the rate.", 1126, 608, 33, t, 35.7); note(1136, 34.9, '#fff'); });
-    else { cut(g, 'Compare', 112, 250, 142, CREAM, t, 38.12, 41.3, { step: 0.03 }); cut(g, 'what arrives.', 112, 400, 142, CREAM, t, 38.38, 41.3, { step: 0.03 }); strip(g, 'Ranked by what your family receives.', 116, 502, 33, t, 39.0, 41.3); note(126, 39.2, '#fff', 41.05, 590); }
+    else { cut(g, 'Compare', 112, 250, 142, CREAM, t, 38.12, 41.3, { step: 0.03 }); cut(g, 'what arrives.', 112, 400, 142, CREAM, t, 38.38, 41.3, { step: 0.03 }); strip(g, 'Ranked by what your family receives.', 116, 502, 33, t, 39.0, 41.3); note(126, 39.2, '#fff', 41.05, 590, 'App screen from 2026, with the companies and prices left out.'); }
   } else {
     cut(g, 'So more of it gets home.', 960, 172, 116, '#0b3d31', t, 42.35, 44.95, { align: 'center' });
     cut(g, 'RemitBridge', 960, 545, 196, '#ffffff', t, 46.0, 99, { align: 'center', step: 0.05, clean: true }); text(g, 'See what really arrives.', 960, 650, 66, '#fff', { align: 'center', a: p(t, 46.7, 47) }); text(g, 'Free. No ads. It never touches your money.', 960, 722, 38, C.mint, { align: 'center', w: 600, a: p(t, 46.95, 47.25) });

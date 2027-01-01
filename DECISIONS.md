@@ -3456,3 +3456,9 @@ platforms"). They are under Home, To answer, because the dashboard keeps its pla
 - **Not settled by any rule:** whether Wise's yes, given for the app, covers a picture people pass on. Apple can ask for proof at any time, for the app's own screens too.
 
 **D349. The websites use the store pictures' screens** (Rahul, 2026-12-31: "Can you update the websites with the new screenshots"). Same screens, same prices and the date they were checked, so the sites and the stores tell one story. The price screen is the one from 1.4.0, which iPhones get once Apple approves it. Nothing from 1.5.0 is shown, so no Share button. Country pictures keep blank cards where companies' prices would be (D321), now with the app's green top card.
+
+**D350. The trailers show the app's new look, and no company's name or price** (2027-01-01; the coordinator's go-ahead under Rahul's overnight rule, to match D349). Only the scenes with the app in them were drawn again: 29.2 to 41.95 seconds of the app's trailer, and 33.9 to 44.6 of the lab's. Defaults picked by Claude:
+- **Compare has blank rows**, and the note on screen says so. Rahul's rule keeps company prices off public pages except the December price report, and a price in a film goes stale. The coin stacks still show that more arriving ranks higher.
+- **"See the markup" uses the TrueCost tool** instead of a company's price page. It adds up a transfer somebody typed in, so it has real figures and no company.
+- **The trailers already posted** on YouTube, TikTok, Instagram and Facebook stay as they are: those sites can't swap a video without losing its views and comments.
+- **To switch back:** the old files are in commit 4c6bf5b (`site/video/trailer.mp4`, `site/videos/trailer.mp4` and its `?v=` in `feed.json`), and `fa1e89d` for the lab.

@@ -10,7 +10,7 @@ resume. Update it at the end of every working session.
 
 `site/screens/` has the store pictures' screens (`marketing/store-pictures/screens/phone`, prices from December 26) in place of the December 23 ones, and the lab's site has the same files in `public/app`. The store set has no Fair rate, TrueCost, Rate history or Scam check, so those four were captured December 31 with `marketing/store-pictures/capture-tools.mjs`. `screens/lab.webp` is the lab's home page as it is now.
 Changed with them, and to change again next time: the slice numbers, tap position, receipt, WhatsApp exchange and date in `site/index.html`; the typed amount's place in `site/motion.css`; the places in `marketing/blog/covers/country-screens.py`; and the date in the lab's `src/pages/Home.jsx`. The eleven country pictures and five blog covers that show the app were rendered again.
-Not changed: the trailers, which still show the older look. The screens nothing links to in `site/screens/` (account, alert, blog, glossary, language, lesson, observatory, routes, saved, tools) are old too.
+The trailers followed on January 1 (D350, `marketing/intro-video/README.md`). Not changed: the screens nothing links to in `site/screens/` (account, alert, blog, glossary, language, lesson, observatory, routes, saved, tools) are old too.
 
 ## 2026-12-31: posts to answer on the dashboard (D347)
 
@@ -541,7 +541,7 @@ are gitignored, so the videos are only on Angad's Mac.
 Two finished videos: `RemitBridge-intro-v1.mp4` (source at commit `7776687`) and
 `RemitBridge-intro-v2-impeccable.mp4` (the current source, with `soundtrack-2.wav`), reworked with
 the Impeccable design skill into a hand-painted miniature set with paper lettering (D200). Each has a `-small.mp4`
-copy under 30 MB for sending. The app screens are the October store screenshots, and the receipt
+copy under 30 MB for sending. The app screens were the October store screenshots until D350, and the receipt
 is a labeled sample. Angad picked
 version 2 (2026-12-23). It is the trailer on app.remitbridgelabs.org (`site/video/trailer.mp4`,
 a lighter copy, with its still `trailer-poster.jpg`).

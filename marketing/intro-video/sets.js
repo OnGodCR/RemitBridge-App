@@ -118,17 +118,17 @@ export function makeScan(env, shot) {
 
 export function makeMarkup(font, env, shot) {
   const { S, l } = studio(env, '#127058', 1.9); S.environmentIntensity = 0.34;
-  const phone = makePhone(shot), lift = makeLift(shot, [42, 1470, 1236, 225], 1.55); S.add(phone); phone.add(lift); const R = makeRemmy(); R.scale.setScalar(0.85); S.add(R);
+  const phone = makePhone(shot), lift = makeLift(shot, [74, 1643, 1171, 257], 1.55); S.add(phone); phone.add(lift); const R = makeRemmy(); R.scale.setScalar(0.85); S.add(R);
   // The coin from the bridge, with the bite the markup took.
   const coin = makeCoin(font, 2); coin.scale.setScalar(0.95); S.add(coin);
-  function update(t) { const q = t - 34, e = out(p(q, -0.4, 0.7)); phone.position.set(-3.95, mix(-1.8, 0.0, e) + 0.06 * Math.sin(t * 1.7), 0.6); phone.rotation.set(-0.02, mix(-0.5, 0.34, e), 0.05); phone.scale.setScalar(1.0); const k = back(p(q, 0.75, 1.3), 1.3), h = lift.userData.home; lift.visible = k > 0; lift.position.set(mix(h[0], 0.75, k), mix(h[1], 0.1, k), mix(0.2, 1.35, k)); lift.scale.setScalar(mix(1, 1.5, k)); lift.rotation.set(0, -0.12 * k, 0.02 * Math.sin(t * 2) * k); const re = back(p(q, 0.5, 0.95), 1.8); R.position.set(-5.2, mix(1, 3.5, re), -0.35); R.rotation.set(0.12, 0.5, -0.12 + 0.05 * Math.sin(t * 3.1)); R.userData.pose({ lx: 0.8, ly: -0.9, blink: q > 2.1 && q < 2.2 ? 1 : 0, browUp: q > 0.9 ? 0.8 : 0 });
+  function update(t) { const q = t - 34, e = out(p(q, -0.4, 0.7)); phone.position.set(-3.95, mix(-1.8, 0.0, e) + 0.06 * Math.sin(t * 1.7), 0.6); phone.rotation.set(-0.02, mix(-0.5, 0.34, e), 0.05); phone.scale.setScalar(1.0); const k = back(p(q, 0.75, 1.3), 1.3), h = lift.userData.home; lift.visible = k > 0; lift.position.set(mix(h[0], 0.75, k), mix(h[1], -0.5, k), mix(0.2, 1.35, k)); lift.scale.setScalar(mix(1, 1.5, k)); lift.rotation.set(0, -0.12 * k, 0.02 * Math.sin(t * 2) * k); const re = back(p(q, 0.5, 0.95), 1.8); R.position.set(-5.2, mix(1, 3.5, re), -0.35); R.rotation.set(0.12, 0.5, -0.12 + 0.05 * Math.sin(t * 3.1)); R.userData.pose({ lx: 0.8, ly: -0.9, blink: q > 2.1 && q < 2.2 ? 1 : 0, browUp: q > 0.9 ? 0.8 : 0 });
     const ck = back(p(q, 1.0, 1.6), 1.2); coin.position.set(3.1, mix(-7, -1.6, ck) + 0.05 * Math.sin(t * 1.9), 0.3); coin.rotation.set(-0.08, -0.35 + 0.22 * Math.sin(t * 1.3) + (1 - ck) * 5, 0.12); }
   return { scene: S, update, lights: [l] };
 }
 
 export function makeCompare(font, env, shot) {
   const { S, l } = studio(env, '#0a2a23', 1.6); S.environmentIntensity = 0.3;
-  const phone = makePhone(shot), lift = makeLift(shot, [53, 1848, 1214, 610], 1.35); S.add(phone); phone.add(lift);
+  const phone = makePhone(shot), lift = makeLift(shot, [48, 1571, 1224, 413], 1.35); S.add(phone); phone.add(lift);
   // Three stacks of coins: the more that arrives, the taller the stack.
   const TH = 0.19, cn = [6, 10, 15], px = [-2.35, -0.72, 0.95], rim = new THREE.CylinderGeometry(0.76, 0.76, TH * 0.94, 64, 1), all = cn.flatMap((n, i) => Array.from({ length: n - 1 }, (_, j) => [i, j]));
   const when = (i, j) => 0.12 + i * 0.12 + j * 0.052, restY = (j) => -3.6 + TH * (j + 0.5), slip = (i, j) => [0.05 * (rnd(i * 31 + j) - 0.5) * 2, 0.05 * (rnd(i * 17 + j * 3) - 0.5) * 2], fallY = (q, i, j) => { const k = p(q, when(i, j), when(i, j) + 0.2); return restY(j) + 7 * (1 - k * k); };

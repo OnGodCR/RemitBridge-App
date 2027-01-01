@@ -1,3 +1,5 @@
 # Built by soundtrack.py and render.mjs; kept out of a public repo's history for size.
 *.wav
 *.mp4
+frames/
+stills/
