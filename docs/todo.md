@@ -59,7 +59,8 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **You: try 1.3.0 on an iPhone**, now that it's out: compare from Canada or the UK, tap a price, and open the provider's website.
 - [ ] Hindi: the new store text (`mobile/store.config.json`, What's New and two lines of the description) for Angad's mother.
 - [x] Claude: the site says iPhone compares more than 50 countries, 2026-12-31.
-- [ ] Claude, once 1.3.0 is on Google Play: take the Android line out of the site's FAQ, How it works, and two blog posts.
+- [x] Claude: the site and two blog posts give Android's new country counts, 2026-12-31.
+- [ ] Claude, once iPhone 1.4.0 is live: take the iPhone line ("more than 50 countries ... until its next update") out of the same four places.
 - [ ] The terms still say "from the United States" only. For the legal review.
 
 ## Version 1.4.0 (D326, D327, D330, 2026-12-31)
@@ -67,7 +68,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] Claude: builds 22 for iPhone and 19 for Android, tests, store text and pictures in four languages, 2026-12-31.
 - [x] Rahul said yes to sending 1.4.0 to both stores, and signed in to App Store Connect, 2026-12-31.
 - [x] iPhone 1.4.0 sent to Apple for review, 2026-12-31. It goes live by itself.
-- [x] Android 1.4.0 sent to Google for review, 2026-12-31. It goes live by itself.
+- [x] **Android 1.4.0 is live on Google Play**, 2026-12-31.
 - [ ] Put the new store pictures in with the next version, in both stores. 1.4.0 kept the old ones.
 - [ ] Next version's store text: say "from the US to India, Mexico, the Philippines" in the description's first paragraph, so searches and AI assistants find it.
 - [ ] Hindi: What's New, the new lines of the description and the picture captions (`marketing/store-pictures/scenes.mjs`) for Angad's mother.
