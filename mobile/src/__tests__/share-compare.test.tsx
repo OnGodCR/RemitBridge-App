@@ -1,5 +1,5 @@
 /**
- * Sharing a Compare result (DECISIONS.md D342): the numbers are the list's own, an old price
+ * Sharing a Compare result (DECISIONS.md D343): the numbers are the list's own, an old price
  * never gets out, and the count carries no account, amount or name.
  */
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
@@ -7,10 +7,16 @@ import { Platform, Share } from 'react-native';
 
 import { ShareComparison } from '@/components/share-comparison';
 import { en } from '@/i18n/en';
+import { es } from '@/i18n/es';
+import { hi } from '@/i18n/hi';
+import { tl } from '@/i18n/tl';
+import { vi } from '@/i18n/vi';
 import { LANGUAGES } from '@/i18n/languages';
 import type { LatestQuote, QuotesResult } from '@/lib/quotes';
 import { ROUTES } from '@/lib/routes';
 import { checkedAt, pictureWords, SHARE_LINK, shareMessage, topThree } from '@/lib/share-compare';
+
+const COPY = { en, es, hi, tl, vi };
 
 const mockTrack = jest.fn();
 const mockDraw = jest.fn();
@@ -139,6 +145,8 @@ describe('what goes in the picture', () => {
   });
 });
 
+const LINK_ONLY = { message: en.share.appMessage(SHARE_LINK) };
+
 describe('the button', () => {
   it('on iPhone, shares the picture and message made from the newest prices', async () => {
     const reload = jest.fn().mockResolvedValue(ok([price('New', 48000, 0), ...four()]));
@@ -170,12 +178,15 @@ describe('the button', () => {
     ['the newest prices can’t be loaded', null, en.share.offline],
     ['they are all over a day old', ok([price('A', 46000, 30), price('B', 46600, 26)]), en.share.old],
     ['only one is from the last day', ok([price('A', 46000, 30), price('B', 46600, 2)]), en.share.old],
-  ])('shares nothing when %s', async (_, newest, says) => {
+  ])('shares no prices when %s, and offers the link', async (_, newest, says) => {
     const ui = render(<Subject result={ok(four())} reload={async () => newest} />);
     await act(async () => fireEvent.press(ui.getByText('Share')));
     expect(ui.getByText(says)).toBeTruthy();
     expect(mockDraw).not.toHaveBeenCalled();
     expect(Share.share).not.toHaveBeenCalled();
+    await act(async () => fireEvent.press(ui.getByText(en.share.linkInstead)));
+    expect(Share.share).toHaveBeenCalledWith(LINK_ONLY);
+    expect(mockTrack).toHaveBeenLastCalledWith('app_shared', { from: 'compare' }, { account: false });
   });
 
   it('says so when the picture can’t be made', async () => {
@@ -186,8 +197,29 @@ describe('the button', () => {
     expect(Share.share).not.toHaveBeenCalled();
   });
 
-  it('isn’t offered for a single company', () => {
-    const ui = render(<Subject result={ok([price('A', 46000, 1)])} reload={async () => null} />);
+  it('shares just the link for a single company, with no prices', async () => {
+    const reload = jest.fn();
+    const ui = render(<Subject result={ok([price('A', 46000, 1)])} reload={reload} />);
+    await act(async () => fireEvent.press(ui.getByText('Share')));
+    expect(Share.share).toHaveBeenCalledWith(LINK_ONLY);
+    expect(reload).not.toHaveBeenCalled();
+    expect(mockDraw).not.toHaveBeenCalled();
+  });
+
+  it('isn’t there when no company has a price', () => {
+    const ui = render(<Subject result={ok([])} reload={async () => null} />);
     expect(ui.queryByText('Share')).toBeNull();
+  });
+});
+
+describe('the link', () => {
+  it('is a full https address, so Android opens the app and not the website', () => {
+    expect(SHARE_LINK).toBe('https://app.remitbridgelabs.org/p/share');
+  });
+
+  it.each(Object.entries(COPY))('is in the %s message, which has no amount in it', (_, copy) => {
+    const message = copy.share.appMessage(SHARE_LINK);
+    expect(message).toContain(SHARE_LINK);
+    expect(message.replace(SHARE_LINK, '')).not.toMatch(/[\d$₹%]/);
   });
 });

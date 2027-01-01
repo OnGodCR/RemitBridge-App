@@ -327,7 +327,7 @@ export const tl: Copy = {
   },
 
   share: {
-    // Draft (D342): no fluent speaker has checked these yet.
+    // Draft (D343): no fluent speaker has checked these yet.
     button: 'Ibahagi',
     lead: 'Puwedeng matanggap ng pamilya mo',
     checked: (when) => `Sinuri ang mga presyo: ${when}`,
@@ -338,6 +338,12 @@ export const tl: Copy = {
     offline: 'Hindi nakuha ang pinakabagong presyo, kaya walang naibahagi. Tingnan ang koneksyon mo at subukan ulit.',
     old: 'Kulang ang mga presyong nasuri dito sa nakaraang araw para maibahagi. Subukan ulit mamaya.',
     failed: 'Hindi nagawa ang larawan. Subukan ulit.',
+    // Where a picture doesn't fit: a link to the app, with no prices.
+    linkInstead: 'Link ng app na lang ang ibahagi',
+    appMessage: (link) =>
+      `Ipinapakita ng RemitBridge kung magkano talaga ang darating sa bawat kompanya, bago ka magpadala. Libre ito: ${link}`,
+    app: 'Ibahagi ang RemitBridge',
+    appSub: 'Ipadala ang app sa pamilya o kaibigan',
   },
 
   quote: {

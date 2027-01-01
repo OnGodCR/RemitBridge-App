@@ -59,7 +59,7 @@ export function useQuotes(route: Route | undefined, checked: number, method: Del
   };
 
   /**
-   * The newest prices, for sharing (D342). Null when they couldn't be loaded, or when the
+   * The newest prices, for sharing (D343). Null when they couldn't be loaded, or when the
    * choice changed meanwhile. A failure leaves what's on screen alone.
    */
   const reload = async (): Promise<QuotesResult | null> => {

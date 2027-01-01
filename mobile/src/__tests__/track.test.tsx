@@ -1,4 +1,4 @@
-/** What a count carries: sharing leaves the account off, even for someone signed in (D342). */
+/** What a count carries: sharing leaves the account off, even for someone signed in (D343). */
 import { render, waitFor } from '@testing-library/react-native';
 
 import PartnerLink from '@/app/p/[partner]';

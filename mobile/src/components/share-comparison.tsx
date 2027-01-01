@@ -11,14 +11,14 @@ import { countryIn, useCopy, useLanguage } from '@/i18n';
 import { announce } from '@/lib/announce';
 import type { QuotesResult } from '@/lib/quotes';
 import type { DeliveryMethod, Route } from '@/lib/routes';
-import { canShare, FEWEST, pictureWords, shareMessage, sharePicture, topThree } from '@/lib/share-compare';
+import { canSharePicture, FEWEST, pictureWords, shareApp, shareMessage, sharePicture, topThree } from '@/lib/share-compare';
 import { track } from '@/lib/track';
 
 /**
- * Share under the Compare results (DECISIONS.md D342). Every tap loads the newest published
- * prices first; if that fails, or too few were checked in the last day, it says so and shares
- * nothing. Hidden where there's nothing to compare, and on an Android build that can't send
- * a picture.
+ * Share under the Compare results (DECISIONS.md D343). Every tap loads the newest published
+ * prices first; if that fails, or too few were checked in the last day, it says so and offers
+ * a link to the app instead. With one company, or on a build that can't send a picture, it
+ * shares that link straight away. Hidden where there are no prices.
  */
 export function ShareComparison({
   route,
@@ -45,11 +45,19 @@ export function ShareComparison({
   const current = state?.key === key ? state.value : null;
   const busy = useRef(false);
 
-  if (!canShare() || result?.kind !== 'ok') return null;
-  if (result.standing.filter((q) => q.payment_method === funding).length < FEWEST) return null;
+  if (result?.kind !== 'ok') return null;
+  const companies = result.standing.filter((q) => q.payment_method === funding).length;
+  if (companies === 0) return null;
+  const picture = canSharePicture() && companies >= FEWEST;
+
+  const shareLink = () => {
+    track('app_shared', { from: 'compare' }, { account: false });
+    return shareApp(copy);
+  };
 
   const share = async () => {
     if (busy.current) return;
+    if (!picture) return shareLink();
     busy.current = true;
     // The route only: never the amount, the account or who it went to.
     track('compare_shared', { route: route.id }, { account: false });
@@ -80,9 +88,12 @@ export function ShareComparison({
         onPress={share}
       />
       {current && current !== 'busy' ? (
-        <AppText variant="small" muted>
-          {copy.share[current]}
-        </AppText>
+        <>
+          <AppText variant="small" muted>
+            {copy.share[current]}
+          </AppText>
+          <Button label={copy.share.linkInstead} variant="plain" onPress={shareLink} />
+        </>
       ) : null}
     </View>
   );

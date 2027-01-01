@@ -256,7 +256,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **Rate alerts that could never fire (D316, 2026-12-29):** merged the same day, and notifications
       use the right names from the next price check. Left: the next app build, his mother's Hindi for `alerts.latest`, and one real alert arriving on a phone.
 
-- [ ] **Share button on Compare (D330, 2026-12-31):** built and tested on the branch `claude/project-thread-sfd4zs`, not on `main`. Left: Rahul's OK, a try on both phones, his mother's Hindi for nine rows.
+- [ ] **Share button on Compare (D343, 2026-12-31):** Rahul said yes; on `main` for 1.5.0, with a plain link to the app where a picture doesn't fit. Left: a try on both phones, his mother's Hindi for thirteen rows.
 
 - [ ] **Instarem blocked us (HTTP 403) on 2026-12-04**, so it has no prices in Compare. Left alone for
       now (Angad, 2026-12-23): the engine retries one request per cooldown; never work around it.
@@ -357,8 +357,8 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **Features Monito had and we didn't (D326, 2026-12-31):** converter, company pages, "I use this company", bank details check, three new
       alerts. On main, tested. Left: the alert SQL, the next app build, then `remmy`, a look on both phones, 75 Hindi rows. Steps in `HANDOFF.md`.
 
-- [ ] **Store search ranking (2026-12-31):** 13th for "compare money transfer" on the App Store, not in Google Play's first 30. New name, subtitle and keywords
-      are drafted (`marketing/app-store-research.md`, section 9). Left: Angad's yes, then the version after 1.4.0, then the same searches two weeks later.
+- [ ] **Store search ranking (2026-12-31):** 13th for "compare money transfer" on the App Store, not in Google Play's first 30. New name "RemitBridge: Remittance Rates",
+      subtitle and keywords: Rahul said yes the same day (D342), and the text is in the repo. Left: 1.5.0, then the name on the site, then the same searches two weeks later.
 
 - [ ] **Rating box and "Rate RemitBridge" (D339, 2026-12-31):** built and tested. Left: the version after 1.4.0, a tap on both phones, and his mother's Hindi for
       `account.rate` and `account.rateSub`.

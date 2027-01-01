@@ -21,7 +21,7 @@ import {
 import { Colors } from '@/constants/theme';
 
 /**
- * The picture Share makes from a Compare result (DECISIONS.md D342), drawn off screen with
+ * The picture Share makes from a Compare result (DECISIONS.md D343), drawn off screen with
  * Skia, which the receipt scanner already uses. It's the same picture on every phone: always
  * the light colours, and never the phone's text size, so nobody sends a cut-off one.
  *

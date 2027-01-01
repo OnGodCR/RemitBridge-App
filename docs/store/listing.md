@@ -10,7 +10,7 @@ Character limits are the stores' own, and every field below fits.
 
 | Field | Value |
 |---|---|
-| App name | RemitBridge: Compare Transfers (30 of 30, both stores; D210) |
+| App name | RemitBridge: Remittance Rates (29 of 30, both stores; D342). Until 1.5.0 is live, both stores still say "RemitBridge: Compare Transfers" |
 | Bundle ID / package | `org.remitbridgelabs.app` (both stores) |
 | Category | Finance (Apple secondary: Education) |
 | Price | Free. No in-app purchases, no ads, no subscriptions |
@@ -24,28 +24,28 @@ Character limits are the stores' own, and every field below fits.
 
 ## App Store
 
-**Subtitle** (30 max, this is 29):
+**Subtitle** (30 max, this is 27):
 
 ```
-Money transfer fees and rates
+Compare money transfer fees
 ```
 
-**Promotional text** (170 max):
+**Promotional text** (170 max, this is 169):
 
 ```
-See what your family would receive from each provider before you send. Compare fees and exchange rates for India, Mexico, the Philippines, Vietnam and more.
+Check exchange rates for sending money from the US to India, Mexico, the Philippines and more. Compare what your family would receive from each provider before you send.
 ```
 
 **Keywords** (100 max, no spaces after commas; words already in the name or subtitle are left out, because Apple counts those anyway):
 
 ```
-remittance,send,abroad,global,exchange,currency,india,mexico,philippines,vietnam,pakistan,nepal,home
+send,exchange,currency,converter,calculator,dollar,peso,remit,usd,inr,php,india,mexico,philippines
 ```
 
-**Description** (4000 max; both stores. Angad approved the story on 2026-10-17; the first paragraph, headings and country list were added 2026-12-23 for search, D210):
+**Description** (4000 max; both stores. Angad approved the story on 2026-10-17; the headings and country list were added 2026-12-23 for search, D210; the first paragraph was rewritten from real searches, D342):
 
 ```
-RemitBridge compares money transfer apps before you send money abroad. Pick a country and an amount, and see how much your family would receive from each provider, with the fee and the exchange rate counted together. It's free, there are no ads, and you don't need an account to compare.
+RemitBridge compares money transfer apps before you send money abroad. Check exchange rates and remittance fees to send money from the US to Mexico, India, the Philippines, Canada and more than 100 countries in all, or from more than 30 other countries. Pick an amount, and see how much your family would receive from each provider, with the fee and the exchange rate counted together. It's free, there are no ads, and you don't need an account to compare.
 
 Say you send $300 home every month. The app shows a $3.99 fee, so that feels like the cost. But the exchange rate it gives you is lower than the real one, and that gap can take more than the fee does. Over a year, it adds up to money your family never sees.
 
@@ -82,7 +82,7 @@ New in Tools: a currency converter, a page for each company that shows how often
 Compare also shows how long the money takes, when we know. And it no longer gets stuck loading when you switch countries.
 ```
 
-**Google Play's other languages** (2026-12-31): Spanish (Latin America), Vietnamese and Hindi, with the App Store's names and descriptions, and these short descriptions: "Compara comisiones y tipos de cambio antes de enviar dinero al extranjero.", "So sánh phí chuyển tiền và tỷ giá trước khi gửi tiền ra nước ngoài." and "विदेश पैसे भेजने से पहले फ़ीस और एक्सचेंज रेट की तुलना करें।"
+**Google Play's other languages**: Spanish (Latin America, es-419), Vietnamese (vi) and Hindi (hi-IN). Copy each title and description from `mobile/store.config.json` (`es-MX`, `vi` and `hi`), where they're written once. Their first paragraphs changed for 1.5.0 (D342); their titles and these short descriptions did not: "Compara comisiones y tipos de cambio antes de enviar dinero al extranjero.", "So sánh phí chuyển tiền và tỷ giá trước khi gửi tiền ra nước ngoài." and "विदेश पैसे भेजने से पहले फ़ीस और एक्सचेंज रेट की तुलना करें।"
 
 **What's New on Google Play** (1.4.0; 500 max, this is 432. Google Play goes from 1.2.0 straight to 1.4.0, so it includes 1.3.0's price screen):
 
@@ -207,10 +207,10 @@ without another reader. Apple has no Tagalog store page. The pictures fall back 
 
 ## Google Play
 
-**Short description** (80 max, this is 76):
+**Short description** (80 max, this is 80):
 
 ```
-Compare money transfer fees and exchange rates before you send money abroad.
+Compare money transfer apps, fees and exchange rates before you send money home.
 ```
 
 **Full description**: the App Store description above (it fits Play's 4000 too).

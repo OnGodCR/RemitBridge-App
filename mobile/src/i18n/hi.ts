@@ -327,7 +327,7 @@ export const hi: Copy = {
   },
 
   share: {
-    // Draft (D342): no fluent speaker has checked these yet.
+    // Draft (D343): no fluent speaker has checked these yet.
     button: 'शेयर करें',
     lead: 'आपके परिवार को मिल सकते हैं',
     checked: (when) => `कीमतें जाँची गईं: ${when}`,
@@ -338,6 +338,12 @@ export const hi: Copy = {
     offline: 'सबसे नई कीमतें नहीं मिलीं, इसलिए कुछ शेयर नहीं हुआ। अपना कनेक्शन जाँचकर फिर कोशिश करें।',
     old: 'पिछले एक दिन में यहाँ बहुत कम कीमतें जाँची गई हैं, इसलिए शेयर नहीं हो सकता। बाद में फिर कोशिश करें।',
     failed: 'तस्वीर नहीं बन सकी। फिर कोशिश करें।',
+    // Where a picture doesn't fit: a link to the app, with no prices.
+    linkInstead: 'इसके बदले ऐप का लिंक शेयर करें',
+    appMessage: (link) =>
+      `RemitBridge भेजने से पहले दिखाता है कि हर कंपनी से असल में कितना पैसा पहुँचेगा। यह मुफ़्त है: ${link}`,
+    app: 'RemitBridge शेयर करें',
+    appSub: 'परिवार या दोस्तों को ऐप भेजें',
   },
 
   quote: {

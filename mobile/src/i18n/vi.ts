@@ -325,7 +325,7 @@ export const vi: Copy = {
   },
 
   share: {
-    // Draft (D342): no fluent speaker has checked these yet.
+    // Draft (D343): no fluent speaker has checked these yet.
     button: 'Chia sẻ',
     lead: 'Gia đình bạn có thể nhận được',
     checked: (when) => `Giá được kiểm tra: ${when}`,
@@ -336,6 +336,12 @@ export const vi: Copy = {
     offline: 'Không tải được giá mới nhất nên chưa chia sẻ gì. Hãy kiểm tra kết nối rồi thử lại.',
     old: 'Có quá ít giá ở đây được kiểm tra trong ngày qua để chia sẻ. Hãy thử lại sau.',
     failed: 'Không tạo được hình. Hãy thử lại.',
+    // Where a picture doesn't fit: a link to the app, with no prices.
+    linkInstead: 'Chia sẻ liên kết tới ứng dụng',
+    appMessage: (link) =>
+      `RemitBridge cho biết mỗi công ty thực sự chuyển đến bao nhiêu tiền, trước khi bạn gửi. Miễn phí: ${link}`,
+    app: 'Chia sẻ RemitBridge',
+    appSub: 'Gửi ứng dụng cho gia đình hoặc bạn bè',
   },
 
   quote: {

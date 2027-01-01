@@ -11,13 +11,16 @@ import type { DeliveryMethod } from '@/lib/routes';
 import type { PictureWords } from '@/lib/share-picture';
 
 /**
- * Share a Compare result as a picture and a short message (DECISIONS.md D342). The numbers
+ * Share a Compare result as a picture and a short message (DECISIONS.md D343). The numbers
  * are the ones Compare lists, through the same formula, and only prices checked in the last
  * day: a picture outlives the screen it came from, so it can't carry an old one.
  */
 
-/** Opens the app when it's installed and the website when it isn't (D48). */
-export const SHARE_LINK = 'app.remitbridgelabs.org/p/share';
+/**
+ * Opens the app when it's installed and the website when it isn't (D48). Written out with
+ * https, because chat apps open a bare address as http, which Android's app links don't cover.
+ */
+export const SHARE_LINK = 'https://app.remitbridgelabs.org/p/share';
 const ADDRESS = 'app.remitbridgelabs.org';
 
 const FRESH_MS = 24 * 3600 * 1000;
@@ -27,7 +30,8 @@ export const FEWEST = 2;
 /** Android's half (modules/share-picture). Not there in Expo Go or a build older than it. */
 const Native = requireOptionalNativeModule<{ share(contentUri: string, message: string): Promise<void> }>('SharePicture');
 
-export function canShare(): boolean {
+/** Without it, Share still sends the link (shareApp). */
+export function canSharePicture(): boolean {
   return Platform.OS === 'ios' || Native !== null;
 }
 
@@ -114,4 +118,9 @@ export async function sharePicture(words: PictureWords, message: string): Promis
   file.write(bytes);
   if (Platform.OS === 'ios') await Share.share({ message, url: file.uri });
   else await Native!.share(file.contentUri, message);
+}
+
+/** Where a picture doesn't fit: the link to the app and one line, with no prices in it. */
+export async function shareApp(copy: Copy): Promise<void> {
+  await Share.share({ message: copy.share.appMessage(SHARE_LINK) }).catch(() => undefined);
 }

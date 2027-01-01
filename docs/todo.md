@@ -77,22 +77,22 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] Hindi: 75 new rows at the end of `docs/translation-review/hi.md` for Angad's mother.
 - [ ] Claude, once that version is live: deploy `remmy` and `scan-receipt`, so they know the new screens and routes.
 
-## Share button on Compare (D330, 2026-12-31)
+## Share button on Compare (D343, 2026-12-31)
 
-- [ ] **You: say yes or no to the Share button**: it's built on its own branch, and nothing about it is in the app yet. The open question is showing other companies' prices in pictures.
-- [ ] **You: try Share on an iPhone and an Android phone** once there's a test build: send one to WhatsApp, Messages and Instagram.
-- [ ] Hindi: nine new rows, `share.*`, at the end of `docs/translation-review/hi.md`.
+- [x] Rahul said yes to the Share button, 2026-12-31. It's on `main` for 1.5.0, with a plain link to the app where a picture doesn't fit.
+- [ ] **You: try Share on an iPhone and an Android phone** once there's a 1.5.0 test build: send one to WhatsApp, Messages and Instagram, then open the link.
+- [ ] Hindi: thirteen new rows, `share.*`, at the end of `docs/translation-review/hi.md`.
 
 ## Getting featured in the stores (2026-12-29)
 
 The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 
 - [x] Claude: Apple's featuring nomination is saved as a draft in App Store Connect, for February 22 to March 28.
-- [ ] **You: read Apple's draft and press Submit Nomination**. 1.3.0, which the text describes, is live. (due 2027-01-15)
+- [ ] **You: read Apple's draft and press Submit Nomination** (due 2027-01-15). It's open in Chrome and describes 1.4.0 now. Its type can't be changed after you submit.
 - [x] Claude: checked Google Play's form, 2026-12-31. The app doesn't qualify, and its dates can't work any more (4 months from launch, 8 weeks' notice).
 - [ ] **You: ask people who use the Android app for an honest rating.** At 4.0 or higher, Google's Apps Innovation Corner form fits us. Nobody on the team may rate it.
 - [ ] **You: delete the December 25 Google Play review from Angad's own account**, because Google's rules don't allow reviewing your own app.
-- [ ] The Eid, Holi and Easter videos go up in RemitTok in March: Apple's text promises them.
+- [ ] The Eid (March 5), Holi (March 19) and Easter (March 23) videos of Angad go up in RemitTok: Apple's text promises them.
 
 ## Monthly price reports (D338, 2026-12-31)
 
@@ -114,7 +114,8 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [ ] **Titles in the words people search** (D341, 2026-12-31): on main for the three app posts. Left: the app site's next deploy (Vercel's daily limit was used up on December 31), then telling Bing.
 - [x] **Answer "an app to check rates from the US to India" ourselves** (D337, 2026-12-31): a post comparing five apps, an answer on each country page and the home page, and Apple's own address in every App Store link.
 - [ ] **Get into the articles assistants quote**: Gerald's rate comparison guide and Desi Return's list of 12 apps already name apps like ours. Claude drafts, you send. Desi Return was emailed 2026-12-31. So was Your Guide In USA. Five more are drafted, one email each: https://claude.ai/artifact/7zxz9QTxH8yWjzCV96KKZd
-- [ ] **You: say yes or no to the new store name and words** (December 31): "RemitBridge: Remittance Rates". The drafts are in https://claude.ai/artifact/A3qzcNnz8Ew9F1UFgFWdwL. They go in with the version after 1.4.0.
+- [x] **You: say yes or no to the new store name and words**: yes, 2026-12-31 (D342).
+- [ ] **New store name, "RemitBridge: Remittance Rates"** (D342): the text is in the repo for 1.5.0. Left: 1.5.0 goes out, then the new name on the app's site (`site/how-it-works.html`, and two places in `site/search.mjs`), the same searches two weeks later, and his mother's Hindi for one paragraph.
 - [ ] **Rating changes, for the version after 1.4.0** (D339): built and tested. Left: tap "Rate RemitBridge" in Account on both phones, and a fluent reader for its two lines in Spanish, Tagalog, Vietnamese and Hindi.
 - [ ] **More real App Store ratings**: 2 so far; Monito has 58. Never bought, traded or made up.
 - [ ] **Say "US to India exchange rates" in the App Store text**: Claude's answer linked App Store pages, and ours doesn't come up.

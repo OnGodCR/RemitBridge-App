@@ -6,12 +6,12 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
-## 2026-12-31: the Share button on Compare (D330), built, waiting for Rahul's OK
+## 2026-12-31: the Share button on Compare (D343), on `main` for 1.5.0
 
-On the branch `claude/project-thread-sfd4zs` only. The picture is `mobile/src/lib/share-picture.ts`, the rules and the message `share-compare.ts`, the button `components/share-comparison.tsx`, and Android's half `mobile/modules/share-picture` (a new native module, so it needs a new build). To see the pictures: `cd mobile && SHARE_PICTURES=/tmp npx jest share-picture`.
-Tested: the picture drawn by the real Skia in five languages, the button in web renders (iPhone and Pixel sizes, light, dark, large text), and the Android code compiled against Android 14 with stand-ins for Expo. **Not tested: the share sheet itself, on any phone.**
-Left: Rahul's OK, with the open question about prices in D330; merge; a test build tried on an iPhone and an Android phone, into WhatsApp, Messages and Instagram; nine new Hindi rows, and a fluent speaker for Spanish, Tagalog and Vietnamese.
-The counts are in `events`: `compare_shared`, and `partner_link_opened` where `props->>'partner'` is `share`. Admin's metrics screen doesn't show them yet.
+Rahul said yes. The picture is `mobile/src/lib/share-picture.ts`, the rules and messages `share-compare.ts`, the button `components/share-comparison.tsx`, and Android's half `mobile/modules/share-picture` (a new native module, so it needs a new build). Where a picture doesn't fit, `shareApp` sends a link to the app with no prices: one company only, no fresh prices, a picture that failed, and **Share RemitBridge** in Account. To see the pictures: `cd mobile && SHARE_PICTURES=/tmp npx jest share-picture`.
+Tested: the picture drawn by the real Skia in five languages, the button and the Account row in web renders (iPhone and Pixel sizes, light, dark, large text), and the Android code compiled against Android 14 with stand-ins for Expo. **Not tested: the share sheet itself, on any phone.**
+Left, with the 1.5.0 build, on an iPhone and an Android phone: share from Compare into WhatsApp, Messages and Instagram, and check that the picture and the message both arrive; tap Share in airplane mode; tap the link with the app installed and without it; Share RemitBridge in Account. Then thirteen new Hindi rows, and a fluent speaker for Spanish, Tagalog and Vietnamese.
+The counts are in `events`: `compare_shared`, `app_shared`, and `partner_link_opened` where `props->>'partner'` is `share`. Admin's metrics screen doesn't show them yet.
 
 ## 2026-12-31: YouTube is filled through January 8
 
@@ -54,7 +54,7 @@ Prices would go in `pricesSection()` in `template.mjs`, which lists the rules. T
 
 ## 2026-12-31: the rating box, and a "Rate RemitBridge" row (D339)
 
-On `main` after 1.4.0 was built, so it needs the next app build. The phone's rating sheet now waits for two results on two days, and never shows as the app opens (`mobile/src/lib/rate-app.ts`). Account has a row that opens our page in the App Store or Google Play. Tested in code only. Left: tap the row on both phones, and a fluent reader for its two lines. The new store name and keywords are separate, and wait for Rahul's yes (`marketing/app-store-research.md`, section 9).
+On `main` after 1.4.0 was built, so it needs the next app build. The phone's rating sheet now waits for two results on two days, and never shows as the app opens (`mobile/src/lib/rate-app.ts`). Account has a row that opens our page in the App Store or Google Play. Tested in code only. Left: tap the row on both phones, and a fluent reader for its two lines. The new store name and words have Rahul's yes (D342) and are in `mobile/store.config.json` and `docs/store/listing.md` for 1.5.0; neither store has them yet. Once 1.5.0 is live, change the name in `site/how-it-works.html` and in both places in `site/search.mjs`.
 
 ## 2026-12-31: provider links open the page for the route (D332)
 

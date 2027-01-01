@@ -326,7 +326,7 @@ export const es: Copy = {
   },
 
   share: {
-    // Draft (D342): no fluent speaker has checked these yet.
+    // Draft (D343): no fluent speaker has checked these yet.
     button: 'Compartir',
     lead: 'Tu familia podría recibir',
     checked: (when) => `Precios revisados: ${when}`,
@@ -337,6 +337,12 @@ export const es: Copy = {
     offline: 'No se pudieron cargar los precios más recientes, así que no se compartió nada. Revisa tu conexión y vuelve a intentar.',
     old: 'Muy pocos precios de aquí se revisaron en el último día para compartir. Vuelve a intentar más tarde.',
     failed: 'No se pudo crear la imagen. Vuelve a intentar.',
+    // Where a picture doesn't fit: a link to the app, with no prices.
+    linkInstead: 'Compartir un enlace a la app',
+    appMessage: (link) =>
+      `RemitBridge muestra cuánto dinero llega de verdad con cada compañía, antes de enviarlo. Es gratis: ${link}`,
+    app: 'Comparte RemitBridge',
+    appSub: 'Envía la app a familiares o amigos',
   },
 
   quote: {

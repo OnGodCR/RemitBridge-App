@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * The real picture, drawn by the real Skia, in every language (DECISIONS.md D342). Set
+ * The real picture, drawn by the real Skia, in every language (DECISIONS.md D343). Set
  * SHARE_PICTURES to a folder to keep them and look.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
