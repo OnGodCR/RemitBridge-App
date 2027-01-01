@@ -67,9 +67,10 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 ## Version 1.5.0 (D346, 2027-01-01)
 
 - [x] Numbered, What's New and review notes written, and a permission line so Save Image works on iPhones.
-- [ ] Claude: build it for iPhone and Android.
-- [ ] **You: try it on both phones**, then say yes or no to sending it to the stores.
+- [x] Built from eea8e29: iPhone 24 is in TestFlight, and Android 21 was still running when last seen (8:52 pm Pacific, December 31). The earlier 23 and 20 never go to a store.
+- [ ] **You: try it on an iPhone with TestFlight**, then on an Android phone, then say yes or no to sending it to the stores.
 - [ ] His mother's Hindi for the three What's New lines (end of `docs/translation-review/hi.md`).
+- [ ] Claude, before April 2027: move the iPhone build to Xcode 27. Apple's upload warning (90725) says it stops taking apps built with the iOS 26.5 SDK, which is what Expo uses for us now.
 
 ## Version 1.4.0 (D326, D327, D330, 2026-12-31)
 

@@ -307,7 +307,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 
 - [ ] **Version 1.4.0 (D330, 2026-12-31):** Rahul said yes to both stores. **iPhone 22 went to Apple 2026-12-31, 1:30 pm Pacific, goes live by itself. Android 19 has been live on Google Play since the same afternoon.** Both have the old pictures; the new ones wait for the next version. Left: Apple's approval, then `remmy` and `scan-receipt` and the iPhone line on the site, and a try on both phones. Steps in `HANDOFF.md`.
 
-- [ ] **Version 1.5.0 (D346, 2027-01-01):** numbered and worded; not sent, and Rahul hasn't said yes to sending it. Left: both builds, a try on both phones, the new pictures, then Rahul's yes. Steps in `HANDOFF.md`.
+- [ ] **Version 1.5.0 (D346, 2027-01-01):** built as iPhone 24 and Android 21 (never send 23 or 20, D348); not sent, and Rahul hasn't said yes to sending it. Left: a try on both phones, the new pictures, then Rahul's yes. Steps in `HANDOFF.md`.
 
 - [ ] **Version 1.2.0 (D284, D288, D289, 2026-12-27):** the new look, RemitTok comments, and the email sign-in fix. Angad said yes to both stores. The guest sessions migration and the new
       sign-in email are live. **1.2.0 (17) was sent to Apple 2026-12-27** (goes live by itself once approved; never submit 16). Sent to Google Play the same day, with the new pictures and content rating. **Live on the App Store 2026-12-27**, with a bug: RemitTok played two videos at once on iPhones. **1.2.1 (20) fixes it and went to Apple the same day (D302)**; Android doesn't have the bug, so 17 stays in Google's review. Left: both approvals, a try of 1.2.1's RemitTok on an iPhone, and of the email sign-in on a real phone.
