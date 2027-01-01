@@ -6,7 +6,7 @@ import { Platform, Share } from 'react-native';
 import type { Copy } from '@/i18n/en';
 import type { Language } from '@/i18n/languages';
 import { money } from '@/lib/format';
-import { atAmount, type QuotesResult, type ShownQuote } from '@/lib/quotes';
+import { atAmount, type LatestQuote, type QuotesResult, type ShownQuote } from '@/lib/quotes';
 import type { DeliveryMethod } from '@/lib/routes';
 import type { PictureWords } from '@/lib/share-picture';
 
@@ -36,13 +36,23 @@ export function canSharePicture(): boolean {
 }
 
 /**
+ * Whose prices may leave the app in a picture: only those a company lets us use, which today
+ * is Wise's API, for its own price and its estimates of others. A price read off a company's
+ * website stays on screen, because several of those sites' terms bar showing it elsewhere,
+ * and Apple asks for permission to show another service's content (guideline 5.2.2).
+ */
+export function mayLeaveApp(q: Pick<LatestQuote, 'source' | 'provider_id'>): boolean {
+  return q.source === 'Wise estimate' || q.source === 'partner' || (q.source === 'api' && q.provider_id === 'wise');
+}
+
+/**
  * The top three to put in the picture. First-transfer offers stay out, as they do from the
  * ranking, and so does any price checked over 24 hours ago, however it ranks on screen.
  */
 export function topThree(result: QuotesResult, amount: number, funding: FundingMethod, now = Date.now()): ShownQuote[] {
   if (result.kind !== 'ok') return [];
   return result.standing
-    .filter((q) => q.payment_method === funding && now - new Date(q.captured_at).getTime() <= FRESH_MS)
+    .filter((q) => q.payment_method === funding && mayLeaveApp(q) && now - new Date(q.captured_at).getTime() <= FRESH_MS)
     .map((q) => atAmount(q, amount, funding))
     .filter((q): q is ShownQuote => q !== null)
     .sort((a, b) => b.amount_received - a.amount_received)

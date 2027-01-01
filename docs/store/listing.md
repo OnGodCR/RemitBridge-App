@@ -169,6 +169,8 @@ Reviewed against current Apple guidance on 2026-10-14; final forms must match th
   on an alert, each with a purpose string; no location, microphone or contacts.
 - **Privacy policy:** linked in App Store Connect and in the app (Account > Privacy policy).
 
+**Sharing (1.5.0, checked against both stores' rules 2026-12-31, D348): no answers change.** The picture is made on the phone and goes only where the person sends it, so neither store counts it as collected or shared by us. Taps on Share (`compare_shared`, `app_shared`) are Product Interaction on Apple's form and App interactions on Google's, both already declared. Adding to Photos collects nothing. Google Play has no new permission to declare. If Apple asks for proof that we may show Wise's prices (guideline 5.2.2), attach the email from Simon Bruins at Wise, 2026-09-30, logged in `docs/outreach/permission-request.md`.
+
 ### Age rating
 
 Complete the current App Store Connect questionnaire truthfully for the submitted build,
@@ -199,7 +201,7 @@ Signing in: on the Account tab choose Continue with email and enter the review a
 Account deletion: Account > Delete account.
 Contact: hello@remitbridgelabs.org
 
-New in 1.5.0: Share, under Compare's results, draws a picture of the top three companies on the phone and opens the system share sheet. Nothing is uploaded. Save Image there is the only use of the add-to-photos permission. Account has Share RemitBridge (a link to the app) and Rate RemitBridge (opens the App Store review page; nothing is offered for a review).
+New in 1.5.0: Share, under Compare's results, draws a picture of the top three companies on the phone and opens the system share sheet. It uses only prices from Wise's API. Nothing is uploaded. Save Image there is the only use of the add-to-photos permission. Account has Share RemitBridge (a link to the app) and Rate RemitBridge (opens the App Store review page; nothing is offered for a review).
 
 Also in the Tools tab and all free: a currency converter (mid-market rates from Frankfurter), a page for each company worked out from the prices Compare shows, and a check of the format and check digits of an IBAN, CLABE, IFSC, SWIFT code or US routing number. That check runs on the phone; what's typed is not saved or sent.
 

@@ -11,13 +11,14 @@ import { countryIn, useCopy, useLanguage } from '@/i18n';
 import { announce } from '@/lib/announce';
 import type { QuotesResult } from '@/lib/quotes';
 import type { DeliveryMethod, Route } from '@/lib/routes';
-import { canSharePicture, FEWEST, pictureWords, shareApp, shareMessage, sharePicture, topThree } from '@/lib/share-compare';
+import { canSharePicture, FEWEST, mayLeaveApp, pictureWords, shareApp, shareMessage, sharePicture, topThree } from '@/lib/share-compare';
 import { track } from '@/lib/track';
 
 /**
  * Share under the Compare results (DECISIONS.md D344). Every tap loads the newest published
  * prices first; if that fails, or too few were checked in the last day, it says so and offers
- * a link to the app instead. With one company, or on a build that can't send a picture, it
+ * a link to the app instead. With one company, with prices that may
+ * only be shown in the app, or on a build that can't send a picture, it
  * shares that link straight away. Hidden where there are no prices.
  */
 export function ShareComparison({
@@ -46,9 +47,9 @@ export function ShareComparison({
   const busy = useRef(false);
 
   if (result?.kind !== 'ok') return null;
-  const companies = result.standing.filter((q) => q.payment_method === funding).length;
-  if (companies === 0) return null;
-  const picture = canSharePicture() && companies >= FEWEST;
+  const prices = result.standing.filter((q) => q.payment_method === funding);
+  if (prices.length === 0) return null;
+  const picture = canSharePicture() && prices.filter(mayLeaveApp).length >= FEWEST;
 
   const shareLink = () => {
     track('app_shared', { from: 'compare' }, { account: false });

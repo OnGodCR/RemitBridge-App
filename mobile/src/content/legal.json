@@ -630,13 +630,41 @@
       },
       {
         "kind": "heading",
+        "text": "Sharing a comparison or the app"
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "When you tap Share under a comparison, your phone draws a picture of it: the amount, the country, up to three companies with how much would arrive, and when those prices were checked. It never holds your name, your account or anything from a receipt. We don't receive the picture. You choose the app and the person it goes to, and that app's own privacy policy applies from there."
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "The newest picture stays in the app's temporary storage on your phone until the next one replaces it. If you choose Save Image on an iPhone, the iPhone asks whether the app may add to your photos. That doesn't let the app see your photos."
+          }
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "spans": [
+          {
+            "text": "We count taps on Share, with the route or the place in the app and the random ID described above, but without your account. We don't know who you share with. Opening a shared link is counted like the partner links above."
+          }
+        ]
+      },
+      {
+        "kind": "heading",
         "text": "Scanning a receipt"
       },
       {
         "kind": "paragraph",
         "spans": [
           {
-            "text": "The app asks for camera or photo access only when you scan a transfer receipt, and uses only the photo you take or choose. It reads the receipt on your phone first. Before anything leaves your phone, it covers names, addresses, phone numbers, email addresses, and card, account and reference numbers with solid boxes, removes the photo's hidden details (such as where it was taken), and shows you exactly what would be sent. Automatic covering can miss details: review the preview and cover anything else before sending."
+            "text": "The app asks to use the camera or read a photo only when you scan a transfer receipt, and uses only the photo you take or choose. It reads the receipt on your phone first. Before anything leaves your phone, it covers names, addresses, phone numbers, email addresses, and card, account and reference numbers with solid boxes, removes the photo's hidden details (such as where it was taken), and shows you exactly what would be sent. Automatic covering can miss details: review the preview and cover anything else before sending."
           }
         ]
       },

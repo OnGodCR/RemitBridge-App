@@ -98,6 +98,20 @@ describe('what goes in the picture', () => {
     expect(top.map((q) => q.provider_name)).toEqual(['B', 'C', 'A']);
   });
 
+  it('leaves out prices read off a company’s website, which only Compare may show', () => {
+    const top = topThree(
+      ok([
+        ...four(),
+        price('Hand', 47000, 1, { source: 'manual' }),
+        price('Site', 46900, 1, { source: 'scraper' }),
+        price('Wise', 46800, 1, { source: 'api' }),
+      ]),
+      500,
+      'bank_account',
+    );
+    expect(top.map((q) => q.provider_name)).toEqual(['Wise', 'B', 'C']);
+  });
+
   it('works out an amount nobody checked, as the list does, and says so', () => {
     const top = topThree(ok(four()), 1000, 'bank_account');
     expect(top[0].amount_received).toBeCloseTo(93200);
@@ -203,6 +217,14 @@ describe('the button', () => {
     await act(async () => fireEvent.press(ui.getByText('Share')));
     expect(Share.share).toHaveBeenCalledWith(LINK_ONLY);
     expect(reload).not.toHaveBeenCalled();
+    expect(mockDraw).not.toHaveBeenCalled();
+  });
+
+  it('shares just the link when every price was read off a website', async () => {
+    const hand = four().map((q) => ({ ...q, source: 'manual' as const }));
+    const ui = render(<Subject result={ok(hand)} reload={async () => ok(hand)} />);
+    await act(async () => fireEvent.press(ui.getByText('Share')));
+    expect(Share.share).toHaveBeenCalledWith(LINK_ONLY);
     expect(mockDraw).not.toHaveBeenCalled();
   });
 
