@@ -83,7 +83,7 @@ daily timers, with the same keyless Google account as the Google Play downloads,
 ```
 
 - Best pick first. `site` is a name in `SITES` in `dashboard.py`, and the link has to go to that site. `date` is null when the site doesn't show it. Undated ones sit under "Answer any time".
-- **Every draft helps first, then names RemitBridge in a last paragraph of its own** (Rahul, 2026-12-31), always with "I'm a student and I made this". `app` says whether the community lets him: `yes`, `unknown` (nobody has read its
+- **Every draft helps first, and names RemitBridge only where it's useful to that person** (Rahul, 2026-12-31), in a last paragraph of its own, always with "I'm a student and I made this". `app` says whether the community lets him: `yes`, `unknown` (nobody has read its
   rules, so the page tells him to check and delete that paragraph if not) or `no` (it bans it, so the draft leaves the app out). `"idea": true` is an idea for his own post, for a site like Blind that bans promotion.
 - The same link again replaces the draft and keeps what he did. His own changes to a draft stay in his browser. Never put a username or the whole post in a file.
 - After a week a post moves to a folded list, and after 60 days it's gone.
