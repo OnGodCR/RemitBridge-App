@@ -82,11 +82,11 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 
 - [x] Claude: Apple's featuring nomination is saved as a draft in App Store Connect, for February 22 to March 28.
-- [ ] **You: read Apple's draft and press Submit Nomination**. 1.3.0, which the text describes, is live. (due 2027-01-15)
+- [ ] **You: read Apple's draft and press Submit Nomination** (due 2027-01-15). It's open in Chrome and describes 1.4.0 now. Its type can't be changed after you submit.
 - [x] Claude: checked Google Play's form, 2026-12-31. The app doesn't qualify, and its dates can't work any more (4 months from launch, 8 weeks' notice).
 - [ ] **You: ask people who use the Android app for an honest rating.** At 4.0 or higher, Google's Apps Innovation Corner form fits us. Nobody on the team may rate it.
 - [ ] **You: delete the December 25 Google Play review from Angad's own account**, because Google's rules don't allow reviewing your own app.
-- [ ] The Eid, Holi and Easter videos go up in RemitTok in March: Apple's text promises them.
+- [ ] The Eid (March 5), Holi (March 19) and Easter (March 23) videos of Angad go up in RemitTok: Apple's text promises them.
 
 ## Monthly price reports (D338, 2026-12-31)
 
