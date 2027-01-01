@@ -7,6 +7,8 @@ Every post on app.remitbridgelabs.org/blog has a 3D scene of its own (D328). The
 - `art.py`: the flat pictures that go on screens and paper. Run it only after changing one.
 - `export.py`: turns a render into the three files a post uses in `site/covers/`.
 
+The scenes are in `scenes.py`, and January 2027's six in `scenes_searches.py`. `scenes.py` renders them all.
+
 A new post needs a new scene. Make it look like none of the others: another subject, another layout, another main color.
 
 ```

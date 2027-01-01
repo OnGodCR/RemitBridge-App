@@ -11,7 +11,7 @@
 // Each post has a picture in site/covers/: a 3D scene of its own, made by covers/ (see covers/README.md).
 //
 // A post starts with a JSON comment: title (search result), h1, description, published, kind
-// ("compare" or "app"), related (other posts), and `holds`, the claims its sentences make.
+// ("find", "compare" or "app", the three shelves of the front page), related (other posts), and `holds`, the claims its sentences make.
 // Prices are never typed into a post. In a held post they come from prices.json, through these tokens:
 //   {{table us-in remitly western-union}}   five amounts, two companies, who is ahead
 //   {{all us-in 500}}                       every company we have a price for, most first
@@ -152,7 +152,7 @@ ${main}
 
 const BADGES = `<div class="badges"><a class="appstore" href="https://apps.apple.com/us/app/remitbridge-compare-transfers/id6828251107"><img src="/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a><a class="play" href="https://play.google.com/store/apps/details?id=org.remitbridgelabs.app"><img src="/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a></div>`;
 
-const TAG = { compare: 'Compared', app: 'The app' };
+const TAG = { find: 'Before you send', compare: 'Compared', app: 'The app' };
 const picture = (x, { big = false } = {}) => `<span class="pic"><img src="/covers/${x.cover}${big ? '' : '-small'}.webp" alt="" width="${big ? 1600 : 960}" height="${big ? 900 : 540}"${big ? ' fetchpriority="high"' : ' loading="lazy"'}></span>`;
 const byline = (x, tag = 'p') => `<${tag} class="byline"><span class="face" aria-hidden="true">${AUTHOR.split(' ').map((w) => w[0]).join('')}</span><span class="who">${AUTHOR}<span class="when">${x.modified > x.published ? `Updated ${longDate(x.modified)}` : longDate(x.published)} · ${x.minutes} min read</span></span></${tag}>`;
 const card = (x, big = false) => `<li${big ? ' class="big"' : ''}><a href="/blog/${x.slug}">${picture(x)}<b>${x.h1}</b><small>${AUTHOR} · ${longDate(x.published)}</small></a></li>`;
@@ -229,7 +229,7 @@ ${HIGHLIGHT}` }));
   const kind = (name) => posts.filter((x) => x.kind === name && x !== first).sort((a, b) => a.order - b.order);
   // Rows of three, with the first posts bigger so that no row is left short.
   const big = (list) => [0, 4, 2][list.length % 3];
-  const [compared, app] = [kind('compare'), kind('app')];
+  const [before, compared, app] = [kind('find'), kind('compare'), kind('app')];
   out.set('index.html', shell({
     title: 'Blog: money transfer apps compared',
     description: 'We compare money transfer apps and tell you who each one is good for, even when it isn’t us. We also show you how to see what arrives before you send.',
@@ -240,6 +240,7 @@ ${HIGHLIGHT}` }));
 <p class="dek">How to get more of your money home.</p>
 <a class="first" href="/blog/${first.slug}">${picture(first, { big: true })}<div><span class="kind">Start here</span><h2>${first.h1}</h2><p>${first.description}</p>${byline(first)}</div></a>
 </div></div>
+${shelf('Find your best price.', 'Where to look, and what to look at.', before, big(before))}
 ${shelf('Transfer companies, compared.', 'No company here pays us.', compared, big(compared))}
 ${shelf('Inside the app.', 'What it does, and how to use it.', app, big(app))}
 <p class="lab-note wrap">Looking for our research? It’s on <a href="https://www.remitbridgelabs.org/blog">the lab’s own blog</a>.</p>

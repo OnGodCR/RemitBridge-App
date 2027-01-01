@@ -312,7 +312,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       sign-in email are live. **1.2.0 (17) was sent to Apple 2026-12-27** (goes live by itself once approved; never submit 16). Sent to Google Play the same day, with the new pictures and content rating. **Live on the App Store 2026-12-27**, with a bug: RemitTok played two videos at once on iPhones. **1.2.1 (20) fixes it and went to Apple the same day (D302)**; Android doesn't have the bug, so 17 stays in Google's review. Left: both approvals, a try of 1.2.1's RemitTok on an iPhone, and of the email sign-in on a real phone.
 
 - [ ] **Blog on the app's site (D321, 2026-12-29):** promotional posts and comparison pages at app.remitbridgelabs.org/blog, written in
-      `marketing/blog/posts/`. No informational posts there yet (Rahul). Left: Wise's yes, then the comparison pages with prices.
+      `marketing/blog/posts/`. 27 posts since 2027-01-01, the newest six from search records (D351). No informational posts there yet (Rahul). Left: Wise's yes, then the comparison pages with prices.
 
 - [ ] **Country pages for Google (D336, D340, D343, 2027-01-01):** eleven countries are live at `/send-money-to-<country>`, listed at `/send-money`, from `site/countries/`.
       More go out in waves, never all at once: Google removes pages that only change the country's name. Left: the next wave, Google's indexing requests (its daily limit was used up that day), and a look on a real phone.

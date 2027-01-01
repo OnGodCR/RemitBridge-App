@@ -802,5 +802,9 @@ SCENES = {k.replace('_', '-'): v for k, v in dict(
     apps_to_check_us_to_india_rates=apps_to_check_us_to_india_rates,
     apps_to_check_us_to_mexico_rates=apps_to_check_us_to_mexico_rates, apps_to_check_us_to_the_philippines_rates=apps_to_check_us_to_the_philippines_rates).items()}
 
+from scenes_searches import SEARCHES  # noqa: E402
+
+SCENES.update(SEARCHES)
+
 if __name__ == '__main__':
     main(SCENES, __file__)

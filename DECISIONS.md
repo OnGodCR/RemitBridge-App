@@ -3462,3 +3462,9 @@ platforms"). They are under Home, To answer, because the dashboard keeps its pla
 - **"See the markup" uses the TrueCost tool** instead of a company's price page. It adds up a transfer somebody typed in, so it has real figures and no company.
 - **The trailers already posted** on YouTube, TikTok, Instagram and Facebook stay as they are: those sites can't swap a video without losing its views and comments.
 - **To switch back:** the old files are in commit 4c6bf5b (`site/video/trailer.mp4`, `site/videos/trailer.mp4` and its `?v=` in `feed.json`), and `fa1e89d` for the lab.
+
+**D351. Six more blog posts, chosen from what people search for** (2027-01-01; Rahul: "Continue working on whatever you can", under his blog rule of promotional posts only, D321). The topics come from the search records: the best apps to compare transfer rates, the best exchange rate for dollars, whether Western Union's rate is good, the cheapest way to send money abroad, a bank wire or an app, and whether Remitly is safe. Defaults picked by Claude:
+- **The blog's front page has three shelves now:** "Find your best price." (eight posts people find by searching, first), "Transfer companies, compared." and "Inside the app.". A post's `kind` picks the shelf: `find`, `compare` or `app`.
+- **Averages from the World Bank are allowed, a company's price isn't.** The 3.54% is for five online companies together, as the World Bank prints it.
+- **"Is Remitly safe?" says what public records say** (licenses, its annual report, the Better Business Bureau, federal rules) and doesn't tell anyone to use it or not.
+- **Fixed in two live posts:** CompareRemit was backward. It's on Google Play, last updated in March 2022, and gone from the App Store. Another site had it the other way around, so facts about an app now come from the two stores' own pages.

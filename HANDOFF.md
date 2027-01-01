@@ -166,9 +166,9 @@ Tested on a throwaway database with the real functions and pages in a browser; n
 
 ## 2026-12-29: a blog on the app's site (D321)
 
-Eighteen pages and an index at app.remitbridgelabs.org/blog (five added 2026-12-31): eight comparisons (RemitBridge vs Monito, Monito alternatives, and six between companies) and ten about the app. Two posts play a RemitTok video from `site/videos/`, so if `feed.py` ever drops `2026-12-25-1` or `2026-12-26-1`, change those posts. When 1.3.0 is live on Google Play, change the Countries row on the Monito page. The priced Wise vs Remitly replaces the public one if Wise says yes. Write or change a post in `marketing/blog/posts/`, run `node marketing/blog/make.mjs`, and never edit `site/blog/` by hand (CI checks). No company's price is on any of them until Wise says yes. The pages with prices wait in the project's shared files, under `blog-preview/`: `node marketing/blog/make.mjs held <that folder>` builds them.
+Twenty-seven posts and an index at app.remitbridgelabs.org/blog, on three shelves (`kind` in a post: `find`, `compare`, `app`; D351): eight for people looking for a price, nine comparisons and ten about the app. Six were added 2027-01-01 from the search records. Two posts play a RemitTok video from `site/videos/`, so if `feed.py` ever drops `2026-12-25-1` or `2026-12-26-1`, change those posts. When 1.3.0 is live on Google Play, change the Countries row on the Monito page. The priced Wise vs Remitly replaces the public one if Wise says yes. Write or change a post in `marketing/blog/posts/`, run `node marketing/blog/make.mjs`, and never edit `site/blog/` by hand (CI checks). No company's price is on any of them until Wise says yes. The pages with prices wait in the project's shared files, under `blog-preview/`: `node marketing/blog/make.mjs held <that folder>` builds them.
 
-**How it looks (D328, 2026-12-31):** the site's own page: `site/blog.css` adds only cards, pictures and the inside of an article, and must never style `header` or `footer`. Each post says Angad Kochar and has a 3D cover of its own, rendered in Blender by `marketing/blog/covers/` (its README has the steps). `make.mjs` stops if a cover is missing.
+**How it looks (D328, 2026-12-31):** the site's own page: `site/blog.css` adds only cards, pictures and the inside of an article, and must never style `header` or `footer`. Each post says Angad Kochar and has a 3D cover of its own, rendered in Blender by `marketing/blog/covers/` (its README has the steps; January's six scenes are in `scenes_searches.py`). `make.mjs` stops if a cover is missing.
 
 ## 2026-12-29: search and AI answers for the app's site (D320)
 
@@ -176,7 +176,7 @@ app.remitbridgelabs.org now has a title that says what the app does, a `/how-it-
 
 **Checked again 2026-12-31:** a blog title too long for Google drops "| RemitBridge" (`searchTitle` in `marketing/blog/make.mjs`), and the newer posts are linked from more of the older ones. When a new post goes up, put it in `related` of two older ones.
 
-**The question people ask assistants (D337):** `apps-to-check-us-to-india-rates`, `-mexico-rates` and `-the-philippines-rates` in the blog each compare five, and `withApp` in `site/countries/template.mjs` answers it on every country page. Facts about the other apps were read on December 31, 2026; check them again before changing the date. Always link the App Store as `remitbridge-compare-transfers/id6828251107`.
+**The question people ask assistants (D337):** `apps-to-check-us-to-india-rates`, `-mexico-rates` and `-the-philippines-rates` in the blog each compare five, and `withApp` in `site/countries/template.mjs` answers it on every country page. Facts about the other apps, also in `best-apps-to-compare-money-transfer-rates`, were read from the two stores and their own sites by January 1, 2027; check them there again before changing the date. Always link the App Store as `remitbridge-compare-transfers/id6828251107`.
 
 **The name (D334):** other projects are called RemitBridge, remitbridge.org among them. The site's vercel.app address redirects to the real one; never link to it.
 

@@ -116,7 +116,8 @@ def land(path):
 
 
 if __name__ == '__main__':
-    for name, color in (('RemitBridge', GREEN), ('Monito', '#33506b'), ('Remitly', '#2c6f8f'), ('Western Union', '#7a4a2c'), ('Wise', '#4d6b3a'), ('Xoom', '#8a4f6d'), ('Ria', '#a8683a')):
+    for name, color in (('RemitBridge', GREEN), ('Monito', '#33506b'), ('Remitly', '#2c6f8f'), ('Western Union', '#7a4a2c'), ('Wise', '#4d6b3a'), ('Xoom', '#8a4f6d'), ('Ria', '#a8683a'),
+                        ('CompareRemit', '#8a3f4f'), ('Panrate', '#5a4a8a'), ('RemitFinder', '#77702a'), ('RemitRate', '#9a5a2c'), ('remitto', '#3f5f8f'), ('Transfer app', '#c4502f')):
         screen(name, color, f"screen-{name.lower().replace(' ', '-')}.png")
     receipt('receipt.png', [('DATE', 'JUN 26, 2026'), ('SENDER', '#'), ('TO', '#'), ('PHONE', '#'), '-', ('YOU SENT', '$200.00', 1), ('FEE', '$1.99'), ('RATE', '16.5387'), ('PAID BY', 'CASH'), '-', ('PICKUP', 'MEXICO'), ('CODE', '#'), '-'], 'SAMPLE RECEIPT', 1420)
     if len(sys.argv) > 1:
