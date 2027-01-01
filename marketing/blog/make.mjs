@@ -117,6 +117,8 @@ export function checkHolds(holds, p, name) {
 }
 
 const AUTHOR = 'Angad Kochar';
+/** The photo on the lab's team page, cropped. The name is always beside it, so it needs no alt. */
+const face = (size) => `<img class="face" src="/angad-kochar.webp" alt="" width="${size}" height="${size}">`;
 const missing = (slug) => {
   throw new Error(`${slug} has no picture: add a scene to covers/scenes.py and render it first`);
 };
@@ -154,8 +156,10 @@ const BADGES = `<div class="badges"><a class="appstore" href="https://apps.apple
 
 const TAG = { find: 'Before you send', compare: 'Compared', app: 'The app' };
 const picture = (x, { big = false } = {}) => `<span class="pic"><img src="/covers/${x.cover}${big ? '' : '-small'}.webp" alt="" width="${big ? 1600 : 960}" height="${big ? 900 : 540}"${big ? ' fetchpriority="high"' : ' loading="lazy"'}></span>`;
-const byline = (x, tag = 'p') => `<${tag} class="byline"><span class="face" aria-hidden="true">${AUTHOR.split(' ').map((w) => w[0]).join('')}</span><span class="who">${AUTHOR}<span class="when">${x.modified > x.published ? `Updated ${longDate(x.modified)}` : longDate(x.published)} · ${x.minutes} min read</span></span></${tag}>`;
-const card = (x, big = false) => `<li${big ? ' class="big"' : ''}><a href="/blog/${x.slug}">${picture(x)}<b>${x.h1}</b><small>${AUTHOR} · ${longDate(x.published)}</small></a></li>`;
+const byline = (x, tag = 'p') => `<${tag} class="byline">${face(44)}<span class="who">${AUTHOR}<span class="when">${x.modified > x.published ? `Updated ${longDate(x.modified)}` : longDate(x.published)} · ${x.minutes} min read</span></span></${tag}>`;
+const card = (x, big = false) => `<li${big ? ' class="big"' : ''}><a href="/blog/${x.slug}">${picture(x)}<b>${x.h1}</b><small>${face(24)}${AUTHOR} · ${longDate(x.published)}</small></a></li>`;
+/** At the foot of every post. The role is in the words of the lab's team page. */
+const writer = `<div class="writer">${face(72)}<p><b>${AUTHOR}</b><span>Founder and director of RemitBridge Labs</span><a href="/about">How RemitBridge started</a></p></div>`;
 const shelf = (name, line, list, big = 0) => `<section class="shelf wrap"><h2>${name}</h2>${line ? `<p class="dek">${line}</p>` : ''}<ul>${list.map((x, i) => card(x, i < big)).join('')}</ul></section>`;
 /** The end of the home page, word for word. */
 const getApp = (line) => `<section class="get"><div class="wrap"><img class="remmy3d" src="/screens/remmy-proud.webp" alt="" width="900" height="881" loading="lazy"><h2>Get more money home.</h2><p>${line}</p>${BADGES}</div></section>`;
@@ -218,6 +222,7 @@ ${picture(x, { big: true })}
 ${list}
 <article class="sheet">
 ${html}
+${writer}
 </article>
 </div>
 ${shelf('Read next', '', x.related.map(find))}

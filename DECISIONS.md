@@ -3468,3 +3468,5 @@ platforms"). They are under Home, To answer, because the dashboard keeps its pla
 - **Averages from the World Bank are allowed, a company's price isn't.** The 3.54% is for five online companies together, as the World Bank prints it.
 - **"Is Remitly safe?" says what public records say** (licenses, its annual report, the Better Business Bureau, federal rules) and doesn't tell anyone to use it or not.
 - **Fixed in two live posts:** CompareRemit was backward. It's on Google Play, last updated in March 2022, and gone from the App Store. Another site had it the other way around, so facts about an app now come from the two stores' own pages.
+
+**D352. The writer's name and photo on every blog post** (Rahul, 2027-01-01: "Add my name and picture under the blog posts"). It's the photo already public on the lab's team page, cropped to a circle, in place of the initials. It shows under the title, on every card, and in a small block at the foot of each post with the role from the team page and a link to how RemitBridge started. To change the photo, replace `site/angad-kochar.webp` (240 by 240).

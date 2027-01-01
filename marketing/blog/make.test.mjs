@@ -48,7 +48,8 @@ test('every post names its writer and shares its own picture', () => {
   for (const [name, html] of pages()) {
     if (name === 'index.html') continue;
     assert.match(html, /<meta name="author" content="Angad Kochar">/, name);
-    assert.match(html, /<p class="byline">.*<span class="who">Angad Kochar</, name);
+    assert.match(html, /<p class="byline"><img class="face" src="\/angad-kochar\.webp"[^>]*><span class="who">Angad Kochar</, name);
+    assert.match(html, /<div class="writer"><img class="face"[^>]*><p><b>Angad Kochar</, name);
     const [, share] = html.match(/name="share-image" content="([^"]+)"/);
     assert.ok(existsSync(new URL(`../../site${share}`, import.meta.url)), `${name}: ${share} is missing`);
   }
