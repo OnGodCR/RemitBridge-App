@@ -112,7 +112,7 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 
 - [x] India, the Philippines and Mexico built, with sources, redesigned, and live after Rahul's yes (2026-12-31).
 - [x] Vietnam, the Dominican Republic, Colombia, Kenya, Pakistan, Bangladesh and a page that lists all nine (D340, 2026-12-31).
-- [ ] Claude: ask Google to index all twelve pages in Search Console, once its daily limit resets.
+- [ ] Claude: ask Google to index all twelve pages in Search Console. Six asked for on 2027-01-01 (the list, India, Mexico, Canada, the Philippines, the UK); the rest on January 2 and 3.
 - [x] Claude: Canada and the UK built and live, picked from search records (D343), 2027-01-01.
 - [ ] Claude: the next countries, once Google has indexed these (D343 has the order: Israel, Australia, China, Brazil, Germany, Japan, Ukraine).
 - [ ] Claude, by spring: newer rates for the Canada and UK charts, which end on December 31, 2026.
@@ -120,6 +120,7 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 
 ## Showing up in search and AI answers (D320, 2026-12-29)
 
+- [x] **Video dates Google flagged** (its email of 2026-12-31): the two films on the lab's site gave a day without a time or timezone. Fixed there and on posts on both sites, 2027-01-01.
 - [x] **Give Google the app site's page list** (2026-12-31): Search Console read both sitemaps the same day, 22 pages on the app's site and 49 on the lab's, no errors.
 - [ ] **Sign in to Bing Webmaster Tools** (optional): Bing already gets the pages of both sites every day. Its AI Performance page shows which of our pages Copilot quotes.
 - [ ] **Add the app to SourceForge**: free, at sourceforge.net/software/vendors/new. Its money transfer lists come up when someone looks for an app like ours. The free listing shows our address without a link, so it doesn't help our Google ranking. The text to paste is ready.

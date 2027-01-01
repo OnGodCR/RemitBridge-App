@@ -96,7 +96,10 @@ export function structuredData(html, path, legalEntity) {
   const app = { '@id': `${ORIGIN}/#app` };
   const published = dateOf(html, 'published', path);
   const modified = dateOf(html, 'modified', path) ?? published;
-  const dates = { ...(published && { datePublished: published }), ...(modified && { dateModified: modified }) };
+  // Google wants a time and a timezone with a date, and we only know the day: noon UTC is the
+  // same day almost everywhere. The lab's site does the same.
+  const noon = (day) => `${day}T12:00:00Z`;
+  const dates = { ...(published && { datePublished: noon(published) }), ...(modified && { dateModified: noon(modified) }) };
 
   const graph = [
     {

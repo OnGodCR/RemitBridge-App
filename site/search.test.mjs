@@ -38,7 +38,7 @@ test('blog posts are marked as posts, and no page claims a rating', () => {
   const dated = page('<meta property="article:published_time" content="2026-12-29">');
   const post = graphOf(dated, '/blog/x').find((n) => n['@type'] === 'BlogPosting');
   assert.equal(post.headline, 'A & B');
-  assert.equal(post.datePublished, '2026-12-29');
+  assert.equal(post.datePublished, '2026-12-29T12:00:00Z');
   assert.ok(!graphOf(dated, '/x').some((n) => n['@type'] === 'BlogPosting'));
   assert.ok(!JSON.stringify(graphOf(page(), '/')).match(/aggregateRating|"review/i));
 });
