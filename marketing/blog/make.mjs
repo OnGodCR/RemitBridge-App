@@ -232,7 +232,7 @@ ${HIGHLIGHT}` }));
   const [compared, app] = [kind('compare'), kind('app')];
   out.set('index.html', shell({
     title: 'Blog: money transfer apps compared',
-    description: 'Honest comparisons of money transfer apps, and how to use RemitBridge to see what arrives before you send.',
+    description: 'We compare money transfer apps and tell you who each one is good for, even when it isn’t us. We also show you how to see what arrives before you send.',
     modified: posts.map((x) => x.modified).sort().at(-1),
     main: `<main>
 <div class="blog-top index"><div class="wrap">

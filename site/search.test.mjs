@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { pagesIn } from '../.github/scripts/indexnow.mjs';
+import { checkDashes } from './build.mjs';
 import { isListed, questionsOf, sitemapXml, structuredData } from './search.mjs';
 
 const page = (extra = '', body = '') =>
@@ -53,4 +54,14 @@ test("the site's vercel.app address sends people and search engines to the real 
   assert.equal(first.has[0].value, 'remitbridge-app-site.vercel.app');
   assert.equal(first.destination, 'https://app.remitbridgelabs.org/:path*');
   assert.equal(first.permanent, true);
+});
+
+test('a dash in a title, heading or preview stops the build, and a hyphen does not', () => {
+  const page = (title, h1 = 'Ok', description = 'Ok') => `<title>${title}</title><meta name="description" content="${description}"><h1 class="x">${h1}</h1>`;
+  for (const bad of ['Fees \u2014 explained', 'Fees &mdash; explained', 'Fees \u2013 explained']) {
+    assert.throws(() => checkDashes('x.html', page(bad)), /dash/);
+    assert.throws(() => checkDashes('x.html', page('Ok', `<em>${bad}</em>`)), /dash/);
+    assert.throws(() => checkDashes('x.html', page('Ok', 'Ok', bad)), /dash/);
+  }
+  checkDashes('x.html', page('Bre-B and M-PESA, 2025\u20132026'));
 });

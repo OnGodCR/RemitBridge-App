@@ -640,6 +640,8 @@ constants/theme.ts, never a hex value.
 - Use the terminology table in PRD 14.4: *mid-market rate*, *exchange-rate
   markup*, *total cost*, *amount received*, *provider*. Say *route* in the UI and
   *corridor* in docs and research.
+- Page titles on the site never have an em-dash, and search descriptions sound like a person
+  talking: "you" and "we", whole sentences, no list of topics (D345). The site build checks for dashes.
 - Plain words and short sentences. No hype: never "Best deal!". The top standard result
   is "RemitBridge choice" (D179), ranked only by amount received.
 - Every figure names its source and when it was checked, except on a provider's price screen (D313). Every tool gets a

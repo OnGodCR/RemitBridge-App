@@ -216,6 +216,7 @@ function build({ write, preview = false }) {
       }
       const pagePath = pathFor(file);
       let page = docLayout(render(html, config, pagePath));
+      checkDashes(file, page);
       if (isListed(page)) {
         page = page.replace('</head>', () => `${structuredData(page, pagePath, legalEntity(config))}\n</head>`);
         built.push({ path: pagePath, html: page });
@@ -233,6 +234,19 @@ function build({ write, preview = false }) {
   built.sort((a, b) => a.path.localeCompare(b.path));
   const crawlerFiles = { 'robots.txt': robotsTxt(), 'sitemap.xml': sitemapXml(built), 'llms.txt': llmsTxt(built, legalEntity(config)) };
   if (write) for (const [name, text] of Object.entries(crawlerFiles)) writeFileSync(join(out, name), text);
+}
+
+/**
+ * No em-dash in any title or description (Angad, 2026-12-31, D345), and no spaced en-dash in its
+ * place. The title is also the tab's and the link preview's, and the h1 is the title on the page.
+ */
+const DASH = /\u2014|&mdash;|&#(?:8212|x2014);|\s(?:\u2013|&ndash;|&#(?:8211|x2013);)\s/i;
+export function checkDashes(file, html) {
+  const texts = [...html.matchAll(/<title>([\s\S]*?)<\/title>|<h1[^>]*>([\s\S]*?)<\/h1>|<meta (?:name|property)="(?:og:|twitter:)?(?:title|description)" content="([^"]*)"/g)];
+  for (const [, title, h1, meta] of texts) {
+    const text = title ?? h1 ?? meta;
+    if (DASH.test(text)) throw new Error(`${file}: a title or description can't have a dash: "${text}"`);
+  }
 }
 
 /** Two pages with the same title or description compete with each other in a search. */
