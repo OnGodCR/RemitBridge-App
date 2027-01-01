@@ -13,19 +13,99 @@ Tested: the picture drawn by the real Skia in five languages, the button in web 
 Left: Rahul's OK, with the open question about prices in D330; merge; a test build tried on an iPhone and an Android phone, into WhatsApp, Messages and Instagram; nine new Hindi rows, and a fluent speaker for Spanish, Tagalog and Vietnamese.
 The counts are in `events`: `compare_shared`, and `partner_link_opened` where `props->>'partner'` is `share`. Admin's metrics screen doesn't show them yet.
 
+## 2026-12-31: YouTube is filled through January 8
+
+The 8 am AI videos for January 3 to 8 are scheduled, each at 8 am Pacific, checked in YouTube Studio. All were approved on the dashboard. The files came off the Mac by copying them into the project's shared files, `youtube-january/`.
+
+| Post | YouTube |
+|---|---|
+| `2027-01-03-1` | https://www.youtube.com/shorts/-6lDL0jOy4M |
+| `2027-01-04-1` | https://www.youtube.com/shorts/HIMCqUTcl5w |
+| `2027-01-05-1` | https://www.youtube.com/shorts/-K98uEEkfPY |
+| `2027-01-06-1` | https://www.youtube.com/shorts/XawMPXi85Sc |
+| `2027-01-07-1` | https://www.youtube.com/shorts/_54HHeKIGoc |
+| `2027-01-08-1` | https://www.youtube.com/shorts/qKqbX9Tc9zM |
+
+- **Left on YouTube:** January 9, 10, 11, 13 to 18 and 20 to 27, all approved, with the files ready. YouTube stopped at its daily limit after ten uploads that day. It takes more after 24 hours, or at once if Rahul does YouTube's one-time verification. January 25, 26 and 27 still need a title in `youtube.md`.
+- **YouTube turns a hyphen in a file name into a space,** so check the title after uploading ("first-time" became "first time", fixed).
+- **RemitTok has December 29, 30 and 31.** `feed.py` ran in the cloud, without the story film, whose entry was kept as it was.
+- **The branch `claude/project-thread-gbt33y` carries the videos to YouTube, encrypted, until those are up.** It's a few hundred megabytes, so on the Mac fetch only `main` (`git fetch origin main`). Delete the branch afterwards.
+
+## 2026-12-31: the first monthly price report (D338)
+
+app.remitbridgelabs.org/price-reports lists them, and the footer links to it. The pages are `site/price-reports/`, their charts are styled in `site/price-report.css`, and the cover is in `site/covers/`. The report's numbers are computed by a script from saved prices, so change the script and not the page; both are in the Claude project's files, under `price-reports/december-2026`, with the cover's Blender scene.
+- **January's report** can compare a full month for every company. Prices on the less used routes are deleted after 16 days, so save them during the month.
+- **Not a bug:** Wise's own rate for US to Pakistan has been 276.425 since November 24. Our data is right: Wise's API gave the same rate when asked fresh on December 31. Why Wise holds it is not known. The report leaves Pakistan out of the part about the month.
+
+## 2026-12-31: six more country pages, and a list of them (D340)
+
+Vietnam, the Dominican Republic, Colombia, Kenya, Pakistan and Bangladesh, at app.remitbridgelabs.org/send-money-to-<country>, and `/send-money`, which lists all nine and compares what $200 cost. Everything follows `PAGES` in `site/countries/index.mjs`; the list is `hub.mjs`. Each country file also has `near` (the three countries shown at its end) and `card` (its line on the list). Their homes are drawn in `marketing/blog/covers/countries_more.py`.
+- **Facts were read on December 31, 2026**, and each page lists its sources. Go stale first: Pakistan's free transfers of $200 or more, Bangladesh's 2.5% bonus (kept to June 2027), and the Dominican Republic's 24-hour bank transfers (due 2027).
+- **Next wave:** pick from the US routes with a World Bank survey and three companies, after Google has indexed these. Don't add all of them at once; D340 says why.
+- **Left:** Request indexing for the new addresses in Search Console, and a look on a real phone.
+
+## 2026-12-31: country pages, live (D336)
+
+India, the Philippines and Mexico, in `site/countries/`, at app.remitbridgelabs.org/send-money-to-india, /send-money-to-the-philippines and /send-money-to-mexico. The footer links and the sitemap follow `PAGES` by themselves. `LIVE` in `index.mjs` takes them all off again. Checked at widths from 320 to 1920, without script, and on a slowed-down phone; not on a real phone.
+- **The privacy policy changed the same day** to say store button taps are counted. The app carries its own copy (`mobile/src/content/legal.json`), so signed-in people are asked to agree again when they get the next app build.
+- **Taps** are `store_tapped` rows in `events`, with the page and the store.
+- **Left:** press Request indexing for each address in Search Console once Google's daily limit resets.
+Prices would go in `pricesSection()` in `template.mjs`, which lists the rules. To add a country, see the top of `index.mjs`.
+
+## 2026-12-31: the rating box, and a "Rate RemitBridge" row (D339)
+
+On `main` after 1.4.0 was built, so it needs the next app build. The phone's rating sheet now waits for two results on two days, and never shows as the app opens (`mobile/src/lib/rate-app.ts`). Account has a row that opens our page in the App Store or Google Play. Tested in code only. Left: tap the row on both phones, and a fluent reader for its two lines. The new store name and keywords are separate, and wait for Rahul's yes (`marketing/app-store-research.md`, section 9).
+
+## 2026-12-31: provider links open the page for the route (D332)
+
+On `main` after 1.4.0 was built, so it needs the next app build. The button behind a price card opens, say, Remitly's US to India page (`mobile/src/lib/provider-pages.ts`). Left: tap a few on a phone (Wise, Remitly, Xoom, Western Union, MoneyGram), since no address was opened from the app. The company page still opens the homepage, because it isn't about one route.
+
+## 2026-12-31: the four new AI videos are scheduled on YouTube (D335)
+
+Rahul approved all four in the chat. All go up at 8 am Pacific, and each time was checked in YouTube Studio:
+
+| Post | Video | YouTube |
+|---|---|---|
+| `2027-01-12-1` | I saved the money you sent | https://www.youtube.com/shorts/UiXnVnUSIXg |
+| `2027-01-19-1` | Don't tell your father | https://www.youtube.com/shorts/85WTtqPAo1M |
+| `2027-02-14-1` | Did it arrive? | https://www.youtube.com/shorts/h4rsZjoquWA |
+| `2027-02-21-1` | When are you coming home? | https://www.youtube.com/shorts/Tc1YZtWw88w |
+
+- **Left: TikTok, Instagram and Facebook.** They need the files on the Mac. The full files are in the project's shared files, `ai-videos/`; they're too big for the Drive connector. Meta Business Suite also needs Rahul to sign in to Facebook in Claude's built-in browser.
+- **Before the next `dashboard.py live` on the Mac, rename two old files,** or it puts the wrong pictures back: in `marketing/dashboard/data/media` and `data/thumbs`, `2027-01-12-1` becomes `2027-01-31-1` (Exchange-rate markup) and `2027-01-19-1` becomes `2027-02-07-1` (Amount received). Do the same to those ids in `data/drive.json`. Then add the four new videos, with the pictures from `marketing/dashboard/new/`.
+- **`marketing/dashboard/new/`** holds pictures of posts finished in the cloud, so the live page can copy them into its store. Delete them once the Mac has them.
+
+## 2026-12-31: four AI videos made to be watched, not to teach (D331)
+
+- **"I saved the money you sent" (`2027-01-31-1`), "Don't tell your father" (`2027-02-07-1`), "Did it arrive?" (`2027-02-14-1`) and "When are you coming home?" (`2027-02-21-1`)** are drawn: `story38.js`, `story45.js`, `story52.js` and `story59.js` in `marketing/dilemmas`. Their captions and YouTube titles are in the plan. The finished files are in the project's shared files, not on the dashboard yet: putting them there needs `dashboard.py made` and `live` from the Mac. Scheduled on YouTube since (D335).
+- **Rahul called the pictures perfect on 2026-12-31** and asked for louder, steadier music. That's done (D333): only the sound changed, and the new files took the place of the old ones under the same names. He approved them the same day (D335).
+- **Every AI video through February 25 already has its voice** (recorded December 27 and 28, timings in `cues.js`). From January 28 on they only need drawing. They can now be drawn in the cloud, without the Mac: see `marketing/dilemmas/README.md`.
+- **That's every "Things parents say" video with a recorded voice.** The next ones of that kind start with "You look thin" (February 28) and need Rahul's yes and a recording.
+- **Six new scripts** wait for Rahul's yes in a Claude Doc (linked in the project thread "Make more engaging AI videos"). None is recorded or in the calendar.
+- **Done (D335):** the first two moved up to January 12 and 19, and the word explainers planned there took January 31 and February 7, so the ids above are the old ones.
+
+## 2026-12-31: version 1.4.0 is being sent to both stores (D330)
+
+**Rahul said yes to sending it to both stores, 2026-12-31, 1:15 pm Pacific. Android is live; iPhone is in review.** iPhone: build 22, sent to Apple at 1:30 pm; the App Store still had 1.3.0 at 5:10 pm. Android: 19, sent to Google at 2:07 pm and **live the same afternoon** (the public page has the 1.4.0 notes, updated December 31), full rollout, with the new English text and new Spanish es-419, Vietnamese and Hindi pages. Both go live by themselves once approved. Both kept the old pictures so they could go right away; the new ones (`marketing/store-pictures/pictures`) go in with the next version. On Google Play's "AI asset declaration" the setting stayed at "Don't label assets", because this update added no pictures or videos. An old tab saved over the release notes once: if two people have the draft open, read the notes again before sending.
+- **Fixed on the way:** arrival times ("about 3 hours") stayed in English in the other four languages.
+- **Ready:** store text in four languages (`mobile/store.config.json`, and `docs/store/listing.md` for Google Play and App Review), and store pictures in four languages (`marketing/store-pictures/pictures`).
+- **The country counts in the text are true:** 2,283 of the 2,291 routes had a price in the live database at 14:06 UTC, so 118 countries from the US and 42 to send from. Eight routes still have none.
+- **Google Play:** put 19 in the open draft instead of 18, and change the draft's name and notes to 1.4.0.
+Order once Rahul says yes: (1) the alert SQL, its own yes; (2) App Store: sign in to App Store Connect, add version 1.4.0, choose build 22, paste the text and pictures, submit; (3) Google Play: drag 19 in, new notes, description and pictures, submit; (4) when it's live, deploy `remmy` and `scan-receipt`; (5) done 2026-12-31: the site and the two blog posts give Android's new counts. When iPhone 1.4.0 is live, take the iPhone line out of the same four places (`site/index.html`, `site/how-it-works.html`, and the posts `check-before-you-send` and `remitbridge-vs-monito`).
+
 ## 2026-12-31: posts checked on every account, and his videos moved two days (D329)
 
-Checked on each platform at about 5 am Pacific. **No finished post was missed**: everything due through December 30 is up on Instagram, Facebook, YouTube and TikTok, and the links are in `posts.json`. The dashboard only looked late because nobody had recorded them. Trial 3 went up December 28 at 6:30 pm; it also went to the Facebook Page, and its Instagram link still has to be found.
+Checked on each platform at about 5 am Pacific. **No finished post was missed**: everything due through December 31 at noon is up on Instagram, Facebook, YouTube and TikTok, and the links are in `posts.json`. The dashboard only looked late because nobody had recorded them. Trial 3 went up December 28 at 6:30 pm; it also went to the Facebook Page, and its Instagram link still has to be found.
 - **Held:** the TikTok copies of the four videos with his face (`2026-12-27-2`, `2026-12-27-4`, `2026-12-28-2`, `2026-12-28-4`). The account gets 0 views, so they wait for Account check, and he posts them from his phone anyway (D309).
-- **YouTube stops after January 2.** `2027-01-03-1` on still has to be uploaded and scheduled. Claude's Chrome tools can't attach a video, so somebody drags the files in from Drive (04 Videos, AI videos).
+- **YouTube** was only scheduled through January 2 then. It now runs through January 8: see the section on it above.
 - TikTok is scheduled through January 8 (seen in TikTok Studio). Instagram and Facebook should be through January 6; not seen, because Meta Business Suite is signed out in Claude's built-in browser.
-- **RemitTok is behind:** run `feed.py` on the Mac, where the video files are, for `2026-12-29-1` and `2026-12-30-1`.
+- **RemitTok is behind:** run `feed.py` on the Mac, where the video files are, for `2026-12-29-1`, `2026-12-30-1` and `2026-12-31-1`.
 - **He films next:** 11 scripts for December 31, on the dashboard under Scripts. The first two go up that day: "Why families often send small amounts frequently" at 4 pm and "You can make an app without writing code" at 7 pm.
 
 ## 2026-12-31: 2,156 more routes (D327)
 
-Everything Wise's API prices: 42 countries to send from, 119 to send to. Turned on in Supabase 2026-12-31, after Angad's yes on a card: `20261231010000_every_wise_route.sql` run and recorded, `whatsapp` redeployed as one bundled file, and a Scrape run started. `remmy` and `scan-receipt` wait for the next app build, because they'd name routes that 1.3.0 doesn't have. It takes about three runs to fill, and people see the routes with the next app build.
-The lists are in three places that a test keeps alike: `config.py`, `mobile/src/lib/routes.ts` and the migration. A price run now takes up to an hour (limit 130 minutes). The database was 177 MB of the free 500 MB that day; 121 MB of it is the list of archived answers, which grows with every run, so look at the size again in a month. After a few runs, take routes that never got a price out of all three, so Wise isn't asked for nothing.
+Everything Wise's API prices: 42 countries to send from, 119 to send to. Turned on in Supabase 2026-12-31, after Angad's yes on a card: `20261231010000_every_wise_route.sql` run and recorded, `whatsapp` redeployed as one bundled file, and a Scrape run started. `remmy` and `scan-receipt` wait for the next app build, because they'd name routes that 1.3.0 doesn't have. After two runs 2,283 of the 2,291 routes had a price (118 countries from the US; 1,381 routes have one company). The other eight are to Nigeria and Ghana, held because the daily rate sources disagree. People see the routes with the next app build.
+The lists are in three places that a test keeps alike: `config.py`, `mobile/src/lib/routes.ts` and the migration. A price run now takes up to an hour (limit 130 minutes). The database was 177 MB of the free 500 MB that day; 121 MB of it is the list of archived answers, which grows with every run. After the two runs it was 188 MB, so look again in mid-January; keeping tier 4 prices for fewer than 16 days is the easy fix.
 
 ## 2026-12-31: the features Monito had and we didn't (D326)
 
@@ -71,6 +151,10 @@ app.remitbridgelabs.org now has a title that says what the app does, a `/how-it-
 
 **Checked again 2026-12-31:** a blog title too long for Google drops "| RemitBridge" (`searchTitle` in `marketing/blog/make.mjs`), and the newer posts are linked from more of the older ones. When a new post goes up, put it in `related` of two older ones.
 
+**The question people ask assistants (D337):** `apps-to-check-us-to-india-rates`, `-mexico-rates` and `-the-philippines-rates` in the blog each compare five, and `withApp` in `site/countries/template.mjs` answers it on every country page. Facts about the other apps were read on December 31, 2026; check them again before changing the date. Always link the App Store as `remitbridge-compare-transfers/id6828251107`.
+
+**The name (D334):** other projects are called RemitBridge, remitbridge.org among them. The site's vercel.app address redirects to the real one; never link to it.
+
 ## 2026-12-31: version 1.3.0 is live on iPhone, Google Play waits for its file (D319)
 
 **Apple:** 1.3.0 (21) was sent for review 2026-12-29, 4:43 am Pacific, and was live on the App Store by 2026-12-30 (seen on its public page). **Google Play:** 18 (1.3.0) is built, and the release draft (name and notes) and the new description are saved. Left: Rahul drags the .aab in, because Claude's browser tools stop at 10 MB, then it goes for review.
@@ -83,7 +167,7 @@ Rahul skipped connecting Apple Ads to the dashboard, because it needs a second A
 
 ## 2026-12-29: the provider screen redrawn, with website links (D313)
 
-Merged as PR 7, not in a store build yet. Tapping a price card opens a shorter screen: what arrives, a button to the provider's website, a cost bar, a cost meter and four facts. No check time, source or estimate line. Checked in a web render with made-up prices only. Left: a look on both phones, a new store build, and three Hindi rows for Angad's mother.
+Merged as PR 7, and in 1.4.0. Tapping a price card opens a shorter screen: what arrives, a button to the provider's website, a cost bar, a cost meter and four facts. No check time, source or estimate line. Checked in a web render with made-up prices only. Left: a look on both phones and three Hindi rows for Angad's mother.
 
 ## 2026-12-29: Product Hunt draft, and the site's share picture
 
@@ -129,7 +213,7 @@ Merged as PR 11. "250,50" was read as 25050 in Compare, the calculators, Add a p
 - **B-roll:** what he films goes in Drive under RemitBridge, 04 Videos, B-roll, named with the number on the "B-roll to film" list. Copies to cut from are in `marketing/my-videos/work/broll-own/` (this Mac only). Clips 1 to 6 are done. The October recordings in "CAC Video" show the old dark green app and his email, so don't use them for clips 38 to 50.
 - **Clips 38 to 50, the app on his iPhone, were filmed December 28** through iPhone Mirroring: 21 upright files (1080 by 1920, no sound), in Drive and in `broll-own/`, with his name and email cropped out. **Clip 42, scanning a pretend receipt, is the one left:** the app's photo access went to Full Access during the recordings, maybe by a stray key of Claude's, so ask him before using it. The receipt to use is `site/review/sample-receipt.jpg` (delete the scan afterwards). Clip 47, the first questions, was filmed from a web render of the app's own code, because his phone only shows those to somebody new, so it has no clock or battery at the top. Clips 39 and 40 have the keyboard's Done key covered.
 - RemitBridge's TikTok is already a personal account (checked December 28: the business switch is off), so the full music library is open to it and the account type isn't why views are low.
-- **TikTok support, checked December 31, 12:45 am:** the low views ticket (@remitbridgelabs, opened December 26) is still closed, with nothing since December 28's stock answer about appealing a suspension. It's worse now: all 7 posts from December 27, 1:39 pm to December 30, noon have 0 views, and the whole account got 0 views on December 28 and 29, with 0% from For You over the week. There's no violation notice in System Notifications. Next: Account check on a phone (TikTok Studio, More tools), then a new ticket. The collaborator ticket is under angad.buildz, which the connected Chrome isn't signed in to, so its last known status is still December 28's: In progress, no reply.
+- **TikTok support, December 31, 4:37 pm:** a new low views ticket is in for @remitbridgelabs and In progress. Account check on his phone found no outstanding issues, yet 9 posts in a row (December 27, 1:39 pm to December 31, noon) have 0 views, with 0% from For You over the week. To open a ticket: tiktok.com/support, Chat with us, type "I want to talk to an agent", then Submit a ticket; it takes 140 characters. The first ticket was closed December 28 with a stock answer about suspensions. The collaborator ticket is under angad.buildz, which the connected Chrome isn't signed in to, so its last known status is still December 28's: In progress, no reply.
 - Day three and "Who do you send money to?" are posted on Instagram, Facebook and YouTube (Angad does TikTok for videos with his face).
 - Scheduled on the platforms, December 28 to January 1 (D298): the 8 am AI videos on all four, the noon carousels on Instagram, Facebook and TikTok. The December 28 carousel has 11 slides and Meta's page takes 10, so it went up from his iPhone at 4:03 pm that day. His iCloud is full, so files reach the phone by dragging them onto the iPhone Mirroring window with Photos open, never through iCloud. Notes: `marketing/dashboard/data/scheduled.json` (this Mac only).
 - **Checked on each platform after a crash, December 28, 3 am:** Instagram and Facebook are scheduled through January 6, TikTok through January 8, YouTube through January 2. YouTube stopped at its daily upload limit, which lifts after 24 hours or once he verifies the channel. Still missing: YouTube from January 3.

@@ -65,7 +65,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-01-11-2: Payment channels are really fast, as long as the money is already sitting there. #blockchain #fintech #howitworks
 2027-01-11-3: Check these 7 things before you use a new crypto way to send money home. #blockchain #crypto #remittance
 2027-01-11-4: I wrote down every single decision, and it keeps going. #coding #appdev #buildinpublic
-2027-01-12-1: Nobody calls it a fee, so you have to go looking for it. #exchangerate #wordoftheday #moneytips
+2027-01-12-1: Go check your mom's drawer, because I bet it's all still in there. #immigrantparents #brownparents #familyabroad
 2027-01-12-2: The number is real, but the conditions were kind of perfect. #crypto #blockchain #fintech
 2027-01-12-3: How many people can send money home at the same time before the app breaks? #fintech #blockchain #remittance
 2027-01-12-4: Tell me what day two is. #buildinpublic #appdev #buildwithai
@@ -91,7 +91,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-01-18-2: The rule that stops a criminal can also stop somebody's aunt. #banking #fintech #immigrantfamily
 2027-01-18-3: You can test a payment system without using anybody's real transfers. #privacy #coding #fintech
 2027-01-18-4: 8 gigs of memory and it still made it to the App Store. #appdev #coding #dayinthelife
-2027-01-19-1: If you only learn one of these words, learn this one. #wordoftheday #sendingmoney #moneytips
+2027-01-19-1: What did your mom tell you not to tell your dad? #immigrantparents #brownparents #desifamily
 2027-01-19-2: The blockchain is 1 piece out of 5. #blockchain #fintech #howitworks
 2027-01-19-3: Does sending money home faster waste more electricity? #energy #blockchain #fintech
 2027-01-19-4: Which app do you use that never feels slow? #uxdesign #appdev #tech
@@ -129,6 +129,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-01-29-4: Ask your AI how somebody could abuse your app, before somebody does. #buildwithai #appsecurity #coding
 2027-01-30-3: The World Bank says sending $200 home costs 6.36% on average, and that’s $12.72. #remittances #sendingmoney #immigrantfamily
 2027-01-30-4: Would you delete something that made you $50,000 a day? #flappybird #gamedev #tech
+2027-01-31-1: Nobody calls it a fee, so you have to go looking for it. #exchangerate #wordoftheday #moneytips
 2027-01-31-3: Do you use your bank or an app when you send money home? #sendingmoney #banking #immigrantfamily
 2027-01-31-4: What laptop are you using, because mine has 8 gigs of memory? #coding #buildwithai #studentdeveloper
 2027-02-01-3: You can check if your app’s exchange rate is fair in like a minute. #exchangerate #sendingmoney #moneytips
@@ -142,6 +143,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-02-05-3: Tết is on Saturday, so check if your family can get the money before you send it. #tet #vietnam #vietnameseamerican
 2027-02-05-4: I'm not a lawyer, but don't get stuck at the end because of two pages. #appdev #coding #startup
 2027-02-06-3: The World Bank says sending $200 cost 4.85% on a phone and 7.16% at a counter in early 2025. #remittances #sendingmoney #moneytips
+2027-02-07-1: If you only learn one of these words, learn this one. #wordoftheday #sendingmoney #moneytips
 2027-02-07-3: Do you pay with your debit card or your bank account when you send money home? #sendingmoney #debitcard #moneytips
 2027-02-07-4: Save this for when your app needs to send its first email. #coding #appdev #freetools
 2027-02-08-3: Get these 5 things ready before you send money home for the first time. #sendingmoney #immigrantfamily #moneytips
@@ -152,6 +154,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-02-11-3: Save this for when somebody back home needs money really fast. #immigrantfamily #sendingmoney #scamawareness
 2027-02-12-3: These 5 things can make the money you send to family in Mexico late, or make it less. #mexico #sendmoneyhome #remittances
 2027-02-13-3: In 2023 the average person sent money to Mexico 16 times, says the Inter-American Dialogue, so what do the fees add up to? #mexico #moneytips #remittances
+2027-02-14-1: What does your mom send you when the money gets there? #immigrantparents #brownparents #familyabroad
 2027-02-14-3: Should the money you send home go in your mom’s bank account, or should she pick up cash? #sendmoneyhome #immigrantfamily #remittances
 2027-02-15-3: Do these 5 things before you send home a lot of money, like for a wedding or a hospital bill. #sendmoneyhome #moneytips #remittances
 2027-02-16-3: If you send $200 home, how much does your mom actually get? #exchangerate #sendmoneyhome #remittances
@@ -159,6 +162,7 @@ Posts from January 25 on get theirs the month before. The finished paper videos 
 2027-02-18-3: Do these 5 things and your mom or dad can send money home without calling you every time. #immigrantparents #sendmoneyhome #moneytips
 2027-02-19-3: What do IFSC, NEFT and UTR even mean when you send money to India? #india #sendmoneytoindia #remittances
 2027-02-20-3: The average person sending money to Mexico sent $488 in 2023, says the Inter-American Dialogue, so check that amount. #mexico #moneytips #remittances
+2027-02-21-1: How many times have you told your mom soon? #immigrantparents #brownparents #familyabroad
 2027-02-21-3: When you send money home, is it worth paying more for it to get there fast? #sendmoneyhome #moneytips #remittances
 2027-02-22-3: You sent money home and it’s still not there, so what do you do first? #sendmoneyhome #moneytips #remittances
 2027-02-23-3: Why does the app say sent when your mom’s bank says there’s no money? #moneyexplained #sendmoneyhome #remittances

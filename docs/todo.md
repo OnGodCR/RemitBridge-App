@@ -36,7 +36,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Decide about famous songs** (D276): Instagram says its music is for personal use, so choose between using them anyway and keeping to the ones cleared for businesses.
 - [ ] **Say yes or no to counting app accounts automatically**: Claude writes a small database function that only gives totals, and you run it.
 - [ ] **Tell Claude when ElevenLabs' student plan is on** (you applied December 26, it was still checking that night). Then Claude records the 65 scripts from January 19 to March 24 and makes the videos from the real voice (D283).
-- [ ] **TikTok account check** on your phone: Profile, the menu, TikTok Studio, Account check under More tools. Tell Claude if anything has a warning sign.
+- [x] **TikTok account check** on your phone: no outstanding issues, 2026-12-31.
 - [x] **Say if the paper look is right for your videos**: yes, 2026-12-25 (D271).
 - [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.
 - [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza is done: it went through its web form 2026-12-28.
@@ -55,19 +55,27 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 
 - [x] Claude: new builds, 21 for iPhone and 18 for Android, 2026-12-29 (D319).
 - [x] **1.3.0 (21) sent to Apple**, 2026-12-29. Live on the App Store by 2026-12-30.
-- [ ] **You: drag the Android file into Google Play** (due 2026-12-29). The release draft is filled in. Then Claude sends it for review.
+- [x] Rahul uploaded the Android file, 1.4.0 (19) instead of 1.3.0 (18), 2026-12-31 (D330).
 - [ ] **You: try 1.3.0 on an iPhone**, now that it's out: compare from Canada or the UK, tap a price, and open the provider's website.
 - [ ] Hindi: the new store text (`mobile/store.config.json`, What's New and two lines of the description) for Angad's mother.
 - [x] Claude: the site says iPhone compares more than 50 countries, 2026-12-31.
-- [ ] Claude, once 1.3.0 is on Google Play: take the Android line out of the site's FAQ, How it works, and two blog posts.
+- [x] Claude: the site and two blog posts give Android's new country counts, 2026-12-31.
+- [ ] Claude, once iPhone 1.4.0 is live: take the iPhone line ("more than 50 countries ... until its next update") out of the same four places.
 - [ ] The terms still say "from the United States" only. For the legal review.
 
-## The version after 1.3.0 (D326, 2026-12-31)
+## Version 1.4.0 (D326, D327, D330, 2026-12-31)
 
+- [x] Claude: builds 22 for iPhone and 19 for Android, tests, store text and pictures in four languages, 2026-12-31.
+- [x] Rahul said yes to sending 1.4.0 to both stores, and signed in to App Store Connect, 2026-12-31.
+- [x] iPhone 1.4.0 sent to Apple for review, 2026-12-31. It goes live by itself.
+- [x] **Android 1.4.0 is live on Google Play**, 2026-12-31.
+- [ ] Put the new store pictures in with the next version, in both stores. 1.4.0 kept the old ones.
+- [ ] Next version's store text: say "from the US to India, Mexico, the Philippines" in the description's first paragraph, so searches and AI assistants find it.
+- [ ] Hindi: What's New, the new lines of the description and the picture captions (`marketing/store-pictures/scenes.mjs`) for Angad's mother.
 - [ ] **Run the alert SQL**: `supabase/migrations/20261231000000_alert_kinds.sql` turns on the three new alerts. Claude can run it after a yes.
 - [ ] **Try the new screens on a phone**: Tools, then Companies, Check bank details and Currency converter.
 - [ ] Hindi: 75 new rows at the end of `docs/translation-review/hi.md` for Angad's mother.
-- [ ] Claude, once that version is live: deploy `remmy`, so it can open the new screens.
+- [ ] Claude, once that version is live: deploy `remmy` and `scan-receipt`, so they know the new screens and routes.
 
 ## Share button on Compare (D330, 2026-12-31)
 
@@ -86,12 +94,34 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [ ] **You: delete the December 25 Google Play review from Angad's own account**, because Google's rules don't allow reviewing your own app.
 - [ ] The Eid, Holi and Easter videos go up in RemitTok in March: Apple's text promises them.
 
+## Monthly price reports (D338, 2026-12-31)
+
+- [ ] Claude, mid-January: save the month's prices before the less used routes' are deleted (16 days), then write January's report.
+
+## Country pages for Google (D336, 2026-12-31)
+
+- [x] India, the Philippines and Mexico built, with sources, redesigned, and live after Rahul's yes (2026-12-31).
+- [x] Vietnam, the Dominican Republic, Colombia, Kenya, Pakistan, Bangladesh and a page that lists all nine (D340, 2026-12-31).
+- [ ] Claude: ask Google to index all ten pages in Search Console, once its daily limit resets.
+- [ ] Claude: the next countries, once Google has indexed these (D340 has the rule).
+- [ ] Rahul: decide whether they should ever show companies' prices.
+
 ## Showing up in search and AI answers (D320, 2026-12-29)
 
 - [x] **Give Google the app site's page list** (2026-12-31): Search Console read both sitemaps the same day, 22 pages on the app's site and 49 on the lab's, no errors.
 - [ ] **Sign in to Bing Webmaster Tools** (optional): Bing already gets the pages of both sites every day. Its AI Performance page shows which of our pages Copilot quotes.
-- [ ] **Add the app to SourceForge**: free, at sourceforge.net/software/vendors/new. Its money transfer lists come up when someone looks for an app like ours.
+- [ ] **Add the app to SourceForge**: free, at sourceforge.net/software/vendors/new. Its money transfer lists come up when someone looks for an app like ours. The free listing shows our address without a link, so it doesn't help our Google ranking. The text to paste is ready.
+- [ ] **Titles in the words people search** (D341, 2026-12-31): on main for the three app posts. Left: the app site's next deploy (Vercel's daily limit was used up on December 31), then telling Bing.
+- [x] **Answer "an app to check rates from the US to India" ourselves** (D337, 2026-12-31): a post comparing five apps, an answer on each country page and the home page, and Apple's own address in every App Store link.
+- [ ] **Get into the articles assistants quote**: Gerald's rate comparison guide and Desi Return's list of 12 apps already name apps like ours. Claude drafts, you send. Desi Return was emailed 2026-12-31. So was Your Guide In USA. Five more are drafted, one email each: https://claude.ai/artifact/7zxz9QTxH8yWjzCV96KKZd
+- [ ] **You: say yes or no to the new store name and words** (December 31): "RemitBridge: Remittance Rates". The drafts are in https://claude.ai/artifact/A3qzcNnz8Ew9F1UFgFWdwL. They go in with the version after 1.4.0.
+- [ ] **Rating changes, for the version after 1.4.0** (D339): built and tested. Left: tap "Rate RemitBridge" in Account on both phones, and a fluent reader for its two lines in Spanish, Tagalog, Vietnamese and Hindi.
+- [ ] **More real App Store ratings**: 2 so far; Monito has 58. Never bought, traded or made up.
+- [ ] **Say "US to India exchange rates" in the App Store text**: Claude's answer linked App Store pages, and ours doesn't come up.
+- [ ] **Links from other sites**: Google counts none. They can only come from people, so the outreach emails (follow-ups from January 6) are the way.
 - [x] **Ask Google to add the missing pages** (2026-12-31): 10 asked for, the most Google takes in a day. The app's home page, How it works and 12 of the 18 posts were already on Google.
+- [x] **Other sites called RemitBridge** (D334, 2026-12-31): on Google, "remitbridge" gives remitbridge.org first and the lab second; "remitbridge app" gives our Google Play page first; "remit bridge" gives the lab first. Search Console counts no links to us from other sites.
+- [ ] **Ask Google to read both home pages again** (Claude, January 1): the day's 10 requests were used up.
 - [ ] **Check again on January 12** (Claude): whether searches for remittance comparison apps show us yet, and whether Google has added the 10 pages. If the lab's `/remittok` and its sharding and sidechains posts are still missing, ask for those three.
 
 ## Version 1.2.0
@@ -123,7 +153,9 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [x] Claude: a new outro in RemitBridge colors on all eight AI videos, 2026-12-25
 - [x] Claude: rewrite January's openings to the hook guide, 2026-12-25 (D251)
 - [x] Claude: every video he is in moved two days later, and the live links recorded, 2026-12-31 (D329)
-- [ ] Claude: upload and schedule YouTube from January 3 (due 2027-01-02): it stops after January 2
+- [x] Claude: the four new "Things parents say" videos scheduled on YouTube, 2026-12-31 (D335)
+- [ ] Claude: the same four on TikTok, Instagram and Facebook, once it can reach the Mac
+- [ ] Claude: upload and schedule YouTube from January 9 (due 2027-01-08): January 3 to 8 are done, and YouTube takes about ten uploads a day
 - [ ] Claude: add the December 29 and 30 AI videos to RemitTok with `feed.py`, on the Mac
 - [ ] Claude: TikTok copies of the four videos with his face from December 27 and 28, once Account check is clear; he posts them from his phone (D309)
 - [ ] Claude: captions for February and March (due 2027-01-24)
@@ -143,6 +175,9 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [ ] Claude: cut the first recordings, with captions and the outro (due 2026-12-30)
 - [x] Claude: scripts for the long videos to March 15, 2026-12-25 (D255)
 - [ ] Claude: the last long script, "What three months of this taught me", from what really happened (due 2027-03-18)
+- [x] Claude: "I saved the money you sent", "Don't tell your father", "Did it arrive?" and "When are you coming home?", 2026-12-31 (D331)
+- [x] Claude: louder music at one steady volume in those four, 2026-12-31 (D333)
+- [ ] Claude: put those four on the dashboard for his yes (needs the Mac)
 - [ ] Claude: February and March's AI videos and carousels (due 2027-01-24)
 
 ## Wise's estimates of other providers (D211, 2026-12-23)
@@ -150,7 +185,7 @@ The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU
 - [x] **Migration and first live run**, done by Claude at Angad's request, 2026-12-23: 344 estimated prices on 20 routes, smoke test 83/83.
 - [ ] **Say the app covers more than the US** in the store listing and on the site, when the build with the new routes ships (D315). Now 42 countries to send from and 119 to send to (D327).
 - [ ] **The next app build** brings the 2,156 new routes to people (D327).
-- [ ] **Look at the database size around January 31** (Claude): 177 MB of the free 500 MB on 2026-12-31, mostly the list of archived answers.
+- [ ] **Look at the database size around January 15** (Claude): 188 MB of the free 500 MB on 2026-12-31, up 11 MB in one day.
 - [ ] **Instarem is blocking our price checks** (HTTP 403 since 2026-12-04), so it has no prices in Compare. Left as is (Angad, 2026-12-23): the engine stays paused and tries one request per cooldown.
 - [ ] **If Wise starts refusing requests** (D212): a token from a Wise account. Nothing to do until then.
 

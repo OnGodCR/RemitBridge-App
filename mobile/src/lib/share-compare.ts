@@ -11,7 +11,7 @@ import type { DeliveryMethod } from '@/lib/routes';
 import type { PictureWords } from '@/lib/share-picture';
 
 /**
- * Share a Compare result as a picture and a short message (DECISIONS.md D330). The numbers
+ * Share a Compare result as a picture and a short message (DECISIONS.md D342). The numbers
  * are the ones Compare lists, through the same formula, and only prices checked in the last
  * day: a picture outlives the screen it came from, so it can't carry an old one.
  */

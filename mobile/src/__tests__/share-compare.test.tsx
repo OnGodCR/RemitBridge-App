@@ -1,5 +1,5 @@
 /**
- * Sharing a Compare result (DECISIONS.md D330): the numbers are the list's own, an old price
+ * Sharing a Compare result (DECISIONS.md D342): the numbers are the list's own, an old price
  * never gets out, and the count carries no account, amount or name.
  */
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';

@@ -19,6 +19,7 @@ import { announce } from '@/lib/announce';
 import { CONTACT, LINKS, openPage, writeToUs } from '@/lib/links';
 import { fullName, saveName } from '@/lib/name';
 import { newsletterStatus, setNewsletter } from '@/lib/newsletter';
+import { openStoreReview } from '@/lib/rate-app';
 import { appleAuthorizationCode } from '@/lib/sign-in';
 import { supabase } from '@/lib/supabase';
 import { track } from '@/lib/track';
@@ -160,6 +161,7 @@ export default function AccountScreen() {
             <ListRow icon="map" title={a.routeBoard} subtitle={a.routeBoardSub} onPress={() => router.push('/routes')} />
             <ListRow icon="hand.raised" title={a.privacy} subtitle={a.privacySub} onPress={() => router.push('/legal/privacy')} />
             <ListRow external icon="questionmark.circle" title={a.support} subtitle={a.supportSub} onPress={() => openPage(LINKS.support)} />
+            <ListRow external icon="star" title={a.rate} subtitle={a.rateSub} onPress={openStoreReview} />
             <ListRow icon="doc.text" title={a.terms} subtitle={a.termsSub} onPress={() => router.push('/legal/terms')} />
             <ListRow external icon="list.bullet" title={a.licenses} subtitle={a.licensesSub} onPress={() => openPage(LINKS.licenses)} />
           </ListGroup>

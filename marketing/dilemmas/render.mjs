@@ -4,7 +4,7 @@
 //                                    (- in place of the soundtrack makes a silent piece)
 //   node render.mjs events <out.json>          every move on the table, for soundtrack.py
 //   node render.mjs serve            a live preview at http://localhost:4178/marketing/dilemmas/
-// Needs Google Chrome and ffmpeg.
+// Needs Google Chrome and ffmpeg. On a cloud machine with no graphics card: PW=<path to playwright> OPENTYPE=<opentype.module.js from the opentype.js npm package>.
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -12,7 +12,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-const { chromium } = createRequire(import.meta.url)('playwright-core');
+const { chromium } = createRequire(import.meta.url)(process.env.PW || 'playwright-core');
 
 const [mode, out, ...rest] = process.argv.slice(2), FPS = 12, root = fileURLToPath(new URL('../..', import.meta.url));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.wav': 'audio/wav' };
@@ -22,9 +22,10 @@ server.listen(mode === 'serve' ? 4178 : 0, '127.0.0.1'); await once(server, 'lis
 const url = `http://127.0.0.1:${server.address().port}/marketing/dilemmas/`;
 if (mode === 'serve') console.log(url);
 else {
-  const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), page = await browser.newPage();
+  const browser = await chromium.launch(process.env.PW ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } : { channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), page = await browser.newPage();
   page.on('pageerror', (e) => { console.error('PAGE ERROR', e.stack || e.message); process.exitCode = 1; });
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.error(m.type(), m.text().slice(0, 600)); });
+  if (process.env.OPENTYPE) await page.route('https://cdn.jsdelivr.net/**', async (r) => r.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: await readFile(process.env.OPENTYPE) }));
   await page.goto(url + '?render&story=' + (process.env.STORY || 1)); await page.evaluate(() => window.ready);
   const grab = async (t, q = Number(process.env.Q || 40)) => Buffer.from(await page.evaluate(([x, y]) => window.grab(x, y), [t, q]), 'base64');
   if (mode === 'events') await writeFile(out, JSON.stringify(await page.evaluate(() => ({ moves: window.EVENTS, sfx: window.SFX, duration: window.DURATION, cue: window.CUE }))));

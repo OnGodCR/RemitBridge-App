@@ -114,7 +114,7 @@ Made by `calendar/plan.py`. Change it there, never here.
   - Carousel. Blog post 18: The remittance version of the blockchain trilemma
   - Misc. Build with me: POV: every decision it took
 - **Tuesday, January 12**
-  - AI video. Word of the week: Exchange-rate markup
+  - AI video. Things parents say: I saved the money you sent
   - You explain. Blog post 17: Sharding vs. sidechains vs. payment channels: are we comparing equivalent systems?
   - Carousel. Blog post 19: How many transactions per second would a remittance network really need?
   - Misc. Why it feels like that: Day one of adding whatever you say
@@ -154,7 +154,7 @@ Made by `calendar/plan.py`. Change it there, never here.
   - Carousel. Blog post 26: Building test traffic without touching anyone's real data
   - Misc. Build with me: Making an app on a laptop that's always full
 - **Tuesday, January 19**
-  - AI video. Word of the week: Amount received
+  - AI video. Things parents say: Don't tell your father
   - You explain. Blog post 24: A plan for connecting blockchain rails to bank rails
   - Carousel. Blog post 27: Does faster also mean less energy?
   - Misc. Why it feels like that: Why some apps feel slow when they aren't
@@ -219,7 +219,7 @@ Made by `calendar/plan.py`. Change it there, never here.
   - Carousel. One number: 6.36%: what sending $200 costs on average
   - Misc. How they did it: The game he took down himself
 - **Sunday, January 31**
-  - AI video. Things parents say: I saved the money you sent
+  - AI video. Word of the week: Exchange-rate markup
   - You explain. Money idea: Mexico: how to read the peso rate
   - Carousel. Side by side: Bank or app
   - Misc. What it runs on: You don't need a crazy laptop
@@ -259,7 +259,7 @@ Made by `calendar/plan.py`. Change it there, never here.
   - Carousel. One number: 4.85% or 7.16%: phone or counter
   - Misc. How they did it: 13 people and a billion dollars
 - **Sunday, February 7**
-  - AI video. Things parents say: Don't tell your father
+  - AI video. Word of the week: Amount received
   - You explain. Money idea: What a flat fee does to a small transfer
   - Carousel. Side by side: Debit card or bank account
   - Misc. What it runs on: How to send a real email from an app

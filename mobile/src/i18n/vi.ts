@@ -325,7 +325,7 @@ export const vi: Copy = {
   },
 
   share: {
-    // Draft (D330): no fluent speaker has checked these yet.
+    // Draft (D342): no fluent speaker has checked these yet.
     button: 'Chia sẻ',
     lead: 'Gia đình bạn có thể nhận được',
     checked: (when) => `Giá được kiểm tra: ${when}`,
@@ -442,6 +442,8 @@ export const vi: Copy = {
     privacySub: 'Chúng tôi giữ gì, và không bao giờ làm gì',
     support: 'Hỗ trợ',
     supportSub: 'Câu hỏi, và cách liên hệ với chúng tôi',
+    rate: 'Đánh giá RemitBridge',
+    rateSub: 'Khen hay chê, đánh giá của bạn đều có ích',
     terms: 'Điều khoản sử dụng',
     termsSub: 'Các quy định khi dùng RemitBridge',
     licenses: 'Giấy phép mã nguồn mở',

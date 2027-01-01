@@ -327,7 +327,7 @@ export const tl: Copy = {
   },
 
   share: {
-    // Draft (D330): no fluent speaker has checked these yet.
+    // Draft (D342): no fluent speaker has checked these yet.
     button: 'Ibahagi',
     lead: 'Puwedeng matanggap ng pamilya mo',
     checked: (when) => `Sinuri ang mga presyo: ${when}`,
@@ -444,6 +444,8 @@ export const tl: Copy = {
     privacySub: 'Ano ang itinatago namin, at ano ang hindi namin kailanman ginagawa',
     support: 'Tulong',
     supportSub: 'Mga tanong, at paano kami makontak',
+    rate: 'I-rate ang RemitBridge',
+    rateSub: 'Maganda man o hindi, nakakatulong ang review mo',
     terms: 'Mga tuntunin ng paggamit',
     termsSub: 'Ang mga patakaran sa paggamit ng RemitBridge',
     licenses: 'Mga open-source na lisensya',

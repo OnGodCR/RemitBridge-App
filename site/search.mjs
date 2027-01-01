@@ -14,7 +14,7 @@
 
 export const ORIGIN = 'https://app.remitbridgelabs.org';
 const LAB = 'https://www.remitbridgelabs.org';
-const APP_STORE = 'https://apps.apple.com/us/app/remitbridge/id6828251107';
+const APP_STORE = 'https://apps.apple.com/us/app/remitbridge-compare-transfers/id6828251107';
 const PLAY = 'https://play.google.com/store/apps/details?id=org.remitbridgelabs.app';
 
 const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ' };
@@ -103,6 +103,7 @@ export function structuredData(html, path, legalEntity) {
       '@type': 'Organization',
       ...lab,
       name: 'RemitBridge Labs',
+      alternateName: 'RemitBridge',
       url: `${LAB}/`,
       logo: `${ORIGIN}/apple-touch-icon.png`,
       email: 'hello@remitbridgelabs.org',
@@ -113,7 +114,7 @@ export function structuredData(html, path, legalEntity) {
         'https://www.instagram.com/remitbridgelabs/',
       ],
     },
-    { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, name: 'RemitBridge', url: `${ORIGIN}/`, inLanguage: 'en', publisher: lab, about: app },
+    { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, name: 'RemitBridge', alternateName: ['RemitBridge app', 'RemitBridge: Compare Transfers'], url: `${ORIGIN}/`, inLanguage: 'en', publisher: lab, about: app },
     {
       '@type': 'MobileApplication',
       ...app,
@@ -121,7 +122,7 @@ export function structuredData(html, path, legalEntity) {
       alternateName: 'RemitBridge: Compare Transfers',
       url: `${ORIGIN}/`,
       description:
-        'A free app that compares money transfer apps before you send money abroad. It ranks them by how much your family would receive, with the fee and the exchange rate counted together.',
+        'A free app that compares money transfer apps before you send money abroad. It shows each company’s exchange rate and fee, and ranks them by how much your family would receive.',
       disambiguatingDescription: 'The RemitBridge made by RemitBridge Labs. Other apps with similar names are not related to it.',
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'iOS, Android',
@@ -135,14 +136,15 @@ export function structuredData(html, path, legalEntity) {
   ];
 
   const crumbs = path === '/' ? [] : path.slice(1).split('/');
+  const parent = path.startsWith('/blog/') ? ['Blog', '/blog'] : path.startsWith('/send-money-to-') ? ['Send money abroad', '/send-money'] : null;
   if (crumbs.length) {
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'RemitBridge', item: `${ORIGIN}/` },
-        ...(path.startsWith('/blog/') ? [{ '@type': 'ListItem', position: 2, name: 'Blog', item: `${ORIGIN}/blog` }] : []),
-        { '@type': 'ListItem', position: path.startsWith('/blog/') ? 3 : 2, name: title.replace(/ \| RemitBridge$/, ''), item: url },
+        ...(parent ? [{ '@type': 'ListItem', position: 2, name: parent[0], item: `${ORIGIN}${parent[1]}` }] : []),
+        { '@type': 'ListItem', position: parent ? 3 : 2, name: title.replace(/ \| RemitBridge$/, ''), item: url },
       ],
     });
   }

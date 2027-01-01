@@ -61,10 +61,10 @@ ASK REMMY
 Remmy is the assistant in the app. It answers from the prices we've checked and can take you to the right screen. It's an AI, so it can get things wrong, and it isn't financial advice.
 
 LEARN AND PLAN
-Short lessons and games cover rates, fees, markups and scams. There are tools to check a rate, look over a message asking for money, and add up a year of remittances. You can also set an alert for when a provider's price reaches your target.
+Short lessons and games cover rates, fees, markups and scams. There are tools to convert currencies, check a rate, see how often each company pays the most, catch a typo in bank details, look over a message asking for money, and add up a year of remittances. You can also set an alert for when a provider's price reaches your target.
 
 WHERE IT WORKS
-RemitBridge covers sending from the US to more than 50 countries, including India, Mexico, the Philippines, Vietnam, Pakistan, Nepal, Bangladesh, Guatemala, Colombia, Ghana, Nigeria and Kenya. You can also compare sending from Canada, the UK, Australia, Germany, Singapore and a few other places.
+RemitBridge covers sending from the US to more than 100 countries, including India, Mexico, the Philippines, Vietnam, Pakistan, Nepal, Bangladesh, Guatemala, Colombia, Ghana, Nigeria and Kenya. You can also compare sending from more than 30 other countries, such as Canada, the UK, Australia, Germany, Spain, the United Arab Emirates and Japan. On some routes, only one company has a price so far.
 
 WHAT IT WILL NEVER DO
 It never sends or holds your money, and there's no send button. There are no affiliate links. We don't make anything when you pick a provider.
@@ -72,7 +72,31 @@ It never sends or holds your money, and there's no send button. There are no aff
 RemitBridge is made by RemitBridge Labs, a nonprofit corporation. Prices change, so check the final amount with the provider before you send.
 ```
 
-**What's New** (1.3.0; all four languages are in `mobile/store.config.json`):
+**What's New** (1.4.0; all four languages are in `mobile/store.config.json`):
+
+```
+You can now compare sending from more than 30 countries, to more than 100. On some newer routes, only one company has a price so far.
+
+New in Tools: a currency converter, a page for each company that shows how often it pays the most, and a check that catches typos in bank details. Tell the app which company you use, and Compare shows how it did.
+
+Compare also shows how long the money takes, when we know. And it no longer gets stuck loading when you switch countries.
+```
+
+**Google Play's other languages** (2026-12-31): Spanish (Latin America), Vietnamese and Hindi, with the App Store's names and descriptions, and these short descriptions: "Compara comisiones y tipos de cambio antes de enviar dinero al extranjero.", "So sánh phí chuyển tiền và tỷ giá trước khi gửi tiền ra nước ngoài." and "विदेश पैसे भेजने से पहले फ़ीस और एक्सचेंज रेट की तुलना करें।"
+
+**What's New on Google Play** (1.4.0; 500 max, this is 432. Google Play goes from 1.2.0 straight to 1.4.0, so it includes 1.3.0's price screen):
+
+```
+You can now compare sending from more than 30 countries, to more than 100. On some newer routes, only one company has a price so far.
+
+Tap a price to see what arrives, where the money goes, and a button to the company's own website.
+
+New in Tools: a currency converter, a page for each company that shows how often it pays the most, and a check that catches typos in bank details.
+
+Amounts typed with a comma, like 250,50, now work.
+```
+
+**What's New** (1.3.0, iPhone only):
 
 ```
 You can now compare sending from the US to more than 50 countries, and from Canada, the UK, Australia, Germany, Singapore and a few other places too.
@@ -146,9 +170,9 @@ intended audience is adults sending money. These are separate from the content r
 ### Notes for App Review
 
 ```
-RemitBridge is a free information tool. It compares the cost of sending money to family abroad, from the US and ten other countries, and never moves money: there is no send button, no payments and no affiliate links.
+RemitBridge is a free information tool. It compares the cost of sending money to family abroad, from the US and 41 other countries, and never moves money: there is no send button, no payments and no affiliate links.
 
-No account is needed: open the app, go to Compare, and prices load for the US to more than 50 countries, including India, Mexico, the Philippines and Vietnam. Signing in (email code, Sign in with Apple, or Google) is optional and enables saved comparisons, manually entered transfers and rate alerts. Scans do not require an account.
+No account is needed: open the app, go to Compare, and prices load for the US to more than 100 countries, including India, Mexico, the Philippines and Vietnam. Signing in (email code, Sign in with Apple, or Google) is optional and enables saved comparisons, manually entered transfers and rate alerts. Scans do not require an account.
 
 Scan (the second tab, after Compare) reads a photo of a money-transfer receipt. To test it without a receipt of your own, open this sample on another screen and photograph it, or save it to Photos and use "Choose a photo": https://app.remitbridgelabs.org/review/sample-receipt.jpg (every name and number on it is made up). Personal details are covered on the phone before anything is sent. When our own rules can't read a figure, the covered text (and sometimes the covered photo) goes to Groq's AI model with zero data retention; the app asks permission before the first receipt is sent.
 
@@ -164,6 +188,8 @@ Signing in: on the Account tab choose Continue with email and enter the review a
 
 Account deletion: Account > Delete account.
 Contact: hello@remitbridgelabs.org
+
+New in 1.4.0, all in the Tools tab and all free: a currency converter (mid-market rates from Frankfurter), a page for each company worked out from the prices Compare shows, and a check of the format and check digits of an IBAN, CLABE, IFSC, SWIFT code or US routing number. That check runs on the phone; what's typed is not saved or sent.
 
 RemitTok: a feed of our own short videos about fees, exchange rates and scams. Tap the video button at the top of Compare and swipe up for the next one. Every video is made by RemitBridge Labs, and people can't upload any.
 
@@ -311,6 +337,12 @@ Play's went live that day (D218); Apple's went in with 1.1.0 (2026-12-25). In `m
 real, captured with live prices on 2026-12-23 by `capture.mjs`. `eas metadata:push` uploads Apple's; Google Play's go in by
 hand. `iphone-6.3` (1206 x 2622) is the same set for medium iPhones, resized with `sips -z 2622 1206`; without it Apple keeps whatever is in that slot. Redraw: `node marketing/store-pictures/remmy3d.mjs` (Remmy), then
 `node marketing/store-pictures/render.mjs marketing/store-pictures/screens marketing/store-pictures/pictures`.
+
+**Redrawn for 1.4.0 (D330, 2026-12-31):** picture 4 shows the new price screen, with the price the other English pictures already have.
+Spanish, Vietnamese and Hindi now have their own sets, in `pictures/es`, `pictures/vi` and `pictures/hi`: seven pictures each, without
+Remmy, since nobody has asked the live Remmy in those languages. Spanish and Vietnamese end with the bank details check, because the
+words in their games are still in English. Not uploaded anywhere yet. To redraw one: `capture-language.mjs`, then
+`LANG_CODE=es node marketing/store-pictures/render.mjs <screens> <out>`; `offline.mjs` says what has to be running.
 
 ## Older screenshots (from a development build, D59)
 

@@ -15,7 +15,7 @@ import { canShare, FEWEST, pictureWords, shareMessage, sharePicture, topThree } 
 import { track } from '@/lib/track';
 
 /**
- * Share under the Compare results (DECISIONS.md D330). Every tap loads the newest published
+ * Share under the Compare results (DECISIONS.md D342). Every tap loads the newest published
  * prices first; if that fails, or too few were checked in the last day, it says so and shares
  * nothing. Hidden where there's nothing to compare, and on an Android build that can't send
  * a picture.

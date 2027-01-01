@@ -251,7 +251,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       turned on in Supabase 2026-12-29 (SQL, Max rows 10000, four functions). Left: the next app build, and the store and
       site wording that still says "from the US".
 
-- [ ] **Every route Wise prices (D327, 2026-12-31):** 2,156 more, 42 countries to send from. Turned on in Supabase the same day. Left: the next app build, his mother's Hindi for the new names and `compare.onlyOne`, and removing routes that never got a price.
+- [ ] **Every route Wise prices (D327, 2026-12-31):** 2,156 more, 42 countries to send from. Turned on in Supabase the same day. Left: the next app build, and his mother's Hindi for the new names and `compare.onlyOne`.
 
 - [ ] **Rate alerts that could never fire (D316, 2026-12-29):** merged the same day, and notifications
       use the right names from the next price check. Left: the next app build, his mother's Hindi for `alerts.latest`, and one real alert arriving on a phone.
@@ -289,7 +289,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **Four posts a day from December 25 (D241, D253; it started a week early):** an AI video with a voice, Angad explaining something, a carousel, and a
       software video (D303, `marketing/calendar/software.md`). 360 posts. Claude makes and posts them. Everything goes up from RemitBridge; posts with his face get angad.buildz as a
       collaborator, TikTok included (D309). **The dashboard is live (D240, D242)** at remitbridge-posts.vercel.app, behind his Vercel sign-in: `marketing/dashboard/README.md`. **Never post anything he hasn't approved there** (`dashboard.py ok <id>`). Approvals happen there, never in chat (Angad, 2026-12-25). **Read `marketing/hooks.md` before writing any script, caption or carousel (D248)**; its calendar shows all 360. Every script
-      is written except the last long one (D255), with the first month's captions. No AI label on posts (D254). Left: his yes on December 27 to 31's carousels, then January's; the AI videos from January 9 on; slides are 1080 by 1350 (D272); his own videos are him talking with real stock footage over it, never AI-made, whole words, full quality (D273, `marketing/my-videos`); the REMIT reply is one message for every post, the app and the website (D299); captions stay at two sentences (D267), YouTube gets only a title with two hashtags (D268, D304), and TikTok goes without the brand label as a test (D270); his videos moved two days later on 2026-12-31, so the plan ends March 26 (D329); YouTube is scheduled only through January 2; the song list is redone on the 1st and 15th (D265); captions for February and March; Angad's filming (92 short scripts and 12 long ones are ready); a new Facebook key
+      is written except the last long one (D255), with the first month's captions. No AI label on posts (D254). Left: his yes on December 27 to 31's carousels, then January's; the AI videos from January 28 on (voices are recorded through February 25; the four for January 12 and 19 and February 14 and 21 are approved and scheduled on YouTube only, D335); slides are 1080 by 1350 (D272); his own videos are him talking with real stock footage over it, never AI-made, whole words, full quality (D273, `marketing/my-videos`); the REMIT reply is one message for every post, the app and the website (D299); captions stay at two sentences (D267), YouTube gets only a title with two hashtags (D268, D304), and TikTok goes without the brand label as a test (D270); his videos moved two days later on 2026-12-31, so the plan ends March 26 (D329); YouTube is scheduled through January 8, plus those four, and the approved ones through January 27 follow as its daily upload limit allows; the song list is redone on the 1st and 15th (D265); captions for February and March; Angad's filming (92 short scripts and 12 long ones are ready); a new Facebook key
       by 2027-03-25 (all four platforms are connected, 2026-12-25); a trending song cleared for businesses on each carousel, picked that week (D245); carousels come in two styles (D258, `marketing/stills`): Overtime's big photos for fintech news only, one big sentence, one small one and a paper picture a slide for the rest.
 - [ ] **Website numbers on the dashboard (D275, D276, 2026-12-26):** Analytics, Website shows both sites and the app's accounts; five tabs now. Left: Angad connects a Vercel token
       there (it only updates by itself after that), and decides about famous songs, because Instagram's library is for personal use.
@@ -303,11 +303,19 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **RemitTok likes, comments and 2x (D281, 2026-12-26):** built and tested in the app; never make up a like or comment. The migration is live and the smoke test is 93/93 (2026-12-26). Left: a try on both phones, new
       store builds with the store answers changed for user comments, his mother's Hindi for the new rows, and someone checking Account, Admin, Comments. The website has the same (its own database and counts), live since 2026-12-26. **Don't submit this to the App Store or Google Play until Angad says so** (2026-12-26).
 
+- [ ] **Version 1.4.0 (D330, 2026-12-31):** Rahul said yes to both stores. **iPhone 22 went to Apple 2026-12-31, 1:30 pm Pacific, goes live by itself. Android 19 has been live on Google Play since the same afternoon.** Both have the old pictures; the new ones wait for the next version. Left: Apple's approval, then `remmy` and `scan-receipt` and the iPhone line on the site, and a try on both phones. Steps in `HANDOFF.md`.
+
 - [ ] **Version 1.2.0 (D284, D288, D289, 2026-12-27):** the new look, RemitTok comments, and the email sign-in fix. Angad said yes to both stores. The guest sessions migration and the new
       sign-in email are live. **1.2.0 (17) was sent to Apple 2026-12-27** (goes live by itself once approved; never submit 16). Sent to Google Play the same day, with the new pictures and content rating. **Live on the App Store 2026-12-27**, with a bug: RemitTok played two videos at once on iPhones. **1.2.1 (20) fixes it and went to Apple the same day (D302)**; Android doesn't have the bug, so 17 stays in Google's review. Left: both approvals, a try of 1.2.1's RemitTok on an iPhone, and of the email sign-in on a real phone.
 
 - [ ] **Blog on the app's site (D321, 2026-12-29):** promotional posts and comparison pages at app.remitbridgelabs.org/blog, written in
       `marketing/blog/posts/`. No informational posts there yet (Rahul). Left: Wise's yes, then the comparison pages with prices.
+
+- [ ] **Country pages for Google (D336, D340, 2026-12-31):** nine countries are live at `/send-money-to-<country>`, listed at `/send-money`, from `site/countries/`.
+      More go out in waves, never all at once: Google removes pages that only change the country's name. Left: the next wave, Google's indexing requests (its daily limit was used up that day), and a look on a real phone.
+
+- [ ] **Monthly price reports (D338, 2026-12-31):** December's is at `/price-reports/december-2026`, with companies' prices, by Rahul's yes. Left: January's, with
+      prices saved by mid-January (some are deleted after 16 days).
 
 - [ ] **Product Hunt launch video (D325, 2026-12-31):** a 20-second draft, made by `marketing/launch-video/`. Left: a yes, then a link on the launch page.
 
@@ -349,9 +357,17 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 - [ ] **Features Monito had and we didn't (D326, 2026-12-31):** converter, company pages, "I use this company", bank details check, three new
       alerts. On main, tested. Left: the alert SQL, the next app build, then `remmy`, a look on both phones, 75 Hindi rows. Steps in `HANDOFF.md`.
 
+- [ ] **Store search ranking (2026-12-31):** 13th for "compare money transfer" on the App Store, not in Google Play's first 30. New name, subtitle and keywords
+      are drafted (`marketing/app-store-research.md`, section 9). Left: Angad's yes, then the version after 1.4.0, then the same searches two weeks later.
+
+- [ ] **Rating box and "Rate RemitBridge" (D339, 2026-12-31):** built and tested. Left: the version after 1.4.0, a tap on both phones, and his mother's Hindi for
+      `account.rate` and `account.rateSub`.
+
 - [ ] **Search and AI answers (D320, 2026-12-29):** the app's site now says what the app is to search engines and AI
       assistants (`site/search.mjs`), and both sites tell Bing about new pages daily. Google read both sitemaps
-      without errors on 2026-12-31. Left: a SourceForge listing, and a look on 2027-01-12 at whether we show up yet.
+      without errors on 2026-12-31. remitbridge.org (not ours) is first for "remitbridge", the lab second; Google knows of no
+      links to us (D334). Left: links from other sites (outreach), a SourceForge listing (no link in the free one), and a look on 2027-01-12 at whether we show up yet.
+      For "an app to check rates from the US to India", assistants quoted App Store pages, Monito and list articles; our own post and answers are live (D337). Left: getting into those articles, ratings, the App Store text.
 
 ### Before launch
 

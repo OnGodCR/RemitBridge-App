@@ -12,7 +12,7 @@ const SLUG = /^[a-z0-9-]{1,40}$/;
  * remitbridge://p/<partner> to the same place. The visit is counted (D31) with platform
  * ios or android, so it stays apart from the page's own web count, and the person lands
  * where any launch would: onboarding the first time, Compare after that.
- * /p/share is the link in a shared Compare picture (D330); its visits never carry an account.
+ * /p/share is the link in a shared Compare picture (D342); its visits never carry an account.
  */
 export default function PartnerLink() {
   const { partner } = useLocalSearchParams<{ partner: string }>();

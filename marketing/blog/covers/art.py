@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, '../../../site/fonts')
 W = {500: '500Medium', 600: '600SemiBold', 700: '700Bold', 800: '800ExtraBold'}
 f = lambda size, w=600: ImageFont.truetype(f'{FONTS}/PlusJakartaSans_{W[w]}.ttf', size)
-GREEN, INK, QUIET, LINE, MINT = '#14705a', '#1c2024', '#6d7a76', '#dbe5e1', '#e8f2ee'
+GREEN, INK, QUIET, LINE, MINT = '#14705a', '#1c2024', '#53605c', '#c3d2cc', '#dcebe5'
 save = lambda im, name: im.save(os.path.join(HERE, 'art', name), quality=92, optimize=True)
 
 
@@ -38,7 +38,7 @@ def screen(name, color, out, dark=False):
         yy = y + 240 + i * 100
         d.ellipse((70, yy, 130, yy + 60), fill=MINT)
         d.rounded_rectangle((160, yy + 8, 160 + (420, 520, 360)[i], yy + 24), 8, fill=LINE)
-        d.rounded_rectangle((160, yy + 38, 160 + (260, 320, 220)[i], yy + 52), 7, fill='#edf2f0')
+        d.rounded_rectangle((160, yy + 38, 160 + (260, 320, 220)[i], yy + 52), 7, fill='#dbe5e1')
     save(im, out)
 
 
@@ -120,6 +120,6 @@ if __name__ == '__main__':
         screen(name, color, f"screen-{name.lower().replace(' ', '-')}.png")
     receipt('receipt.png', [('DATE', 'JUN 26, 2026'), ('SENDER', '#'), ('TO', '#'), ('PHONE', '#'), '-', ('YOU SENT', '$200.00', 1), ('FEE', '$1.99'), ('RATE', '16.5387'), ('PAID BY', 'CASH'), '-', ('PICKUP', 'MEXICO'), ('CODE', '#'), '-'], 'SAMPLE RECEIPT', 1420)
     if len(sys.argv) > 1:
-        words('हिन्दी', 'hindi.png', sys.argv[1], '#f7f1e4')
+        words('हिन्दी', 'hindi.png', sys.argv[1], '#14705a')
     if len(sys.argv) > 2:
         land(sys.argv[2])

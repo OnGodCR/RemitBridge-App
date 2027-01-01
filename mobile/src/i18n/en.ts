@@ -282,7 +282,7 @@ export const en = {
   },
 
   share: {
-    // The picture and message Share makes from a Compare result (D330).
+    // The picture and message Share makes from a Compare result (D342).
     button: 'Share',
     lead: 'Your family could get',
     checked: (when: string) => `Prices checked ${when}`,
@@ -399,6 +399,8 @@ export const en = {
     privacySub: 'What we keep, and what we never do',
     support: 'Support',
     supportSub: 'Questions, and how to reach us',
+    rate: 'Rate RemitBridge',
+    rateSub: 'Good or bad, your review helps',
     terms: 'Terms of use',
     termsSub: 'The rules for using RemitBridge',
     licenses: 'Open-source licenses',

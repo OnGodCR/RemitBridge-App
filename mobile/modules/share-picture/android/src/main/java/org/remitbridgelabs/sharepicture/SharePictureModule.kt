@@ -7,7 +7,7 @@ import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 
 /**
- * Opens Android's share sheet with a picture and a message together (DECISIONS.md D330).
+ * Opens Android's share sheet with a picture and a message together (DECISIONS.md D342).
  * React Native's own Share can only send text on Android; on iPhone it does both, so this
  * exists for Android alone. `contentUri` is expo-file-system's `file.contentUri`: a file in
  * the app's cache that the chosen app may read once, and nothing else of ours.

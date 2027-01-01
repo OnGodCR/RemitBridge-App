@@ -13,9 +13,19 @@ A new post needs a new scene. Make it look like none of the others: another subj
 python3 -m venv /tmp/bv && /tmp/bv/bin/pip install bpy pillow
 cd marketing/blog/covers
 /tmp/bv/bin/python scenes.py /tmp/covers --draft wise-vs-remitly    # half size, under a minute
-/tmp/bv/bin/python scenes.py /tmp/covers wise-vs-remitly            # full size, a few minutes
+/tmp/bv/bin/python scenes.py /tmp/covers wise-vs-remitly            # full size, about four minutes
 /tmp/bv/bin/python export.py /tmp/covers wise-vs-remitly
 node ../make.mjs
 ```
 
 Rules: a company's name in plain letters, never its logo. No company's price. Our logo never goes on money. In a comparison, neither side looks like the winner.
+
+The country pages (`site/countries`, D336) use the same kit. `countries.py` and `countries_more.py` have their scenes (render both through `countries.py`), and `country-screens.py` draws the app's form for each country:
+
+```
+/tmp/bv/bin/python country-screens.py
+/tmp/bv/bin/python countries.py /tmp/countries --tall     # the top of the page, add --draft for a quick look
+/tmp/bv/bin/python countries.py /tmp/countries            # the share picture
+/tmp/bv/bin/python country-things.py /tmp/countries      # the small things on the cards: a bank, a stopwatch, the globes
+/tmp/bv/bin/python export-countries.py /tmp/countries
+```

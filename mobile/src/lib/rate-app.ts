@@ -1,5 +1,6 @@
 import * as StoreReview from 'expo-store-review';
 import Constants from 'expo-constants';
+import { Linking, Platform } from 'react-native';
 
 import { prefs } from '@/lib/prefs';
 
@@ -7,14 +8,16 @@ import { prefs } from '@/lib/prefs';
  * Asks for a store rating with the phone's own rating sheet (DECISIONS.md D213).
  *
  * Only people who have got something out of the app are asked: they've opened a price or
- * read a receipt result on at least MIN_RESULTS occasions, across two different days. It's
+ * read a receipt result on at least MIN_RESULTS occasions, across two different days, and
+ * one of those was since the app was last started, because Apple says never to ask as it
+ * opens (D339). It's
  * asked at most once per app version and never twice within QUIET_DAYS. There's no question
  * of our own first ("do you like it?"), which both stores forbid, and nothing is offered in
  * return. Apple and Google also cap how often the sheet appears, and never say whether it did.
  *
  * The counts stay on the phone.
  */
-export const MIN_RESULTS = 3;
+export const MIN_RESULTS = 2;
 export const MIN_DAYS = 2;
 export const QUIET_DAYS = 120;
 
@@ -62,8 +65,12 @@ function read(): RatingState {
   }
 }
 
+/** Whether there's been a result since the app started, or since the last chance to ask. */
+let justHelped = false;
+
 /** Someone opened a price or read a receipt result. */
 export function noteResult(): void {
+  justHelped = true;
   prefs.setRating(JSON.stringify(afterResult(read(), new Date())));
 }
 
@@ -72,6 +79,8 @@ export function noteResult(): void {
  * price or a receipt they're still reading. A failure is ignored: it's only a rating.
  */
 export async function askForRating(): Promise<void> {
+  if (!justHelped) return;
+  justHelped = false;
   const version = Constants.expoConfig?.version ?? '0';
   const now = new Date();
   const state = read();
@@ -83,4 +92,26 @@ export async function askForRating(): Promise<void> {
   } catch {
     // Nothing to tell the person.
   }
+}
+
+/** Our page in each store, open at the place to write a review where the store allows it. */
+export const APP_STORE_REVIEW = 'https://apps.apple.com/app/id6828251107?action=write-review';
+export const PLAY_STORE = 'market://details?id=org.remitbridgelabs.app';
+export const PLAY_STORE_WEB = 'https://play.google.com/store/apps/details?id=org.remitbridgelabs.app';
+
+/**
+ * The "Rate RemitBridge" row in Account. It opens the store itself, not the rating sheet:
+ * both stores say a button must never open the sheet, because it may not appear. Everyone
+ * gets the same row, and whoever uses it isn't asked again for QUIET_DAYS.
+ */
+export async function openStoreReview(): Promise<void> {
+  prefs.setRating(
+    JSON.stringify({ ...read(), askedAt: Date.now(), askedVersion: Constants.expoConfig?.version ?? '0' }),
+  );
+  if (Platform.OS === 'ios') {
+    await Linking.openURL(APP_STORE_REVIEW).catch(() => undefined);
+    return;
+  }
+  // A phone without the Play Store app can still open the page in a browser.
+  await Linking.openURL(PLAY_STORE).catch(() => Linking.openURL(PLAY_STORE_WEB).catch(() => undefined));
 }

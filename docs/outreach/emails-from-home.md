@@ -129,7 +129,7 @@ Subject: Seattle-area student built a free app that shows what sending money hom
 
 > Hey [name], thanks for trying RemitBridge. If you have a minute, could you leave an honest rating? It helps other people find it, even if you have complaints.
 >
-> iPhone: apps.apple.com/us/app/remitbridge/id6828251107
+> iPhone: apps.apple.com/us/app/remitbridge-compare-transfers/id6828251107
 > Android: play.google.com/store/apps/details?id=org.remitbridgelabs.app
 
 7. Small creators

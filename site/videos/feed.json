@@ -1,6 +1,60 @@
 {
  "videos": [
   {
+   "id": "2026-12-31-1",
+   "title": "Zero fees means it's free",
+   "line": "I know it's annoying, but check the rate too.",
+   "date": "2026-12-31",
+   "seconds": 32,
+   "tall": true,
+   "learn": false,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/2026-12-31-1.mp4?v=cb443bc1",
+   "poster": "https://app.remitbridgelabs.org/videos/2026-12-31-1.jpg?v=5eb913ff",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/Dhnm6RTpq_P/",
+    "facebook": "https://www.facebook.com/reel/1191083430176586",
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7724176577205931277",
+    "youtube": "https://www.youtube.com/shorts/HlNOfEAm-W4"
+   }
+  },
+  {
+   "id": "2026-12-30-1",
+   "title": "$0 fee or $3.99 fee?",
+   "line": "The rates are made up, but did you get it before the 3 seconds were up?",
+   "date": "2026-12-30",
+   "seconds": 45,
+   "tall": true,
+   "learn": false,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/2026-12-30-1.mp4?v=5cbbd54a",
+   "poster": "https://app.remitbridgelabs.org/videos/2026-12-30-1.jpg?v=2c1fde39",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DhlCEyaM4I9/",
+    "facebook": "https://www.facebook.com/reel/2347207702635913",
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7724176322133544205",
+    "youtube": "https://www.youtube.com/shorts/_pJ9ppCcL24"
+   }
+  },
+  {
+   "id": "2026-12-29-1",
+   "title": "Remittance",
+   "line": "You've probably sent one of these and never used the word.",
+   "date": "2026-12-29",
+   "seconds": 31,
+   "tall": true,
+   "learn": false,
+   "blog": null,
+   "video": "https://app.remitbridgelabs.org/videos/2026-12-29-1.mp4?v=a28fa2a8",
+   "poster": "https://app.remitbridgelabs.org/videos/2026-12-29-1.jpg?v=f1304ed6",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DhidSDlF6jM/",
+    "facebook": "https://www.facebook.com/reel/2311528466080981",
+    "tiktok": "https://www.tiktok.com/@remitbridgelabs/video/7724176007971867918",
+    "youtube": "https://www.youtube.com/shorts/yQDkcmgYHzY"
+   }
+  },
+  {
    "id": "2026-12-28-2",
    "title": "Why the same transfer can cost more on one corridor than another",
    "line": "What country do you send to, because the same $200 can cost you 1.5% or over 16%?",

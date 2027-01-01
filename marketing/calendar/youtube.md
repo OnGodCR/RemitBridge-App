@@ -53,7 +53,7 @@ there should be no period, nothing. It should be very crisp"). The hashtags came
 2027-01-11-1: She said yes to the wedding money for you #desifamily #indianwedding
 2027-01-11-2: The fastest way to pay has one big problem #blockchain #fintech
 2027-01-11-4: POV you wrote down every decision for your app #coding #appdev
-2027-01-12-1: The fee nobody calls a fee #exchangerate #wordoftheday
+2027-01-12-1: Your mom saved every dollar you sent her #immigrantparents #brownparents
 2027-01-12-2: Don't trust the big crypto speed number #crypto #blockchain
 2027-01-12-4: Day one of adding whatever you tell me to my app #buildinpublic #appdev
 2027-01-13-1: Which one took more, the fee or the rate #guess #exchangerate
@@ -74,7 +74,7 @@ there should be no period, nothing. It should be very crisp"). The hashtags came
 2027-01-18-1: Would you give him the envelope of cash #travel #wouldyourather
 2027-01-18-2: The rule that can stop somebody's aunt #banking #fintech
 2027-01-18-4: Making an app on a laptop that's always full #appdev #coding
-2027-01-19-1: If you learn one word, learn this one #wordoftheday #sendingmoney
+2027-01-19-1: Your mom and dad have the same secret #immigrantparents #brownparents
 2027-01-19-2: A blockchain is only one piece of this #blockchain #fintech
 2027-01-19-4: Why some apps feel slow when they aren't #uxdesign #appdev
 2027-01-20-1: You sent it Friday night, so when does it land #guess #banking
@@ -92,20 +92,27 @@ there should be no period, nothing. It should be very crisp"). The hashtags came
 2027-01-24-1: This dad never needed an app #brownparents #immigrantparents
 2027-01-24-2: Ignore everything except this number #sendingmoney #moneytips
 2027-01-24-4: The free things my app runs on #appdev #coding
+2027-01-25-1: Would you pay for the medicine or the school fees #wouldyourather #immigrantfamily
 2027-01-25-2: Check the real exchange rate in ten seconds #exchangerate #moneytips
 2027-01-25-4: My dad found a bug in my app #appdev #coding
+2027-01-26-1: Sending money costs more than the fee #sendingmoney #wordoftheday
 2027-01-26-2: The one with the fee can still win #zerofees #sendingmoney
 2027-01-26-4: Why apps ask you one thing at a time #uxdesign #appdev
+2027-01-27-1: Send $600 once or $100 six times #guess #sendingmoney
 2027-01-27-4: My app turned a $9.99 fee into $999.99 #appdev #buildwithai
 2027-01-28-4: What happens in the second after you press search #howitworks #coding
 2027-01-29-4: Put a limit on your AI before you launch #buildwithai #coding
 2027-01-30-4: He deleted a game that made $50,000 a day #flappybird #gamedev
+2027-01-31-1: The fee nobody calls a fee #exchangerate #wordoftheday
 2027-01-31-4: You don't need a crazy laptop to make an app #coding #buildwithai
 2027-02-01-4: I let my mom edit my app #appdev #desifamily
 2027-02-02-4: Why every app has the same buttons at the bottom #uxdesign #appdev
 2027-02-03-4: My own videos shut down my website #webdev #coding
 2027-02-04-4: Where your photo goes when an app reads it #privacy #tech
 2027-02-05-4: The two pages every app needs #appdev #startup
+2027-02-07-1: If you learn one word, learn this one #wordoftheday #sendingmoney
 2027-02-07-4: How to send real emails from your app for free #coding #appdev
 2027-02-08-4: Adding a feature to my app in one hour with AI #buildwithai #appdev
 2027-02-09-4: Why the red dot makes you open the app #uxdesign #tech
+2027-02-14-1: Your mom never says the money got there #immigrantparents #brownparents
+2027-02-21-1: What she means by when are you coming home #immigrantparents #brownparents

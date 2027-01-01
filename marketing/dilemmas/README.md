@@ -41,6 +41,15 @@ January 2, 3, 5, 6 and 7 (finished December 26):
 | 24. The wrong number text | 37 s | "Hey, is this Jenny?", sent to thousands, as golf balls hit at a whole street | 98, the scam check |
 | 25. Your cousin bought a house | 26 s | A four-second call, one chair, and Mom bragging back forty times | 99 |
 
+January 31, February 7, 14 and 21 (finished December 31, drawn in the cloud). Angad asked for more like "Did you eat?", the one people watched most:
+
+| Story | Length with ending | What it is | Ending |
+|---|---|---|---|
+| 38. I saved the money you sent | 38 s | An extra Saturday of work, asleep in Mom's drawer | 99 |
+| 45. Don't tell your father | 43 s | Four secrets, all kept from the one person who's behind the door | 99 |
+| 52. Did it arrive? | 43 s | Every text is a paper plane, and her house is full of them. Then one picture of a mango | 99 |
+| 59. When are you coming home? | 45 s | She has kept every "soon" you ever said, and your room | 99 |
+
 Story 12's rates (90 and 93) and ending 95's (19 and 20) are made up, and it says so on screen. 200 x 90 is 18,000; 196.01 x 93 is 18,229.
 
 The rates in story 2 are examples, and it says so on screen: $500 at 93 rupees is 46,500; $495 at 95 is 47,025.
@@ -59,8 +68,19 @@ Needs Google Chrome, ffmpeg and `npm install` in `../intro-video` (three.js). Ev
 For stories 4 and up, `./still.sh 4 events` does step 3 and `./full.sh 4 work/story4.mp4` does step 4. Both wait their turn, so no
 more than two stories draw at once. To add a story, read `ADDING-A-STORY.md`.
 
+**Without the Mac:** `render.mjs` also runs on a Linux machine with no graphics card. Install three.js in `../intro-video`, unpack the
+`opentype.js` 1.3.4 npm package, and set `PW` to the Playwright folder and `OPENTYPE` to that package's `opentype.module.js`. Draw 5 seconds
+at a time (`STORY=38 Q=12 node render.mjs video piece.mp4 - 0 5`) and join the pieces with ffmpeg's concat, so a stopped run
+loses only one piece. A 30-second story takes about 40 minutes, and three pieces can draw at once on four processor cores without slowing down. The Mac's handwriting font isn't there, so `X.pen`, `X.label` and `tag()` come out wrong:
+use the cut-out letters, as stories 38, 45, 52 and 59 do.
+
 `story99.js` is the RemitBridge outro, made like a story (`./still.sh 99 events`, then `./full.sh 99 work/story99.mp4`). `./join.sh 1 2 3`
 puts it on finished stories, in `work/final`. `./outro.sh in.mp4 all out.mp4` puts it on any other upright video. It shows no prices.
+
+**Music, from story 38 on (D333):** write the tune with `song()`, one call from the first word to the last, or two with a gap where the sad part is.
+`music.py` then holds it 14 dB under the voice (`UNDER`) without dipping, and prints the level for every second. `fill()` adds a run that fits the beat
+and the chord. `resound.py 38 old.mp4 new.mp4` puts a new tune under a finished video without touching the picture, and evens out the ending's music too.
+Use it on every new video after `join.sh`, because `finish.sh` and the ending still move the music up and down.
 
 `finish.sh 1 out.mp4` joins the picture and the sound, and `patch.sh 1 134 end` redraws only one shot (between two word numbers).
 `STORY=1 node render.mjs stills <folder> 10 2.4 17` makes still pictures at those seconds, and `sheet.sh` puts a folder of them on one page.
@@ -75,5 +95,6 @@ puts it on finished stories, in `work/final`. `./outro.sh in.mp4 all out.mp4` pu
 | `captions.js` | The paper strips with the words, and the badge |
 | `film.js` | The camera and the light |
 | `music.py` | The music and the table sounds. All our own |
+| `resound.py` | A new tune under a finished video, with the picture copied as it is |
 
 The idea of a two-choice story with a countdown comes from @d1lemm0 on Instagram. The art, the music and the stories are ours.

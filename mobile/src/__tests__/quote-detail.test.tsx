@@ -52,8 +52,8 @@ const QUOTE: LatestQuote = {
   is_stale: false,
 };
 
-const open = async (website: string | null) => {
-  (fetchQuote as jest.Mock).mockResolvedValue(QUOTE);
+const open = async (website: string | null, quote: Partial<LatestQuote> = {}) => {
+  (fetchQuote as jest.Mock).mockResolvedValue({ ...QUOTE, ...quote });
   (fetchProviderWebsite as jest.Mock).mockResolvedValue(website);
   render(<QuoteDetail />);
   await waitFor(() => expect(screen.getByText(/₹89,550/)).toBeTruthy());
@@ -66,14 +66,21 @@ it('shows the amount typed, without the check time, the source or an estimate li
   expect(screen.queryByText(/Checked|Estimated|Frankfurter|mid-market/i)).toBeNull();
 });
 
-it('opens the provider’s website', async () => {
+it('opens the provider’s page for the route, not its homepage', async () => {
   await open('https://www.ofx.com');
   await waitFor(() => expect(screen.getByText('Open OFX’s website')).toBeTruthy());
   fireEvent.press(screen.getByText('Open OFX’s website'));
-  expect(openPage).toHaveBeenCalledWith('https://www.ofx.com');
+  expect(openPage).toHaveBeenCalledWith('https://www.ofx.com/en-us/send-money/india/');
 });
 
-it('has no button when the address is missing', async () => {
-  await open(null);
-  await waitFor(() => expect(screen.queryByText('Open OFX’s website')).toBeNull());
+it('opens the website of a provider with no page we know of', async () => {
+  await open('https://www.uob.com.sg', { provider_id: 'uob', provider_name: 'UOB' });
+  await waitFor(() => expect(screen.getByText('Open UOB’s website')).toBeTruthy());
+  fireEvent.press(screen.getByText('Open UOB’s website'));
+  expect(openPage).toHaveBeenCalledWith('https://www.uob.com.sg');
+});
+
+it('has no button when there is no page and no address', async () => {
+  await open(null, { provider_id: 'uob', provider_name: 'UOB' });
+  await waitFor(() => expect(screen.queryByText('Open UOB’s website')).toBeNull());
 });
