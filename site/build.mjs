@@ -14,6 +14,7 @@
 //                                share tags, and Vercel Web Analytics (D274). The finished page
 //                                also gets its structured data here (search.mjs, D320)
 //   <!--FOOTER-->                the footer: links, the © line, the email and the address
+//   <!--BIO-->                   Angad's bio, copied from angad-kochar.html so the two can't differ (D353)
 //   {{LEGAL_NAME}}               RemitBridge Labs
 //   {{LEGAL_ENTITY}}             RemitBridge Labs, a Washington nonprofit corporation (the
 //                                name alone until INCORPORATED)
@@ -66,6 +67,13 @@ export function copyrightLine(c) {
 /** The country pages are in this build: they're live, or it's a preview. */
 let withCountries = LIVE;
 
+/** Angad's bio, as his own page has it. */
+const bio = () => {
+  const m = readFileSync(join(root, 'angad-kochar.html'), 'utf8').match(/<!--bio-->\n([\s\S]*?)\n\s*<!--\/bio-->/);
+  if (!m) throw new Error('angad-kochar.html: needs <!--bio--> and <!--/bio-->');
+  return m[1].trim();
+};
+
 /** Vercel Web Analytics on every page (D274). Vercel serves the script itself, at this path. */
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 
@@ -94,6 +102,7 @@ export function render(html, c, pagePath = '/') {
   return html
     .replace('<!--HEAD-->', head)
     .replace('<!--FOOTER-->', footer)
+    .replace('<!--BIO-->', bio)
     .replace(/\{\{([A-Z_]+)\}\}/g, (whole, name) => {
       if (!(name in tokens)) throw new Error(`unknown token ${whole}`);
       return tokens[name];

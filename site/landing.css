@@ -119,6 +119,17 @@ body.landing { background: #ffffff; --deep: #0b3d31; --mist: #f3f7f5; }
 .landing .scene h3 { margin: 22px 0 0; font-size: 22px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
 .landing .scene p { margin: 8px 0 0; color: var(--muted); }
 .landing .scene small { display: block; margin-top: 8px; font-size: 13px; }
+/* Angad, on the page about him and on About (D353): the photo beside the bio. */
+.person { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; }
+.person > img { display: block; width: 100%; height: auto; border-radius: 28px; box-shadow: 0 50px 90px -40px rgba(6, 38, 31, 0.6); }
+.landing .person h1, .landing .person h2 { max-width: none; margin: 0; text-align: left; }
+.landing .person h1 { font-size: clamp(40px, 5.2vw, 68px); }
+.landing .person p { margin: 16px 0 0; color: #3c444d; font-size: 17.5px; line-height: 1.6; text-wrap: pretty; }
+.landing .person .role { margin-top: 12px; color: var(--primary); font-weight: 600; }
+.landing .person .act { margin-top: 28px; text-align: left; }
+.landing .person-top { padding-bottom: 72px; }
+.landing .shelf { padding-top: 0; }
+@media (max-width: 760px) { .person { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 /* What it promises, as three plain statements between two rules. */
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .landing .fact { margin: 0; padding: 26px 0; border: solid var(--border); border-width: 1px 0; }

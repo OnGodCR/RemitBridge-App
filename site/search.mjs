@@ -17,6 +17,17 @@ const LAB = 'https://www.remitbridgelabs.org';
 const APP_STORE = 'https://apps.apple.com/us/app/remitbridge-compare-transfers/id6828251107';
 const PLAY = 'https://play.google.com/store/apps/details?id=org.remitbridgelabs.app';
 
+/** Who the posts name as their writer. His page (D353) says all of this out loud. */
+const ANGAD = {
+  '@type': 'Person',
+  '@id': `${ORIGIN}/angad-kochar#angad`,
+  name: 'Angad Kochar',
+  url: `${ORIGIN}/angad-kochar`,
+  image: `${ORIGIN}/angad/portrait.webp`,
+  jobTitle: 'Founder and director',
+  affiliation: { '@id': `${LAB}/#organization` },
+};
+
 const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ' };
 /** The words of a piece of HTML, on one line. */
 export const plain = (html) =>
@@ -152,10 +163,12 @@ export function structuredData(html, path, legalEntity) {
     });
   }
 
+  const isAngad = path === '/angad-kochar';
   const isPost = path.startsWith('/blog/') && published;
   const questions = questionsOf(html);
   graph.push({
-    '@type': questions.length ? ['WebPage', 'FAQPage'] : 'WebPage',
+    '@type': isAngad ? 'ProfilePage' : questions.length ? ['WebPage', 'FAQPage'] : 'WebPage',
+    ...(isAngad && { mainEntity: { ...ANGAD, sameAs: ['https://angadkochar.me'] } }),
     '@id': `${url}#page`,
     url,
     name: title,
@@ -181,7 +194,7 @@ export function structuredData(html, path, legalEntity) {
       image: meta(html, 'og:image'),
       ...dates,
       // Whoever the page names as its writer, or the lab when it names nobody.
-      author: meta(html, 'author') ? { '@type': 'Person', name: meta(html, 'author'), affiliation: lab } : lab,
+      author: meta(html, 'author') === ANGAD.name ? ANGAD : lab,
       publisher: lab,
       mainEntityOfPage: { '@id': `${url}#page` },
       inLanguage: 'en',
