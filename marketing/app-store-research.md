@@ -95,3 +95,15 @@ The App Store order comes from Apple's public search tool, so a phone may show a
    4. Proposed, waiting for a yes, and in neither store: name "RemitBridge: Remittance Rates", subtitle "Compare money transfer fees", and new keywords.
    5. How to repeat it: Apple's search tool (itunes.apple.com/search) for the App Store, a few seconds apart, because it starts refusing after about 13 quick searches. For Google Play, open the search page in a browser; its robots.txt asks scripts to stay out.
 
+10. The words checked against real searches, December 31, 2026
+
+*Apple's own popularity scores (1 to 5, US) and Google Play's suggestions. Records: https://claude.ai/artifact/8iqnh168ATnyGwpe51hwsP*
+
+   1. Score 1, the lowest: "remittance rates", "compare remittance", "compare transfers", "compare money transfer", "usd to mxn", "remittance tax". So the name alone won't bring many people.
+   2. Score 3: "money transfer", "send money", "currency converter", "currency", "exchange", "dollar", "envío de dinero". Score 2: "send money to" India, Mexico or the Philippines, "dollar to peso", "currency calculator", "remit", "peso", "inr", "usd".
+   3. The name and subtitle in section 9 hold. Google Play suggests "remittance app" and nothing for "compare transfer".
+   4. New keywords (98 of 100): send,exchange,currency,converter,calculator,dollar,peso,remit,usd,inr,php,india,mexico,philippines. They replace the set drafted earlier that day.
+   5. Google Play's short description: "Compare money transfer apps, fees and exchange rates before you send money home." (80 of 80).
+   6. Spanish subtitle: "Envío de dinero y comisiones", with "tipo" and "cambio" moving to the keywords.
+   7. All of it still waits for a yes. From October 2 to December 30 the App Store showed us 860 times, with 14 first downloads.
+
