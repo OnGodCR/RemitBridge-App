@@ -146,7 +146,7 @@ const mine = (p) => stored(`reply ${p.id}`) || p.draft, blanks = (t) => t.match(
 const badgeOf = (p) => `<span class="site" style="--c:${PLACES[p.site][1]}">${LOGOS[p.site] ? logo(p.site) : `<b aria-hidden="true">${PLACES[p.site][0][0]}</b>`}</span>`;
 const fromWhere = (p) => `${esc(p.place || PLACES[p.site][0])}, ${p.date ? `asked ${ago(p.date)}` : 'date not shown'}`;
 const fillIn = (t) => { const b = blanks(t); return b.length ? `<b>${b.length === 1 ? 'One blank' : `${b.length} blanks`} to fill in:</b> ${[...new Set(b)].map((x) => esc(x.slice(1, -1))).join(', ')}` : ''; };
-const APP = { yes: 'You can name RemitBridge here, as long as you say you made it.', no: 'Leave RemitBridge out of this one.', unknown: "Leave RemitBridge out, because nobody has read this community's rules yet." };
+const APP = { yes: 'You can name RemitBridge here, as long as you say you made it.', no: "This community doesn't allow naming your own app, so RemitBridge stays out of this one.", unknown: "Check that this community lets you name your own app. If it doesn't, delete the part about RemitBridge." };
 function answerCard(p, open) {
   const t = mine(p), own = t !== p.draft, id = `data-id="${p.id}"`, lines = t.split('\n').reduce((a, l) => a + Math.max(1, Math.ceil(l.length / 78)), 0);
   return `<details class="answer" name="answer" id="a-${p.id}"${open ? ' open' : ''}><summary>${badgeOf(p)}<div><p>${fromWhere(p)}</p><h3>${esc(p.title)}</h3>${p.gist ? `<p class="gist">${esc(p.gist)}</p>` : ''}</div>${arrow('M4 6l4 4 4-4')}</summary>

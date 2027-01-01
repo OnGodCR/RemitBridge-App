@@ -3445,4 +3445,5 @@ platforms"). They are under Home, To answer, because the dashboard keeps its pla
 - **Picks, not every alert.** December 29 to 31 brought 294 alerts and four Reddit questions worth answering. The rest was mostly politics and taxes.
 - **The dashboard never gets into the email account.** Claude reads the alerts, and only its picks and drafts reach the dashboard, through one private Drive folder. An app password would have opened the whole inbox.
 - **Nothing on the page can post.** Rahul copies the reply, opens the post, and marks it as answered. Each one says what to check first and whether the app may be named.
+- **Replies help first and also advertise RemitBridge** (Rahul, 2026-12-31: "they should be helpful but they should also advertise remitbridge"). The mention is the last paragraph and says he made the app. It's left out only where a community bans it.
 - **The picks stay out of this public repository.** Links only open the site they name, because what strangers write online ends up in those files.
