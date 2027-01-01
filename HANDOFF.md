@@ -22,7 +22,8 @@ The Drive API is on in `remittances-benchmarking`, and `READER` in `pull.py` has
 Numbered 1.5.0, with What's New in four languages, the new store name and words (D342), Share (D344), provider buttons that open the route's page (D332) and the rating changes (D339). **Rahul has not said yes to sending it to a store.** Order:
 1. Built from eea8e29: iPhone 24, in TestFlight, and Android 21, on Expo. Both passed. **Never send iPhone 23 or Android 20 to a store**: they came first, from b058ce6, and lack the sharing rules changes (D348). `mobile/modules/share-picture` compiles. Rahul is the one tester in TestFlight's internal group "Team (Expo)", which gets every new iPhone build by itself.
 2. Try it on both phones: the Share list just below, **Save Image on the iPhone** (new permission line), a few provider buttons, and "Rate RemitBridge".
-3. Rahul uploads the new store pictures (two zips in the project's files), then Claude places them.
+   **iPhone done 2027-01-01:** Rahul installed build 24 and said "Looks all good". Android hasn't been tried.
+3. Google Play's new name and descriptions are saved as a draft in four languages, not sent. Apple's can't be entered until 1.4.0 is out of review. Rahul uploads the new store pictures (two zips in the project's files), then Claude places them.
 4. Count the live countries again, then ask for Rahul's yes.
 5. Once it's live: the name on the site, and the searches two weeks later (D342).
 
