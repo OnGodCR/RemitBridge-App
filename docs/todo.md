@@ -69,7 +69,11 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [x] Built from eea8e29: iPhone 24, in TestFlight, and Android 21, on Expo. The earlier 23 and 20 never go to a store.
 - [x] Rahul tried iPhone build 24 from TestFlight, 2027-01-01: "Looks all good".
 - [x] The new name and descriptions are in Google Play as a draft, in four languages. Not sent.
-- [ ] **You: try Share on an Android phone**, then say yes or no to sending it to the stores.
+- [x] Rahul said yes to sending it to both stores, 2027-01-01; the iPhone one waits for 1.4.0 (D354).
+- [ ] **You: put the Android file (1.5.0, 21) into Google Play's test release.** Both pages are open in Chrome.
+- [ ] **You: try Share on an Android phone** once the test version is on it.
+- [ ] **You: upload the new store pictures**, then Claude places them.
+- [ ] Claude: send Android for review, then the iPhone once 1.4.0 is approved.
 - [ ] His mother's Hindi for the three What's New lines (end of `docs/translation-review/hi.md`).
 - [ ] Claude, before April 2027: move the iPhone build to Xcode 27. Apple's upload warning (90725) says it stops taking apps built with the iOS 26.5 SDK, which is what Expo uses for us now.
 

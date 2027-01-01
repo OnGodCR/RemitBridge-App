@@ -17,14 +17,15 @@ The trailers followed on January 1 (D350, `marketing/intro-video/README.md`). No
 Live: Home, To answer, on remitbridge-posts.vercel.app, with the best three under today on Home. Since January 1, 2:10 PM Pacific (Rahul's yes) it reads the private Drive folder "Posts to answer" by itself, when he opens the page and four times a day.
 The Drive API is on in `remittances-benchmarking`, and `READER` in `pull.py` has view access to that one folder. Claude's daily run (3:40 PM Pacific) saves a file there. How it works and the file format: `marketing/dashboard/README.md`, "Posts to answer".
 
-## 2027-01-01: version 1.5.0 is built and being tried on a phone (D346, D348)
+## 2027-01-01: version 1.5.0 is built and has Rahul's yes (D346, D348, D354)
 
-Numbered 1.5.0, with What's New in four languages, the new store name and words (D342), Share (D344), provider buttons that open the route's page (D332) and the rating changes (D339). **Rahul has not said yes to sending it to a store.** Order:
+Numbered 1.5.0, with What's New in four languages, the new store name and words (D342), Share (D344), provider buttons that open the route's page (D332) and the rating changes (D339). **Rahul said yes to both stores on 2027-01-01, the iPhone after 1.4.0 is approved (D354). Nothing is sent yet.** Order:
 1. Built from eea8e29: iPhone 24, in TestFlight, and Android 21, on Expo. Both passed. **Never send iPhone 23 or Android 20 to a store**: they came first, from b058ce6, and lack the sharing rules changes (D348). `mobile/modules/share-picture` compiles. Rahul is the one tester in TestFlight's internal group "Team (Expo)", which gets every new iPhone build by itself.
 2. Try it on both phones: the Share list just below, **Save Image on the iPhone** (new permission line), a few provider buttons, and "Rate RemitBridge".
    **iPhone done 2027-01-01:** Rahul installed build 24 and said "Looks all good". Android hasn't been tried.
 3. Google Play's new name and descriptions are saved as a draft in four languages, not sent. Apple's can't be entered until 1.4.0 is out of review. Rahul uploads the new store pictures (two zips in the project's files), then Claude places them.
-4. Count the live countries again, then ask for Rahul's yes.
+   Google Play's internal test is switched on for the list "RemitBridge internal testers" (one person), with a draft release waiting for Android 21, which Rahul uploads. Testers join at https://play.google.com/apps/internaltest/4701430448185471423. After a try of Share there, the same file goes to production.
+4. Count the live countries again just before sending.
 5. Once it's live: the name on the site, and the searches two weeks later (D342).
 
 ## 2026-12-31: the Share button on Compare (D344), on `main` for 1.5.0

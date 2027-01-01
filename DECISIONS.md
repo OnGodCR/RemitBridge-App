@@ -3476,3 +3476,5 @@ platforms"). They are under Home, To answer, because the dashboard keeps its pla
 - **No other student's face.** The greenhouse photo is a part without people.
 - **One bio, written once** in `site/angad-kochar.html`. The build copies it into About, so the two can't drift apart.
 - **The lab's site isn't changed.** Its posts name him but show no photo.
+
+**D354. Version 1.5.0 goes to both stores, after 1.4.0** (Rahul, 2027-01-01, on a card: "Yes, after 1.4.0"). The iPhone's 1.4.0 keeps its place in Apple's review, and 1.5.0 follows once it's approved. Android doesn't have to wait. Default picked by Claude: Android 21 goes to Google Play's private test first, because Share runs its own code on Android and nobody has tried it there.
