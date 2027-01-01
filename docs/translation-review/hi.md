@@ -1413,3 +1413,23 @@ Not in the app: this is the first paragraph on our Hindi store pages (`mobile/st
 | Key | English | Hindi | Reviewer's note | Status |
 |---|---|---|---|---|
 | store.description (first paragraph) | RemitBridge compares money transfer apps before you send money abroad. Check exchange rates and remittance fees to send money from the US to Mexico, India, the Philippines, Canada and more than 100 countries in all, or from more than 30 other countries. Pick an amount, and see how much your family would receive from each provider, with the fee and the exchange rate counted together. It's free, there are no ads, and you don't need an account to compare. | विदेश पैसे भेजने से पहले RemitBridge पैसे भेजने वाले ऐप की तुलना करता है। अमेरिका से भारत, मेक्सिको, फ़िलीपींस, कनाडा और कुल 100 से ज़्यादा देशों में, या 30 से ज़्यादा दूसरे देशों से पैसे भेजने की फ़ीस और एक्सचेंज रेट देखें। रकम चुनें, और देखें कि हर कंपनी से आपके परिवार को कितना मिलेगा, फ़ीस और एक्सचेंज रेट दोनों मिलाकर। यह मुफ़्त है, इसमें विज्ञापन नहीं हैं, और तुलना के लिए अकाउंट की ज़रूरत नहीं है। | | CHANGED 2026-12-31; review pending |
+
+## Share, 2026-12-31 (D344)
+
+The Share button under Compare's results, the picture it makes, and "Share RemitBridge" in Account.
+
+| Key | English | Hindi | Reviewer's note | Status |
+|---|---|---|---|---|
+| share.button | Share | शेयर करें | | NEW 2026-12-31; draft; review pending |
+| share.lead | Your family could get | आपके परिवार को मिल सकते हैं | | NEW 2026-12-31; draft; review pending |
+| share.checked | Prices checked {when} | कीमतें जाँची गईं: {when} | | NEW 2026-12-31; draft; review pending |
+| share.byWise | Estimated by Wise: {names} | Wise का अनुमान: {names} | | NEW 2026-12-31; draft; review pending |
+| share.warning | Prices change, check before you send | कीमतें बदलती हैं, भेजने से पहले जाँच लें | | NEW 2026-12-31; draft; review pending |
+| share.message | I checked what {amount} to {country} would really deliver today. You can check yours free: {link} | मैंने देखा कि आज {country} के लिए {amount} भेजने पर असल में कितना पहुँचेगा। आप भी मुफ़्त में देखें: {link} | | NEW 2026-12-31; draft; review pending |
+| share.offline | Couldn’t get the newest prices, so nothing was shared. Check your connection and try again. | सबसे नई कीमतें नहीं मिलीं, इसलिए कुछ शेयर नहीं हुआ। अपना कनेक्शन जाँचकर फिर कोशिश करें। | | NEW 2026-12-31; draft; review pending |
+| share.old | Too few prices here were checked in the last day to share. Try again later. | पिछले एक दिन में यहाँ बहुत कम कीमतें जाँची गई हैं, इसलिए शेयर नहीं हो सकता। बाद में फिर कोशिश करें। | | NEW 2026-12-31; draft; review pending |
+| share.failed | Couldn’t make the picture. Try again. | तस्वीर नहीं बन सकी। फिर कोशिश करें। | | NEW 2026-12-31; draft; review pending |
+| share.linkInstead | Share a link to the app instead | इसके बदले ऐप का लिंक शेयर करें | | NEW 2026-12-31; draft; review pending |
+| share.appMessage | RemitBridge shows how much money really arrives with each company, before you send it. It’s free: {link} | RemitBridge भेजने से पहले दिखाता है कि हर कंपनी से असल में कितना पैसा पहुँचेगा। यह मुफ़्त है: {link} | | NEW 2026-12-31; draft; review pending |
+| share.app | Share RemitBridge | RemitBridge शेयर करें | | NEW 2026-12-31; draft; review pending |
+| share.appSub | Send the app to family or friends | परिवार या दोस्तों को ऐप भेजें | | NEW 2026-12-31; draft; review pending |

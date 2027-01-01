@@ -324,6 +324,26 @@ export const vi: Copy = {
     signInToSaveBody: 'Mở bằng một chạm, trên mọi điện thoại.',
   },
 
+  share: {
+    // Draft (D344): no fluent speaker has checked these yet.
+    button: 'Chia sẻ',
+    lead: 'Gia đình bạn có thể nhận được',
+    checked: (when) => `Giá được kiểm tra: ${when}`,
+    byWise: (names) => `Wise ước tính: ${names}`,
+    warning: 'Giá thay đổi, hãy kiểm tra trước khi gửi',
+    message: (amount, country, link) =>
+      `Tôi đã xem hôm nay gửi ${amount} về ${country} thì thực sự nhận được bao nhiêu. Bạn có thể xem miễn phí: ${link}`,
+    offline: 'Không tải được giá mới nhất nên chưa chia sẻ gì. Hãy kiểm tra kết nối rồi thử lại.',
+    old: 'Có quá ít giá ở đây được kiểm tra trong ngày qua để chia sẻ. Hãy thử lại sau.',
+    failed: 'Không tạo được hình. Hãy thử lại.',
+    // Where a picture doesn't fit: a link to the app, with no prices.
+    linkInstead: 'Chia sẻ liên kết tới ứng dụng',
+    appMessage: (link) =>
+      `RemitBridge cho biết mỗi công ty thực sự chuyển đến bao nhiêu tiền, trước khi bạn gửi. Miễn phí: ${link}`,
+    app: 'Chia sẻ RemitBridge',
+    appSub: 'Gửi ứng dụng cho gia đình hoặc bạn bè',
+  },
+
   quote: {
     arrives: 'nhận được',
     cost: 'chi phí',

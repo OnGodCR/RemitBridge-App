@@ -6,6 +6,13 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
+## 2026-12-31: the Share button on Compare (D344), on `main` for 1.5.0
+
+Rahul said yes. The picture is `mobile/src/lib/share-picture.ts`, the rules and messages `share-compare.ts`, the button `components/share-comparison.tsx`, and Android's half `mobile/modules/share-picture` (a new native module, so it needs a new build). Where a picture doesn't fit, `shareApp` sends a link to the app with no prices: one company only, no fresh prices, a picture that failed, and **Share RemitBridge** in Account. To see the pictures: `cd mobile && SHARE_PICTURES=/tmp npx jest share-picture`.
+Tested: the picture drawn by the real Skia in five languages, the button and the Account row in web renders (iPhone and Pixel sizes, light, dark, large text), and the Android code compiled against Android 14 with stand-ins for Expo. **Not tested: the share sheet itself, on any phone.**
+Left, with the 1.5.0 build, on an iPhone and an Android phone: share from Compare into WhatsApp, Messages and Instagram, and check that the picture and the message both arrive; tap Share in airplane mode; tap the link with the app installed and without it; Share RemitBridge in Account. Then thirteen new Hindi rows, and a fluent speaker for Spanish, Tagalog and Vietnamese.
+The counts are in `events`: `compare_shared`, `app_shared`, and `partner_link_opened` where `props->>'partner'` is `share`. Admin's metrics screen doesn't show them yet.
+
 ## 2026-12-31: YouTube is filled through January 8
 
 The 8 am AI videos for January 3 to 8 are scheduled, each at 8 am Pacific, checked in YouTube Studio. All were approved on the dashboard. The files came off the Mac by copying them into the project's shared files, `youtube-january/`.

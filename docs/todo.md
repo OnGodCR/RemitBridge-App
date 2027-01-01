@@ -77,6 +77,12 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] Hindi: 75 new rows at the end of `docs/translation-review/hi.md` for Angad's mother.
 - [ ] Claude, once that version is live: deploy `remmy` and `scan-receipt`, so they know the new screens and routes.
 
+## Share button on Compare (D344, 2026-12-31)
+
+- [x] Rahul said yes to the Share button, 2026-12-31. It's on `main` for 1.5.0, with a plain link to the app where a picture doesn't fit.
+- [ ] **You: try Share on an iPhone and an Android phone** once there's a 1.5.0 test build: send one to WhatsApp, Messages and Instagram, then open the link.
+- [ ] Hindi: thirteen new rows, `share.*`, at the end of `docs/translation-review/hi.md`.
+
 ## Getting featured in the stores (2026-12-29)
 
 The answers for both forms: https://claude.ai/artifact/5FNTWUjBgHg8jp66jV34BU

@@ -92,3 +92,17 @@ test('a refresh and a quiet reload still update the route on screen', async () =
   await asked[2].answer();
   expect(result.current.result).toMatchObject({ message: 'us-mx 3' });
 });
+
+test('a reload for sharing hands back the newest prices, and a failed one leaves the screen alone', async () => {
+  const { result } = compare();
+  const prices = { kind: 'ok', standing: [], promotional: [], older: [] };
+  (fetchQuotes as jest.Mock).mockResolvedValueOnce(prices);
+  await act(async () => expect(await result.current.reload()).toBe(prices));
+  expect(result.current.result).toBe(prices);
+
+  for (const bad of [{ kind: 'error', message: 'x' }, { ...prices, savedAt: '2026-12-30T00:00:00Z' }]) {
+    (fetchQuotes as jest.Mock).mockResolvedValueOnce(bad);
+    await act(async () => expect(await result.current.reload()).toBeNull());
+    expect(result.current.result).toBe(prices);
+  }
+});

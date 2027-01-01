@@ -325,6 +325,26 @@ export const es: Copy = {
     signInToSaveBody: 'Ábrelas con un toque, en cualquier teléfono.',
   },
 
+  share: {
+    // Draft (D344): no fluent speaker has checked these yet.
+    button: 'Compartir',
+    lead: 'Tu familia podría recibir',
+    checked: (when) => `Precios revisados: ${when}`,
+    byWise: (names) => `Calculado por Wise: ${names}`,
+    warning: 'Los precios cambian, revisa antes de enviar',
+    message: (amount, country, link) =>
+      `Revisé cuánto llegaría de verdad hoy si envío ${amount} a ${country}. Revisa lo tuyo gratis: ${link}`,
+    offline: 'No se pudieron cargar los precios más recientes, así que no se compartió nada. Revisa tu conexión y vuelve a intentar.',
+    old: 'Muy pocos precios de aquí se revisaron en el último día para compartir. Vuelve a intentar más tarde.',
+    failed: 'No se pudo crear la imagen. Vuelve a intentar.',
+    // Where a picture doesn't fit: a link to the app, with no prices.
+    linkInstead: 'Compartir un enlace a la app',
+    appMessage: (link) =>
+      `RemitBridge muestra cuánto dinero llega de verdad con cada compañía, antes de enviarlo. Es gratis: ${link}`,
+    app: 'Comparte RemitBridge',
+    appSub: 'Envía la app a familiares o amigos',
+  },
+
   quote: {
     arrives: 'llegan',
     cost: 'de costo',

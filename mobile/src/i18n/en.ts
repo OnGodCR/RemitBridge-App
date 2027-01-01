@@ -281,6 +281,26 @@ export const en = {
     signInToSaveBody: 'Open them in one tap, on any phone.',
   },
 
+  share: {
+    // The picture and message Share makes from a Compare result (D344).
+    button: 'Share',
+    lead: 'Your family could get',
+    checked: (when: string) => `Prices checked ${when}`,
+    byWise: (names: string) => `Estimated by Wise: ${names}`,
+    warning: 'Prices change, check before you send',
+    message: (amount: string, country: string, link: string) =>
+      `I checked what ${amount} to ${country} would really deliver today. You can check yours free: ${link}`,
+    offline: 'Couldn’t get the newest prices, so nothing was shared. Check your connection and try again.',
+    old: 'Too few prices here were checked in the last day to share. Try again later.',
+    failed: 'Couldn’t make the picture. Try again.',
+    // Where a picture doesn't fit: a link to the app, with no prices.
+    linkInstead: 'Share a link to the app instead',
+    appMessage: (link: string) =>
+      `RemitBridge shows how much money really arrives with each company, before you send it. It’s free: ${link}`,
+    app: 'Share RemitBridge',
+    appSub: 'Send the app to family or friends',
+  },
+
   quote: {
     arrives: 'arrives',
     cost: 'cost',
