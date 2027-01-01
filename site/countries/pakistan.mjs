@@ -11,7 +11,7 @@ export default {
   updated: '2026-12-31',
   checked: 'December 31, 2026',
   title: 'Send money to Pakistan from the US: compare what arrives',
-  description: 'Compare fees and exchange rates for sending money from the US to Pakistan, and see how many rupees arrive. IBAN, Raast, cash pickup and free transfers.',
+  description: 'Before you send money to Pakistan from the US, see what it really costs, why free transfers aren’t always free, and what your family needs for cash or a bank.',
   h1: 'Send money to Pakistan from the US',
   lead: 'See who gets the most rupees to your family, after the fee and the exchange rate.',
   pictureAlt: 'A brick house in Pakistan with a carved wooden balcony, a painted truck outside, and a phone showing the RemitBridge app set to send $500 to Pakistan',

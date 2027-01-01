@@ -11,7 +11,7 @@ export default {
   updated: '2026-12-31',
   checked: 'December 31, 2026',
   title: 'Send money to Colombia from the US: compare what arrives',
-  description: 'Compare fees and exchange rates for sending money from the US to Colombia, and see how many pesos arrive. Bank deposit, phone wallets, Bre-B and taxes.',
+  description: 'Sending money home to Colombia? See what it costs from the US, how the exchange rate eats into your pesos, and how bank deposit and phone wallets work.',
   h1: 'Send money to Colombia from the US',
   lead: 'See who gets the most pesos to your family, after the fee and the exchange rate.',
   pictureAlt: 'A painted coffee farmhouse in Colombia with a jeep and sacks of coffee outside, and a phone showing the RemitBridge app set to send $500 to Colombia',

@@ -11,7 +11,7 @@ export default {
   updated: '2026-12-31',
   checked: 'December 31, 2026',
   title: 'Send money to the Dominican Republic from the US: costs',
-  description: 'Compare fees and exchange rates for sending money from the US to the Dominican Republic, in pesos that arrive. Cash pickup, home delivery and bank deposit.',
+  description: 'Cash at a counter, at the door, or in the bank: see how money from the US reaches the Dominican Republic, what it costs, and what your family needs.',
   h1: 'Send money to the Dominican Republic from the US',
   lead: 'See who gets the most pesos to your family, after the fee and the exchange rate.',
   pictureAlt: 'A wooden house by the sea in the Dominican Republic with a domino table outside, and a phone showing the RemitBridge app set to send $500 there',

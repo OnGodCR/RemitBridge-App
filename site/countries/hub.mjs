@@ -3,7 +3,7 @@
 import { RPW, badges, head, header, usd, words } from './template.mjs';
 
 const TITLE = 'Send money abroad from the US: costs by country';
-const DESCRIPTION = 'What it cost to send $200 from the US to each country, with the fee and the part hidden in the exchange rate, and how to compare what arrives today.';
+const DESCRIPTION = 'Where is your family? Pick a country to see what sending money from the US costs, how much hides in the exchange rate, and what they need to get it.';
 const HERO = ['vietnam', 'colombia', 'kenya'];
 
 /** Dearest first. The bar is split into the fee and the exchange rate, like the panel on each country's page. */
@@ -21,12 +21,15 @@ function chart(pages) {
         </ol>`;
 }
 
+const list = (names) => names.join(names.length > 2 ? ', ' : ' or ').replace(/, ([^,]*)$/, ' or $1');
+
 export function hub(pages) {
   const named = (slug) => pages.find((c) => c.slug === slug);
   const updated = pages.map((c) => c.updated).sort().at(-1);
-  const all = [...pages].sort((a, b) => a.survey.total - b.survey.total);
+  const surveyed = pages.filter((c) => c.survey);
+  const all = [...surveyed].sort((a, b) => a.survey.total - b.survey.total);
   const [low, high] = [all[0], all.at(-1)];
-  const hidden = [...pages].sort((a, b) => b.survey.rate / b.survey.total - a.survey.rate / a.survey.total)[0];
+  const hidden = [...surveyed].sort((a, b) => b.survey.rate / b.survey.total - a.survey.rate / a.survey.total)[0];
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -65,10 +68,10 @@ ${header}
       <p class="lead">From ${usd(low.survey.total * 2)} to ${low.name} up to ${usd(high.survey.total * 2)} to ${high.name}, on average, in a 2025 survey.</p>
       <div class="board">
         <p class="key"><span>The fee you’re shown</span><span>Hidden in the exchange rate</span></p>
-        ${chart(pages)}
+        ${chart(surveyed)}
       </div>
       <p class="aside">On the way to ${hidden.name}, ${Math.round((hidden.survey.rate / hidden.survey.total) * 100)}% of the cost was in the exchange rate. A low fee alone tells you very little. Our <a href="/price-reports">price reports</a> show what each company delivered.</p>
-      <p class="dated">Averages of ${pages.reduce((n, c) => n + c.survey.services, 0)} services checked from July 8 to September 10, 2025, not today’s prices. Source: <a href="${RPW}">The World Bank, Remittance Prices Worldwide</a>, available at http://remittanceprices.worldbank.org. The dollar amounts are our arithmetic.</p>
+      <p class="dated">Averages of ${surveyed.reduce((n, c) => n + c.survey.services, 0)} services checked from July 8 to September 10, 2025, not today’s prices. Source: <a href="${RPW}">The World Bank, Remittance Prices Worldwide</a>, available at http://remittanceprices.worldbank.org. The dollar amounts are our arithmetic. The survey has no prices to ${list(pages.filter((c) => !c.survey).map((c) => c.name))}.</p>
     </div>
   </section>
 

@@ -11,7 +11,7 @@ export default {
   updated: '2026-12-31',
   checked: 'December 31, 2026',
   title: 'Send money to Kenya from the US: compare what arrives',
-  description: 'Compare fees and exchange rates for sending money from the US to Kenya, and see how many shillings arrive. M-PESA, bank deposit and cash pickup explained.',
+  description: 'How much of your money reaches Kenya? See what it costs to send from the US, and how M-PESA, bank deposit and cash pickup compare for your family.',
   h1: 'Send money to Kenya from the US',
   lead: 'See who gets the most shillings to your family, after the fee and the exchange rate.',
   pictureAlt: 'A stone house in Kenya with printed cloths on the washing line and Mount Kenya behind, and a phone showing the RemitBridge app set to send $500 to Kenya',

@@ -4,6 +4,7 @@
 const APP_STORE = 'https://apps.apple.com/us/app/remitbridge-compare-transfers/id6828251107';
 const PLAY = 'https://play.google.com/store/apps/details?id=org.remitbridgelabs.app';
 export const RPW = 'https://remittanceprices.worldbank.org';
+const ECB = 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html';
 
 export const usd = (n) => `$${n.toFixed(2)}`;
 /** The one total-cost formula's first step: the fee comes off, then the rate applies (packages/formula). */
@@ -44,12 +45,12 @@ function pricesSection(c) {
 }
 
 /** Bars share one scale, so the longest is the full width. */
-function bars(title, rows, max) {
+function bars(title, rows, max, show = (pct) => usd(pct * 2)) {
   return `<div class="bars">
           <h3>${title}</h3>
           <dl>${rows
             .map(([name, pct]) => `
-            <div><dt>${name}</dt><dd><i style="width:${((pct / max) * 100).toFixed(1)}%"></i><b>${usd(pct * 2)}</b></dd></div>`)
+            <div><dt>${name}</dt><dd><i style="width:${((pct / max) * 100).toFixed(1)}%"></i><b>${show(pct)}</b></dd></div>`)
             .join('')}
           </dl>
         </div>`;
@@ -75,6 +76,59 @@ function costSection(c) {
         </div>
       </div>
       <p class="dated">Averages of ${s.services} services checked from July 8 to September 10, 2025, not today’s prices. Source: <a href="${RPW}">The World Bank, Remittance Prices Worldwide</a>, available at http://remittanceprices.worldbank.org. The dollar amounts are our arithmetic.</p>
+    </div>
+  </section>`;
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const dayOf = (d) => `${MONTHS[Number(d.slice(0, 2)) - 1]} ${Number(d.slice(3))}`;
+const MARKUPS = [0.5, 1, 2, 4];
+
+/** What $1,000 was worth each week of the year, with the lowest and highest day named. */
+function yearChart(c) {
+  const { year, days } = c.worth;
+  const at = (d) => (Date.UTC(year, Number(d.slice(0, 2)) - 1, Number(d.slice(3))) - Date.UTC(year, 0, 1)) / 864e5 / 365;
+  const rates = days.map(([, r]) => r);
+  const [low, high] = [Math.min(...rates), Math.max(...rates)];
+  const x = (d) => at(d) * 100;
+  const y = (r) => 88 - ((r - low) / (high - low)) * 72;
+  const line = days.map(([d, r]) => `${x(d).toFixed(2)} ${y(r).toFixed(2)}`).join('L');
+  const mark = (r, kind) => {
+    const d = days.find(([, v]) => v === r)[0];
+    return `<span class="mark ${kind}" style="left:${x(d).toFixed(2)}%;top:${y(r).toFixed(2)}%"><b>${local(r * 1000, c.sign)}</b></span>`;
+  };
+  return `<div class="bars year">
+          <h3>$1,000, week by week in ${year}</h3>
+          <div class="plot" data-year="${year}" data-sign="${c.sign}" data-days='${JSON.stringify(days.map(([d, r]) => [d, r, +x(d).toFixed(2), +y(r).toFixed(2)]))}'>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="What $1,000 was worth in ${year}: from ${local(low * 1000, c.sign)} on ${dayOf(days.find(([, r]) => r === low)[0])} to ${local(high * 1000, c.sign)} on ${dayOf(days.find(([, r]) => r === high)[0])}."><path class="under" d="M${line}V100H0Z"/><path class="line" d="M${line}"/></svg>
+            ${mark(low, 'low')}${mark(high, 'high')}
+          </div>
+          <p class="months" aria-hidden="true"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Dec</span></p>
+        </div>`;
+}
+
+/** For a country the survey leaves out: what the market rate did, and what a markup takes from it. */
+function worthSection(c) {
+  const { year, days } = c.worth;
+  const sorted = [...days].sort((a, b) => a[1] - b[1]);
+  const [low, high, last] = [sorted[0], sorted.at(-1), days.at(-1)];
+  const of = (r) => local(r * 1000, c.sign);
+  return `<section aria-labelledby="cost">
+    <div class="wrap">
+      <h2 id="cost">${c.costTitle}</h2>
+      <p class="lead">${c.costLead}</p>
+      <div class="cost">
+        <div class="lit worth">
+          <p class="big">${of(last[1])}</p>
+          <p>was what $1,000 was worth on ${dayOf(last[0])}, ${year}, before any company took its part.</p>
+          <dl class="parts"><div><dt>Highest in ${year}, ${dayOf(high[0])}</dt><dd>${of(high[1])}</dd></div><div><dt>Lowest in ${year}, ${dayOf(low[0])}</dt><dd>${of(low[1])}</dd></div></dl>
+        </div>
+        <div class="how">
+        ${yearChart(c)}
+        ${bars('What a markup takes from $1,000', MARKUPS.map((m) => [`${m}% markup`, m]), MARKUPS.at(-1), (m) => `${c.sign}${(last[1] * 10 * m).toFixed(2)}`)}
+        </div>
+      </div>
+      <p class="dated">The market rate is the European Central Bank’s <a href="${ECB}">daily reference rate</a>. The World Bank’s survey has no prices from the US to ${c.name}, so there’s no average cost to show. The markups are examples, and the amounts are our arithmetic.</p>
     </div>
   </section>`;
 }
@@ -245,7 +299,7 @@ ${header}
     </div>
   </section>
 
-  ${costSection(c)}
+  ${c.survey ? costSection(c) : worthSection(c)}
 
   <!-- PRICES: see pricesSection() in site/countries/template.mjs -->
   ${pricesSection(c)}
@@ -283,8 +337,11 @@ ${header}
       <div class="limits">
         <h2>What this page doesn’t tell you</h2>
         <ul>
-          <li><b>Today’s price.</b> The survey is an average from 2025.</li>
-          <li><b>What was a special offer.</b> Some of the survey’s prices were.</li>
+          ${c.survey
+            ? `<li><b>Today’s price.</b> The survey is an average from 2025.</li>
+          <li><b>What was a special offer.</b> Some of the survey’s prices were.</li>`
+            : `<li><b>Today’s price.</b> The rate here is from ${dayOf(c.worth.days.at(-1)[0])}, ${c.worth.year}.</li>
+          <li><b>What each company charges.</b> The app shows that.</li>`}
           <li><b>How long one transfer takes.</b> Check the company’s final quote before you pay.</li>
         </ul>
       </div>
@@ -302,7 +359,7 @@ ${header}
       <p class="more"><a href="/send-money">See all ${count} countries and what each one cost</a>, or find more in the app. Read <a href="/how-it-works">how we work out the prices</a>, or <a href="/blog/${c.post.slug}">${c.post.title}</a>.</p>
       <details class="sources">
         <summary>Sources</summary>
-        <ul>${[...c.sources, ...US_SOURCES].map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>
+        <ul>${[...c.sources, c.survey ? SURVEY_SOURCE : ['European Central Bank: reference rates', ECB], ...US_SOURCES].map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>
         <p>Checked on ${c.checked}.</p>
       </details>
     </div>
@@ -325,9 +382,9 @@ ${header}
 `;
 }
 
+const SURVEY_SOURCE = ['World Bank, Remittance Prices Worldwide, Q3 2025', RPW];
 /** The rules on the US side are the same for every country. */
 const US_SOURCES = [
-  ['World Bank, Remittance Prices Worldwide, Q3 2025', RPW],
   ['US Code, section 4475: the 1% tax on some transfers', 'https://uscode.house.gov/us/usc/t26/s4475/'],
   ['IRS: who pays the transfer tax', 'https://www.irs.gov/newsroom/treasury-irs-issue-proposed-regulations-on-the-new-remittance-transfer-tax-established-under-the-one-big-beautiful-bill'],
   ['CFPB: your rights when you send money abroad', 'https://www.consumerfinance.gov/ask-cfpb/what-is-a-remittance-transfer-and-what-are-my-rights-en-1161/'],

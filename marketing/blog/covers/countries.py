@@ -622,6 +622,7 @@ def cactus_at(loc, s):
 
 if __name__ == '__main__':
     from countries_more import SCENES as MORE
+    from countries_north import SCENES as NORTH
     real, size = kit.render, (1160, 1400) if TALL else (1200, 675)  # no page shows them larger
     if TALL:
         sys.argv.remove('--tall')
@@ -631,4 +632,4 @@ if __name__ == '__main__':
         r.resolution_x, r.resolution_y = size
         real(path.replace('.png', '-tall.png') if TALL else path, percent)
     kit.render = render
-    main({'india': india, 'the-philippines': the_philippines, 'mexico': mexico, **MORE}, __file__)
+    main({'india': india, 'the-philippines': the_philippines, 'mexico': mexico, **MORE, **NORTH}, __file__)

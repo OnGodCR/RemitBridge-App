@@ -10,7 +10,7 @@ from PIL import Image, ImageChops
 
 OUT = Path(__file__).resolve().parents[3] / 'site/countries/pictures'
 OUT.mkdir(exist_ok=True)
-HOMES = ('india', 'the-philippines', 'mexico', 'vietnam', 'the-dominican-republic', 'colombia', 'kenya', 'pakistan', 'bangladesh')
+HOMES = ('india', 'the-philippines', 'mexico', 'vietnam', 'the-dominican-republic', 'colombia', 'kenya', 'pakistan', 'bangladesh', 'canada', 'the-uk')
 for name in HOMES:
     tall, wide = (Path(sys.argv[1]) / f'{name}{end}.png' for end in ('-tall', ''))
     out = lambda end: OUT / f'send-money-to-{name}{end}'

@@ -27,6 +27,26 @@
     work();
   }
 
+  // The year's rates: the week nearest the pointer.
+  var plot = document.querySelector('.plot');
+  if (plot) {
+    var days = JSON.parse(plot.dataset.days), here = document.createElement('span'), tip = document.createElement('b');
+    here.className = 'here';
+    here.hidden = true;
+    here.append(tip);
+    plot.append(here);
+    plot.addEventListener('pointermove', function (e) {
+      var box = plot.getBoundingClientRect(), x = ((e.clientX - box.left) / box.width) * 100;
+      var d = days.reduce(function (a, b) { return Math.abs(b[2] - x) < Math.abs(a[2] - x) ? b : a; });
+      here.style.left = d[2] + '%';
+      here.style.top = d[3] + '%';
+      here.className = 'here' + (d[2] < 22 ? ' left' : d[2] > 78 ? ' right' : '');
+      tip.textContent = new Date(plot.dataset.year + '-' + d[0] + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ': ' + plot.dataset.sign + Math.round(d[1] * 1000).toLocaleString('en-US');
+      here.hidden = false;
+    });
+    plot.addEventListener('pointerleave', function () { here.hidden = true; });
+  }
+
   // Which page a store button was tapped on, in our own events table (D31). One random id for each
   // tap, so taps can't be joined into a person. Visits are counted by Vercel, like every page.
   if (location.hostname !== 'app.remitbridgelabs.org') return;

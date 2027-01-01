@@ -11,7 +11,7 @@ export default {
   updated: '2026-12-31',
   checked: 'December 31, 2026',
   title: 'Send money to Bangladesh from the US: see what arrives',
-  description: 'Compare fees and exchange rates for sending money from the US to Bangladesh, and see how much taka arrives. bKash, bank deposit and the 2.5% bonus.',
+  description: 'Sending money to Bangladesh from the US? See what it really costs, how your family gets the 2.5% bonus, and how bKash and bank deposit work.',
   h1: 'Send money to Bangladesh from the US',
   lead: 'See who gets the most taka to your family, after the fee and the exchange rate.',
   pictureAlt: 'A tin-roofed village home in Bangladesh by a pond of water lilies, a cycle rickshaw outside, and a phone showing the RemitBridge app set to send $500 there',

@@ -175,17 +175,34 @@ def wallet(sign):
     return scene
 
 
-def card_and_phone():
+def card_and_phone(number='1234 5678 9012 3456', color='#17364a', stripe='#24577a', sign='$'):
     set_up((.05, 0, 1.5), (-2.7, -9.6, 3.2), 60)
     phone(sheet('arrived', arrived, (900, 1960)), (.75, .5, 1.72), (-.1, 0, .16), .94, glow=1.0)
     g = empty((-.72, -.75, 1.0), (-.32, .1, -.16))
-    outline(rounded(2.5, 1.56, .14, 12), .03, mat('#17364a', .35, bump=.02, vary=.1, scale=4, coat=.8), bevel=.012, parent=g)
-    outline(rounded(2.5, .34, .001, 1), .002, mat('#24577a', .35, bump=0, coat=.8), (0, -.03, -.36), bevel=0, parent=g)
+    outline(rounded(2.5, 1.56, .14, 12), .03, mat(color, .35, bump=.02, vary=.1, scale=4, coat=.8), bevel=.012, parent=g)
+    outline(rounded(2.5, .34, .001, 1), .002, mat(stripe, .35, bump=0, coat=.8), (0, -.03, -.36), bevel=0, parent=g)
     outline(rounded(.4, .3, .06, 6), .014, gold(), (-.8, -.034, .22), bevel=.006, parent=g)
     for x in (-.87, -.73):
         box((.01, .008, .28), mat('dark', .5), (x, -.045, .22), r=0, parent=g)
-    text('1234 5678 9012 3456', .2, mat('#f3ead2', .35, .5, 0, vary=0), (0, -.034, -.08), depth=.012, bevel=.004, width=2.1, parent=g)
-    stack(6, (1.95, -.9, 0), 1, 1.1); spill(4, (.7, -1.55, 0), .22, 3, 1.1)
+    text(number, .2, mat('#f3ead2', .35, .5, 0, vary=0), (0, -.034, -.08), depth=.012, bevel=.004, width=2.1, parent=g)
+    stack(6, (1.95, -.9, 0), 1, 1.1, sign); spill(4, (.7, -1.55, 0), .22, 3, 1.1, sign)
+
+
+def by_email():
+    """Money sent to an email address: the letter, and the phone it lands on."""
+    set_up((.05, 0, 1.5), (-2.7, -9.6, 3.2), 60)
+    phone(sheet('arrived', arrived, (900, 1960)), (1.02, .5, 1.72), (-.1, 0, .16), .94, glow=1.0)
+    g = empty((-.86, -.85, .86), (-.24, .08, -.16))
+    for i, (x, r) in enumerate(((-.16, -.1), (.02, .02), (.2, .12))):
+        e = empty((x, .05 + i * .014, .56 + i * .05), (0, r, 0), parent=g)
+        plate(1.7, .72, picture(sheet('bill', bill, (1200, 510)), 0, .75), parent=e)
+    outline(rounded(2.35, 1.5, .1, 10), .05, mat('#f6ead0', .8, bump=.12), bevel=.02, parent=g)
+    for a, b in (((-1.1, -.68), (-.16, .06)), ((1.1, -.68), (.16, .06))):
+        tube([(a[0], -.045, a[1]), (b[0], -.045, b[1])], .012, mat('#dcc597', .8, bump=0), smooth=False, parent=g)
+    outline([(-1.13, .7), (1.13, .7), (.1, -.1), (-.1, -.1)], .03, mat('#efdcb4', .8, bump=.12), (0, -.05, 0), bevel=.014, parent=g)
+    cyl(.34, .07, mat('green', .4, bump=.05, coat=.6), (0, -.1, -.08), (PI / 2, 0, 0), bevel=.02, parent=g)
+    text('@', .42, mat('white', .45, bump=0, vary=0), (0, -.145, -.06), depth=.014, bevel=.005, w=800, parent=g)
+    stack(5, (1.95, -.9, 0), 1, 1.1); spill(4, (.85, -1.5, 0), .2, 3, 1.1)
 
 
 def pickup():
@@ -291,6 +308,8 @@ def checked(kind):
         'quote': (number_page('Transfer quote', '1,700,000 pesos', ('Your family gets', ('Exchange rate', 420), ('Fee', 260))), (1120, 760), (.42, .5, .24)),
         'mpesa': (number_page('Mobile money', '+254 712 345 678', ('Phone number', ('Name on the line', 520), ('Country', 300))), (1120, 760), (.5, .5, .24)),
         'iban': (number_page('Bank account', 'PK12 BANK 0000 1234 5678 9012', ('IBAN, 24 characters', ('Name', 520), ('Bank', 360))), (1120, 760), (.42, .5, .24)),
+        'cad': (number_page('Transfer quote', '707.27 CAD', ('Your family gets', ('Exchange rate', 420), ('Fee', 260))), (1120, 760), (.42, .5, .24)),
+        'sort-code': (number_page('Bank statement', '12-34-56   12345678', ('Sort code and account number', ('Name', 520), ('Bank', 360))), (1120, 760), (.235, .5, .3)),
         'bd-wallet': (number_page('Mobile wallet', '+880 1712 345678', ('Phone number', ('Full name', 560), ('Wallet', 300))), (1120, 760), (.5, .5, .24)),
     }
     lens = {'name': ('Maria', 'First name', 190), 'last-names': ('Peña', 'First last name', 200)}
@@ -419,6 +438,8 @@ SCENES = {
     'bonus-bd': tagged('+2.5%', '#2f9a7c'), 'free-pk': tagged('$0 fee', '#2f9a7c'),
     'check-vn': checked('zeros'), 'check-do': checked('last-names'), 'check-co': checked('quote'), 'check-ke': checked('mpesa'),
     'check-pk': checked('iban'), 'check-bd': checked('bd-wallet'),
+    'email-ca': by_email, 'card-gb': lambda: card_and_phone('12-34-56   12345678', '#7a2137', '#9c3650', '£'), 'check-ca': checked('cad'), 'check-gb': checked('sort-code'),
+    'globe-ca': from_the_us(50, -79, .5, (20, -94)), 'globe-gb': from_the_us(52.5, -1.5, .25),
     'globe-vn': from_the_us(16, 107, .2), 'globe-do': from_the_us(18.8, -70.2, .3, (24, -80)), 'globe-co': from_the_us(4.6, -74, .3, (14, -82)),
     'globe-ke': from_the_us(.2, 37.9, .2), 'globe-pk': from_the_us(30, 70, .2), 'globe-bd': from_the_us(24, 90, .2),
 }

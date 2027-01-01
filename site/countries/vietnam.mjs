@@ -11,7 +11,7 @@ export default {
   updated: '2026-12-31',
   checked: 'December 31, 2026',
   title: 'Send money to Vietnam from the US: compare what arrives',
-  description: 'Compare fees and exchange rates for sending money from the US to Vietnam, and see how many dong arrive. Bank deposit, cash pickup and home delivery.',
+  description: 'Your family in Vietnam can get money in the bank, as cash, or at the door. See what it costs to send from the US, and what they’ll need for each one.',
   h1: 'Send money to Vietnam from the US',
   lead: 'See who gets the most dong to your family, after the fee and the exchange rate.',
   pictureAlt: 'An old-town house in Vietnam hung with silk lanterns, a bicycle with flowers outside, and a phone showing the RemitBridge app set to send $500 to Vietnam',
