@@ -24,7 +24,7 @@
 .first .byline { margin-top: 26px; }
 
 .byline { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
-.byline .face { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(#1f8f73, #14705a 60%, #11614e); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); color: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: 0.01em; }
+.face { flex: none; display: block; border-radius: 50%; background: #dcebe5; object-fit: cover; }
 .byline .who { color: var(--foreground); font-weight: 600; }
 .byline .when { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
 
@@ -39,7 +39,7 @@
 .shelf li a { display: block; color: inherit; text-decoration: none; }
 .shelf li b { display: block; margin-top: 22px; font-size: 20px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; text-wrap: balance; }
 .shelf li a:hover b { color: var(--primary); }
-.shelf li small { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.shelf li small { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--muted); font-size: 14px; }
 @media (min-width: 901px) {
   .shelf .big { grid-column: span 3; }
   .shelf .big .pic { border-radius: 26px; }
@@ -57,6 +57,10 @@
 .post-body { padding-top: 16px; padding-bottom: 0; }
 .post-body .toc li::before { display: none; }
 .post-body .sheet { font-size: 17.5px; line-height: 1.7; }
+.writer { display: flex; align-items: center; gap: 20px; margin-top: 64px; padding-top: 32px; border-top: 1px solid rgba(6, 38, 31, 0.1); }
+.sheet .writer p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+.writer b { display: block; color: var(--foreground); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+.writer span { display: block; }
 .sheet strong { color: var(--foreground); font-weight: 600; }
 .sheet a { text-decoration-color: rgba(20, 112, 90, 0.35); }
 .sheet a:hover { text-decoration-color: currentColor; }
