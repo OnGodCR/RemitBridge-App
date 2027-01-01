@@ -326,7 +326,7 @@ def scan_your_receipt():
             X, Z = sx * 1.28, sz * 1.95
             tube([(X - sx * .5, -.35, Z), (X - sx * .12, -.35, Z), (X, -.35, Z - sz * .12), (X, -.35, Z - sz * .5)], .045, c, parent=g)
     box((2.5, .015, .035), mat('#6df0c6', .4, bump=0, vary=0, glow=6), (0, -.36, -.15), r=.005, parent=g)
-    phone('screens/scan.webp', (1.65, -.1, 2.0), (-.07, 0, -.2), 1.1)
+    phone(art('app-scan.png'), (1.65, -.1, 2.0), (-.07, 0, -.2), 1.1)
     stack(8, (3.5, -.9, 0), 1, 1.15); stack(5, (4.15, -.5, 0), 2, 1.15); spill(12, (.2, -1.7, 0), .5, 5, 1.1)
     pencil((-3.6, -1.75, 0), (0, 0, .15), 'green')
     # Crumpled receipts.
@@ -502,7 +502,7 @@ def scam_check():
     for i in range(26):
         r = q.uniform(.12, .5)
         ball(r, mat('stone', .95, bump=.8, scale=7, vary=.3), (q.uniform(-6, 6), q.uniform(-1.8, 2.6), -.2 + r * .3), (1.3, 1, .7), seg=28)
-    phone('screens/scam-check.webp', (-2.55, -.7, 1.35), (-.1, .16, .3), .82)
+    phone(art('app-scam-check.png'), (-2.55, -.7, 1.35), (-.1, .16, .3), .82)
     spill(12, (.6, -1.5, -.18), .6, 5, .95); stack(3, (1.6, -1.2, -.2), 2, .95)
     area((1, -2, 11), (0, 0, 1), 3, 900, '#c9fff2')
     area((-2, -8, 5), (0, 0, 2), 4, 480, '#fff0dc')
@@ -520,7 +520,7 @@ def learn_with_games():
     studio('#f7d27a', z=-.3, fill='#fff2cc')
     table(m=paint('#fdf6e8'))
     book((3.0, 2.0, .42), 'green', (-3.0, .9, 0), (0, 0, .1), 'RATES'); book((2.75, 1.9, .36), 'clay', (-2.95, .9, .42), (0, 0, -.06), 'FEES'); book((2.6, 1.8, .4), 'blue', (-3.05, .9, .78), (0, 0, .08), 'SENDING MONEY')
-    phone('screens/learn.webp', (.4, .5, 2.02), (-.08, 0, .05), 1.12)
+    phone(art('app-learn.png'), (.4, .5, 2.02), (-.08, 0, .05), 1.12)
     for i, (c, k) in enumerate(zip('LEARN', ['green', 'clay', 'amber', 'blue', 'green'])):
         block(c, k, (-1.35 + i * .87, -1.45 + .06 * math.sin(i * 2), 0), random.uniform(-.12, .12))
     # A trophy, puzzle pieces and a path of stepping stones with a flag, as in the Learn tab.

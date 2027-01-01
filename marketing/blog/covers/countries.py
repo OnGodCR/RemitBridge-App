@@ -614,8 +614,20 @@ def mexico():
     view(((0, -12.6, 3.1), (.3, 0, 2.55), 38, (-1, -1.6, 2)), ((-.55, -13.4, 3.1), (-.4, 0, 2.6), 62, (-1.8, -1.7, 2)))
 
 
+def cactus(loc, s=1.0):
+    g = empty(loc, scale=s)
+    m = mat('#3f8a5a', .75, bump=.4, scale=20, vary=.2)
+    for pts, r in (([(0, 0, 0), (0, 0, 1), (0, 0, 2.1)], .25), ([(0, 0, .8), (.5, 0, .85), (.62, 0, 1.2), (.62, 0, 1.6)], .16), ([(0, 0, 1.1), (-.42, 0, 1.15), (-.54, 0, 1.45), (-.54, 0, 1.75)], .14)):
+        tube(pts, r, m, parent=g)
+        ball(r, m, pts[-1], seg=32, parent=g)
+    q = random.Random(4)
+    for i in range(260):
+        a, z = q.uniform(0, TAU), q.uniform(.1, 2.2)
+        box((.004, .05, .004), mat('cream', .6, bump=0), (math.cos(a) * .26, math.sin(a) * .26, z), (q.uniform(-.4, .4), 0, a - PI / 2), 0, g)
+    flower((.62, 0, 1.66), 'pink', 1.6, 1, .08, g)
+
+
 def cactus_at(loc, s):
-    from scenes import cactus
     cyl(.42 * s, .55 * s, mat('clay', .8, bump=.3), (loc[0], loc[1], loc[2] + .27 * s), r2=.52 * s, bevel=.02)
     cactus((loc[0], loc[1], loc[2] + .45 * s), s)
 
