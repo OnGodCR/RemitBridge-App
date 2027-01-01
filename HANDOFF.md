@@ -41,7 +41,7 @@ app.remitbridgelabs.org/price-reports lists them, and the footer links to it. Th
 
 `/send-money-to-canada` and `/send-money-to-the-uk`, chosen from search records. The World Bank has no survey of either from the US, so they use `worth` in their country file instead of `survey`: a year of ECB reference rates, drawn by `worthSection` in `site/countries/template.mjs`. The chart reads the nearest week on hover or touch. The charts end on December 31, 2026; by spring, read newer rates from api.frankfurter.dev (the comment at the top of each file says which days). `hub.mjs` leaves countries without a survey out of its cost chart and says so. Scenes: `marketing/blog/covers/countries_north.py`.
 
-Vercel stopped taking deploys on December 31 after too many in one day, so push site changes in batches. These pages are on `main` and go live with the first push after about 5 PM Pacific on January 1 whose last commit touches `site/`.
+Vercel stopped taking deploys on December 31 after too many in one day, so push site changes in batches. It took them again the same evening, and these pages went live at about 8:20 PM Pacific.
 
 ## 2026-12-31: six more country pages, and a list of them (D340)
 
