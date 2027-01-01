@@ -36,9 +36,9 @@ Tested: the picture drawn by the real Skia in five languages, the button and the
 Left, with the 1.5.0 build, on an iPhone and an Android phone: share from Compare into WhatsApp, Messages and Instagram, and check that the picture and the message both arrive; tap Share in airplane mode; tap the link with the app installed and without it; Share RemitBridge in Account. Then thirteen new Hindi rows, and a fluent speaker for Spanish, Tagalog and Vietnamese.
 The counts are in `events`: `compare_shared`, `app_shared`, and `partner_link_opened` where `props->>'partner'` is `share`. Admin's metrics screen doesn't show them yet.
 
-## 2026-12-31: YouTube is filled through January 8
+## 2027-01-01: YouTube is filled through January 20
 
-The 8 am AI videos for January 3 to 8 are scheduled, each at 8 am Pacific, checked in YouTube Studio. All were approved on the dashboard. The files came off the Mac by copying them into the project's shared files, `youtube-january/`.
+The 8 am AI videos for January 3 to 20 are scheduled, each at 8 am Pacific, checked in YouTube Studio (January 12 and 19 are in the table for the four new ones below). All were approved on the dashboard. The files came off the Mac by copying them into the project's shared files, `youtube-january/`.
 
 | Post | YouTube |
 |---|---|
@@ -48,8 +48,19 @@ The 8 am AI videos for January 3 to 8 are scheduled, each at 8 am Pacific, check
 | `2027-01-06-1` | https://www.youtube.com/shorts/XawMPXi85Sc |
 | `2027-01-07-1` | https://www.youtube.com/shorts/_54HHeKIGoc |
 | `2027-01-08-1` | https://www.youtube.com/shorts/qKqbX9Tc9zM |
+| `2027-01-09-1` | https://www.youtube.com/shorts/S6DHSsk7qns |
+| `2027-01-10-1` | https://www.youtube.com/shorts/QRaK-1DJOFc |
+| `2027-01-11-1` | https://www.youtube.com/shorts/wu0M_XGJxBU |
+| `2027-01-13-1` | https://www.youtube.com/shorts/4gFKvbvKhTE |
+| `2027-01-14-1` | https://www.youtube.com/shorts/dsjHtnsa4o0 |
+| `2027-01-15-1` | https://www.youtube.com/shorts/aCY8qbdT2Qs |
+| `2027-01-16-1` | https://www.youtube.com/shorts/wnPCpMRG-do |
+| `2027-01-17-1` | https://www.youtube.com/shorts/ef8J5s_PtlA |
+| `2027-01-18-1` | https://www.youtube.com/shorts/mcL4Nx35IfE |
+| `2027-01-20-1` | https://www.youtube.com/shorts/zw1AAGk2urQ |
 
-- **Left on YouTube:** January 9, 10, 11, 13 to 18 and 20 to 27, all approved, with the files ready. YouTube stopped at its daily limit after ten uploads that day. It takes more after 24 hours, or at once if Rahul does YouTube's one-time verification. January 25, 26 and 27 still need a title in `youtube.md`.
+- **Left on YouTube:** January 21 to 27, all approved, with titles and files ready. YouTube stopped at ten uploads again on January 1. It takes more 24 hours later. Rahul sent in the one-time verification on December 31, and the limit was still there a day later.
+- **Instagram and Facebook** are scheduled through January 6 and wait for one file pick by Rahul in Meta Business Suite (the files are on the Mac, in Downloads, RemitBridge, Videos to schedule). Meta takes posts at most 29 days ahead, so February 14 and 21 go in after January 23. January 25 to 27 still have no caption, and adding one asks for a new yes on the dashboard.
 - **YouTube turns a hyphen in a file name into a space,** so check the title after uploading ("first-time" became "first time", fixed).
 - **RemitTok has December 29, 30 and 31.** `feed.py` ran in the cloud, without the story film, whose entry was kept as it was.
 - **The branch `claude/project-thread-gbt33y` carries the videos to YouTube, encrypted, until those are up.** It's a few hundred megabytes, so on the Mac fetch only `main` (`git fetch origin main`). Delete the branch afterwards.
@@ -126,7 +137,7 @@ Order once Rahul says yes: (1) the alert SQL, done 2026-12-31; (2) App Store: si
 
 Checked on each platform at about 5 am Pacific. **No finished post was missed**: everything due through December 31 at noon is up on Instagram, Facebook, YouTube and TikTok, and the links are in `posts.json`. The dashboard only looked late because nobody had recorded them. Trial 3 went up December 28 at 6:30 pm; it also went to the Facebook Page, and its Instagram link still has to be found.
 - **Held:** the TikTok copies of the four videos with his face (`2026-12-27-2`, `2026-12-27-4`, `2026-12-28-2`, `2026-12-28-4`). The account gets 0 views, so they wait for Account check, and he posts them from his phone anyway (D309).
-- **YouTube** was only scheduled through January 2 then. It now runs through January 8: see the section on it above.
+- **YouTube** was only scheduled through January 2 then. It now runs through January 20: see the section on it above.
 - TikTok is scheduled through January 8 (seen in TikTok Studio). Instagram and Facebook should be through January 6; not seen, because Meta Business Suite is signed out in Claude's built-in browser.
 - **RemitTok is behind:** run `feed.py` on the Mac, where the video files are, for `2026-12-29-1`, `2026-12-30-1` and `2026-12-31-1`.
 - **He films next:** 11 scripts for December 31, on the dashboard under Scripts. The first two go up that day: "Why families often send small amounts frequently" at 4 pm and "You can make an app without writing code" at 7 pm.
