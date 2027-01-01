@@ -6,6 +6,15 @@ resume. Update it at the end of every working session.
 **Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
 
 
+## 2027-01-01: version 1.5.0 is ready to build (D346)
+
+Numbered 1.5.0, with What's New in four languages, the new store name and words (D342), Share (D344), provider buttons that open the route's page (D332) and the rating changes (D339). **Rahul has not said yes to sending it to a store.** Order:
+1. Build both from GitHub on expo.dev with the production profile. For iPhone, tick "Automatically submit" (upload only). `mobile/modules/share-picture` has never been compiled for real, so watch the Android build.
+2. Try it on both phones: the Share list just below, **Save Image on the iPhone** (new permission line), a few provider buttons, and "Rate RemitBridge".
+3. Rahul uploads the new store pictures (two zips in the project's files), then Claude places them.
+4. Count the live countries again, then ask for Rahul's yes.
+5. Once it's live: the name on the site, and the searches two weeks later (D342).
+
 ## 2026-12-31: the Share button on Compare (D344), on `main` for 1.5.0
 
 Rahul said yes. The picture is `mobile/src/lib/share-picture.ts`, the rules and messages `share-compare.ts`, the button `components/share-comparison.tsx`, and Android's half `mobile/modules/share-picture` (a new native module, so it needs a new build). Where a picture doesn't fit, `shareApp` sends a link to the app with no prices: one company only, no fresh prices, a picture that failed, and **Share RemitBridge** in Account. To see the pictures: `cd mobile && SHARE_PICTURES=/tmp npx jest share-picture`.

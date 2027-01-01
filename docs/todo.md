@@ -63,6 +63,13 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] Claude, once iPhone 1.4.0 is live: take the iPhone line ("more than 50 countries ... until its next update") out of the same four places.
 - [ ] The terms still say "from the United States" only. For the legal review.
 
+## Version 1.5.0 (D346, 2027-01-01)
+
+- [x] Numbered, What's New and review notes written, and a permission line so Save Image works on iPhones.
+- [ ] Claude: build it for iPhone and Android.
+- [ ] **You: try it on both phones**, then say yes or no to sending it to the stores.
+- [ ] His mother's Hindi for the three What's New lines (end of `docs/translation-review/hi.md`).
+
 ## Version 1.4.0 (D326, D327, D330, 2026-12-31)
 
 - [x] Claude: builds 22 for iPhone and 19 for Android, tests, store text and pictures in four languages, 2026-12-31.

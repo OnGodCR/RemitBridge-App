@@ -1433,3 +1433,13 @@ The Share button under Compare's results, the picture it makes, and "Share Remit
 | share.appMessage | RemitBridge shows how much money really arrives with each company, before you send it. It’s free: {link} | RemitBridge भेजने से पहले दिखाता है कि हर कंपनी से असल में कितना पैसा पहुँचेगा। यह मुफ़्त है: {link} | | NEW 2026-12-31; draft; review pending |
 | share.app | Share RemitBridge | RemitBridge शेयर करें | | NEW 2026-12-31; draft; review pending |
 | share.appSub | Send the app to family or friends | परिवार या दोस्तों को ऐप भेजें | | NEW 2026-12-31; draft; review pending |
+
+## App Store and Google Play, What's New in 1.5.0, 2027-01-01
+
+Not in the app: the text both stores show under What's New (`mobile/store.config.json`).
+
+| Key | English | Hindi | Reviewer's note | Status |
+|---|---|---|---|---|
+| store.whatsNew (1) | You can now share a comparison with your family as a picture. Tap Share under the results, then pick WhatsApp, Messages or any other app. | अब आप अपनी तुलना को तस्वीर के रूप में परिवार के साथ शेयर कर सकते हैं। नतीजों के नीचे शेयर करें पर टैप करें, फिर WhatsApp, मैसेज या कोई और ऐप चुनें। | | NEW 2027-01-01; draft; review pending |
+| store.whatsNew (2) | The button on a price now opens that company's page for your route, when it has one, instead of its home page. | कीमत पर दिया बटन अब उस कंपनी का आपके रूट वाला पेज खोलता है, अगर वह पेज हो, होम पेज नहीं। | | NEW 2027-01-01; draft; review pending |
+| store.whatsNew (3) | Also new in Account: send RemitBridge to family or friends, or rate it. Good or bad, your review helps. | खाते में भी नया: परिवार या दोस्तों को RemitBridge भेजें, या उसे रेट करें। अच्छा हो या बुरा, आपका रिव्यू मदद करता है। | | NEW 2027-01-01; draft; review pending |

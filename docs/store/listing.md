@@ -72,7 +72,17 @@ It never sends or holds your money, and there's no send button. There are no aff
 RemitBridge is made by RemitBridge Labs, a nonprofit corporation. Prices change, so check the final amount with the provider before you send.
 ```
 
-**What's New** (1.4.0; all four languages are in `mobile/store.config.json`):
+**What's New, both stores** (1.5.0; 354 of 500; all four languages are in `mobile/store.config.json`. Each store already has 1.4.0, so they share one text):
+
+```
+You can now share a comparison with your family as a picture. Tap Share under the results, then pick WhatsApp, Messages or any other app.
+
+The button on a price now opens that company's page for your route, when it has one, instead of its home page.
+
+Also new in Account: send RemitBridge to family or friends, or rate it. Good or bad, your review helps.
+```
+
+**What's New** (1.4.0, App Store; all four languages are in `mobile/store.config.json`):
 
 ```
 You can now compare sending from more than 30 countries, to more than 100. On some newer routes, only one company has a price so far.
@@ -180,16 +190,18 @@ Creating an account first asks for a year of birth (a neutral age screen; accoun
 
 The WhatsApp tab links to our WhatsApp bot (+1 601-980-1089), which answers the same price questions in a chat.
 
-Prices come from Wise's API (with Wise's written permission), which also gives its estimates for other providers, and from prices checked by hand. Tap a price for its cost breakdown and a link to the provider's own website (no affiliate links). Compare shows bank-account funding only. RemitBridge choice marks the highest listed standard amount received; promotions are separate. A hand-checked price stays listed until a newer one replaces it.
+Prices come from Wise's API (with Wise's written permission), which also gives its estimates for other providers, and from prices checked by hand. Tap a price for its cost breakdown and a link to the provider's own page for that route (no affiliate links). Compare shows bank-account funding only. RemitBridge choice marks the highest listed standard amount received; promotions are separate. A hand-checked price stays listed until a newer one replaces it.
 
-Remmy: tap the assistant, allow the AI disclosure, and ask "open account settings". Return to Remmy: the action must not repeat. Ask "compare 500 to India" or "start a lesson about scams". Saving requires a separate tap and optional sign-in. Use Report reply below an AI answer; cancel sends nothing, confirm submits only that answer for moderation. AI limits can make replies unavailable; ordinary navigation and Compare remain accessible. New chat clears local chat memory, not submitted reports.
+Remmy: tap the assistant, allow the AI disclosure, and ask "open account settings", "compare 500 to India" or "start a lesson about scams". Saving requires a separate tap and optional sign-in. Use Report reply below an AI answer; cancel sends nothing, confirm submits only that answer for moderation. AI limits can make replies unavailable; the rest of the app still works.
 
 Signing in: on the Account tab choose Continue with email and enter the review address given in the sign-in details; a password field appears in place of the code. Use the password given there.
 
 Account deletion: Account > Delete account.
 Contact: hello@remitbridgelabs.org
 
-New in 1.4.0, all in the Tools tab and all free: a currency converter (mid-market rates from Frankfurter), a page for each company worked out from the prices Compare shows, and a check of the format and check digits of an IBAN, CLABE, IFSC, SWIFT code or US routing number. That check runs on the phone; what's typed is not saved or sent.
+New in 1.5.0: Share, under Compare's results, draws a picture of the top three companies on the phone and opens the system share sheet. Nothing is uploaded. Save Image there is the only use of the add-to-photos permission. Account has Share RemitBridge (a link to the app) and Rate RemitBridge (opens the App Store review page; nothing is offered for a review).
+
+Also in the Tools tab and all free: a currency converter (mid-market rates from Frankfurter), a page for each company worked out from the prices Compare shows, and a check of the format and check digits of an IBAN, CLABE, IFSC, SWIFT code or US routing number. That check runs on the phone; what's typed is not saved or sent.
 
 RemitTok: a feed of our own short videos about fees, exchange rates and scams. Tap the video button at the top of Compare and swipe up for the next one. Every video is made by RemitBridge Labs, and people can't upload any.
 
