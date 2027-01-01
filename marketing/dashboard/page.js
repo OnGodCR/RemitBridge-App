@@ -146,13 +146,13 @@ const mine = (p) => stored(`reply ${p.id}`) || p.draft, blanks = (t) => t.match(
 const badgeOf = (p) => `<span class="site" style="--c:${PLACES[p.site][1]}">${LOGOS[p.site] ? logo(p.site) : `<b aria-hidden="true">${PLACES[p.site][0][0]}</b>`}</span>`;
 const fromWhere = (p) => `${esc(p.place || PLACES[p.site][0])}, ${p.date ? `asked ${ago(p.date)}` : 'date not shown'}`;
 const fillIn = (t) => { const b = blanks(t); return b.length ? `<b>${b.length === 1 ? 'One blank' : `${b.length} blanks`} to fill in:</b> ${[...new Set(b)].map((x) => esc(x.slice(1, -1))).join(', ')}` : ''; };
-const APP = { yes: 'You can name RemitBridge here, as long as you say you made it.', no: "This community doesn't allow naming your own app, so RemitBridge stays out of this one.", unknown: "Check that this community lets you name your own app. If it doesn't, delete the part about RemitBridge." };
+const APP = { yes: 'You can name RemitBridge here, as long as you say you made it.', no: 'RemitBridge is left out of this reply.', unknown: "Check that this community lets you name your own app. If it doesn't, delete the part about RemitBridge." };
 function answerCard(p, open) {
   const t = mine(p), own = t !== p.draft, id = `data-id="${p.id}"`, lines = t.split('\n').reduce((a, l) => a + Math.max(1, Math.ceil(l.length / 78)), 0);
   return `<details class="answer" name="answer" id="a-${p.id}"${open ? ' open' : ''}><summary>${badgeOf(p)}<div><p>${fromWhere(p)}</p><h3>${esc(p.title)}</h3>${p.gist ? `<p class="gist">${esc(p.gist)}</p>` : ''}</div>${arrow('M4 6l4 4 4-4')}</summary>
     <div class="reply"><div class="head"><label for="r-${p.id}">${p.idea ? 'An idea for your own post' : 'Your reply'}</label><span class="soft">${p.updated ? `Claude improved this draft ${ago(p.updated)}. ` : ''}<span class="whose">${own ? `Your words. <button class="link" data-act="redraft" ${id}>Go back to Claude's draft</button>` : "Claude's draft. Change it until it sounds like you."}</span></span></div>
       <textarea id="r-${p.id}" ${id} rows="${Math.min(lines + 1, 24)}" maxlength="6000">${esc(t)}</textarea><p class="blanks"${blanks(t).length ? '' : ' hidden'}>${fillIn(t)}</p>
-      ${p.idea ? '' : `<div class="before"><b>Before you post</b><p>${esc([p.check, APP[p.app]].filter(Boolean).join(' '))}</p></div>`}
+      ${p.idea ? '' : `<div class="before"><b>Before you post</b><p>${esc([p.check, p.app === 'unknown' && /naming your own app/.test(p.check) ? '' : APP[p.app]].filter(Boolean).join(' '))}</p></div>`}
       <div class="row"><a class="btn main" data-act="answer" ${id} href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${p.idea ? 'See what they asked' : 'Copy it and open the post'}</a>${button('copyreply', 'Just copy it', id)}<span class="gap"></span>${button('did', p.idea ? 'I used it' : 'I replied', `${id} data-did="replied"`)}${button('did', 'Skip it', `${id} data-did="skipped"`, 'quiet')}</div></div></details>`;
 }
 let site = 'all';
