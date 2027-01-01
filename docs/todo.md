@@ -36,7 +36,7 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] **Decide about famous songs** (D276): Instagram says its music is for personal use, so choose between using them anyway and keeping to the ones cleared for businesses.
 - [ ] **Say yes or no to counting app accounts automatically**: Claude writes a small database function that only gives totals, and you run it.
 - [ ] **Tell Claude when ElevenLabs' student plan is on** (you applied December 26, it was still checking that night). Then Claude records the 65 scripts from January 19 to March 24 and makes the videos from the real voice (D283).
-- [ ] **TikTok account check** on your phone: Profile, the menu, TikTok Studio, Account check under More tools. Tell Claude if anything has a warning sign.
+- [x] **TikTok account check** on your phone: no outstanding issues, 2026-12-31.
 - [x] **Say if the paper look is right for your videos**: yes, 2026-12-25 (D271).
 - [ ] **Send the tax-help email** (due 2026-12-28): it's in the RemitBridge Gmail drafts. Choose hello@ as the sender, fix the link, attach the flyer.
 - [ ] **Send the 8 follow-ups to the Seattle groups** (due 2026-12-30): also in drafts, same two fixes. El Centro de la Raza is done: it went through its web form 2026-12-28.
