@@ -80,7 +80,8 @@ Only what Angad does himself. The "my marketing" mod shows this section and noth
 - [ ] Put the new store pictures in with the next version, in both stores. 1.4.0 kept the old ones.
 - [ ] Next version's store text: say "from the US to India, Mexico, the Philippines" in the description's first paragraph, so searches and AI assistants find it.
 - [ ] Hindi: What's New, the new lines of the description and the picture captions (`marketing/store-pictures/scenes.mjs`) for Angad's mother.
-- [ ] **Run the alert SQL**: `supabase/migrations/20261231000000_alert_kinds.sql` turns on the three new alerts. Claude can run it after a yes.
+- [x] Claude ran the alert SQL after Rahul's yes, 2026-12-31: the three new alerts are on.
+- [ ] **Turn on one new alert on an Android phone with 1.4.0**: Compare, then Tell me when it's better. Nobody has tried one on a phone.
 - [ ] **Try the new screens on a phone**: Tools, then Companies, Check bank details and Currency converter.
 - [ ] Hindi: 75 new rows at the end of `docs/translation-review/hi.md` for Angad's mother.
 - [ ] Claude, once that version is live: deploy `remmy` and `scan-receipt`, so they know the new screens and routes.

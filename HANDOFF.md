@@ -112,7 +112,7 @@ Rahul approved all four in the chat. All go up at 8 am Pacific, and each time wa
 - **Ready:** store text in four languages (`mobile/store.config.json`, and `docs/store/listing.md` for Google Play and App Review), and store pictures in four languages (`marketing/store-pictures/pictures`).
 - **The country counts in the text are true:** 2,283 of the 2,291 routes had a price in the live database at 14:06 UTC, so 118 countries from the US and 42 to send from. Eight routes still have none.
 - **Google Play:** put 19 in the open draft instead of 18, and change the draft's name and notes to 1.4.0.
-Order once Rahul says yes: (1) the alert SQL, its own yes; (2) App Store: sign in to App Store Connect, add version 1.4.0, choose build 22, paste the text and pictures, submit; (3) Google Play: drag 19 in, new notes, description and pictures, submit; (4) when it's live, deploy `remmy` and `scan-receipt`; (5) done 2026-12-31: the site and the two blog posts give Android's new counts. When iPhone 1.4.0 is live, take the iPhone line out of the same four places (`site/index.html`, `site/how-it-works.html`, and the posts `check-before-you-send` and `remitbridge-vs-monito`).
+Order once Rahul says yes: (1) the alert SQL, done 2026-12-31; (2) App Store: sign in to App Store Connect, add version 1.4.0, choose build 22, paste the text and pictures, submit; (3) Google Play: drag 19 in, new notes, description and pictures, submit; (4) when it's live, deploy `remmy` and `scan-receipt`; (5) done 2026-12-31: the site and the two blog posts give Android's new counts. When iPhone 1.4.0 is live, take the iPhone line out of the same four places (`site/index.html`, `site/how-it-works.html`, and the posts `check-before-you-send` and `remitbridge-vs-monito`).
 
 ## 2026-12-31: posts checked on every account, and his videos moved two days (D329)
 
@@ -133,11 +133,9 @@ The lists are in three places that a test keeps alike: `config.py`, `mobile/src/
 On `main`, for the version after 1.3.0. Seen in web renders with made-up prices (light, dark, Hindi on a narrow phone), not on a phone.
 - **New screens:** `converter`, `companies`, `company/[id]`, `bank-details`, all in Tools. "I use this company" is in `mobile/src/lib/my-companies.ts`, on the phone only.
 - **Company standings** (`mobile/src/lib/companies.ts`) are worked out on the phone from `compare_quotes` at 500, bank account to bank account. No new table.
-- **New alerts:** the SQL is written and passes the local database checks, but **isn't live**. Until it runs, the app hides the three new kinds and target alerts work as before. The sender works with both databases.
-To turn it all on:
-1. Run `supabase/migrations/20261231000000_alert_kinds.sql`, record it in the migration history, then run `supabase/tests/rls_smoke.sh`.
-2. Ship the next app build.
-3. Then deploy `remmy`, so it can open the new screens. Not before: older apps don't have them.
+- **New alerts are on.** Rahul said yes on a card, and `20261231000000_alert_kinds.sql` was run and recorded 2026-12-31, 8:34 pm Pacific. Checked right after: both functions match the file, only the sender may call the one that lists due alerts, and a run of the Rate alerts workflow passed with 0 due. Nobody had an alert yet, so no real one has gone out. `supabase/tests/rls_smoke.sh` wasn't run: the cloud can't reach Supabase.
+- People on Android 1.4.0 can pick them now, and iPhone when Apple approves 1.4.0.
+Left to do: once iPhone 1.4.0 is live, deploy `remmy`, so it can open the new screens. Not before: older apps don't have them.
 Left: a look on both phones, and 75 new Hindi rows (at the end of `docs/translation-review/hi.md`).
 
 ## 2026-12-31: a draft of the Product Hunt video (D325)

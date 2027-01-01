@@ -359,7 +359,7 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
       Hindi (D125); still English in Spanish, Tagalog and Vietnamese.
 
 - [ ] **Features Monito had and we didn't (D326, 2026-12-31):** converter, company pages, "I use this company", bank details check, three new
-      alerts. On main, tested. Left: the alert SQL, the next app build, then `remmy`, a look on both phones, 75 Hindi rows. Steps in `HANDOFF.md`.
+      alerts. In 1.4.0; the alert SQL is live (2026-12-31). Left: iPhone approval, then `remmy`, a look on both phones, 75 Hindi rows. Steps in `HANDOFF.md`.
 
 - [ ] **Store search ranking (2026-12-31):** 13th for "compare money transfer" on the App Store, not in Google Play's first 30. New name "RemitBridge: Remittance Rates",
       subtitle and keywords: Rahul said yes the same day (D342), and the text is in the repo. Left: 1.5.0, then the name on the site, then the same searches two weeks later.
