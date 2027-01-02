@@ -24,7 +24,7 @@ import math
 import re
 from datetime import UTC, datetime, timedelta
 
-from ..config import ROUTES_BY_ID, WISE_MAX_REQUESTS_PER_RUN
+from ..config import ROUTES_BY_ID, WISE_MAX_REQUESTS_PER_RUN, WISE_NAMES_SENDER
 from ..fx import wise_live_mid
 from ..http import AdapterError, PoliteClient
 from ..models import DeliveryMethod, ParsedQuote, QuoteRequest, RawResponse, Source, Strategy
@@ -55,7 +55,7 @@ class WiseAdapter(Adapter):
             "considerate user it shouldn't be a problem.\""
         ),
         # Considerate: one request at a time, well spaced, never more than
-        # WISE_MAX_REQUESTS_PER_RUN (500, D327; it was 300, and 20 at first).
+        # WISE_MAX_REQUESTS_PER_RUN (1,400, D356; it was 600, and 20 at first).
         min_delay_s=5.0,
     )
     source = Source.API
@@ -106,7 +106,7 @@ class WiseAdapter(Adapter):
                         "sourceCurrency": req.send_currency,
                         "targetCurrency": req.receive_currency,
                         "sendAmount": _amount(req.send_amount),
-                    },
+                    } | ({"sourceCountry": country} if (country := WISE_NAMES_SENDER.get(req.send_currency)) else {}),
                 )
             except AdapterError as e:
                 self._by_pair[key] = e

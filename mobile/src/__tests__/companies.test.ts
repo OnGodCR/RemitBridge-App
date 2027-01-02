@@ -35,7 +35,7 @@ test('every country the company list covers has a register to look a company up 
   expect(COMPANY_SENDERS.filter((c) => !REGISTERS[c.code])).toEqual([]);
   // The company page leaves the section out for these until their register is looked up (D327).
   const rest = SENDING.filter((c) => ROUTES.some((r) => r.id.startsWith(`${c.code.toLowerCase()}-`)) && !REGISTERS[c.code]);
-  expect(rest.map((c) => c.code).sort()).toEqual(['AE', 'BR', 'CH', 'JP', 'MX', 'MY', 'PH']);
+  expect(rest.map((c) => c.code).sort()).toEqual(['AE', 'BR', 'CH', 'CL', 'ID', 'IL', 'IN', 'JP', 'MX', 'MY', 'PH', 'TH', 'TR']);
 });
 
 test('says how the company someone uses stands, by their best one', () => {

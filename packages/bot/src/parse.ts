@@ -200,7 +200,7 @@ export function findAmount(s: string): number | undefined {
 /** Where from and where to, by name, alias or currency; "from X" and "to X" win. */
 export function findPlaces(s: string): { from?: string; to?: string } {
   const padded = ` ${s} `
-  const hits: { code: string; sending: boolean; at: number; marker?: 'from' | 'to' }[] = []
+  const hits: { code: string; sending: boolean; at: number; marker?: 'from' | 'to'; word?: boolean }[] = []
   for (const p of PLACES) {
     for (const name of p.names) {
       const at = padded.indexOf(` ${name} `)
@@ -218,13 +218,15 @@ export function findPlaces(s: string): { from?: string; to?: string } {
     if (!hit) continue
     const at = padded.indexOf(` ${token} `)
     hits.push({ ...hit, at })
-    if (byCode && !hit.sending && SENDING.some((c) => c.code === hit.code)) hits.push({ code: hit.code, sending: true, at })
+    if (!hit.sending && SENDING.some((c) => c.code === hit.code)) hits.push({ code: hit.code, sending: true, at, word: !byCode })
   }
   hits.sort((a, b) => a.at - b.at)
-  // The countries added in D327 are mostly named as where money goes, so on their own they are;
+  // The countries added in D327 and D356 are mostly named as where money goes, so on their own they are;
   // they count as the sender when the message marks another country as the destination.
+  // Rupees and pesos are several countries' money, so the word alone says who sends only when
+  // it's going to the US.
   const sends = (h: (typeof hits)[number]) =>
-    h.sending && h.marker !== 'to' && (SENDS_UNSAID.has(h.code) || hits.some((o) => o.marker === 'to' && o.code !== h.code))
+    h.sending && h.marker !== 'to' && (SENDS_UNSAID.has(h.code) || hits.some((o) => o.marker === 'to' && o.code !== h.code && (!h.word || o.code === 'US')))
   const from = hits.find((h) => h.marker === 'from') ?? hits.find(sends)
   // Money goes to a receiving country: "rate for usa to india" is to India, not the US.
   // Some countries are in both lists (the UK), so the one sent from is ruled out by code.

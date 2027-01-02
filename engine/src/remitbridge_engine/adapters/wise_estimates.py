@@ -83,9 +83,9 @@ class WiseEstimateAdapter(Adapter):
         """This provider's quotes for the route's own two countries. A listed provider may leave
         the sending country out; one we haven't looked at has to name it, so a bank from
         another country that shares the currency can't slip in. The euro countries added in
-        D327 need it named by everyone: OFX or Xoom taking euros doesn't mean from Malta."""
+        D327 and D356 need it named by everyone: OFX or Xoom taking euros doesn't mean from Malta."""
         route = C.ROUTES_BY_ID[req.route_id]
-        named = not self.listed or (route.tier == 4 and route.send_currency == "EUR"
+        named = not self.listed or (route.tier >= 4 and route.send_currency == "EUR"
                                     and route.send_country not in C.EURO_SENDERS_FIRST)
         senders = (route.send_country,) if named else (None, route.send_country)
         return [

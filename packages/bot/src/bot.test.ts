@@ -298,6 +298,13 @@ describe('questions and places (D159)', () => {
     expect(places('2000 from dubai to philippines')).toEqual(['AE', 'PH'])
     expect(places('500 from uk to usa')).toEqual(['GB', 'US'])
     expect(places('500 to papua new guinea')).toEqual([undefined, 'PG'])
+    // India and five more can send since D356.
+    expect(places('india to us')).toEqual(['IN', 'US'])
+    expect(places('50000 rupees to usa')).toEqual(['IN', 'US'])
+    expect(places('send 50000 inr from india to canada')).toEqual(['IN', 'CA'])
+    expect(places('500 dollars india')).toEqual(['US', 'IN'])
+    expect(places('200 usd to philippines in pesos')).toEqual(['US', 'PH'])
+    expect(places('send rupees to nepal')).toEqual([undefined, 'NP'])
   })
 
   it('sends question-shaped messages without an amount to the model first', () => {

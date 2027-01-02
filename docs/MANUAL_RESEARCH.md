@@ -44,3 +44,14 @@ Revolut and the banks.
 The World Bank's Remittance Prices Worldwide (remittanceprices.worldbank.org): quarterly
 prices by provider for 42 US routes, free to reuse with attribution. Newest survey Q3 2025,
 so research only, never a current price (D115).
+
+## Other price sources, looked at 2027-01-02
+
+Looked for anything that could price the countries Wise doesn't send from (Saudi Arabia, South
+Korea, South Africa, Nigeria and about 130 others). Nothing we can use yet.
+
+| Source | What we found |
+|---|---|
+| MoneyTransfers.com API | Daily quotes from "dozens of companies" on hundreds of routes, but in a closed beta, by request only. The site earns from partnerships with the companies it lists, so its terms and its ranking would need reading first. Could be asked. |
+| SendMoneyPacific | Prices from Australia, New Zealand and others to the Pacific. Its pages, the disclaimer included, refuse automated reading, so its terms couldn't be checked and nothing was collected. |
+| Afriex, MoneyGram and Xe APIs | For businesses that send money with them: a contract and a key. Not for comparing prices. |

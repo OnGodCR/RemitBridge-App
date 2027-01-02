@@ -3,8 +3,14 @@
 This file shows where the project stands right now. Read it first when you
 resume. Update it at the end of every working session.
 
-**Last updated:** 2026-12-31 (see the sections just below; the older status after them is kept for history)
+**Last updated:** 2027-01-02 (see the sections just below; the older status after them is kept for history)
 
+
+## 2027-01-02: 2,943 more routes, India to the US included (D356)
+
+On `main`, **not turned on yet: waits for Rahul's yes on a card.** Tier 5 is every pair left over, so the three lists hold only what's left out (`_NOT_PRICED` in `config.py`, `NOT_PRICED` in `routes.ts`, and `20270102000000_every_pair.sql`), and a test keeps them alike. Six new senders: India, Indonesia, Israel, Turkey, Thailand, Chile.
+To turn on: run that SQL and record it, redeploy `whatsapp`, start a Scrape run. The whole list takes two or three runs to get its first prices. Then move any pair that still has none into the lists. `remmy` and `scan-receipt` follow the app build that has the routes, the first one after 1.5.0.
+A run's Wise answers are now kept in a few files instead of one each (D355), which takes most of the growth out of the database (188 of 500 MB on December 31).
 
 ## 2026-12-31: both websites show the app's new look (D349)
 

@@ -253,6 +253,8 @@ by kind (Angad's request, 2026-10-01): set every feature up first, then test.
 
 - [ ] **Every route Wise prices (D327, 2026-12-31):** 2,156 more, 42 countries to send from. Turned on in Supabase the same day. Left: the next app build, and his mother's Hindi for the new names and `compare.onlyOne`.
 
+- [ ] **Every pair of countries we can price (D356, 2027-01-02):** 2,943 more, India to the US included, 48 countries to send from. Left: Rahul's yes, then the SQL, `whatsapp` and a price run; and the first app build after 1.5.0.
+
 - [ ] **Rate alerts that could never fire (D316, 2026-12-29):** merged the same day, and notifications
       use the right names from the next price check. Left: the next app build, his mother's Hindi for `alerts.latest`, and one real alert arriving on a phone.
 

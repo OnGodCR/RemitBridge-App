@@ -13,7 +13,7 @@ import respx
 from remitbridge_engine.adapters import wise as wise_module
 from remitbridge_engine.adapters.wise import API, WiseAdapter, _delivery
 from remitbridge_engine.archive import LocalArchive
-from remitbridge_engine.config import ROUTES_BY_ID, TIER4_ROUTES, RouteConfig
+from remitbridge_engine.config import ROUTES_BY_ID, TIER4_ROUTES, TIER5_ROUTES, RouteConfig
 from remitbridge_engine.fx import wise_live_mid
 from remitbridge_engine.http import AdapterError, PoliteClient
 from remitbridge_engine.models import (
@@ -22,6 +22,7 @@ from remitbridge_engine.models import (
     QuoteRequest,
     RawResponse,
     RunStatus,
+    Strategy,
 )
 from remitbridge_engine.runner import run_adapter
 from remitbridge_engine.store import LocalStore
@@ -69,7 +70,7 @@ def test_every_route_is_a_bank_deposit_paid_from_a_bank_account():
         (DeliveryMethod.BANK_DEPOSIT, PaymentMethod.BANK_ACCOUNT)
     }
     # D158's routes x the 5-amount grid, D315's x two, and D327's x two or one
-    assert len(reqs) == 26 * 5 + 109 * 2 + sum(len(r.amounts) for r in TIER4_ROUTES)
+    assert len(reqs) == 26 * 5 + 109 * 2 + sum(len(r.amounts) for r in TIER4_ROUTES) + len(TIER5_ROUTES)
 
 
 def test_an_answer_for_another_pair_or_amount_is_refused():
@@ -229,3 +230,18 @@ def test_a_run_asks_for_due_routes_longest_wait_first_within_the_limit(monkeypat
     monkeypatch.setattr(wise_module, "WISE_MAX_REQUESTS_PER_RUN", 1)
     a.plan({"us-bb": (now - timedelta(hours=21)).isoformat()}, now)
     assert a.due == {"us-bb"}
+
+
+@respx.mock
+async def test_the_new_senders_are_named_and_others_are_not():
+    """Wise answers with no price for rupees or baht unless it's told where they start (D356)."""
+    seen = respx.get(API).mock(return_value=httpx.Response(200, json={}))
+    a, http = WiseAdapter(), PoliteClient()
+    http.set_min_delay("api.wise.com", 0)
+    for route in ("in-us", "th-us", "us-in"):
+        r = ROUTES_BY_ID[route]
+        await a.fetch_quote(http, Strategy.JSON_ENDPOINT, QuoteRequest(
+            route_id=route, send_currency=r.send_currency, receive_currency=r.receive_currency,
+            send_amount=r.amounts[0], delivery_method=DeliveryMethod.BANK_DEPOSIT))
+    await http.aclose()
+    assert [c.request.url.params.get("sourceCountry") for c in seen.calls] == ["IN", "TH", None]

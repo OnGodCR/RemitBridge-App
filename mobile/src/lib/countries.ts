@@ -14,7 +14,7 @@ export interface Country {
   short?: string;
 }
 
-// PRD 6.5: sending countries after the US. All but Saudi Arabia have routes since D327; Wise
+// PRD 6.5: sending countries after the US. All but Saudi Arabia have routes (D327, D356); Wise
 // doesn't take money from there.
 export const SENDING: Country[] = [
   { code: 'US', name: 'United States', short: 'US', currency: 'USD', live: true },
@@ -61,6 +61,13 @@ export const SENDING: Country[] = [
   { code: 'MX', name: 'Mexico', currency: 'MXN', live: true },
   { code: 'PH', name: 'Philippines', currency: 'PHP', live: true },
   { code: 'BR', name: 'Brazil', currency: 'BRL', live: true },
+  // Added 2027-01-02 (D356).
+  { code: 'IN', name: 'India', currency: 'INR', live: true },
+  { code: 'ID', name: 'Indonesia', currency: 'IDR', live: true },
+  { code: 'IL', name: 'Israel', currency: 'ILS', live: true },
+  { code: 'TR', name: 'Turkey', currency: 'TRY', live: true },
+  { code: 'TH', name: 'Thailand', currency: 'THB', live: true },
+  { code: 'CL', name: 'Chile', currency: 'CLP', live: true },
 ];
 
 // PRD 6.1 (live), 6.2 (Tier 2, next), 6.3 (Tier 3) and 6.4 (special handling). Only the

@@ -1,7 +1,7 @@
 /**
- * The live routes: Tier 1 (PRD 6.1), Tier 2 (D158), Tier 3 (D315) and Tier 4 (D327). Mirrors
- * engine/src/remitbridge_engine/config.py and the seeds in supabase/migrations; keep the three
- * in step. "Route" in the UI, "corridor" in docs
+ * The live routes: Tier 1 (PRD 6.1), Tier 2 (D158), Tier 3 (D315), Tier 4 (D327) and Tier 5
+ * (D356). Mirrors engine/src/remitbridge_engine/config.py and the seeds in
+ * supabase/migrations; keep the three in step. "Route" in the UI, "corridor" in docs
  * (PRD 14.4).
  *
  * One import, with its extension, on purpose: the WhatsApp bot (packages/bot) imports this
@@ -258,6 +258,7 @@ const AMOUNTS_IN: Record<string, readonly number[]> = {
   HKD: [2000], AED: [2000], MYR: [2000], PLN: [2000], RON: [2000], BRL: [2000],
   SEK: [5000], NOK: [5000], DKK: [5000], MXN: [5000],
   CZK: [10000], PHP: [20000], JPY: [50000], HUF: [200000],
+  ILS: [2000], TRY: [20000], THB: [20000], INR: [50000], CLP: [500000], IDR: [10000000],
 };
 
 /** The amount a screen starts on, and an answer uses when no amount was given. */
@@ -267,7 +268,9 @@ export function usualAmount(sendCurrency: string): number {
 
 /** The most Compare works out: $50,000, or about as much in another currency. */
 export function maxAmount(sendCurrency: string): number {
-  return usualAmount(sendCurrency) * 100;
+  // India collects an advance tax (TCS) on money sent abroad past 10 lakh rupees a year, which
+  // no price here includes, so the amounts stop there (D356).
+  return sendCurrency === 'INR' ? 1_000_000 : usualAmount(sendCurrency) * 100;
 }
 
 function tier4(): Route[] {
@@ -292,7 +295,34 @@ function tier4(): Route[] {
   return out;
 }
 
-export const ROUTES: Route[] = [...FIRST_ROUTES, ...tier4()];
+/**
+ * Tier 5 (D356, 2027-01-02): every pair that's left, less what Wise won't price from that
+ * currency. The same list is _NOT_PRICED in config.py.
+ */
+const NOT_PRICED: Record<string, string> = {
+  INR: 'AO BO HT KE KW LA NP PG PK VN',
+};
+
+function tier5(before: Route[]): Route[] {
+  const seen = new Set(before.map((r) => r.id));
+  const out: Route[] = [];
+  for (const s of SENDING) {
+    if (!s.live) continue;
+    const skip = NOT_PRICED[s.currency]?.split(' ') ?? [];
+    for (const r of RECEIVING) {
+      const id = `${s.code}-${r.code}`.toLowerCase();
+      if (!r.live || s.currency === r.currency || skip.includes(r.code) || seen.has(id)) continue;
+      out.push({
+        id, country: r.name, sendCurrency: s.currency, receiveCurrency: r.currency,
+        deliveryMethods: ['bank_deposit'], amounts: [usualAmount(s.currency)],
+      });
+    }
+  }
+  return out;
+}
+
+const EARLIER = [...FIRST_ROUTES, ...tier4()];
+export const ROUTES: Route[] = [...EARLIER, ...tier5(EARLIER)];
 
 const BY_ID = new Map(ROUTES.map((r) => [r.id, r]));
 

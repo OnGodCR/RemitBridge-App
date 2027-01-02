@@ -183,6 +183,7 @@ _AMOUNTS: dict[str, tuple[int, ...]] = {
     "HKD": (2000,), "AED": (2000,), "MYR": (2000,), "PLN": (2000,), "RON": (2000,), "BRL": (2000,),
     "SEK": (5000,), "NOK": (5000,), "DKK": (5000,), "MXN": (5000,), "CZK": (10000,),
     "PHP": (20000,), "JPY": (50000,), "HUF": (200000,),
+    "ILS": (2000,), "TRY": (20000,), "THB": (20000,), "INR": (50000,), "CLP": (500000,), "IDR": (10000000,),
 }
 
 
@@ -203,7 +204,36 @@ def _tier4() -> tuple[RouteConfig, ...]:
 
 
 TIER4_ROUTES = _tier4()
-ALL_ROUTES: tuple[RouteConfig, ...] = TIER1_ROUTES + TIER2_ROUTES + TIER3_ROUTES + TIER4_ROUTES
+
+# Tier 5 (D356, 2027-01-02): every pair that's left. Each sending country, the six new ones
+# included, to every country on the receiving side, less what Wise won't price from that
+# currency. One amount, so a price is asked for about once a day and a half; Compare drops
+# one after two days. Mirrored in routes.ts and the migration.
+_NEW_SENDERS = "IN ID IL TR TH CL"
+_NOT_PRICED: dict[str, str] = {
+    "INR": "AO BO HT KE KW LA NP PG PK VN",
+}
+
+
+def _tier5() -> tuple[RouteConfig, ...]:
+    seen = {r.id for r in TIER1_ROUTES + TIER2_ROUTES + TIER3_ROUTES + TIER4_ROUTES}
+    senders = list(dict.fromkeys(r.send_country for r in TIER1_ROUTES + TIER3_ROUTES + TIER4_ROUTES))
+    out = []
+    for send in senders + _NEW_SENDERS.split():
+        paid = _TIER4_CURRENCY[send]
+        skip = _NOT_PRICED.get(paid, "").split()
+        for to, got in _TIER4_CURRENCY.items():
+            if paid == got or to in skip or f"{send}-{to}".lower() in seen:
+                continue
+            out.append(RouteConfig(
+                send, paid, to, got, 5, (DeliveryMethod.BANK_DEPOSIT,),
+                amounts=_AMOUNTS.get(paid, (500,))[:1], refresh_every_s=30 * 60 * 60,
+            ))
+    return tuple(out)
+
+
+TIER5_ROUTES = _tier5()
+ALL_ROUTES: tuple[RouteConfig, ...] = TIER1_ROUTES + TIER2_ROUTES + TIER3_ROUTES + TIER4_ROUTES + TIER5_ROUTES
 ROUTES_BY_ID = {r.id: r for r in ALL_ROUTES}
 
 # --- Conduct (PRD 9.12) --------------------------------------------------------------
@@ -269,7 +299,10 @@ WISE_ESTIMATES_EVERY_S = 10 * 60 * 60
 # live rate for every answer, but reads a bank's markup only about once a week (Chase was 6 days
 # old, Wells Fargo 4, on 2026-12-29). Banks change theirs rarely; everyone else gets two days.
 WISE_ESTIMATE_MAX_AGE_S = {"bank": 10 * 24 * 60 * 60}
-# At 5 seconds apart, 50 to 70 minutes. The busiest routes (asked every run) come first, then
-# the 109 from D315, then tier 4 by longest wait; what doesn't fit waits for the next run. 980 a
-# day plus 130 a run just fits the two runs a day GitHub usually starts.
-WISE_MAX_REQUESTS_PER_RUN = 600
+# About 5.3 seconds each, so up to two hours. The busiest routes (asked every
+# run) come first, then the 109 from D315, then tier 4, then tier 5, each by longest wait; what
+# doesn't fit waits for the next run. GitHub usually starts two runs a day.
+WISE_MAX_REQUESTS_PER_RUN = 1400
+# Wise prices India and Thailand only when it's told that's where the money starts, and the
+# other four new senders either way (checked 2027-01-02), so all six are named.
+WISE_NAMES_SENDER = {"INR": "IN", "THB": "TH", "IDR": "ID", "ILS": "IL", "TRY": "TR", "CLP": "CL"}
