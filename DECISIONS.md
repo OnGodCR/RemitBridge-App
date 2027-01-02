@@ -3478,3 +3478,5 @@ platforms"). They are under Home, To answer, because the dashboard keeps its pla
 - **The lab's site isn't changed.** Its posts name him but show no photo.
 
 **D354. Version 1.5.0 goes to both stores, after 1.4.0** (Rahul, 2027-01-01, on a card: "Yes, after 1.4.0"). The iPhone's 1.4.0 keeps its place in Apple's review, and 1.5.0 follows once it's approved. Android doesn't have to wait. Default picked by Claude: Android 21 goes to Google Play's private test first, because Share runs its own code on Android and nobody has tried it there.
+
+**D355. One run's answers from Wise are kept in a few files, not one file each** (2027-01-02, to make room for Rahul's "I want to have as many routes as possible"). Storage keeps a row of about 2 KB in the database for every file, and those rows were 121 of the 188 MB in use on December 31 (the free plan has 500 MB). Now up to 200 answers share a file, one a line, and a price's archive path ends in `#` and its line number, so every price still leads back to exactly what Wise sent. The files are saved before any price is, and a run that can't save them stops. Older files stay where they are.

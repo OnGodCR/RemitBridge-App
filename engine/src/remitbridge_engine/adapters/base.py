@@ -92,6 +92,9 @@ class Adapter(ABC):
     def parse(self, raw: RawResponse, req: QuoteRequest) -> ParsedQuote:
         """Read a raw response into what the provider said. Raise ValueError if it can't."""
 
+    # True when a run asks hundreds of small questions: the answers are archived together.
+    bundle_answers: bool = False
+
     # True when a price can only be measured against the rate in its own answer (live_mid).
     needs_live_mid: bool = False
 

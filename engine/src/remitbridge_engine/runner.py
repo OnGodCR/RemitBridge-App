@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 from . import config as C
 from .adapters.base import Adapter
 from .adapters.manual import ManualAdapter
-from .archive import Archive
+from .archive import Archive, Bundle
 from .fx import FxUnavailable, fetch_mid_market, with_live_mid
 from .gate import run_gate
 from .http import AdapterError, PoliteClient
@@ -114,6 +114,8 @@ async def run_adapter(
 
     run_id = await store.create_run(meta.adapter_id, meta.version, adapter.strategies[0])
     report = RunReport(meta.adapter_id, RunStatus.SUCCESS, run_id=run_id)
+    if adapter.bundle_answers:
+        archive = Bundle(archive, run_id, meta.adapter_id)
 
     # --- Mid-market rates for every pair this run needs, fetched now so markup uses a
     # matching timestamp (PRD 9.11).
@@ -224,6 +226,9 @@ async def run_adapter(
         quotes.append(q)
         quote_obs.append(obs)
         promo_texts.append(parsed.promo_text)
+
+    if isinstance(archive, Bundle):
+        await archive.close()  # a saved price must point at an answer that is really there
 
     # --- Publish gate over the whole batch (tier consistency needs the full grid).
     since = now - timedelta(seconds=C.ANOMALY_LOOKBACK_S)

@@ -59,6 +59,7 @@ class WiseAdapter(Adapter):
         min_delay_s=5.0,
     )
     source = Source.API
+    bundle_answers = True
     strategies = (Strategy.JSON_ENDPOINT,)
 
     def __init__(self) -> None:

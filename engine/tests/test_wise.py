@@ -1,6 +1,7 @@
 """The Wise adapter against real Comparison API responses (tests/fixtures/wise), captured
 2026-09-30 and trimmed to Wise plus one other provider, which must be ignored."""
 
+import gzip
 import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -148,7 +149,16 @@ async def test_a_full_run_publishes_all_four_routes_through_the_gate(tmp_path, n
     quotes = list(store.data["quotes"].values())
     assert {q["provider_id"] for q in quotes} == {"wise"}  # never the competitors in the response
     assert {q["source"] for q in quotes} == {"api"}
-    assert len(list((tmp_path / "archive").rglob("*.gz"))) == 20
+    # All 20 answers in one file, each price pointing at its own line (D355).
+    [file] = (tmp_path / "archive").rglob("*.gz")
+    lines = gzip.decompress(file.read_bytes()).decode().splitlines()
+    assert len(lines) == 20
+    for q in quotes:
+        path, n = q["raw_archive_path"].split("#")
+        assert path == f"local:{file.relative_to(tmp_path / 'archive')}"
+        kept = json.loads(lines[int(n) - 1])
+        assert kept["label"].startswith(q["route_id"]) and kept["status"] == 200
+        assert json.loads(kept["body"])["targetCurrency"] == q["receive_currency"]
     # Considerate: requests are spaced by the adapter's delay. The client sleeps for what's
     # left of it since the previous request, so each sleep is a hair under 5 seconds.
     assert len(no_sleep.calls) >= 19 and min(no_sleep.calls) > WiseAdapter.meta.min_delay_s - 0.5
